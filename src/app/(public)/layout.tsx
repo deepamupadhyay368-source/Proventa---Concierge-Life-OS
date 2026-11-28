@@ -1,10 +1,30 @@
-import { RealEstateTerminalNav } from '@/components/real-estate/RealEstateTerminalNav';
+import { auth } from '@/lib/auth/config';
+import {
+  RealEstateTerminalNav,
+  type NavInitialSession,
+} from '@/components/real-estate/RealEstateTerminalNav';
 import { RealEstateTerminalFooter } from '@/components/real-estate/RealEstateTerminalFooter';
 
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  let initialSession: NavInitialSession = null;
+  try {
+    const session = await auth();
+    if (session?.user?.id || session?.user?.email) {
+      initialSession = {
+        user: {
+          name: session.user.name ?? null,
+          email: session.user.email ?? null,
+          image: session.user.image ?? null,
+        },
+      };
+    }
+  } catch {
+    initialSession = null;
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#202B38] selection:bg-[#29465F] selection:text-white font-sans antialiased">
-      <RealEstateTerminalNav />
+      <RealEstateTerminalNav initialSession={initialSession} />
       <main className="flex-1">{children}</main>
       <RealEstateTerminalFooter />
     </div>
