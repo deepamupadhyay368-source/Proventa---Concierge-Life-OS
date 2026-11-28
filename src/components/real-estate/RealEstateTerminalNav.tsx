@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: '/location-intelligence', label: 'Location Intelligence' },
   { href: '/project-intelligence', label: 'Project Intelligence' },
   { href: '/investment-intelligence', label: 'Investment Intelligence' },
+  { href: '/dashboard/risk-intelligence', label: 'Risk Intelligence' },
 ];
 
 export function RealEstateTerminalNav() {

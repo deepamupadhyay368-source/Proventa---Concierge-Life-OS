@@ -5131,3 +5131,268 @@ model RealEstateNotification {
   @@index([userId, isRead, createdAt])
   @@map("real_estate_notifications")
 }
+
+
+// ============================================================================
+// PROVENTA RISK INTELLIGENCE ENGINE — GUJARAT MVP (ADDITIVE MODELS)
+// Legal, Title, Litigation, RERA Compliance, Financial Anomaly & Promoter Graph
+// ============================================================================
+
+model RiskInvestigation {
+  id                        String   @id @default(cuid())
+  referenceCode             String   @unique // e.g. PV-RISK-2026-XXXXXX
+  ownerUserId               String
+  projectId                 String?
+  developerId               String?
+  registryPropertyId        String?
+  subjectName               String
+  reraNumber                String?
+  developerName             String?
+  promoterName              String?
+  companyCin                String?
+  locality                  String
+  city                      String   @default("Ahmedabad")
+  state                     String   @default("Gujarat")
+  surveyNumbers             String[] @default([])
+  status                    String   @default("DRAFT") // DRAFT, ENTITY_RESOLUTION, ANALYZING, IN_REVIEW, APPROVED, ARCHIVED
+  overallRiskScore          Float?
+  riskBand                  String   @default("INSUFFICIENT_DATA") // LOWER, MODERATE, ELEVATED, HIGH, CRITICAL, INSUFFICIENT_DATA
+  criticalOverrideTriggered Boolean  @default(false)
+  dataCoveragePct           Float    @default(0)
+  confidenceLevel           String   @default("INSUFFICIENT_DATA") // HIGH, MEDIUM, LOW, INSUFFICIENT_DATA
+  sourcesAttemptedJson      Json?
+  lastAnalyzedAt            DateTime?
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  entityLinks               RiskEntityLink[]
+  documents                 RiskDocument[]
+  titleRecords              RiskTitleRecord[]
+  litigationCases           RiskLitigationCase[]
+  financialPeriods          RiskReraFinancialPeriod[]
+  findings                  RiskFinding[]
+  scoreSnapshots            RiskScoreSnapshot[]
+  monitoringSubscriptions   RiskMonitoringSubscription[]
+  auditTrails               RiskAuditTrail[]
+
+  @@index([ownerUserId, createdAt])
+  @@index([reraNumber])
+  @@index([status])
+  @@map("risk_investigations")
+}
+
+model RiskEntityLink {
+  id                String    @id @default(cuid())
+  investigationId   String
+  entityType        String    // LAND_PARCEL, PROJECT, PROMOTER, COMPANY, DIRECTOR, LITIGATION, REGULATORY_ORDER
+  displayName       String
+  identifierType    String?   // SURVEY_NO, RERA_ID, CIN, DIN, CASE_NO
+  identifierValue   String?
+  matchConfidence   String    @default("MEDIUM") // HIGH, MEDIUM, LOW, AMBIGUOUS
+  matchBasis        String
+  parentLinkId      String?
+  relationshipType  String?   // OWNS_LAND, DEVELOPS, PROMOTES, DIRECTOR_OF, PARTY_TO_CASE, SUBJECT_OF_ORDER
+  confirmedByUserId String?
+  confirmedAt       DateTime?
+  createdAt         DateTime  @default(now())
+
+  investigation     RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, entityType])
+  @@map("risk_entity_links")
+}
+
+model RiskDocument {
+  id                String   @id @default(cuid())
+  investigationId   String
+  ownerUserId       String
+  title             String
+  documentCategory  String   // TITLE_DEED, SALE_DEED, INDEX_II, EC, VF_7_12, VF_8A, PROPERTY_CARD, RERA_FORM_1, RERA_FORM_2, RERA_FORM_3, RERA_FORM_5, RERA_CERT, SANCTIONED_PLAN, COURT_ORDER, MCA_FILING, AUDIT_REPORT, OTHER
+  storageKey        String
+  fileName          String
+  mimeType          String
+  sizeBytes         Int
+  sha256            String
+  contentBase64     String?  @db.Text
+  malwareScanStatus String   @default("CLEAN") // PENDING, CLEAN, QUARANTINED
+  ocrStatus         String   @default("COMPLETED") // NOT_NEEDED, PENDING, COMPLETED, LOW_CONFIDENCE, FAILED
+  ocrConfidence     Float?
+  extractedJson     Json?
+  version           Int      @default(1)
+  createdAt         DateTime @default(now())
+
+  investigation     RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, documentCategory])
+  @@index([ownerUserId])
+  @@map("risk_documents")
+}
+
+model RiskTitleRecord {
+  id                 String    @id @default(cuid())
+  investigationId    String
+  surveyNumber       String?
+  blockNumber        String?
+  citySurveyNumber   String?
+  tpNumber           String?
+  fpNumber           String?
+  plotNumber         String?
+  villageOrWard      String?
+  taluka             String?
+  district           String?
+  areaSqM            Float?
+  recordedOwners     String[]  @default([])
+  encumbranceType    String?   // MORTGAGE, CHARGE, LIEN, ACQUISITION, RESERVATION, NONE_FOUND_ONLINE
+  encumbranceDetails String?
+  recordDate         DateTime?
+  sourceDocumentId   String?
+  pageNumber         Int?
+  verificationStatus String    @default("USER_SUBMITTED")
+  createdAt          DateTime  @default(now())
+
+  investigation      RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId])
+  @@map("risk_title_records")
+}
+
+model RiskLitigationCase {
+  id                    String    @id @default(cuid())
+  investigationId       String
+  caseNumber            String
+  courtOrTribunal       String
+  partiesJson           Json
+  filingDate            DateTime?
+  category              String    // LAND_OWNERSHIP, TITLE_DISPUTE, POSSESSION, CONSTRUCTION, RERA_COMPLIANCE, INSOLVENCY, RECOVERY, CONSUMER, ENVIRONMENTAL_PLANNING, OTHER
+  proceduralStatus      String    @default("PENDING") // PENDING, DISPOSED, STAYED, APPEALED, FINAL, WITHDRAWN
+  findingNature         String    @default("ALLEGATION_UNADJUDICATED") // ALLEGATION_UNADJUDICATED, INTERIM_ORDER, FINAL_JUDICIAL_FINDING, REGULATORY_ORDER
+  latestOrderSummary    String?
+  nextHearingDate       DateTime?
+  entityMatchConfidence String    @default("MEDIUM") // HIGH, MEDIUM, LOW, AMBIGUOUS
+  entityMatchEvidence   String
+  sourceUrl             String?
+  riskDocumentId        String?
+  createdAt             DateTime  @default(now())
+
+  investigation         RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, proceduralStatus])
+  @@map("risk_litigation_cases")
+}
+
+model RiskReraFinancialPeriod {
+  id                             String   @id @default(cuid())
+  investigationId                String
+  reraNumber                     String
+  reportingPeriod                String   // e.g. "Q1 FY26"
+  asOfDate                       DateTime
+  estimatedLandCostPaise         BigInt?
+  estimatedConstructionCostPaise BigInt?
+  totalEstimatedCostPaise        BigInt?
+  collectionsReportedPaise       BigInt?
+  depositedIn70PctAccountPaise   BigInt?
+  withdrawnAmountPaise           BigInt?
+  expenditureReportedPaise       BigInt?
+  reportedPhysicalProgressPct    Float?
+  reportedFinancialProgressPct   Float?
+  form1Present                   Boolean  @default(false)
+  form2Present                   Boolean  @default(false)
+  form3Present                   Boolean  @default(false)
+  form5Present                   Boolean  @default(false)
+  sourceDocumentId               String?
+  sourceUrl                      String?
+  createdAt                      DateTime @default(now())
+
+  investigation                  RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, asOfDate])
+  @@map("risk_rera_financial_periods")
+}
+
+model RiskFinding {
+  id                   String    @id @default(cuid())
+  investigationId      String
+  engine               String    // TITLE, LITIGATION, RERA_COMPLIANCE, FINANCIAL_ANOMALY, PROMOTER_INTEGRITY
+  classification       String    // CONFIRMED_STATUTORY_NON_COMPLIANCE, DOCUMENTARY_INCONSISTENCY, FINANCIAL_ANOMALY_REQUIRING_INVESTIGATION, POTENTIAL_RISK_INDICATOR, INSUFFICIENT_INFORMATION
+  severity             String    // LOW, MODERATE, ELEVATED, HIGH, CRITICAL
+  isCriticalOverride   Boolean   @default(false)
+  title                String
+  description          String
+  calculationJson      Json?
+  evidenceDocumentId   String?
+  evidencePageNumber   Int?
+  evidenceExcerpt      String?
+  sourceUrl            String?
+  retrievedAt          DateTime?
+  confidence           String    @default("MEDIUM") // HIGH, MEDIUM, LOW
+  requiredVerification String
+  reviewStatus         String    @default("PENDING_REVIEW") // PENDING_REVIEW, CONFIRMED, MODIFIED, DISMISSED
+  reviewerNotes        String?
+  reviewedByUserId     String?
+  reviewedAt           DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  investigation        RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, engine])
+  @@index([investigationId, severity])
+  @@map("risk_findings")
+}
+
+model RiskScoreSnapshot {
+  id                      String   @id @default(cuid())
+  investigationId         String
+  version                 Int      @default(1)
+  weightsJson             Json
+  titleScore              Float?
+  litigationScore         Float?
+  reraScore               Float?
+  financialScore          Float?
+  promoterScore           Float?
+  weightedScore           Float
+  finalScore              Float
+  riskBand                String
+  criticalOverrideReasons String[] @default([])
+  evidenceStrength        String
+  dataCoveragePct         Float
+  missingDocuments        String[] @default([])
+  computedAt              DateTime @default(now())
+
+  investigation           RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, version])
+  @@map("risk_score_snapshots")
+}
+
+model RiskMonitoringSubscription {
+  id              String    @id @default(cuid())
+  investigationId String
+  ownerUserId     String
+  reraNumber      String?
+  projectName     String
+  alertFrequency  String    @default("WEEKLY") // IMMEDIATE, DAILY, WEEKLY
+  isActive        Boolean   @default(true)
+  lastCheckedAt   DateTime?
+  createdAt       DateTime  @default(now())
+
+  investigation   RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId, isActive])
+  @@map("risk_monitoring_subscriptions")
+}
+
+model RiskAuditTrail {
+  id              String   @id @default(cuid())
+  investigationId String
+  actorUserId     String
+  action          String   // CREATED, DOCUMENT_UPLOADED, SOURCE_RETRIEVED, ENGINES_RUN, FINDING_REVIEWED, REPORT_GENERATED, DOCUMENT_ACCESSED, MONITOR_ENABLED
+  metadataJson    Json?
+  ipAddress       String?
+  createdAt       DateTime @default(now())
+
+  investigation   RiskInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, createdAt])
+  @@map("risk_audit_trails")
+}
