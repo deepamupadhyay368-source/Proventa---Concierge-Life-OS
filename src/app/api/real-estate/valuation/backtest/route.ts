@@ -1,0 +1,115 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { db } from '@/lib/db';
+import { getSession } from '@/lib/auth/session';
+import { getClientIpFromHeaders } from '@/lib/real-estate-intelligence/rate-limit';
+import { runWalkForwardBacktest, type BacktestSampleRecord } from '@/lib/valuation-intelligence/backtest-engine';
+import { toJsonSafe } from '@/lib/valuation-intelligence/json-safe';
+import type { AssetCategory } from '@/lib/valuation-intelligence/types';
+
+const backtestSchema = z.object({
+  assetCategory: z.enum([
+    'RESIDENTIAL_APARTMENT',
+    'VILLA_INDEPENDENT_HOUSE',
+    'COMMERCIAL_OFFICE',
+    'RETAIL',
+    'INDUSTRIAL_BUILDING',
+    'WAREHOUSE_LOGISTICS',
+    'INDUSTRIAL_PLOT',
+    'VACANT_URBAN_LAND',
+    'AGRICULTURAL_LAND',
+    'DEVELOPMENT_LAND',
+    'SPECIALISED_ASSET',
+  ]),
+  city: z.string().trim().min(2),
+  asOfCutoffDate: z.string(),
+  historicalRecords: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        label: z.string().min(1),
+        assetCategory: z.string(),
+        city: z.string(),
+        locality: z.string(),
+        transactionDate: z.string(),
+        transactionValueRupees: z.number().positive(),
+        areaSqFt: z.number().positive(),
+        areaDefinition: z.enum(['CARPET', 'BUILT_UP', 'SUPER_BUILT_UP', 'PLOT', 'LAND_RECORD']),
+        evidenceSource: z.string(),
+        evidenceClassification: z.enum([
+          'OFFICIAL_VERIFIED_RECORD',
+          'OFFICIAL_GUIDANCE_DATA',
+          'VERIFIED_TRANSACTION',
+          'LICENSED_THIRD_PARTY_DATA',
+          'PUBLIC_MARKET_LISTING',
+          'USER_PROVIDED_DOCUMENT',
+          'ESTIMATED_MODEL_DERIVED',
+        ]),
+        verificationStatus: z.enum([
+          'VERIFIED_REGISTERED',
+          'VERIFIED_PROFESSIONAL',
+          'USER_DOCUMENT',
+          'ASKING_LISTING',
+        ]),
+      })
+    )
+    .min(2),
+});
+
+export async function POST(req: NextRequest) {
+  const session = await getSession();
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+
+  const body = await req.json().catch(() => null);
+  const parsed = backtestSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: 'Invalid backtest payload.', details: parsed.error.flatten().fieldErrors },
+      { status: 400 }
+    );
+  }
+
+  const d = parsed.data;
+  const result = runWalkForwardBacktest({
+    assetCategory: d.assetCategory as AssetCategory,
+    city: d.city,
+    asOfCutoffDate: new Date(d.asOfCutoffDate),
+    historicalRecords: d.historicalRecords as BacktestSampleRecord[],
+  });
+
+  const saved = await db.valuationBacktestRun.create({
+    data: {
+      runByUserId: session.user.id,
+      assetCategory: result.assetCategory,
+      city: result.city,
+      methodology: result.methodology,
+      asOfCutoffDate: new Date(result.asOfCutoffDateIso),
+      sampleCount: result.sampleCount,
+      mdapePct: result.mdapePct,
+      maePaise: result.maePaise,
+      intervalCoverage80Pct: result.intervalCoverage80Pct,
+      intervalCoverage90Pct: result.intervalCoverage90Pct,
+      segmentedMetricsJson: result.segmentedMetrics as unknown as object,
+      antiLeakageVerified: result.antiLeakageVerified,
+    },
+  });
+
+  await db.valuationAuditEvent.create({
+    data: {
+      caseId: null,
+      actorUserId: session.user.id,
+      action: 'BACKTEST_RUN',
+      ipAddress: getClientIpFromHeaders(req.headers),
+      metadataJson: {
+        backtestId: saved.id,
+        assetCategory: result.assetCategory,
+        sampleCount: result.sampleCount,
+        mdapePct: result.mdapePct,
+      },
+    },
+  });
+
+  return NextResponse.json({ backtestRun: toJsonSafe(saved), details: toJsonSafe(result) }, { status: 201 });
+}

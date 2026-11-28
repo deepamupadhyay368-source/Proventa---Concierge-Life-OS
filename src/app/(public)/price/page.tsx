@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { ValuationIntelligenceWorkspace } from '@/components/valuation-intelligence/ValuationIntelligenceWorkspace';
 import {
   Building2,
   MapPin,
@@ -40,6 +41,7 @@ interface LocalityItem {
 
 export default function ProventaPricePage() {
   const router = useRouter();
+  const [workspaceMode, setWorkspaceMode] = useState<'MULTI_METHOD' | 'RESIDENTIAL_12_FACTOR'>('MULTI_METHOD');
 
   // Wizard state (1 to 5)
   const [step, setStep] = useState(1);
@@ -187,8 +189,43 @@ export default function ProventaPricePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F3ED] text-[#202B3C] font-sans antialiased py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#202B38] font-sans antialiased py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto space-y-6">
+        {/* Unified Valuation Intelligence Mode Switcher (Preserves 100% of existing 12-Factor Residential Dossier) */}
+        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setWorkspaceMode('MULTI_METHOD')}
+              className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors ${
+                workspaceMode === 'MULTI_METHOD'
+                  ? 'bg-[#29465F] text-[#FFFFFF] border-[#29465F]'
+                  : 'bg-[#FFFFFF] text-[#697586] border-[#E8EBEF] hover:text-[#202B38]'
+              }`}
+            >
+              Valuation Intelligence Engine (All 11 Asset Classes · 5 Methods)
+            </button>
+            <button
+              type="button"
+              onClick={() => setWorkspaceMode('RESIDENTIAL_12_FACTOR')}
+              className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors ${
+                workspaceMode === 'RESIDENTIAL_12_FACTOR'
+                  ? 'bg-[#29465F] text-[#FFFFFF] border-[#29465F]'
+                  : 'bg-[#FFFFFF] text-[#697586] border-[#E8EBEF] hover:text-[#202B38]'
+              }`}
+            >
+              12-Factor Residential Dossier (Certified Preview Flow)
+            </button>
+          </div>
+          <span className="text-[11px] text-[#697586]">
+            Route: <code className="font-mono">/price</code> · Unified PROVENTA Valuation Experience
+          </span>
+        </div>
+
+        {workspaceMode === 'MULTI_METHOD' ? (
+          <ValuationIntelligenceWorkspace />
+        ) : (
+        <div className="max-w-4xl mx-auto space-y-8">
         
         {/* Header Banner */}
         <div className="border-b border-[#C8C4BA] pb-6">
@@ -749,6 +786,8 @@ export default function ProventaPricePage() {
           </div>
 
         </div>
+        </div>
+        )}
 
       </div>
     </div>

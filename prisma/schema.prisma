@@ -5131,3 +5131,264 @@ model RealEstateNotification {
   @@index([userId, isRead, createdAt])
   @@map("real_estate_notifications")
 }
+
+// ============================================================================
+// PROVENTA VALUATION INTELLIGENCE ENGINE (MULTI-METHOD, ALL ASSET CLASSES)
+// Strictly Additive — Zero Modifications to Existing 167 Models
+// ============================================================================
+
+model ValuationCase {
+  id                      String   @id @default(cuid())
+  referenceCode           String   @unique
+  ownerUserId             String
+  linkedValuationRequestId String?
+  linkedRiskInvestigationId String?
+  assetCategory           String   // RESIDENTIAL_APARTMENT | VILLA_INDEPENDENT_HOUSE | COMMERCIAL_OFFICE | RETAIL | INDUSTRIAL_BUILDING | WAREHOUSE_LOGISTICS | INDUSTRIAL_PLOT | VACANT_URBAN_LAND | AGRICULTURAL_LAND | DEVELOPMENT_LAND | SPECIALISED_ASSET
+  propertySubtype         String?
+  valuationPurpose        String   // MARKET_SALE | PURCHASE_DECISION | RENTAL_ASSESSMENT | INVESTMENT_ANALYSIS | DEVELOPMENT_FEASIBILITY | PORTFOLIO_REVIEW | INTERNAL_UNDERWRITING
+  propertyTitle           String
+  state                   String   @default("Gujarat")
+  city                    String   @default("Ahmedabad")
+  district                String?
+  locality                String
+  microMarket             String?
+  address                 String?
+  pincode                 String?
+  surveyOrPlotNumber      String?
+  reraNumber              String?
+  currency                String   @default("INR")
+  methodologyVersion      String   @default("v2.0.0")
+  status                  String   @default("DRAFT") // DRAFT | EVALUATED | IN_REVIEW | APPROVED | AMENDED
+  marketValueMinPaise     BigInt?
+  marketValueMidPaise     BigInt?
+  marketValueMaxPaise     BigInt?
+  monthlyRentMinPaise     BigInt?
+  monthlyRentMidPaise     BigInt?
+  monthlyRentMaxPaise     BigInt?
+  investmentValuePaise    BigInt?
+  confidenceLabel         String   @default("INSUFFICIENT_EVIDENCE") // HIGH | MEDIUM | LOW | INSUFFICIENT_EVIDENCE
+  inputSnapshotJson       Json?
+  dataSnapshotJson        Json?
+  lastEvaluatedAt         DateTime?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  areaSpecs               ValuationAreaSpec[]
+  methodOutputs           ValuationMethodOutput[]
+  dcfScenarios            ValuationDcfScenario[]
+  reconciliations         ValuationReconciliation[]
+  reviewerAmendments      ValuationReviewerAmendment[]
+  documents               ValuationDocument[]
+  monitoringSubscriptions ValuationMonitoringSubscription[]
+  auditEvents             ValuationAuditEvent[]
+
+  @@index([ownerUserId, createdAt])
+  @@index([assetCategory, city])
+  @@map("val_cases")
+}
+
+model ValuationAreaSpec {
+  id                  String   @id @default(cuid())
+  caseId              String
+  areaDefinition      String   // CARPET | BUILT_UP | SUPER_BUILT_UP | PLOT | LAND_RECORD
+  originalValue       Float
+  originalUnit        String   // SQ_FT | SQ_M | SQ_YD | ACRE | HECTARE | BIGHA
+  regionalVariant     String?  // e.g. GUJARAT_STANDARD_BIGHA | SAURASHTRA_BIGHA
+  conversionFactorSqM Float
+  standardisedSqM     Float
+  standardisedSqFt    Float
+  conversionNotes     String?
+  createdAt           DateTime @default(now())
+
+  valuationCase       ValuationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@map("val_area_specs")
+}
+
+model ValuationMethodOutput {
+  id                  String   @id @default(cuid())
+  caseId              String
+  method              String   // SALES_COMPARISON | INCOME_CAPITALISATION | COST_APPROACH | LAND_RESIDUAL | DCF
+  selectionStatus     String   // PRIMARY | SUPPORTING | INAPPLICABLE | INSUFFICIENT_EVIDENCE
+  selectionRationale  String
+  indicatedValuePaise BigInt?
+  rangeMinPaise       BigInt?
+  rangeMaxPaise       BigInt?
+  unitRatePaise       BigInt?
+  unitRateBasis       String?
+  evidenceScore       Float    @default(0)
+  assumptionsJson     Json?
+  calculationTraceJson Json?
+  limitationsJson     Json?
+  createdAt           DateTime @default(now())
+
+  valuationCase       ValuationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, method])
+  @@map("val_method_outputs")
+}
+
+model ValuationCostBenchmark {
+  id                    String   @id @default(cuid())
+  state                 String   @default("Gujarat")
+  city                  String
+  assetCategory         String
+  constructionGrade     String   // ECONOMY | STANDARD | PREMIUM | GRADE_A_INDUSTRIAL | COLD_STORAGE
+  ratePerSqFtPaise      BigInt
+  ratePerSqMPaise       BigInt
+  sourceAuthority       String   // e.g. CPWD_PAR_2025 | GUJARAT_RNB_SOR_2025
+  sourceUrl             String?
+  effectiveDate         DateTime
+  economicLifeYears     Int      @default(60)
+  createdAt             DateTime @default(now())
+
+  @@index([state, city, assetCategory])
+  @@map("val_cost_benchmarks")
+}
+
+model ValuationDcfScenario {
+  id                     String   @id @default(cuid())
+  caseId                 String
+  scenarioName           String   // BASE | OPTIMISTIC | CONSERVATIVE | USER_DEFINED
+  holdingPeriodYears     Int
+  discountRatePct        Float
+  terminalCapRatePct     Float
+  rentalGrowthPct        Float
+  vacancyPct             Float
+  acquisitionPricePaise  BigInt
+  npvPaise               BigInt
+  propertyIrrPct         Float?
+  leveragedEquityIrrPct  Float?
+  terminalValuePaise     BigInt
+  exitYieldPct           Float
+  cashOnCashYr1Pct       Float?
+  cashFlowScheduleJson   Json
+  financingJson          Json?
+  createdAt              DateTime @default(now())
+
+  valuationCase          ValuationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, scenarioName])
+  @@map("val_dcf_scenarios")
+}
+
+model ValuationReconciliation {
+  id                     String   @id @default(cuid())
+  caseId                 String
+  versionNumber          Int      @default(1)
+  weightsJson            Json
+  singleApproachReliance Boolean  @default(false)
+  singleApproachNote     String?
+  interMethodVariancePct Float?
+  varianceWarning        String?
+  marketOutputJson       Json
+  rentalOutputJson       Json
+  investmentOutputJson   Json
+  riskAdjustedOutputJson Json
+  twelveFactorJson       Json?
+  confidenceJson         Json
+  createdAt              DateTime @default(now())
+
+  valuationCase          ValuationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, versionNumber])
+  @@map("val_reconciliations")
+}
+
+model ValuationReviewerAmendment {
+  id                  String   @id @default(cuid())
+  caseId              String
+  authorUserId        String
+  reviewerUserId      String
+  reviewerEmail       String?
+  reviewerRole        String
+  action              String   // APPROVED | AMENDED | REJECTED
+  reason              String
+  originalSnapshotJson Json
+  amendedSnapshotJson Json
+  versionNumber       Int      @default(1)
+  createdAt           DateTime @default(now())
+
+  valuationCase       ValuationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, createdAt])
+  @@map("val_reviewer_amendments")
+}
+
+model ValuationDocument {
+  id                String   @id @default(cuid())
+  caseId            String
+  ownerUserId       String
+  title             String
+  documentCategory  String   // SALE_DEED | INDEX_II | LEASE_DEED | VF_7_12 | PROPERTY_CARD | BOQ | SANCTIONED_PLAN | ZONING_CERT | VALUATION_PRIOR | OTHER
+  fileName          String
+  mimeType          String
+  sizeBytes         Int
+  sha256            String
+  storageKey        String
+  contentBase64     String   @db.Text
+  malwareScanStatus String   @default("PASSED_MAGIC_BYTE")
+  createdAt         DateTime @default(now())
+
+  valuationCase     ValuationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@index([ownerUserId])
+  @@map("val_documents")
+}
+
+model ValuationMonitoringSubscription {
+  id                    String    @id @default(cuid())
+  caseId                String
+  ownerUserId           String
+  alertFrequency        String    @default("MONTHLY") // WEEKLY | MONTHLY | QUARTERLY
+  materialChangePct     Float     @default(5.0)
+  isActive              Boolean   @default(true)
+  lastSourceRefreshDate DateTime?
+  lastSnapshotMidPaise  BigInt?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  valuationCase         ValuationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@index([ownerUserId, isActive])
+  @@map("val_monitoring_subscriptions")
+}
+
+model ValuationBacktestRun {
+  id                     String   @id @default(cuid())
+  runByUserId            String
+  assetCategory          String
+  city                   String
+  methodology            String
+  asOfCutoffDate         DateTime
+  sampleCount            Int
+  mdapePct               Float
+  maePaise               BigInt
+  intervalCoverage80Pct  Float
+  intervalCoverage90Pct  Float
+  segmentedMetricsJson   Json
+  antiLeakageVerified    Boolean  @default(true)
+  createdAt              DateTime @default(now())
+
+  @@index([assetCategory, city, createdAt])
+  @@map("val_backtest_runs")
+}
+
+model ValuationAuditEvent {
+  id           String   @id @default(cuid())
+  caseId       String?
+  actorUserId  String
+  action       String   // CASE_CREATED | EVALUATED | DOCUMENT_UPLOADED | DOCUMENT_DOWNLOADED | REVIEWER_AMENDED | REPORT_GENERATED | MONITORING_UPDATED | BACKTEST_RUN | CASE_DELETED
+  ipAddress    String?
+  metadataJson Json?
+  createdAt    DateTime @default(now())
+
+  valuationCase ValuationCase? @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@map("val_audit_events")
+}
