@@ -101,7 +101,10 @@ export async function scanDocumentForMalware(
     }
   }
 
-  // 3. External Antivirus Scanner (ClamAV / ICAP HTTP bridge) — strictly FAIL-CLOSED
+  // 3. External Antivirus Scanner (ClamAV / ICAP HTTP bridge) — FAIL-CLOSED BY DEFAULT (Phase 1 Gate)
+  // Built-in EICAR + PDF active-content checks are NOT complete antivirus protection.
+  // Unless an operational external AV scanner URL is configured (or explicitly overridden for local testing),
+  // uploaded documents are quarantined fail-closed until an external AV scanner is operational.
   const scannerUrl =
     options?.externalScannerUrl !== undefined
       ? options.externalScannerUrl
@@ -109,7 +112,7 @@ export async function scanDocumentForMalware(
   const requireExternal =
     options?.requireExternalAv !== undefined
       ? options.requireExternalAv
-      : process.env.VALUATION_REQUIRE_EXTERNAL_AV === 'true';
+      : process.env.VALUATION_ALLOW_BUILTIN_INSPECTOR_ONLY !== 'true';
 
   if (requireExternal && !scannerUrl) {
     return {

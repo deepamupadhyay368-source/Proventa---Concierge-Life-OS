@@ -432,7 +432,7 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
     ).toThrow(/magic-byte/i);
   });
 
-  it('11. Fail-closed Malware Scanner quarantines EICAR, embedded PDF /JavaScript, and unavailable external AV', async () => {
+  it('11. Fail-closed Malware Scanner quarantines EICAR, PDF /JavaScript, unconfigured AV (default), timeout, HTTP error, and external threat; allows only external AV clean', async () => {
     const eicarPdf = Buffer.from(`%PDF-1.4\n${EICAR_TEST_SIGNATURE}\n%%EOF`, 'utf8');
     const eicarScan = await validateAndScanValuationDocument({
       fileName: 'eicar-deed.pdf',
@@ -452,16 +452,68 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
     expect(jsScan.malwareScanStatus).toBe('QUARANTINED_THREAT_DETECTED');
     expect(jsScan.accessible).toBe(false);
 
-    // Fail-closed when external AV is required but not configured
     const cleanPdf = Buffer.from('%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\n%%EOF', 'utf8');
-    const failClosed = await validateAndScanValuationDocument({
+
+    // 11A. Fail-closed BY DEFAULT when external AV URL is not configured
+    const defaultUnconfigured = await validateAndScanValuationDocument({
       fileName: 'clean-deed.pdf',
       mimeType: 'application/pdf',
       buffer: cleanPdf,
-      requireExternalAv: true,
       externalScannerUrl: null,
     });
-    expect(failClosed.malwareScanStatus).toBe('QUARANTINED_SCANNER_UNAVAILABLE');
-    expect(failClosed.accessible).toBe(false);
+    expect(defaultUnconfigured.malwareScanStatus).toBe('QUARANTINED_SCANNER_UNAVAILABLE');
+    expect(defaultUnconfigured.accessible).toBe(false);
+    expect(defaultUnconfigured.threatCode).toBe('EXTERNAL_AV_NOT_CONFIGURED');
+
+    // 11B. Fail-closed when external AV returns HTTP 500
+    const httpErrScan = await validateAndScanValuationDocument({
+      fileName: 'clean-deed.pdf',
+      mimeType: 'application/pdf',
+      buffer: cleanPdf,
+      externalScannerUrl: 'https://av.internal/scan',
+      fetchImpl: (async () => new Response('Internal Error', { status: 500 })) as unknown as typeof fetch,
+    });
+    expect(httpErrScan.malwareScanStatus).toBe('QUARANTINED_SCANNER_UNAVAILABLE');
+    expect(httpErrScan.accessible).toBe(false);
+    expect(httpErrScan.threatCode).toBe('SCANNER_HTTP_500');
+
+    // 11C. Fail-closed when external AV times out / throws AbortError
+    const timeoutScan = await validateAndScanValuationDocument({
+      fileName: 'clean-deed.pdf',
+      mimeType: 'application/pdf',
+      buffer: cleanPdf,
+      externalScannerUrl: 'https://av.internal/scan',
+      fetchImpl: (async () => {
+        throw new Error('AbortError: scanner timed out');
+      }) as unknown as typeof fetch,
+    });
+    expect(timeoutScan.malwareScanStatus).toBe('QUARANTINED_SCANNER_UNAVAILABLE');
+    expect(timeoutScan.accessible).toBe(false);
+    expect(timeoutScan.threatCode).toBe('SCANNER_UNREACHABLE_FAIL_CLOSED');
+
+    // 11D. Quarantines when external AV reports threat
+    const extThreatScan = await validateAndScanValuationDocument({
+      fileName: 'clean-deed.pdf',
+      mimeType: 'application/pdf',
+      buffer: cleanPdf,
+      externalScannerUrl: 'https://av.internal/scan',
+      fetchImpl: (async () =>
+        new Response(JSON.stringify({ clean: false, threat: 'Win.Test.EICAR_HDB-1' }), { status: 200 })) as unknown as typeof fetch,
+    });
+    expect(extThreatScan.malwareScanStatus).toBe('QUARANTINED_THREAT_DETECTED');
+    expect(extThreatScan.accessible).toBe(false);
+    expect(extThreatScan.threatCode).toBe('Win.Test.EICAR_HDB-1');
+
+    // 11E. Clean ONLY when external AV confirms { clean: true }
+    const extCleanScan = await validateAndScanValuationDocument({
+      fileName: 'clean-deed.pdf',
+      mimeType: 'application/pdf',
+      buffer: cleanPdf,
+      externalScannerUrl: 'https://av.internal/scan',
+      fetchImpl: (async () =>
+        new Response(JSON.stringify({ clean: true }), { status: 200 })) as unknown as typeof fetch,
+    });
+    expect(extCleanScan.malwareScanStatus).toBe('SCAN_CLEAN');
+    expect(extCleanScan.accessible).toBe(true);
   });
 });

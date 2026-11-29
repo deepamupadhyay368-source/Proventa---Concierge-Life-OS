@@ -45,6 +45,19 @@ export async function POST(
     );
   }
 
+  // Explicit server-side configuration gate (Section B):
+  // Document uploads remain disabled in production unless explicitly enabled alongside AV configuration.
+  if (process.env.VALUATION_UPLOADS_ENABLED !== 'true') {
+    return NextResponse.json(
+      {
+        error:
+          'Document uploads are disabled pending explicit server-side AV configuration (VALUATION_UPLOADS_ENABLED=true and VALUATION_AV_SCANNER_URL).',
+        code: 'DOCUMENT_UPLOADS_DISABLED_PENDING_AV_CONFIG',
+      },
+      { status: 503, headers: buildRateLimitHeaders(rl) }
+    );
+  }
+
   const { id } = await context.params;
   const valCase = await db.valuationCase.findUnique({
     where: { id },
