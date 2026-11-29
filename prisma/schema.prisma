@@ -5131,3 +5131,134 @@ model RealEstateNotification {
   @@index([userId, isRead, createdAt])
   @@map("real_estate_notifications")
 }
+
+// ============================================================================
+// PROVENTA AVM TRAINING ARCHITECTURE — PHASE A FOUNDATION
+// Strictly Additive — Zero Modifications to Existing 168 Models
+// ============================================================================
+
+model AvmTrainingRecord {
+  id                     String   @id @default(cuid())
+  canonicalPropertyHash  String   @unique
+  deedRegistrationNo     String?
+  reraId                 String?
+  projectName            String?
+  developerName          String?
+  assetCategory          String   // RESIDENTIAL_APARTMENT | VILLA_INDEPENDENT_HOUSE | COMMERCIAL_OFFICE | RETAIL | INDUSTRIAL_BUILDING | WAREHOUSE_LOGISTICS | INDUSTRIAL_PLOT | VACANT_URBAN_LAND | AGRICULTURAL_LAND | DEVELOPMENT_LAND | SPECIALISED_ASSET
+  propertySubtype        String?
+  priceType              String   // REGISTERED_TRANSACTION | ASKING_LISTING | GOVT_GUIDANCE_JANTRI | CONTRACTUAL_RENT | ASKING_RENT
+  state                  String   @default("Gujarat")
+  city                   String   @default("Ahmedabad")
+  localitySlug           String
+  microMarket            String?
+  latitude               Float?
+  longitude              Float?
+  carpetAreaSqFt         Float?
+  builtUpAreaSqFt        Float?
+  plotAreaSqFt           Float?
+  originalAreaValue      Float
+  originalAreaUnit       String   @default("SQ_FT")
+  areaDefinition         String   @default("CARPET")
+  bhk                    Float?
+  floorNo                Int?
+  totalFloors            Int?
+  propertyAgeYears       Float?
+  conditionGrade         String?
+  constructionQuality    String?
+  parkingCount           Int?
+  totalAmountPaise       BigInt
+  unitRatePaise          BigInt
+  jantriReferencePaise   BigInt?
+  monthlyRentPaise       BigInt?
+  sourceId               String
+  collectionDate         DateTime @default(now())
+  effectiveDate          DateTime
+  geographicCoverage     String   @default("Ahmedabad, Gujarat")
+  dataClassification     String   // OFFICIAL_VERIFIED_RECORD | VERIFIED_TRANSACTION | LICENSED_THIRD_PARTY_DATA | OFFICIAL_GUIDANCE_DATA | PUBLIC_MARKET_LISTING | USER_CONSENTED_DEED
+  verificationStatus     String   @default("UNVERIFIED") // VERIFIED | PENDING | UNVERIFIED | REJECTED
+  licensingStatus        String   @default("RESTRICTED") // AUTHORISED_FOR_ML | DISPLAY_ONLY | RESTRICTED
+  mlTrainingConsent      Boolean  @default(false)
+  dataQualityScore       Float    @default(0)
+  isOutlier              Boolean  @default(false)
+  outlierReason          String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([assetCategory, city, localitySlug])
+  @@index([priceType, verificationStatus, licensingStatus])
+  @@index([effectiveDate])
+  @@map("avm_training_records")
+}
+
+model AvmTrainingRun {
+  id                     String   @id @default(cuid())
+  triggeredByUserId      String
+  assetCategory          String
+  city                   String   @default("Ahmedabad")
+  modelFamily            String   // HEDONIC_RIDGE | KNN_SIMILARITY | HEDONIC_KNN_ENSEMBLE | CATBOOST_EXTERNAL
+  datasetSnapshotSha256  String
+  codeGitSha             String?
+  hyperparamsJson        Json
+  temporalCutoffDate     DateTime
+  trainCount             Int
+  valCount               Int
+  testCount              Int
+  mdapePct               Float?
+  mpePct                 Float?
+  within10Pct            Float?
+  within20Pct            Float?
+  coverage80Pct          Float?
+  coverage90Pct          Float?
+  metricsByLocalityJson  Json?
+  metricsByPriceBandJson Json?
+  readinessPassed        Boolean  @default(false)
+  readinessNotes         String?
+  status                 String   @default("COMPLETED") // COMPLETED | ABSTAINED_INSUFFICIENT_DATA | FAILED
+  createdAt              DateTime @default(now())
+
+  modelVersions          AvmModelVersion[]
+
+  @@index([assetCategory, city, createdAt])
+  @@map("avm_training_runs")
+}
+
+model AvmModelVersion {
+  id               String    @id @default(cuid())
+  trainingRunId    String
+  modelCode        String
+  version          String
+  assetCategory    String
+  city             String    @default("Ahmedabad")
+  modelFamily      String
+  artifactSha256   String
+  parametersJson   Json
+  isChampion       Boolean   @default(false)
+  status           String    @default("SHADOW") // SHADOW | ACTIVE | ROLLED_BACK | ABSTAIN_ONLY
+  promotedByUserId String?
+  promotedAt       DateTime?
+  rolledBackFromId String?
+  createdAt        DateTime  @default(now())
+
+  trainingRun      AvmTrainingRun @relation(fields: [trainingRunId], references: [id], onDelete: Cascade)
+
+  @@unique([modelCode, version])
+  @@index([assetCategory, city, isChampion])
+  @@map("avm_model_versions")
+}
+
+model AvmDriftAlert {
+  id            String    @id @default(cuid())
+  assetCategory String
+  city          String    @default("Ahmedabad")
+  alertType     String    // FEATURE_PSI_DRIFT | ERROR_MDAPE_DRIFT | CONNECTOR_FAILURE | OOD_ABSTENTION_SPIKE
+  severity      String    // INFO | WARNING | CRITICAL
+  metricValue   Float?
+  threshold     Float?
+  message       String
+  isResolved    Boolean   @default(false)
+  resolvedAt    DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([assetCategory, isResolved, createdAt])
+  @@map("avm_drift_alerts")
+}
