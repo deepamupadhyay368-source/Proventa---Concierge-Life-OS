@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
-import { getClientIpFromHeaders } from '@/lib/real-estate-intelligence/rate-limit';
-import { validateAndHashValuationDocument } from '@/lib/valuation-intelligence/document-pipeline';
+import {
+  buildRateLimitHeaders,
+  checkRateLimitAsync,
+  getClientIpFromHeaders,
+} from '@/lib/real-estate-intelligence/rate-limit';
+import { validateAndScanValuationDocument } from '@/lib/valuation-intelligence/document-pipeline';
 
 const uploadSchema = z.object({
   title: z.string().trim().min(2).max(180),
@@ -33,6 +37,14 @@ export async function POST(
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   }
 
+  const rl = await checkRateLimitAsync(`val-doc-upload:${session.user.id}`, 20, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Rate limit exceeded for document uploads.' },
+      { status: 429, headers: buildRateLimitHeaders(rl) }
+    );
+  }
+
   const { id } = await context.params;
   const valCase = await db.valuationCase.findUnique({
     where: { id },
@@ -55,9 +67,9 @@ export async function POST(
   }
 
   const buffer = Buffer.from(parsed.data.contentBase64, 'base64');
-  let validated;
+  let scanned;
   try {
-    validated = validateAndHashValuationDocument({
+    scanned = await validateAndScanValuationDocument({
       fileName: parsed.data.fileName,
       mimeType: parsed.data.mimeType,
       buffer,
@@ -69,20 +81,20 @@ export async function POST(
     );
   }
 
-  const storageKey = `val-cases/${session.user.id}/${valCase.id}/${Date.now()}-${validated.sanitizedFileName}`;
+  const storageKey = `val-cases/${session.user.id}/${valCase.id}/${Date.now()}-${scanned.sanitizedFileName}`;
   const doc = await db.valuationDocument.create({
     data: {
       caseId: valCase.id,
       ownerUserId: session.user.id,
       title: parsed.data.title,
       documentCategory: parsed.data.documentCategory,
-      fileName: validated.sanitizedFileName,
+      fileName: scanned.sanitizedFileName,
       mimeType: parsed.data.mimeType,
-      sizeBytes: validated.sizeBytes,
-      sha256: validated.sha256,
+      sizeBytes: scanned.sizeBytes,
+      sha256: scanned.sha256,
       storageKey,
-      contentBase64: parsed.data.contentBase64,
-      malwareScanStatus: validated.malwareScanStatus,
+      contentBase64: scanned.accessible ? parsed.data.contentBase64 : '', // Do not expose quarantined payload
+      malwareScanStatus: scanned.malwareScanStatus,
     },
     select: {
       id: true,
@@ -101,11 +113,36 @@ export async function POST(
     data: {
       caseId: valCase.id,
       actorUserId: session.user.id,
-      action: 'DOCUMENT_UPLOADED',
+      action: scanned.accessible ? 'DOCUMENT_SCANNED_CLEAN' : 'DOCUMENT_QUARANTINED',
       ipAddress: getClientIpFromHeaders(req.headers),
-      metadataJson: { documentId: doc.id, category: doc.documentCategory, sha256: doc.sha256 },
+      metadataJson: {
+        documentId: doc.id,
+        category: doc.documentCategory,
+        sha256: doc.sha256,
+        malwareScanStatus: scanned.malwareScanStatus,
+        scannerEngine: scanned.scannerEngine,
+        threatCode: scanned.threatCode,
+      },
     },
   });
 
-  return NextResponse.json({ document: doc }, { status: 201 });
+  if (!scanned.accessible) {
+    const httpStatus = scanned.malwareScanStatus === 'QUARANTINED_THREAT_DETECTED' ? 422 : 503;
+    return NextResponse.json(
+      {
+        error:
+          scanned.malwareScanStatus === 'QUARANTINED_THREAT_DETECTED'
+            ? 'Document failed malware/active-content scanning and has been quarantined.'
+            : 'Malware scanning service unavailable; document quarantined fail-closed.',
+        threatCode: scanned.threatCode,
+        document: doc,
+      },
+      { status: httpStatus, headers: buildRateLimitHeaders(rl) }
+    );
+  }
+
+  return NextResponse.json(
+    { document: doc, scannerEngine: scanned.scannerEngine },
+    { status: 201, headers: buildRateLimitHeaders(rl) }
+  );
 }

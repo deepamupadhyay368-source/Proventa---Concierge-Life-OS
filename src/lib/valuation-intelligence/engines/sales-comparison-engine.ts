@@ -1,9 +1,14 @@
 /**
- * PROVENTA — ENGINE 1: SALES COMPARISON APPROACH (Part C)
+ * PROVENTA — ENGINE 1: SALES COMPARISON APPROACH (Part C — Condition 2 Remediated)
  *
  * - 8-factor comparable ranking (type, proximity, recency, area, config, age, condition, reliability).
  * - Transparent per-comparable adjustment ledger with anti-double-counting guards.
- * - NEVER equates public market asking listings to completed registered transactions.
+ * - NO fixed universal asking-price haircut (former -7% removed).
+ * - Asking-price adjustment is configurable and evidence-calibrated by asset class, location,
+ *   calibration date, and observed negotiation spread sample size.
+ * - When sufficient calibration evidence is unavailable, asking listings are NEVER given an
+ *   invented haircut and are kept strictly separated from verified registered transaction consideration
+ *   as an indicative asking benchmark.
  */
 
 import {
@@ -15,6 +20,16 @@ import {
   type MethodSelectionStatus,
 } from '../types';
 
+export interface AskingPriceCalibration {
+  assetCategory: AssetCategory;
+  locality: string;
+  calibrationDate: string; // ISO date of negotiation study
+  sampleSize: number;      // Minimum 3 paired asking-vs-closing observations required
+  /** Observed median negotiation spread in percent (negative number, e.g. -4.5 means closing traded 4.5% below asking) */
+  calibratedNegotiationSpreadPct: number;
+  calibrationSource: string;
+}
+
 export interface ComparablePropertyRecord {
   id: string;
   label: string;
@@ -25,12 +40,12 @@ export interface ComparablePropertyRecord {
   transactionValueRupees: number;
   areaSqFt: number;
   areaDefinition: AreaDefinition;
-  configuration?: string | null; // e.g. '3 BHK', 'Grade-A Office', 'PEB Warehouse'
+  configuration?: string | null;
   floor?: number | null;
   buildingAgeYears?: number | null;
   constructionQuality?: 'ECONOMY' | 'STANDARD' | 'PREMIUM' | null;
   parkingSpaces?: number | null;
-  amenitiesScore?: number | null; // 0..10
+  amenitiesScore?: number | null;
   condition?: 'EXCELLENT' | 'GOOD' | 'AVERAGE' | 'NEEDS_RENOVATION' | null;
   evidenceSource: string;
   evidenceClassification: EvidenceClassification;
@@ -57,19 +72,21 @@ export interface AdjustedComparableDetail {
   evidenceClassification: EvidenceClassification;
   verificationStatus: ComparablePropertyRecord['verificationStatus'];
   isAskingListing: boolean;
+  askingCalibrationStatus: 'NOT_APPLICABLE' | 'EVIDENCE_CALIBRATED' | 'UNCALIBRATED_INDICATIVE_ONLY';
+  includedInVerifiedCalculation: boolean;
   originalRatePerSqFtRupees: number;
   adjustmentsPct: {
     areaScalePct: number;
-    ageConditionNetPct: number; // Combined with anti-double-counting cap
+    ageConditionNetPct: number;
     floorPct: number;
     qualityPct: number;
-    askingNegotiationHaircutPct: number;
+    askingNegotiationAdjustmentPct: number;
     totalNetAdjustmentPct: number;
   };
   adjustedRatePerSqFtRupees: number;
-  relevanceScore: number; // 0..100
-  reliabilityWeight: number; // 0..1
-  finalContributionWeight: number; // normalized 0..1
+  relevanceScore: number;
+  reliabilityWeight: number;
+  finalContributionWeight: number;
 }
 
 const CONDITION_RANK: Record<string, number> = {
@@ -89,16 +106,34 @@ const RELIABILITY_BY_STATUS: Record<ComparablePropertyRecord['verificationStatus
   VERIFIED_REGISTERED: 1.0,
   VERIFIED_PROFESSIONAL: 0.85,
   USER_DOCUMENT: 0.75,
-  ASKING_LISTING: 0.4, // Explicitly discounted supplementary indicator
+  ASKING_LISTING: 0.4,
 };
+
+function isValidCalibration(
+  cal: AskingPriceCalibration | null | undefined,
+  subject: SalesComparisonSubject
+): cal is AskingPriceCalibration {
+  if (!cal) return false;
+  if (cal.sampleSize < 3) return false;
+  if (!Number.isFinite(cal.calibratedNegotiationSpreadPct)) return false;
+  if (cal.calibratedNegotiationSpreadPct > 0 || cal.calibratedNegotiationSpreadPct < -35) return false;
+  if (cal.assetCategory !== subject.assetCategory) return false;
+  if (cal.locality.trim().toLowerCase() !== subject.locality.trim().toLowerCase()) return false;
+  return true;
+}
 
 export function runSalesComparisonEngine(params: {
   subject: SalesComparisonSubject;
   comparables: ComparablePropertyRecord[];
+  askingCalibration?: AskingPriceCalibration | null;
   selectionStatus: MethodSelectionStatus;
   selectionRationale: string;
-}): MethodResultSummary & { adjustedComparables: AdjustedComparableDetail[] } {
-  const { subject, comparables, selectionStatus, selectionRationale } = params;
+}): MethodResultSummary & {
+  adjustedComparables: AdjustedComparableDetail[];
+  indicativeAskingBenchmarkPaise: bigint | null;
+  askingAdjustmentBasis: 'EVIDENCE_CALIBRATED' | 'UNCALIBRATED_SEPARATED_INDICATIVE' | 'NO_LISTINGS_USED';
+} {
+  const { subject, comparables, askingCalibration, selectionStatus, selectionRationale } = params;
   const asOf = subject.asOfDate ?? new Date();
 
   if (
@@ -121,10 +156,11 @@ export function runSalesComparisonEngine(params: {
       limitations: ['Insufficient comparable transaction evidence to produce a reliable Sales Comparison indication.'],
       calculationTrace: { comparableCount: 0 },
       adjustedComparables: [],
+      indicativeAskingBenchmarkPaise: null,
+      askingAdjustmentBasis: 'NO_LISTINGS_USED',
     };
   }
 
-  // Filter strictly matching area definitions (never silently mix carpet & super built-up)
   const matchingAreaComps = comparables.filter(
     (c) => c.areaDefinition === subject.areaDefinition && c.areaSqFt > 0 && c.transactionValueRupees > 0
   );
@@ -141,20 +177,23 @@ export function runSalesComparisonEngine(params: {
       unitRateBasis: `INR per sq.ft (${subject.areaDefinition})`,
       evidenceScore: 0,
       assumptions: [],
-      limitations: [
-        `Available comparables used incompatible area definitions (subject requires ${subject.areaDefinition}).`,
-      ],
+      limitations: [`Available comparables used incompatible area definitions (subject requires ${subject.areaDefinition}).`],
       calculationTrace: { rejectedForAreaMismatch: comparables.length },
       adjustedComparables: [],
+      indicativeAskingBenchmarkPaise: null,
+      askingAdjustmentBasis: 'NO_LISTINGS_USED',
     };
   }
+
+  const hasValidCal = isValidCalibration(askingCalibration, subject);
+  const verifiedMatchingCount = matchingAreaComps.filter((c) => c.verificationStatus !== 'ASKING_LISTING').length;
+  const listingMatchingCount = matchingAreaComps.length - verifiedMatchingCount;
 
   const scored = matchingAreaComps.map((comp) => {
     const originalRate = comp.transactionValueRupees / comp.areaSqFt;
     const txDate = new Date(comp.transactionDate);
     const monthsAgo = Math.max(0, (asOf.getTime() - txDate.getTime()) / (1000 * 60 * 60 * 24 * 30.44));
 
-    // 8-Factor Comparable Selection Score (0..100)
     const typeScore = comp.assetCategory === subject.assetCategory ? 20 : 4;
     const distKm = comp.distanceKm ?? (comp.locality.toLowerCase() === subject.locality.toLowerCase() ? 0.5 : 3.5);
     const proximityScore = Math.max(0, 18 - distKm * 3.5);
@@ -178,40 +217,45 @@ export function runSalesComparisonEngine(params: {
       Math.min(100, typeScore + proximityScore + recencyScore + areaScore + configScore + ageScore + conditionScore + reliabilityScore).toFixed(1)
     );
 
-    // Transparent Adjustment Factors with Anti-Double-Counting Guards
-    // 1. Area scale adjustment (larger units trade at slight per-sqft discount)
     const signedAreaDiff = (comp.areaSqFt - subject.areaSqFt) / subject.areaSqFt;
     const areaScalePct = Number(Math.max(-8, Math.min(8, signedAreaDiff * 6)).toFixed(2));
 
-    // 2. Age & Condition correlated guard: cap combined age + condition adjustment at +/- 12%
     const rawAgePct = ((comp.buildingAgeYears ?? 5) - (subject.buildingAgeYears ?? 5)) * 0.6;
     const rawCondPct =
       ((CONDITION_RANK[subject.condition ?? 'GOOD'] ?? 2) - (CONDITION_RANK[comp.condition ?? 'GOOD'] ?? 2)) * 2.5;
-    // If both move in same direction, dampen secondary by 40% to prevent double counting
     const combinedAgeCond =
-      Math.sign(rawAgePct) === Math.sign(rawCondPct)
-        ? rawAgePct + rawCondPct * 0.6
-        : rawAgePct + rawCondPct;
+      Math.sign(rawAgePct) === Math.sign(rawCondPct) ? rawAgePct + rawCondPct * 0.6 : rawAgePct + rawCondPct;
     const ageConditionNetPct = Number(Math.max(-12, Math.min(12, combinedAgeCond)).toFixed(2));
 
-    // 3. Floor adjustment (0.25% per floor difference, capped +/- 4%)
     const floorDiff = (subject.floor ?? 0) - (comp.floor ?? 0);
     const floorPct = Number(Math.max(-4, Math.min(4, floorDiff * 0.25)).toFixed(2));
 
-    // 4. Construction quality adjustment
     const qualityDiff =
       (QUALITY_RANK[subject.constructionQuality ?? 'STANDARD'] ?? 1) -
       (QUALITY_RANK[comp.constructionQuality ?? 'STANDARD'] ?? 1);
     const qualityPct = Number((qualityDiff * 4).toFixed(2));
 
-    // 5. Asking listing haircut: advertised asking prices carry explicit negotiation discount (-7%)
     const isAskingListing = comp.verificationStatus === 'ASKING_LISTING';
-    const askingNegotiationHaircutPct = isAskingListing ? -7.0 : 0;
+    let askingNegotiationAdjustmentPct = 0;
+    let askingCalibrationStatus: AdjustedComparableDetail['askingCalibrationStatus'] = 'NOT_APPLICABLE';
+    let includedInVerifiedCalculation = true;
+
+    if (isAskingListing) {
+      if (hasValidCal) {
+        askingNegotiationAdjustmentPct = Number(askingCalibration!.calibratedNegotiationSpreadPct.toFixed(2));
+        askingCalibrationStatus = 'EVIDENCE_CALIBRATED';
+        includedInVerifiedCalculation = true;
+      } else {
+        // NO arbitrary fixed haircut! Keep strictly separated from verified registered consideration.
+        askingNegotiationAdjustmentPct = 0;
+        askingCalibrationStatus = 'UNCALIBRATED_INDICATIVE_ONLY';
+        includedInVerifiedCalculation = verifiedMatchingCount === 0;
+      }
+    }
 
     const totalNetAdjustmentPct = Number(
-      (areaScalePct + ageConditionNetPct + floorPct + qualityPct + askingNegotiationHaircutPct).toFixed(2)
+      (areaScalePct + ageConditionNetPct + floorPct + qualityPct + askingNegotiationAdjustmentPct).toFixed(2)
     );
-
     const adjustedRate = Number((originalRate * (1 + totalNetAdjustmentPct / 100)).toFixed(2));
     const rawWeight = Math.max(0.05, (relevanceScore / 100) * reliabilityWeight);
 
@@ -225,13 +269,15 @@ export function runSalesComparisonEngine(params: {
         evidenceClassification: comp.evidenceClassification,
         verificationStatus: comp.verificationStatus,
         isAskingListing,
+        askingCalibrationStatus,
+        includedInVerifiedCalculation,
         originalRatePerSqFtRupees: Number(originalRate.toFixed(2)),
         adjustmentsPct: {
           areaScalePct,
           ageConditionNetPct,
           floorPct,
           qualityPct,
-          askingNegotiationHaircutPct,
+          askingNegotiationAdjustmentPct,
           totalNetAdjustmentPct,
         },
         adjustedRatePerSqFtRupees: adjustedRate,
@@ -242,23 +288,31 @@ export function runSalesComparisonEngine(params: {
     };
   });
 
-  const totalRawWeight = scored.reduce((sum, s) => sum + s.rawWeight, 0);
+  // Compute separate indicative asking benchmark whenever asking listings are present
+  const listingItems = scored.filter((s) => s.detail.isAskingListing);
+  const indicativeAskingBenchmarkPaise =
+    listingItems.length > 0
+      ? rupeesToPaise(
+          (listingItems.reduce((sum, s) => sum + s.detail.adjustedRatePerSqFtRupees, 0) / listingItems.length) *
+            subject.areaSqFt
+        )
+      : null;
+
+  // Primary valuation pool: strictly excludes uncalibrated asking listings whenever verified transactions exist!
+  const activePool = scored.filter((s) => s.detail.includedInVerifiedCalculation);
+  const totalRawWeight = activePool.reduce((sum, s) => sum + s.rawWeight, 0);
   let weightedRateRupees = 0;
-  for (const s of scored) {
+  for (const s of activePool) {
     const normWeight = s.rawWeight / totalRawWeight;
     s.detail.finalContributionWeight = Number(normWeight.toFixed(4));
     weightedRateRupees += s.detail.adjustedRatePerSqFtRupees * normWeight;
   }
 
-  const verifiedCount = scored.filter((s) => !s.detail.isAskingListing).length;
-  const listingCount = scored.length - verifiedCount;
-
-  // Dispersion for value range
-  const rates = scored.map((s) => s.detail.adjustedRatePerSqFtRupees);
-  const meanRate = rates.reduce((a, b) => a + b, 0) / rates.length;
-  const variance = rates.reduce((acc, r) => acc + Math.pow(r - meanRate, 2), 0) / rates.length;
+  const rates = activePool.map((s) => s.detail.adjustedRatePerSqFtRupees);
+  const meanRate = rates.reduce((a, b) => a + b, 0) / Math.max(1, rates.length);
+  const variance = rates.reduce((acc, r) => acc + Math.pow(r - meanRate, 2), 0) / Math.max(1, rates.length);
   const cv = meanRate > 0 ? Math.sqrt(variance) / meanRate : 0.08;
-  const halfBandPct = Math.max(0.04, Math.min(0.15, cv + (verifiedCount === 0 ? 0.04 : 0)));
+  const halfBandPct = Math.max(0.04, Math.min(0.15, cv + (verifiedMatchingCount === 0 ? 0.05 : 0)));
 
   const indicatedRupees = weightedRateRupees * subject.areaSqFt;
   const indicatedValuePaise = rupeesToPaise(indicatedRupees);
@@ -266,19 +320,43 @@ export function runSalesComparisonEngine(params: {
   const rangeMaxPaise = rupeesToPaise(indicatedRupees * (1 + halfBandPct));
   const unitRatePaise = rupeesToPaise(weightedRateRupees);
 
-  const avgRelevance = scored.reduce((a, s) => a + s.detail.relevanceScore, 0) / scored.length;
+  const avgRelevance = activePool.reduce((a, s) => a + s.detail.relevanceScore, 0) / Math.max(1, activePool.length);
   const evidenceScore = Number(
-    Math.min(100, avgRelevance * (verifiedCount >= 3 ? 1.0 : verifiedCount >= 1 ? 0.85 : 0.55)).toFixed(1)
+    Math.min(
+      100,
+      avgRelevance * (verifiedMatchingCount >= 3 ? 1.0 : verifiedMatchingCount >= 1 ? 0.85 : hasValidCal ? 0.6 : 0.45)
+    ).toFixed(1)
   );
 
+  const askingAdjustmentBasis: 'EVIDENCE_CALIBRATED' | 'UNCALIBRATED_SEPARATED_INDICATIVE' | 'NO_LISTINGS_USED' =
+    listingMatchingCount === 0
+      ? 'NO_LISTINGS_USED'
+      : hasValidCal
+        ? 'EVIDENCE_CALIBRATED'
+        : 'UNCALIBRATED_SEPARATED_INDICATIVE';
+
+  const assumptions: string[] = [
+    `Strict area-definition matching enforced (${subject.areaDefinition}).`,
+    'Correlated age and condition adjustments combined with a 40% dampening guard and +/-12% cap to prevent double counting.',
+  ];
   const limitations: string[] = [];
-  if (verifiedCount === 0) {
+
+  if (listingMatchingCount > 0 && hasValidCal) {
+    assumptions.push(
+      `Asking-listing negotiation adjustment of ${askingCalibration!.calibratedNegotiationSpreadPct}% applied from evidence-calibrated study (${askingCalibration!.calibrationSource}, n=${askingCalibration!.sampleSize}, dated ${askingCalibration!.calibrationDate}) for ${subject.assetCategory} in ${subject.locality}.`
+    );
+  } else if (listingMatchingCount > 0 && verifiedMatchingCount > 0) {
+    assumptions.push(
+      'No locality/asset-class negotiation calibration study was supplied; uncalibrated asking listings were kept strictly separate as an indicative asking benchmark and assigned 0% weight in the verified transaction calculation (no arbitrary haircut invented).'
+    );
+  } else if (listingMatchingCount > 0 && verifiedMatchingCount === 0) {
     limitations.push(
-      'No verified registered sale transactions were available; indication relies exclusively on supplementary asking listings (discounted by 7% negotiation haircut) and carries reduced confidence.'
+      'INDICATIVE ASKING BENCHMARK ONLY: Zero verified registered transactions and zero negotiation calibration evidence were available. Asking prices are reported as unadjusted indicative asking levels with reduced confidence and do NOT represent completed registered consideration.'
     );
   }
-  if (scored.length < 3) {
-    limitations.push(`Only ${scored.length} comparable(s) matched; at least 3 verified comparables are recommended.`);
+
+  if (verifiedMatchingCount > 0 && verifiedMatchingCount < 3) {
+    limitations.push(`Only ${verifiedMatchingCount} verified registered comparable(s) matched; at least 3 verified comparables are recommended.`);
   }
 
   return {
@@ -291,20 +369,22 @@ export function runSalesComparisonEngine(params: {
     unitRatePaise,
     unitRateBasis: `INR per sq.ft (${subject.areaDefinition})`,
     evidenceScore,
-    assumptions: [
-      `Strict area-definition matching enforced (${subject.areaDefinition}).`,
-      'Correlated age and condition adjustments combined with a 40% dampening guard and +/-12% cap to prevent double counting.',
-      'Advertised asking listings receive an explicit -7% negotiation haircut and 0.40 reliability weight vs 1.00 for verified registered deeds.',
-    ],
+    assumptions,
     limitations,
     calculationTrace: {
       totalComparablesEvaluated: scored.length,
-      verifiedTransactionCount: verifiedCount,
-      supplementaryListingCount: listingCount,
+      verifiedTransactionCount: verifiedMatchingCount,
+      supplementaryListingCount: listingMatchingCount,
+      askingAdjustmentBasis,
+      appliedCalibration: hasValidCal ? askingCalibration : null,
+      indicativeAskingBenchmarkRupees:
+        indicativeAskingBenchmarkPaise !== null ? Number(indicativeAskingBenchmarkPaise) / 100 : null,
       weightedAdjustedRatePerSqFtRupees: Number(weightedRateRupees.toFixed(2)),
       coefficientOfVariationPct: Number((cv * 100).toFixed(2)),
       appliedHalfBandPct: Number((halfBandPct * 100).toFixed(2)),
     },
     adjustedComparables: scored.map((s) => s.detail).sort((a, b) => b.relevanceScore - a.relevanceScore),
+    indicativeAskingBenchmarkPaise,
+    askingAdjustmentBasis,
   };
 }

@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
-import { getClientIpFromHeaders } from '@/lib/real-estate-intelligence/rate-limit';
+import {
+  buildRateLimitHeaders,
+  checkRateLimitAsync,
+  getClientIpFromHeaders,
+} from '@/lib/real-estate-intelligence/rate-limit';
 import { selectValuationMethodologies } from '@/lib/valuation-intelligence/methodology-selector';
 import {
   runSalesComparisonEngine,
@@ -136,6 +140,17 @@ const evaluateSchema = z.object({
     })
     .optional()
     .nullable(),
+  askingCalibration: z
+    .object({
+      assetCategory: z.string(),
+      locality: z.string().min(2),
+      calibrationDate: z.string(),
+      sampleSize: z.number().int().min(1),
+      calibratedNegotiationSpreadPct: z.number().min(-35).max(0),
+      calibrationSource: z.string().min(3),
+    })
+    .optional()
+    .nullable(),
   jantriValueRupees: z.number().positive().optional().nullable(),
   infrastructureStage: z.enum(['OPERATIONAL', 'APPROVED', 'UNDER_CONSTRUCTION', 'PROPOSED']).optional(),
   riskIndicators: z
@@ -169,6 +184,14 @@ export async function POST(
   const session = await getSession();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+
+  const rl = await checkRateLimitAsync(`val-evaluate:${session.user.id}`, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Rate limit exceeded for valuation evaluations.' },
+      { status: 429, headers: buildRateLimitHeaders(rl) }
+    );
   }
 
   const { id } = await context.params;
@@ -231,6 +254,12 @@ export async function POST(
       areaDefinition,
     },
     comparables: d.comparables as ComparablePropertyRecord[],
+    askingCalibration: d.askingCalibration
+      ? {
+          ...d.askingCalibration,
+          assetCategory: d.askingCalibration.assetCategory as AssetCategory,
+        }
+      : null,
     selectionStatus: selMap.SALES_COMPARISON.status,
     selectionRationale: selMap.SALES_COMPARISON.rationale,
   });

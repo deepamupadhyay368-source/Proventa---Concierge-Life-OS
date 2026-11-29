@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
-import { getClientIpFromHeaders } from '@/lib/real-estate-intelligence/rate-limit';
+import {
+  buildRateLimitHeaders,
+  checkRateLimitAsync,
+  getClientIpFromHeaders,
+} from '@/lib/real-estate-intelligence/rate-limit';
 import { buildValuationIntelligencePdf } from '@/lib/valuation-intelligence/report-builder';
 import { VALUATION_STATUTORY_DISCLAIMER, type MethodResultSummary, type ValuationMethodCode, type MethodSelectionStatus } from '@/lib/valuation-intelligence/types';
 import type { FullValuationOutputs } from '@/lib/valuation-intelligence/reconciliation-engine';
@@ -13,6 +17,14 @@ export async function POST(
   const session = await getSession();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+
+  const rl = await checkRateLimitAsync(`val-report:${session.user.id}`, 15, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Rate limit exceeded for report generation.' },
+      { status: 429, headers: buildRateLimitHeaders(rl) }
+    );
   }
 
   const { id } = await context.params;

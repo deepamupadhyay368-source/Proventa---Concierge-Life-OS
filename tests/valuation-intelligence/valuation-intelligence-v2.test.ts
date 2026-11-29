@@ -9,7 +9,11 @@ import { runDcfEngine, computeIrrPct } from '../../src/lib/valuation-intelligenc
 import { runExtendedTwelveFactorAnalysis } from '../../src/lib/valuation-intelligence/twelve-factor-adapter';
 import { buildRiskAdjustedAssessment } from '../../src/lib/valuation-intelligence/risk-integration';
 import { reconcileValuation } from '../../src/lib/valuation-intelligence/reconciliation-engine';
-import { validateAndHashValuationDocument } from '../../src/lib/valuation-intelligence/document-pipeline';
+import {
+  EICAR_TEST_SIGNATURE,
+  validateAndHashValuationDocument,
+  validateAndScanValuationDocument,
+} from '../../src/lib/valuation-intelligence/document-pipeline';
 import { runWalkForwardBacktest } from '../../src/lib/valuation-intelligence/backtest-engine';
 import { buildValuationIntelligencePdf } from '../../src/lib/valuation-intelligence/report-builder';
 import { ALL_ASSET_CATEGORIES, rupeesToPaise } from '../../src/lib/valuation-intelligence/types';
@@ -67,8 +71,42 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
     expect(warehouseSel.find((m) => m.method === 'LAND_RESIDUAL')?.status).toBe('INAPPLICABLE');
   });
 
-  it('3. Engine 1 (Sales Comparison): discounts asking listings vs verified deeds and rejects incompatible area definitions', () => {
-    const res = runSalesComparisonEngine({
+  it('3. Engine 1 (Sales Comparison): removes fixed -7% haircut; separates uncalibrated listings and applies evidence-calibrated negotiation spread when provided', () => {
+    const baseComps = [
+      {
+        id: 'tx-1',
+        label: 'Verified Deed 1',
+        assetCategory: 'RESIDENTIAL_APARTMENT' as const,
+        locality: 'South Bopal',
+        transactionDate: '2026-09-01',
+        transactionValueRupees: 9600000,
+        areaSqFt: 1200,
+        areaDefinition: 'CARPET' as const,
+        buildingAgeYears: 3,
+        condition: 'GOOD' as const,
+        evidenceSource: 'IGR Gujarat Index-II',
+        evidenceClassification: 'VERIFIED_TRANSACTION' as const,
+        verificationStatus: 'VERIFIED_REGISTERED' as const,
+      },
+      {
+        id: 'lst-1',
+        label: 'Asking Listing 1',
+        assetCategory: 'RESIDENTIAL_APARTMENT' as const,
+        locality: 'South Bopal',
+        transactionDate: '2026-10-01',
+        transactionValueRupees: 10800000,
+        areaSqFt: 1200,
+        areaDefinition: 'CARPET' as const,
+        buildingAgeYears: 3,
+        condition: 'GOOD' as const,
+        evidenceSource: 'Public Portal Listing',
+        evidenceClassification: 'PUBLIC_MARKET_LISTING' as const,
+        verificationStatus: 'ASKING_LISTING' as const,
+      },
+    ];
+
+    // 3A. Without calibration: NO arbitrary -7% haircut; uncalibrated listing kept strictly separated (0% weight in verified calc)
+    const uncalibrated = runSalesComparisonEngine({
       subject: {
         assetCategory: 'RESIDENTIAL_APARTMENT',
         locality: 'South Bopal',
@@ -77,47 +115,47 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
         buildingAgeYears: 3,
         condition: 'GOOD',
       },
-      comparables: [
-        {
-          id: 'tx-1',
-          label: 'Verified Deed 1',
-          assetCategory: 'RESIDENTIAL_APARTMENT',
-          locality: 'South Bopal',
-          transactionDate: '2026-09-01',
-          transactionValueRupees: 9600000,
-          areaSqFt: 1200,
-          areaDefinition: 'CARPET',
-          buildingAgeYears: 3,
-          condition: 'GOOD',
-          evidenceSource: 'IGR Gujarat Index-II',
-          evidenceClassification: 'VERIFIED_TRANSACTION',
-          verificationStatus: 'VERIFIED_REGISTERED',
-        },
-        {
-          id: 'lst-1',
-          label: 'Asking Listing 1',
-          assetCategory: 'RESIDENTIAL_APARTMENT',
-          locality: 'South Bopal',
-          transactionDate: '2026-10-01',
-          transactionValueRupees: 10800000,
-          areaSqFt: 1200,
-          areaDefinition: 'CARPET',
-          buildingAgeYears: 3,
-          condition: 'GOOD',
-          evidenceSource: 'Public Portal Listing',
-          evidenceClassification: 'PUBLIC_MARKET_LISTING',
-          verificationStatus: 'ASKING_LISTING',
-        },
-      ],
+      comparables: baseComps,
       selectionStatus: 'PRIMARY',
       selectionRationale: 'Primary residential approach',
     });
 
-    expect(res.indicatedValuePaise).not.toBeNull();
-    const listingDetail = res.adjustedComparables.find((c) => c.id === 'lst-1')!;
-    expect(listingDetail.isAskingListing).toBe(true);
-    expect(listingDetail.adjustmentsPct.askingNegotiationHaircutPct).toBe(-7);
-    expect(listingDetail.reliabilityWeight).toBeLessThan(0.5);
+    expect(uncalibrated.askingAdjustmentBasis).toBe('UNCALIBRATED_SEPARATED_INDICATIVE');
+    const uncalListing = uncalibrated.adjustedComparables.find((c) => c.id === 'lst-1')!;
+    expect(uncalListing.adjustmentsPct.askingNegotiationAdjustmentPct).toBe(0);
+    expect(uncalListing.includedInVerifiedCalculation).toBe(false);
+    expect(uncalListing.finalContributionWeight).toBe(0);
+    expect(Number(uncalibrated.indicatedValuePaise) / 100).toBeCloseTo(9600000, 0);
+    expect(uncalibrated.indicativeAskingBenchmarkPaise).not.toBeNull();
+
+    // 3B. With evidence-calibrated negotiation study (n >= 3, matching asset + locality)
+    const calibrated = runSalesComparisonEngine({
+      subject: {
+        assetCategory: 'RESIDENTIAL_APARTMENT',
+        locality: 'South Bopal',
+        areaSqFt: 1200,
+        areaDefinition: 'CARPET',
+        buildingAgeYears: 3,
+        condition: 'GOOD',
+      },
+      comparables: baseComps,
+      askingCalibration: {
+        assetCategory: 'RESIDENTIAL_APARTMENT',
+        locality: 'South Bopal',
+        calibrationDate: '2026-10-15',
+        sampleSize: 14,
+        calibratedNegotiationSpreadPct: -4.5,
+        calibrationSource: 'PROVENTA South Bopal Paired Ask-vs-Deed Study Q3 2026',
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Primary residential approach',
+    });
+
+    expect(calibrated.askingAdjustmentBasis).toBe('EVIDENCE_CALIBRATED');
+    const calListing = calibrated.adjustedComparables.find((c) => c.id === 'lst-1')!;
+    expect(calListing.askingCalibrationStatus).toBe('EVIDENCE_CALIBRATED');
+    expect(calListing.adjustmentsPct.askingNegotiationAdjustmentPct).toBe(-4.5);
+    expect(calListing.includedInVerifiedCalculation).toBe(true);
   });
 
   it('4. Engine 2 (Income Capitalisation): computes NOI / Local Cap Rate and separates Gross Yield from Net Cap Rate', () => {
@@ -392,5 +430,38 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
         buffer: Buffer.from('<script>alert(1)</script>', 'utf8'),
       })
     ).toThrow(/magic-byte/i);
+  });
+
+  it('11. Fail-closed Malware Scanner quarantines EICAR, embedded PDF /JavaScript, and unavailable external AV', async () => {
+    const eicarPdf = Buffer.from(`%PDF-1.4\n${EICAR_TEST_SIGNATURE}\n%%EOF`, 'utf8');
+    const eicarScan = await validateAndScanValuationDocument({
+      fileName: 'eicar-deed.pdf',
+      mimeType: 'application/pdf',
+      buffer: eicarPdf,
+    });
+    expect(eicarScan.malwareScanStatus).toBe('QUARANTINED_THREAT_DETECTED');
+    expect(eicarScan.accessible).toBe(false);
+    expect(eicarScan.threatCode).toBe('EICAR_STANDARD_AV_TEST_SIGNATURE');
+
+    const jsPdf = Buffer.from('%PDF-1.4\n1 0 obj << /OpenAction << /S /JavaScript /JS (app.alert(1)) >> >> endobj\n%%EOF', 'utf8');
+    const jsScan = await validateAndScanValuationDocument({
+      fileName: 'js-deed.pdf',
+      mimeType: 'application/pdf',
+      buffer: jsPdf,
+    });
+    expect(jsScan.malwareScanStatus).toBe('QUARANTINED_THREAT_DETECTED');
+    expect(jsScan.accessible).toBe(false);
+
+    // Fail-closed when external AV is required but not configured
+    const cleanPdf = Buffer.from('%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\n%%EOF', 'utf8');
+    const failClosed = await validateAndScanValuationDocument({
+      fileName: 'clean-deed.pdf',
+      mimeType: 'application/pdf',
+      buffer: cleanPdf,
+      requireExternalAv: true,
+      externalScannerUrl: null,
+    });
+    expect(failClosed.malwareScanStatus).toBe('QUARANTINED_SCANNER_UNAVAILABLE');
+    expect(failClosed.accessible).toBe(false);
   });
 });
