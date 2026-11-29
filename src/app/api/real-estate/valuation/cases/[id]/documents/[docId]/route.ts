@@ -78,6 +78,10 @@ export async function DELETE(
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   }
+  const rl = await checkRateLimitAsync(`val-doc-delete:${session.user.id}`, 20, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Rate limit exceeded.' }, { status: 429, headers: buildRateLimitHeaders(rl) });
+  }
 
   const { id, docId } = await context.params;
   const doc = await db.valuationDocument.findFirst({

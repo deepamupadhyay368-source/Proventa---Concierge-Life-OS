@@ -59,6 +59,10 @@ export async function GET() {
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   }
+  const rl = await checkRateLimitAsync(`val-case-list:${session.user.id}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Rate limit exceeded.' }, { status: 429, headers: buildRateLimitHeaders(rl) });
+  }
 
   const cases = await db.valuationCase.findMany({
     where: { ownerUserId: session.user.id },

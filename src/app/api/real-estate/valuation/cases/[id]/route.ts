@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
-import { getClientIpFromHeaders } from '@/lib/real-estate-intelligence/rate-limit';
+import {
+  buildRateLimitHeaders,
+  checkRateLimitAsync,
+  getClientIpFromHeaders,
+} from '@/lib/real-estate-intelligence/rate-limit';
 import { toJsonSafe } from '@/lib/valuation-intelligence/json-safe';
 
 export async function GET(
@@ -11,6 +15,10 @@ export async function GET(
   const session = await getSession();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  const rl = await checkRateLimitAsync(`val-case-item:${session.user.id}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Rate limit exceeded.' }, { status: 429, headers: buildRateLimitHeaders(rl) });
   }
 
   const { id } = await context.params;
@@ -58,6 +66,10 @@ export async function DELETE(
   const session = await getSession();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  const rl = await checkRateLimitAsync(`val-case-item:${session.user.id}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Rate limit exceeded.' }, { status: 429, headers: buildRateLimitHeaders(rl) });
   }
 
   const { id } = await context.params;
