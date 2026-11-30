@@ -3,7 +3,10 @@ import { z } from 'zod';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
 import { processUploadedRiskDocument } from '@/lib/risk-intelligence/document-pipeline';
-import { getClientIpFromHeaders } from '@/lib/real-estate-intelligence/rate-limit';
+import {
+  checkRateLimitAsync,
+  getClientIpFromHeaders,
+} from '@/lib/real-estate-intelligence/rate-limit';
 
 const uploadDocSchema = z.object({
   title: z.string().trim().min(2).max(180),
@@ -39,6 +42,26 @@ export async function POST(
   const session = await getSession();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+
+  const rl = await checkRateLimitAsync(`risk:docs:upload:${session.user.id}`, 15, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Rate limit exceeded.' }, { status: 429 });
+  }
+
+  // FAIL-CLOSED UPLOAD & EXTERNAL MALWARE SCANNER GATE (Release Safeguard #6)
+  // Document uploads remain disabled unless RISK_UPLOADS_ENABLED === 'true' AND
+  // an external malware scanning webhook (ClamAV/VirusTotal/CloudAV) is configured.
+  const uploadsEnabled = process.env.RISK_UPLOADS_ENABLED === 'true';
+  const avWebhookUrl = (process.env.RISK_AV_WEBHOOK_URL || process.env.VALUATION_AV_WEBHOOK_URL || '').trim();
+  if (!uploadsEnabled || !avWebhookUrl) {
+    return NextResponse.json(
+      {
+        error: 'Document uploads are disabled until external malware-scanning service is configured and RISK_UPLOADS_ENABLED=true.',
+        code: 'UPLOADS_DISABLED_PENDING_EXTERNAL_AV',
+      },
+      { status: 503 }
+    );
   }
 
   const { id } = await context.params;
