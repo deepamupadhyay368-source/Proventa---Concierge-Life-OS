@@ -22,6 +22,7 @@ import {
 
 const NAV_ITEMS = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { href: '/dashboard/risk-intelligence', label: 'Risk Intelligence', icon: ShieldCheck, badge: 'Due Diligence' },
   { href: '/dashboard/property-vault', label: 'Property OS Vault', icon: ShieldCheck, badge: 'Vault' },
   { href: '/dashboard/properties', label: 'My Properties', icon: Building },
   { href: '/dashboard/watchlist', label: 'Saved Watchlists', icon: Bookmark },
