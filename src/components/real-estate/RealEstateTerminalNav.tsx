@@ -28,6 +28,7 @@ const AUTH_NAV_LINKS = [
   { href: '/market-intelligence', label: 'Market' },
   { href: '/project-intelligence', label: 'Projects' },
   { href: '/investment-intelligence', label: 'Investment' },
+  { href: '/dashboard/risk-intelligence', label: 'Risk' },
 ];
 
 export function RealEstateTerminalNav({
