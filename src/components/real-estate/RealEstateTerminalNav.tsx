@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
@@ -14,12 +14,20 @@ export type NavInitialSession = {
   };
 } | null;
 
-const NAV_LINKS = [
-  { href: '/property-intelligence', label: 'Property Intelligence' },
-  { href: '/market-intelligence', label: 'Market Intelligence' },
-  { href: '/location-intelligence', label: 'Location Intelligence' },
-  { href: '/project-intelligence', label: 'Project Intelligence' },
-  { href: '/investment-intelligence', label: 'Investment Intelligence' },
+const PUBLIC_NAV_LINKS = [
+  { href: '/property-intelligence', label: 'Properties' },
+  { href: '/project-intelligence', label: 'Projects' },
+  { href: '/market-intelligence', label: 'Intelligence' },
+  { href: '/price', label: 'Valuation' },
+  { href: '/about', label: 'About' },
+];
+
+const AUTH_NAV_LINKS = [
+  { href: '/property-intelligence', label: 'Property' },
+  { href: '/price', label: 'Valuation' },
+  { href: '/market-intelligence', label: 'Market' },
+  { href: '/project-intelligence', label: 'Projects' },
+  { href: '/investment-intelligence', label: 'Investment' },
 ];
 
 export function RealEstateTerminalNav({
@@ -30,6 +38,14 @@ export function RealEstateTerminalNav({
   const pathname = usePathname();
   const { data: session, status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const resolvedUser =
     status === 'unauthenticated'
@@ -50,13 +66,21 @@ export function RealEstateTerminalNav({
     .slice(0, 2)
     .toUpperCase();
 
+  const navLinks = resolvedUser ? AUTH_NAV_LINKS : PUBLIC_NAV_LINKS;
+
   return (
-    <header className="sticky top-0 z-40 bg-[#FFFFFF] text-[#202B38] border-b border-[#E8EBEF]">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E8EBEF] shadow-[0_4px_24px_-12px_rgba(32,43,56,0.12)]'
+          : 'bg-[#FFFFFF]/90 backdrop-blur-md border-b border-[#E8EBEF]/80'
+      } text-[#202B38]`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between gap-6">
           {/* Left: PROVENTA Wordmark */}
-          <Link href="/" className="flex flex-col leading-none shrink-0">
-            <span className="text-base font-bold tracking-[0.18em] text-[#202B38]">
+          <Link href="/" className="flex flex-col leading-none shrink-0 group">
+            <span className="text-base font-bold tracking-[0.2em] text-[#202B38] group-hover:text-[#29465F] transition-colors">
               PROVENTA
             </span>
             <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-[#697586] mt-0.5">
@@ -64,9 +88,9 @@ export function RealEstateTerminalNav({
             </span>
           </Link>
 
-          {/* Centre: Five Core Intelligence Links */}
+          {/* Centre: Consistent Floating Navigation */}
           <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
-            {NAV_LINKS.map((item) => {
+            {navLinks.map((item) => {
               const active = pathname === item.href || pathname?.startsWith(item.href + '/');
               return (
                 <Link
@@ -85,7 +109,7 @@ export function RealEstateTerminalNav({
           </nav>
 
           {/* Right: Session-Aware Account Controls or Public Auth Actions */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {isHydrating ? (
               <div
                 className="h-9 w-44 bg-[#F3F5F7] border border-[#E8EBEF] rounded-xs animate-pulse"
@@ -102,7 +126,7 @@ export function RealEstateTerminalNav({
                 </Link>
                 <Link
                   href="/dashboard/profile"
-                  className="inline-flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-[#202B38] hover:bg-[#F7F8FA] border border-[#E8EBEF] rounded-xs transition-colors max-w-[180px]"
+                  className="inline-flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-[#202B38] hover:bg-[#F7F8FA] border border-[#E8EBEF] rounded-xs transition-colors max-w-[170px]"
                   title={resolvedUser.email || displayName}
                 >
                   <span className="h-5 w-5 bg-[#29465F] text-[#FFFFFF] flex items-center justify-center text-[10px] font-semibold shrink-0">
@@ -152,7 +176,7 @@ export function RealEstateTerminalNav({
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden bg-[#FFFFFF] border-t border-[#E8EBEF] px-4 py-4 space-y-1">
-          {NAV_LINKS.map((item) => {
+          {navLinks.map((item) => {
             const active = pathname === item.href || pathname?.startsWith(item.href + '/');
             return (
               <Link
@@ -168,18 +192,18 @@ export function RealEstateTerminalNav({
             );
           })}
           <Link
+            href="/location-intelligence"
+            onClick={() => setMobileOpen(false)}
+            className="block py-2.5 text-sm font-medium text-[#697586] hover:text-[#202B38] border-b border-[#F3F5F7]"
+          >
+            Location Intelligence
+          </Link>
+          <Link
             href="/property-os"
             onClick={() => setMobileOpen(false)}
             className="block py-2.5 text-sm font-medium text-[#697586] hover:text-[#202B38] border-b border-[#F3F5F7]"
           >
             Property OS
-          </Link>
-          <Link
-            href="/reports"
-            onClick={() => setMobileOpen(false)}
-            className="block py-2.5 text-sm font-medium text-[#697586] hover:text-[#202B38] border-b border-[#F3F5F7]"
-          >
-            Reports
           </Link>
           <div className="pt-4 flex flex-col gap-2">
             {isHydrating ? (
