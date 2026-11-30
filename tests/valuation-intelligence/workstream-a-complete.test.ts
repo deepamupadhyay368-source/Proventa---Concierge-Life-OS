@@ -49,8 +49,9 @@ function makeAhmedabadAptRecord(idx: number, overrides: Partial<AvmCleanRecord> 
     verificationStatus: 'VERIFIED',
     licensingStatus: 'AUTHORISED_FOR_ML',
     mlTrainingConsent: true,
-    isQuarantined: false,
-    quarantineReason: null,
+    dataQualityScore: 0.95,
+    isOutlier: false,
+    outlierReason: null,
     ...overrides,
   };
 }
