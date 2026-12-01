@@ -32,11 +32,16 @@ function AdminLoginForm() {
     setError(null);
 
     try {
+      const trimmedKey = authenticationKey.trim();
       const res = await signIn('credentials', {
         email: email.trim().toLowerCase(),
         password,
-        authenticationKey: authenticationKey.trim() || undefined,
-        securityKey: authenticationKey.trim() || undefined,
+        ...(trimmedKey
+          ? {
+              authenticationKey: trimmedKey,
+              securityKey: trimmedKey,
+            }
+          : {}),
         redirect: false,
         callbackUrl,
       });
