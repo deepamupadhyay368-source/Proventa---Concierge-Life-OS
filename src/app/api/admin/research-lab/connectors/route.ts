@@ -12,7 +12,8 @@ function isAdminSession(session: Awaited<ReturnType<typeof getSession>>): boolea
   if (!session?.user?.id) return false;
   const roles = ((session.user as { roles?: string[] }).roles || []).map((r) => r.toUpperCase());
   const role = String((session.user as { role?: string }).role || '').toUpperCase();
-  return role === 'ADMIN' || role === 'SUPER_ADMIN' || roles.includes('ADMIN') || roles.includes('SUPER_ADMIN');
+  const allowed = ['ADMIN', 'SUPER_ADMIN', 'FOUNDER', 'MODERATOR'];
+  return allowed.includes(role) || roles.some((r) => allowed.includes(r));
 }
 
 const triggerSchema = z.object({

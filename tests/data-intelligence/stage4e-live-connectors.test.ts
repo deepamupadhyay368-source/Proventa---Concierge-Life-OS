@@ -323,9 +323,11 @@ describe('Stage 4E Fixture Tests — Five Source-Specific Deterministic Parsers 
 
   it('D. GMRC parser strictly classifies ANNOUNCED / UNDER_CONSTRUCTION / TRIAL_RUN vs OPERATIONAL', () => {
     expect(classifyGmrcStatusFromText('Bhoomi Poojan of East West Corridor')).toBe('UNDER_CONSTRUCTION');
+    expect(classifyGmrcStatusFromText('Groundbreaking Ceremony Ahmedabad Phase-II')).toBe('UNDER_CONSTRUCTION');
     expect(classifyGmrcStatusFromText('Part Loan agreement signed with JICA')).toBe('APPROVED');
     expect(classifyGmrcStatusFromText('Phase-2 metro trial run next month')).toBe('TRIAL_RUN');
     expect(classifyGmrcStatusFromText('Sabarmati Railway Metro Station will become operational')).toBe('OPERATIONAL');
+    expect(classifyGmrcStatusFromText("Inaugurated by Hon'ble Prime Minister Project Commissioned")).toBe('OPERATIONAL');
 
     const noteParsed = parseGmrcPressNoteText({
       text: 'Press Note 27.11.2026 GMRC announces that from 28th November 2026, Sabarmati Railway Metro Station will become operational serving APMC and Gift City.',
@@ -396,12 +398,15 @@ describe('Stage 4E Fixture Tests — Five Source-Specific Deterministic Parsers 
   });
 });
 
-describe('Stage 4E Fixture Tests — Admin RBAC & Human-Only Review Boundary', () => {
-  it('blocks unauthenticated requests (401) on Stage 4E connector & review API routes', async () => {
+describe('Stage 4E Fixture Tests — Admin RBAC, Non-Admin Denial, Boundary Remediation & Fail-Closed Uploads', () => {
+  it('blocks unauthenticated requests (401) and non-Admin CUSTOMER requests (403) on all Stage 4E routes', async () => {
+    vi.resetModules();
     vi.doMock('@/lib/auth/session', () => ({ getSession: vi.fn().mockResolvedValue(null) }));
     const { GET: connectorsGet, POST: connectorsPost } = await import('@/app/api/admin/research-lab/connectors/route');
     const { POST: reviewPost } = await import('@/app/api/admin/research-lab/review/route');
+    const { GET: overviewGet } = await import('@/app/api/admin/research-lab/overview/route');
 
+    expect((await overviewGet()).status).toBe(401);
     expect((await connectorsGet()).status).toBe(401);
     expect(
       (
@@ -423,6 +428,328 @@ describe('Stage 4E Fixture Tests — Admin RBAC & Human-Only Review Boundary', (
         )
       ).status
     ).toBe(401);
+
+    // Authenticated non-Admin CUSTOMER must receive 403 Forbidden
+    vi.resetModules();
+    vi.doMock('@/lib/auth/session', () => ({
+      getSession: vi.fn().mockResolvedValue({
+        user: { id: 'cust-1', email: 'customer@example.com', roles: ['CUSTOMER'] },
+      }),
+    }));
+    const { GET: overviewCust } = await import('@/app/api/admin/research-lab/overview/route');
+    const { GET: connGetCust, POST: connPostCust } = await import('@/app/api/admin/research-lab/connectors/route');
+    const { POST: revPostCust } = await import('@/app/api/admin/research-lab/review/route');
+
+    expect((await overviewCust()).status).toBe(403);
+    expect((await connGetCust()).status).toBe(403);
+    expect(
+      (
+        await connPostCust(
+          new Request('http://localhost/api/admin/research-lab/connectors', {
+            method: 'POST',
+            body: JSON.stringify({ connectorId: 'AUDA' }),
+          })
+        )
+      ).status
+    ).toBe(403);
+    expect(
+      (
+        await revPostCust(
+          new Request('http://localhost/api/admin/research-lab/review', {
+            method: 'POST',
+            body: JSON.stringify({ candidateId: 'abc123', action: 'APPROVE_AND_INGEST', reason: 'test' }),
+          })
+        )
+      ).status
+    ).toBe(403);
     vi.doUnmock('@/lib/auth/session');
+  });
+
+  it('prevents non-area CPWD equipment/add-on items from polluting val_cost_benchmarks and converts SQ_M civil rates accurately', async () => {
+    vi.resetModules();
+    const createBenchmarkMock = vi.fn().mockResolvedValue({ id: 'bench-sqm-1' });
+    const createAuditMock = vi.fn().mockResolvedValue({ id: 'audit-1' });
+    const store = new Map<string, string>();
+
+    store.set(
+      'stage4e:candidate:cpwd-equip-kva',
+      JSON.stringify({
+        id: 'cpwd-equip-kva',
+        connectorId: 'CPWD',
+        sourceCode: 'STAGE4E_CPWD_COST_SCHEDULES',
+        datasetClass: 'CONSTRUCTION_COST_REFERENCE',
+        title: '[CPWD 5.1] Online UPS (INR 20000/KVA)',
+        localityOrRegion: 'India',
+        districtOrState: 'National',
+        sourceDocumentUrl: 'https://cpwd.gov.in/WriteReadData/Publication/SupplementPAR12_SplEnM.pdf',
+        documentSha256: SAMPLE_SHA,
+        retrievedAtIso: new Date().toISOString(),
+        dedupeKey: 'dk1',
+        reviewStatus: 'HUMAN_REVIEW',
+        reviewerNotes: null,
+        reviewedByUserId: null,
+        reviewedAtIso: null,
+        ingestedTargetTable: null,
+        ingestedTargetId: null,
+        observation: {
+          datasetClass: 'CONSTRUCTION_COST_REFERENCE',
+          isActualContractorQuote: false,
+          provesInstalledQuality: false,
+          currency: 'INR',
+          scheduleEdition: 'CPWD SupplementPAR12_SplEnM',
+          scheduleYear: 2012,
+          publicationDateIso: null,
+          itemCode: '5.1',
+          itemDescription: 'Supplying online UPS system',
+          category: 'ELECTRICAL_AND_MEP_SERVICES',
+          unit: 'KVA',
+          rateInr: 20000,
+          sourceDocumentUrl: 'https://cpwd.gov.in/WriteReadData/Publication/SupplementPAR12_SplEnM.pdf',
+          documentSha256: SAMPLE_SHA,
+        },
+        versionHistory: [],
+        reviewHistory: [],
+        createdAtIso: new Date().toISOString(),
+        updatedAtIso: new Date().toISOString(),
+      })
+    );
+
+    store.set(
+      'stage4e:candidate:cpwd-civil-sqm',
+      JSON.stringify({
+        id: 'cpwd-civil-sqm',
+        connectorId: 'CPWD',
+        sourceCode: 'STAGE4E_CPWD_COST_SCHEDULES',
+        datasetClass: 'CONSTRUCTION_COST_REFERENCE',
+        title: '[CPWD 1.1] RCC Framed Structure (INR 21528/SQ_M)',
+        localityOrRegion: 'India',
+        districtOrState: 'National',
+        sourceDocumentUrl: 'https://cpwd.gov.in/WriteReadData/Publication/PAR2012.pdf',
+        documentSha256: SAMPLE_SHA,
+        retrievedAtIso: new Date().toISOString(),
+        dedupeKey: 'dk2',
+        reviewStatus: 'HUMAN_REVIEW',
+        reviewerNotes: null,
+        reviewedByUserId: null,
+        reviewedAtIso: null,
+        ingestedTargetTable: null,
+        ingestedTargetId: null,
+        observation: {
+          datasetClass: 'CONSTRUCTION_COST_REFERENCE',
+          isActualContractorQuote: false,
+          provesInstalledQuality: false,
+          currency: 'INR',
+          scheduleEdition: 'CPWD PAR2012',
+          scheduleYear: 2012,
+          publicationDateIso: null,
+          itemCode: '1.1',
+          itemDescription: 'RCC framed residential building plinth area rate',
+          category: 'STRUCTURAL_AND_CIVIL_BUILDING',
+          unit: 'SQ_M',
+          rateInr: 21528,
+          sourceDocumentUrl: 'https://cpwd.gov.in/WriteReadData/Publication/PAR2012.pdf',
+          documentSha256: SAMPLE_SHA,
+        },
+        versionHistory: [],
+        reviewHistory: [],
+        createdAtIso: new Date().toISOString(),
+        updatedAtIso: new Date().toISOString(),
+      })
+    );
+
+    vi.doMock('@/lib/db', () => ({
+      db: {
+        systemSetting: {
+          findUnique: vi.fn(async ({ where }: { where: { key: string } }) =>
+            store.has(where.key) ? { key: where.key, value: store.get(where.key)! } : null
+          ),
+          update: vi.fn(async ({ where, data }: { where: { key: string }; data: { value: string } }) => {
+            store.set(where.key, data.value);
+            return { key: where.key, value: data.value };
+          }),
+        },
+        valuationCostBenchmark: { create: createBenchmarkMock },
+        infrastructureAsset: { create: vi.fn() },
+        valuationAuditEvent: { create: createAuditMock },
+      },
+    }));
+
+    const { applyHumanReviewDecision } = await import('@/lib/data-intelligence/connectors/live-extraction-runner');
+
+    const resKva = await applyHumanReviewDecision({
+      candidateId: 'cpwd-equip-kva',
+      action: 'APPROVE_AND_INGEST',
+      reason: 'Equipment KVA benchmark verified in CPWD E&M PDF',
+      reviewerUserId: 'admin-verifier-1',
+    });
+    expect(createBenchmarkMock).not.toHaveBeenCalled();
+    expect(resKva.ingestedTargetTable).toBe('system_settings (stage4e_verified_context)');
+
+    const resSqm = await applyHumanReviewDecision({
+      candidateId: 'cpwd-civil-sqm',
+      action: 'APPROVE_AND_INGEST',
+      reason: 'Civil SQ_M plinth rate verified',
+      reviewerUserId: 'admin-verifier-1',
+    });
+    expect(createBenchmarkMock).toHaveBeenCalledTimes(1);
+    expect(resSqm.ingestedTargetTable).toBe('val_cost_benchmarks');
+    const createdArgs = createBenchmarkMock.mock.calls[0][0].data;
+    // 21528 INR/sq.m ~= 2000 INR/sq.ft (200000 paise)
+    expect(Number(createdArgs.ratePerSqMPaise)).toBe(2152800);
+    expect(Number(createdArgs.ratePerSqFtPaise)).toBeGreaterThan(199900);
+    expect(Number(createdArgs.ratePerSqFtPaise)).toBeLessThan(200100);
+    vi.doUnmock('@/lib/db');
+  });
+
+  it('keeps customer document upload endpoints fail-closed (503) when upload flags are disabled', async () => {
+    vi.resetModules();
+    vi.doMock('@/lib/auth/session', () => ({
+      getSession: vi.fn().mockResolvedValue({ user: { id: 'cust-1', email: 'c@example.com', roles: ['CUSTOMER'] } }),
+    }));
+    const prevVal = process.env.VALUATION_UPLOADS_ENABLED;
+    const prevRisk = process.env.RISK_UPLOADS_ENABLED;
+    delete process.env.VALUATION_UPLOADS_ENABLED;
+    delete process.env.RISK_UPLOADS_ENABLED;
+
+    const { POST: valUpload } = await import('@/app/api/real-estate/valuation/cases/[id]/documents/route');
+    const { POST: riskUpload } = await import('@/app/api/real-estate/risk/investigations/[id]/documents/route');
+
+    const valRes = await valUpload(
+      new Request('http://localhost/api/real-estate/valuation/cases/case1/documents', {
+        method: 'POST',
+        body: JSON.stringify({}),
+      }) as never,
+      { params: Promise.resolve({ id: 'case1' }) }
+    );
+    const riskRes = await riskUpload(
+      new Request('http://localhost/api/real-estate/risk/investigations/inv1/documents', {
+        method: 'POST',
+        body: JSON.stringify({}),
+      }) as never,
+      { params: Promise.resolve({ id: 'inv1' }) }
+    );
+
+    expect(valRes.status).toBe(503);
+    expect(riskRes.status).toBe(503);
+
+    if (prevVal !== undefined) process.env.VALUATION_UPLOADS_ENABLED = prevVal;
+    if (prevRisk !== undefined) process.env.RISK_UPLOADS_ENABLED = prevRisk;
+    vi.doUnmock('@/lib/auth/session');
+  });
+
+  it('allows authenticated ADMIN user to call review POST (FLAG -> APPROVE) with custom rationale and immutable audit event', async () => {
+    vi.resetModules();
+    const auditCreates: Array<Record<string, unknown>> = [];
+    const store = new Map<string, string>();
+    store.set(
+      'stage4e:candidate:auda-tps-419-test',
+      JSON.stringify({
+        id: 'auda-tps-419-test',
+        connectorId: 'AUDA',
+        sourceCode: 'STAGE4E_AUDA_PLANNING_PUBLICATIONS',
+        datasetClass: 'PLANNING_AND_DEVELOPMENT_CONTEXT',
+        title: '[AUDA TPS-419] ASLALI (PROPOSED_DRAFT)',
+        localityOrRegion: 'ASLALI',
+        districtOrState: 'Ahmedabad (AUDA)',
+        sourceDocumentUrl: 'https://www.auda.org.in/TPScheme.aspx',
+        documentSha256: SAMPLE_SHA,
+        retrievedAtIso: new Date().toISOString(),
+        dedupeKey: 'auda-dk',
+        reviewStatus: 'HUMAN_REVIEW',
+        reviewerNotes: null,
+        reviewedByUserId: null,
+        reviewedAtIso: null,
+        ingestedTargetTable: null,
+        ingestedTargetId: null,
+        observation: {
+          datasetClass: 'PLANNING_AND_DEVELOPMENT_CONTEXT',
+          authority: 'AUDA',
+          documentType: 'TP_SCHEME',
+          statutoryStatus: 'PROPOSED_DRAFT',
+          isApprovedEffective: false,
+          schemeOrZoneIdentifier: 'TPS-419',
+          areaOrLocality: 'ASLALI',
+          zoneClassification: null,
+          areaValue: null,
+          areaUnit: null,
+          draftSanctionDateIso: '2019-12-04',
+          preliminarySanctionDateIso: null,
+          finalSanctionDateIso: null,
+          fFormPdfUrl: null,
+          sourceDocumentUrl: 'https://www.auda.org.in/TPScheme.aspx',
+          documentSha256: SAMPLE_SHA,
+        },
+        versionHistory: [{ version: 1, documentSha256: SAMPLE_SHA, recordedAtIso: new Date().toISOString(), observation: {} }],
+        reviewHistory: [],
+        createdAtIso: new Date().toISOString(),
+        updatedAtIso: new Date().toISOString(),
+      })
+    );
+
+    vi.doMock('@/lib/auth/session', () => ({
+      getSession: vi.fn().mockResolvedValue({
+        user: { id: 'admin-stage4e-1', email: 'admin@staging.proventa.in', roles: ['ADMIN'] },
+      }),
+    }));
+    vi.doMock('@/lib/db', () => ({
+      db: {
+        systemSetting: {
+          findUnique: vi.fn(async ({ where }: { where: { key: string } }) =>
+            store.has(where.key) ? { key: where.key, value: store.get(where.key)! } : null
+          ),
+          update: vi.fn(async ({ where, data }: { where: { key: string }; data: { value: string } }) => {
+            store.set(where.key, data.value);
+            return { key: where.key, value: data.value };
+          }),
+        },
+        valuationCostBenchmark: { create: vi.fn() },
+        infrastructureAsset: { create: vi.fn() },
+        valuationAuditEvent: {
+          create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
+            const id = `audit-${auditCreates.length + 1}`;
+            auditCreates.push({ id, ...data });
+            return { id };
+          }),
+        },
+      },
+    }));
+
+    const { POST: reviewPost } = await import('@/app/api/admin/research-lab/review/route');
+    const flagRes = await reviewPost(
+      new Request('http://localhost/api/admin/research-lab/review', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          candidateId: 'auda-tps-419-test',
+          action: 'FLAG_FOR_CORRECTION',
+          reason: 'Verify F-Form PDF attachment before context ingestion',
+        }),
+      })
+    );
+    expect(flagRes.status).toBe(200);
+    const flagJson = await flagRes.json();
+    expect(flagJson.decision.newStatus).toBe('FLAGGED_FOR_CORRECTION');
+
+    const approveRes = await reviewPost(
+      new Request('http://localhost/api/admin/research-lab/review', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          candidateId: 'auda-tps-419-test',
+          action: 'APPROVE_AND_INGEST',
+          reason: 'Confirmed PROPOSED_DRAFT status in TPScheme.aspx; approved as non-effective context',
+        }),
+      })
+    );
+    expect(approveRes.status).toBe(200);
+    const approveJson = await approveRes.json();
+    expect(approveJson.decision.newStatus).toBe('INGESTED');
+    expect(auditCreates).toHaveLength(2);
+    const persisted = JSON.parse(store.get('stage4e:candidate:auda-tps-419-test')!);
+    expect(persisted.reviewedByUserId).toBe('admin-stage4e-1');
+    expect(persisted.reviewHistory).toHaveLength(2);
+    expect(persisted.observation.isApprovedEffective).toBe(false);
+    vi.doUnmock('@/lib/auth/session');
+    vi.doUnmock('@/lib/db');
   });
 });

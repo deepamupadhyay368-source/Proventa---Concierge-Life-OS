@@ -57,7 +57,8 @@ export async function GET() {
   }
   const roles = ((session.user as { roles?: string[] }).roles || []).map((r) => r.toUpperCase());
   const role = String((session.user as { role?: string }).role || '').toUpperCase();
-  if (role !== 'ADMIN' && role !== 'SUPER_ADMIN' && !roles.includes('ADMIN') && !roles.includes('SUPER_ADMIN')) {
+  const allowed = ['ADMIN', 'SUPER_ADMIN', 'FOUNDER', 'MODERATOR'];
+  if (!allowed.includes(role) && !roles.some((r) => allowed.includes(r))) {
     return NextResponse.json({ error: 'Forbidden: Admin access required.' }, { status: 403 });
   }
 

@@ -16,6 +16,7 @@ const ADMIN_REAL_ESTATE_LINKS = [
   { code: '08', label: 'Property Records', href: '/admin/properties' },
   { code: '09', label: 'User Directory', href: '/admin/users' },
   { code: '10', label: 'Evidence Audit Logs', href: '/admin/audit' },
+  { code: '11', label: 'Research Lab (Stage 4E)', href: '/admin/research-lab' },
 ];
 
 export function AdminShell({

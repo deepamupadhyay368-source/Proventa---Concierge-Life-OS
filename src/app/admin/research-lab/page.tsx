@@ -184,6 +184,35 @@ function statusPillClass(status: string): string {
   }
 }
 
+function boundaryWarningPill(item: Stage4EReviewItem): string {
+  const obs = item.observation || {};
+  if (item.connectorId === 'CPWD') {
+    const desc = String(obs.itemDescription || '');
+    return /^\s*add\s+(?:extra|for)\b/i.test(desc)
+      ? 'ADD-ON MODIFIER · SCHEDULE REF ONLY · NOT CONTRACTOR QUOTE'
+      : 'COST SCHEDULE REF ONLY · NOT QUOTE · NOT QUALITY PROOF';
+  }
+  if (item.connectorId === 'RBI_NHB') {
+    return `${String(obs.geographicLevel || 'MACRO')} INDEX ONLY · NOT INDIVIDUAL TRANSACTION`;
+  }
+  if (item.connectorId === 'AUDA') {
+    const st = String(obs.statutoryStatus || 'UNKNOWN');
+    return st === 'APPROVED_EFFECTIVE'
+      ? 'APPROVED EFFECTIVE PLANNING CONTEXT'
+      : `${st} · NON-EFFECTIVE · NOT STATUTORY PERMISSION`;
+  }
+  if (item.connectorId === 'GMRC') {
+    const st = String(obs.status || 'ANNOUNCED');
+    return st === 'OPERATIONAL'
+      ? 'OPERATIONAL CONNECTIVITY VERIFIED'
+      : `${st} · NON-OPERATIONAL · NO CONFIRMED CONNECTIVITY`;
+  }
+  if (item.connectorId === 'GUJRERA') {
+    return 'PUBLIC DISCLOSURE · NOT TITLE/ESCROW PROOF';
+  }
+  return item.datasetClass;
+}
+
 export default function AdminResearchLabPage() {
   const [data, setData] = useState<ResearchLabOverview | null>(null);
   const [loading, setLoading] = useState(true);
@@ -193,6 +222,7 @@ export default function AdminResearchLabPage() {
   const [reviewingId, setReviewingId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [reviewNotesById, setReviewNotesById] = useState<Record<string, string>>({});
 
   async function loadOverview() {
     setLoading(true);
@@ -243,12 +273,15 @@ export default function AdminResearchLabPage() {
     setReviewingId(candidateId);
     setActionMessage(null);
     setError(null);
+    const customNote = (reviewNotesById[candidateId] || '').trim();
     const defaultReason =
-      action === 'APPROVE_AND_INGEST'
-        ? 'Verified against official public source document & SHA-256 hash; approved for staging ingestion.'
-        : action === 'REJECT'
-          ? 'Rejected during Admin provenance verification.'
-          : 'Flagged for human verification / correction before ingestion.';
+      customNote.length >= 3
+        ? customNote
+        : action === 'APPROVE_AND_INGEST'
+          ? 'Verified against official public source document & SHA-256 hash; approved for staging context ingestion.'
+          : action === 'REJECT'
+            ? 'Rejected during Admin provenance verification.'
+            : 'Flagged for human verification / correction before ingestion.';
     try {
       const res = await fetch('/api/admin/research-lab/review', {
         method: 'POST',
@@ -510,6 +543,9 @@ export default function AdminResearchLabPage() {
                             <div className="text-[11px] text-[#697586]">
                               {item.localityOrRegion || '—'} · {item.districtOrState || '—'}
                             </div>
+                            <span className="inline-block mt-1 font-mono text-[9px] px-1.5 py-0.5 bg-[#F3F5F7] border border-[#E8EBEF] text-[#29465F]">
+                              {boundaryWarningPill(item)}
+                            </span>
                           </td>
                           <td className="py-2.5 px-4 font-mono text-[10px] text-[#4B5563]">
                             {item.documentSha256 ? `${item.documentSha256.slice(0, 16)}...` : '—'}
@@ -536,7 +572,17 @@ export default function AdminResearchLabPage() {
                             )}
                           </td>
                           <td className="py-2.5 px-4">
-                            <div className="flex flex-wrap items-center gap-1.5">
+                            <div className="space-y-1.5">
+                              <input
+                                type="text"
+                                value={reviewNotesById[item.id] ?? ''}
+                                onChange={(e) =>
+                                  setReviewNotesById((prev) => ({ ...prev, [item.id]: e.target.value }))
+                                }
+                                placeholder="Reviewer rationale (optional)..."
+                                className="w-full min-w-[160px] px-2 py-1 text-[10px] border border-[#E8EBEF] bg-[#FFFFFF] text-[#202B38]"
+                              />
+                              <div className="flex flex-wrap items-center gap-1.5">
                               {item.reviewStatus !== 'INGESTED' && (
                                 <button
                                   type="button"
@@ -570,6 +616,7 @@ export default function AdminResearchLabPage() {
                                   <span>Reject</span>
                                 </button>
                               )}
+                              </div>
                             </div>
                           </td>
                         </tr>

@@ -452,24 +452,35 @@ export async function applyHumanReviewDecision(params: {
   if (params.action === 'APPROVE_AND_INGEST' && !ingestedTargetId) {
     const obs = candidate.observation;
     if (obs.datasetClass === 'CONSTRUCTION_COST_REFERENCE') {
-      const ratePaise = BigInt(Math.round(obs.rateInr * 100));
-      const row = await db.valuationCostBenchmark.create({
-        data: {
-          state: 'All-India',
-          city: 'National Reference',
-          assetCategory: `${obs.category}:${obs.itemCode}`,
-          constructionGrade: obs.unit,
-          ratePerSqFtPaise: obs.unit === 'SQ_FT' ? ratePaise : BigInt(0),
-          ratePerSqMPaise: obs.unit === 'SQ_M' ? ratePaise : ratePaise,
-          sourceAuthority: `${obs.scheduleEdition.slice(0, 60)}|SHA:${obs.documentSha256.slice(0, 12)}`,
-          sourceUrl: obs.sourceDocumentUrl,
-          effectiveDate: obs.publicationDateIso
-            ? new Date(`${obs.publicationDateIso}T00:00:00.000Z`)
-            : new Date(Date.UTC(obs.scheduleYear ?? 2012, 0, 1)),
-        },
-      });
-      ingestedTargetTable = 'val_cost_benchmarks';
-      ingestedTargetId = row.id;
+      const isAreaBasedCivilRate = obs.unit === 'SQ_M' || obs.unit === 'SQ_FT';
+      const isAdditiveModifier = /^\s*add\s+(?:extra|for)\b/i.test(obs.itemDescription);
+      if (isAreaBasedCivilRate && !isAdditiveModifier) {
+        const SQ_FT_PER_SQ_M = 10.7639104167;
+        const rateInrPerSqM = obs.unit === 'SQ_M' ? obs.rateInr : obs.rateInr * SQ_FT_PER_SQ_M;
+        const rateInrPerSqFt = obs.unit === 'SQ_FT' ? obs.rateInr : obs.rateInr / SQ_FT_PER_SQ_M;
+        const row = await db.valuationCostBenchmark.create({
+          data: {
+            state: 'All-India',
+            city: 'National Reference',
+            assetCategory: `${obs.category}:${obs.itemCode}`,
+            constructionGrade: obs.unit,
+            ratePerSqFtPaise: BigInt(Math.round(rateInrPerSqFt * 100)),
+            ratePerSqMPaise: BigInt(Math.round(rateInrPerSqM * 100)),
+            sourceAuthority: `${obs.scheduleEdition.slice(0, 60)}|SHA:${obs.documentSha256.slice(0, 12)}`,
+            sourceUrl: obs.sourceDocumentUrl,
+            effectiveDate: obs.publicationDateIso
+              ? new Date(`${obs.publicationDateIso}T00:00:00.000Z`)
+              : new Date(Date.UTC(obs.scheduleYear ?? 2012, 0, 1)),
+          },
+        });
+        ingestedTargetTable = 'val_cost_benchmarks';
+        ingestedTargetId = row.id;
+      } else {
+        // Non-area equipment rates (KVA, TR, HP, KWP, RUNNING_M) or differential add-ons ("Add for...")
+        // must NEVER populate sq.m./sq.ft. plinth-area benchmark columns.
+        ingestedTargetTable = 'system_settings (stage4e_verified_context)';
+        ingestedTargetId = candidate.id;
+      }
     } else if (obs.datasetClass === 'INFRASTRUCTURE_CONTEXT') {
       const mappedStatus =
         obs.status === 'OPERATIONAL'
@@ -485,9 +496,10 @@ export async function applyHumanReviewDecision(params: {
           city: obs.city,
           category: 'METRO',
           status: mappedStatus,
-          expectedCompletionYear: obs.effectiveOrMilestoneDateIso
-            ? Number(obs.effectiveOrMilestoneDateIso.slice(0, 4))
-            : null,
+          expectedCompletionYear:
+            mappedStatus !== 'OPERATIONAL' && obs.effectiveOrMilestoneDateIso
+              ? Number(obs.effectiveOrMilestoneDateIso.slice(0, 4))
+              : null,
           sourceReference: `${obs.sourceDocumentUrl}#sha256=${obs.documentSha256}`,
           lastVerifiedAt: now,
         },

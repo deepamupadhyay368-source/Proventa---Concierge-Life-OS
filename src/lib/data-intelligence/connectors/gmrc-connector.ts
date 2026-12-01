@@ -36,13 +36,13 @@ export interface ParsedGmrcResult {
 
 export function classifyGmrcStatusFromText(text: string): GmrcInfrastructureObservation['status'] {
   const t = text.toLowerCase();
-  if (/(?:become\s+operational|inauguration\s+of\s+metro\s+rail\s+services|revenue\s+service|commercial\s+operation|operational\s+station)/.test(t)) {
+  if (/(?:become\s+operational|inauguration\s+of\s+metro\s+rail\s+services|project\s+commissioned|inaugurated\s+by|revenue\s+service|commercial\s+operation|operational\s+station)/.test(t)) {
     return 'OPERATIONAL';
   }
   if (/(?:trial\s+run|metro\s+trial|testing\s+and\s+commissioning|cmrs\s+inspection)/.test(t)) {
     return 'TRIAL_RUN';
   }
-  if (/(?:bhoomi\s+poojan|construction|casting|pier|viaduct|tunnel|gec\s+contract|under\s+construction|civil\s+work)/.test(t)) {
+  if (/(?:bhoomi\s+poojan|groundbreaking|foundation\s+stone|construction|casting|pier|viaduct|tunnel|gec\s+contract|under\s+construction|civil\s+work)/.test(t)) {
     return 'UNDER_CONSTRUCTION';
   }
   if (/(?:loan\s+agreement|cabinet\s+approv|dpr\s+approv|sanctioned|approved)/.test(t)) {

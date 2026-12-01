@@ -8,7 +8,7 @@ function isReviewerSession(session: Awaited<ReturnType<typeof getSession>>): boo
   if (!session?.user?.id) return false;
   const roles = ((session.user as { roles?: string[] }).roles || []).map((r) => r.toUpperCase());
   const role = String((session.user as { role?: string }).role || '').toUpperCase();
-  const allowed = ['ADMIN', 'SUPER_ADMIN', 'ANALYST', 'RESEARCH_ANALYST'];
+  const allowed = ['ADMIN', 'SUPER_ADMIN', 'FOUNDER', 'MODERATOR', 'ANALYST', 'RESEARCH_ANALYST'];
   return allowed.includes(role) || roles.some((r) => allowed.includes(r));
 }
 
