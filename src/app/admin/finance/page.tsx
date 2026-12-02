@@ -23,14 +23,14 @@ export default function AdminFinancePage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 space-y-8">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
-          <Link href="/admin" className="text-xs text-[#53634A] font-semibold flex items-center gap-1 mb-2 hover:underline">
+          <Link href="/admin" className="text-xs text-[#173C32] font-semibold flex items-center gap-1 mb-2 hover:underline">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Operations Overview
           </Link>
           <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-bold text-[#171A17]">Unit Economics & Margin Simulator</h1>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
+            <h1 className="text-3xl font-bold text-[#263238]">Unit Economics & Margin Simulator</h1>
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-[3px] bg-[#EEF0EA] text-[#173C32]">
               Live Model
             </span>
           </div>
@@ -49,7 +49,7 @@ export default function AdminFinancePage() {
           </button>
           <button
             onClick={() => setScenario('EXPECTED_UTILISATION')}
-            className={`px-3 py-1.5 rounded-lg transition ${scenario === 'EXPECTED_UTILISATION' ? 'bg-[#53634A] text-white shadow-xs' : 'text-stone-500'}`}
+            className={`px-3 py-1.5 rounded-lg transition ${scenario === 'EXPECTED_UTILISATION' ? 'bg-[#173C32] text-white shadow-xs' : 'text-stone-500'}`}
           >
             Expected (Baseline)
           </button>
@@ -64,27 +64,27 @@ export default function AdminFinancePage() {
 
       {/* Summary Highlight Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-2">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-2">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Gross Subscription Revenue</span>
-          <div className="text-3xl font-bold text-[#171A17]">₹{(currentResult.blendedMonthlyRevenue / 100000).toFixed(2)}L</div>
+          <div className="text-3xl font-bold text-[#263238]">₹{(currentResult.blendedMonthlyRevenue / 100000).toFixed(2)}L</div>
           <div className="text-xs text-stone-500">3,000 active subscriber cohort</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-2">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-2">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Total Variable Fulfillment Cost</span>
           <div className="text-3xl font-bold text-stone-800">₹{(currentResult.blendedVariableCost / 100000).toFixed(2)}L</div>
           <div className="text-xs text-stone-500">Payouts, GST, PG, support & rework</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-2">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-2">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Contribution Margin (INR)</span>
-          <div className={`text-3xl font-bold ${currentResult.isViableOverall ? 'text-[#53634A]' : 'text-rose-600'}`}>
+          <div className={`text-3xl font-bold ${currentResult.isViableOverall ? 'text-[#173C32]' : 'text-rose-600'}`}>
             ₹{(currentResult.blendedContributionMarginAmount / 100000).toFixed(2)}L
           </div>
           <div className="text-xs text-stone-500">Net retained cash before fixed tech overhead</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-2">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-2">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Contribution Margin %</span>
           <div className={`text-3xl font-bold ${currentResult.blendedContributionMarginPercent > 20 ? 'text-emerald-700' : 'text-amber-700'}`}>
             {currentResult.blendedContributionMarginPercent}%
@@ -97,15 +97,15 @@ export default function AdminFinancePage() {
 
       {/* Breakdown by Subscription Tier */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-[#171A17]">Tier Economics ({currentResult.label})</h2>
+        <h2 className="text-xl font-bold text-[#263238]">Tier Economics ({currentResult.label})</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {(['ESSENTIAL', 'FAMILY', 'PREMIUM'] as const).map(tier => {
             const sim = currentResult.simulations[tier];
             return (
-              <div key={tier} className="bg-white rounded-3xl p-6 sm:p-7 border border-[#E3DFD5] shadow-xs space-y-4 flex flex-col justify-between">
+              <div key={tier} className="bg-white rounded-3xl p-6 sm:p-7 border border-[#DDE2DB] shadow-xs space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                    <h3 className="font-bold text-lg text-[#171A17]">{tier}</h3>
+                    <h3 className="font-bold text-lg text-[#263238]">{tier}</h3>
                     <span className="text-xs font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
                       ₹{sim.monthlySubscriptionPrice}/mo
                     </span>
@@ -118,7 +118,7 @@ export default function AdminFinancePage() {
                     </div>
                     <div className="flex justify-between text-stone-600">
                       <span>Avg. Visits Burn / Month:</span>
-                      <strong className="text-[#53634A]">{sim.averageVisitsUsedPerMonth} visits</strong>
+                      <strong className="text-[#173C32]">{sim.averageVisitsUsedPerMonth} visits</strong>
                     </div>
                     <div className="flex justify-between text-stone-600">
                       <span>Direct Technician Costs:</span>
@@ -154,8 +154,8 @@ export default function AdminFinancePage() {
 
       {/* Strategic Observations */}
       <div className="bg-stone-50 rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-3">
-        <h4 className="font-bold text-sm text-[#171A17] flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#53634A]" />
+        <h4 className="font-bold text-sm text-[#263238] flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#173C32]" />
           <span>Key Commercial Findings for Ahmedabad Launch</span>
         </h4>
         <ul className="text-xs text-stone-600 space-y-2 leading-relaxed">

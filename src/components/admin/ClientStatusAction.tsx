@@ -65,7 +65,7 @@ export function ClientStatusAction({
 
       {/* Confirmation Modal */}
       {confirmOpen && (
-        <div className="fixed inset-0 bg-[#111820]/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#111820]/60  z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-[#E1E5E8] rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl text-left">
             <h3 className="text-sm font-semibold text-[#111820]">
               Confirm Account {isSuspended ? 'Reactivation' : 'Suspension'}
@@ -80,7 +80,7 @@ export function ClientStatusAction({
               <button
                 disabled={loading}
                 onClick={() => setConfirmOpen(false)}
-                className="px-3 py-1.5 rounded-xl bg-white border border-[#E1E5E8] text-xs text-[#1F2933] hover:bg-[#F7F8FA] transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-white border border-[#E1E5E8] text-xs text-[#1F2933] hover:bg-[#F7F7F2] transition-colors"
               >
                 Cancel
               </button>

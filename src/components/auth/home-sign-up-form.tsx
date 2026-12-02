@@ -89,7 +89,7 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
   return (
     <div className="space-y-4">
       {error && (
-        <div className="p-3 bg-red-50 border border-red-300 text-xs text-red-700 font-medium">
+        <div className="p-3 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[3px] text-xs text-[#B44343] font-medium">
           {error}
         </div>
       )}
@@ -99,10 +99,10 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
         type="button"
         onClick={handleGoogleSignIn}
         disabled={oauthLoading || loading}
-        className="w-full h-10 flex items-center justify-center gap-3 px-4 border border-[#E8EBEF] bg-white hover:bg-[#F7F8FA] text-xs font-bold uppercase tracking-wider text-[#202B38] transition-colors disabled:opacity-60"
+        className="w-full h-10 flex items-center justify-center gap-3 px-4 border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] rounded-[3px] text-xs font-semibold uppercase tracking-wider text-[#263238] transition-colors disabled:opacity-60"
       >
         {oauthLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin text-[#202B38]" />
+          <Loader2 className="h-4 w-4 animate-spin text-[#173C32]" />
         ) : (
           <svg className="h-4 w-4" viewBox="0 0 24 24">
             <path
@@ -128,71 +128,71 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
 
       <div className="relative my-4">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#E8EBEF]/50" />
+          <div className="w-full border-t border-[#DDE2DB]" />
         </div>
         <div className="relative flex justify-center text-[10px] uppercase font-mono tracking-wider">
-          <span className="bg-white px-2 text-[#697586]">Or sign up with details</span>
+          <span className="bg-[#FFFFFF] px-2 text-[#68736D]">Or sign up with details</span>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>
-          <label className="block text-xs font-semibold text-[#202B38] mb-1">
+          <label className="block text-xs font-semibold text-[#263238] mb-1">
             Full Name
           </label>
           <div className="relative">
-            <User className="absolute left-3 top-3 h-4 w-4 text-[#697586]" />
+            <User className="absolute left-3 top-3 h-4 w-4 text-[#68736D]" />
             <input
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Rajiv Mehta"
               required
-              className="w-full h-10 pl-9 pr-3 bg-white border border-[#E8EBEF] text-xs text-[#202B38] placeholder-[#69717B] focus:outline-hidden focus:border-[#202B3C]"
+              className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#202B38] mb-1">
+          <label className="block text-xs font-semibold text-[#263238] mb-1">
             Email Address
           </label>
           <div className="relative">
-            <Mail className="absolute left-3 top-3 h-4 w-4 text-[#697586]" />
+            <Mail className="absolute left-3 top-3 h-4 w-4 text-[#68736D]" />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@domain.com"
               required
-              className="w-full h-10 pl-9 pr-3 bg-white border border-[#E8EBEF] text-xs text-[#202B38] placeholder-[#69717B] focus:outline-hidden focus:border-[#202B3C]"
+              className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#202B38] mb-1">
+          <label className="block text-xs font-semibold text-[#263238] mb-1">
             Mobile Number
           </label>
           <div className="relative">
-            <Phone className="absolute left-3 top-3 h-4 w-4 text-[#697586]" />
+            <Phone className="absolute left-3 top-3 h-4 w-4 text-[#68736D]" />
             <input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98765 43210"
               required
-              className="w-full h-10 pl-9 pr-3 bg-white border border-[#E8EBEF] text-xs text-[#202B38] placeholder-[#69717B] focus:outline-hidden focus:border-[#202B3C]"
+              className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#202B38] mb-1">
+          <label className="block text-xs font-semibold text-[#263238] mb-1">
             Password (Min. 8 characters)
           </label>
           <div className="relative">
-            <Lock className="absolute left-3 top-3 h-4 w-4 text-[#697586]" />
+            <Lock className="absolute left-3 top-3 h-4 w-4 text-[#68736D]" />
             <input
               type="password"
               value={password}
@@ -200,7 +200,7 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
               placeholder="••••••••"
               required
               minLength={8}
-              className="w-full h-10 pl-9 pr-3 bg-white border border-[#E8EBEF] text-xs text-[#202B38] placeholder-[#69717B] focus:outline-hidden focus:border-[#202B3C]"
+              className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
             />
           </div>
         </div>
@@ -208,14 +208,14 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
         <button
           type="submit"
           disabled={loading || oauthLoading}
-          className="w-full h-10 px-4 bg-[#29465F] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#29465F]/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+          className="w-full h-10 px-4 bg-[#173C32] text-white text-xs font-semibold uppercase tracking-wider rounded-[3px] hover:bg-[#102B24] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
               <span>Create Account</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#B59A70]" />
             </>
           )}
         </button>

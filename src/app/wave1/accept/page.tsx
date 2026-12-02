@@ -59,7 +59,7 @@ function AcceptForm() {
     return (
       <div className="max-w-md w-full text-center bg-white p-8 rounded-2xl border border-neutral-200 shadow-sm space-y-4">
         <Loader2 className="h-6 w-6 animate-spin text-amber-600 mx-auto" />
-        <p className="text-xs text-neutral-500">Verifying your Private Beta invitation...</p>
+        <p className="text-xs text-[#68736D]">Verifying your Private Beta invitation...</p>
       </div>
     );
   }
@@ -71,13 +71,13 @@ function AcceptForm() {
           <AlertCircle className="h-6 w-6" />
         </div>
         <h1 className="text-lg font-semibold text-neutral-900">Invitation Unavailable</h1>
-        <p className="text-xs text-neutral-500 leading-relaxed">{tokenError}</p>
+        <p className="text-xs text-[#68736D] leading-relaxed">{tokenError}</p>
         <div className="pt-4 border-t border-neutral-100 flex justify-center gap-3">
           <Link href="/sign-in" className="text-xs font-semibold text-amber-700 hover:underline">
             Already have an account? Sign In
           </Link>
-          <span className="text-neutral-300">•</span>
-          <Link href="/" className="text-xs text-neutral-500 hover:underline">
+          <span className="text-[#263238]">•</span>
+          <Link href="/" className="text-xs text-[#68736D] hover:underline">
             Return Home
           </Link>
         </div>
@@ -143,7 +143,7 @@ function AcceptForm() {
       <div className="text-center space-y-2">
         <Link href="/" className="inline-block">
           <p className="text-2xl font-serif font-semibold tracking-tight text-neutral-900">Proventa</p>
-          <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 font-mono">Concierge Life OS</p>
+          <p className="text-[10px] tracking-[0.2em] uppercase text-[#68736D] font-mono">Concierge Life OS</p>
         </Link>
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 border border-amber-200/80 rounded-full text-[11px] text-amber-800 font-semibold tracking-wide">
@@ -156,7 +156,7 @@ function AcceptForm() {
         <h1 className="text-lg font-semibold text-neutral-900">
           Welcome, {invitation?.name || 'Member'}
         </h1>
-        <p className="text-xs text-neutral-500 leading-relaxed">
+        <p className="text-xs text-[#68736D] leading-relaxed">
           You're invited to the exclusive Proventa Private Beta. Create your password to activate your founding member account.
         </p>
       </div>
@@ -173,7 +173,7 @@ function AcceptForm() {
         <div>
           <label className="block text-xs font-medium text-neutral-600 mb-1">Invited Work / Personal Email</label>
           <div className="relative">
-            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
             <input
               type="email"
               disabled
@@ -181,14 +181,14 @@ function AcceptForm() {
               className="w-full pl-10 pr-3 py-2 bg-neutral-100 border border-neutral-200 rounded-xl text-xs font-mono text-neutral-600 cursor-not-allowed select-all"
             />
           </div>
-          <p className="text-[10px] text-neutral-400 mt-1">This invitation is linked strictly to this email address.</p>
+          <p className="text-[10px] text-[#68736D] mt-1">This invitation is linked strictly to this email address.</p>
         </div>
 
         {/* Create Password */}
         <div>
           <label className="block text-xs font-medium text-neutral-700 mb-1">Create Password *</label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
             <input
               type="password"
               required
@@ -204,7 +204,7 @@ function AcceptForm() {
         <div>
           <label className="block text-xs font-medium text-neutral-700 mb-1">Confirm Password *</label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
             <input
               type="password"
               required
@@ -223,10 +223,10 @@ function AcceptForm() {
               <KeyRound className="h-3.5 w-3.5 text-amber-600" />
               <span>Proventa Authentication Key (min 8 chars) *</span>
             </label>
-            <span className="text-[10px] text-neutral-400">Required at every login</span>
+            <span className="text-[10px] text-[#68736D]">Required at every login</span>
           </div>
           <div className="relative">
-            <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
+            <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
             <input
               type="password"
               required
@@ -236,14 +236,14 @@ function AcceptForm() {
               placeholder="Create private key"
             />
           </div>
-          <p className="text-[10px] text-neutral-400 mt-1">"Your private key. Your Proventa identity." Required whenever you sign in.</p>
+          <p className="text-[10px] text-[#68736D] mt-1">"Your private key. Your Proventa identity." Required whenever you sign in.</p>
         </div>
 
         {/* Confirm Authentication Key */}
         <div>
           <label className="block text-xs font-medium text-neutral-700 mb-1">Confirm Authentication Key *</label>
           <div className="relative">
-            <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
+            <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
             <input
               type="password"
               required
@@ -286,7 +286,7 @@ function AcceptForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 bg-neutral-900 text-white rounded-xl text-xs font-semibold hover:bg-neutral-800 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer shadow-md"
+          className="w-full py-3 bg-[#173C32] text-white rounded-xl text-xs font-semibold hover:bg-[#EEF0EA] transition-colors disabled:opacity-50 flex items-center justify-center gap-2 mt-2 cursor-pointer shadow-md"
         >
           {loading ? (
             <>
@@ -303,7 +303,7 @@ function AcceptForm() {
       </form>
 
       {/* Security note */}
-      <div className="pt-4 border-t border-neutral-100 text-center space-y-1 text-[11px] text-neutral-400">
+      <div className="pt-4 border-t border-neutral-100 text-center space-y-1 text-[11px] text-[#68736D]">
         <div className="flex items-center justify-center gap-1 text-emerald-600 font-medium">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>Encrypted Founding Member Onboarding</span>
@@ -316,8 +316,8 @@ function AcceptForm() {
 
 export default function Wave1AcceptPage() {
   return (
-    <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4 py-12 selection:bg-amber-500/20">
-      <Suspense fallback={<div className="p-8 text-center text-xs text-neutral-400">Loading invitation...</div>}>
+    <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4 py-12 selection:bg-[#B59A70]/15">
+      <Suspense fallback={<div className="p-8 text-center text-xs text-[#68736D]">Loading invitation...</div>}>
         <AcceptForm />
       </Suspense>
     </div>

@@ -12,7 +12,7 @@ export default async function Wave1Page({ searchParams }: { searchParams: Promis
     <div className="min-h-screen bg-[#faf8f5] pt-20 pb-28">
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full luxury-pill text-[11px] font-medium text-[#6d5941] mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] luxury-pill text-[11px] font-medium text-[#6d5941] mb-4">
             <span>FOUNDING ADMISSIONS · COHORT 1</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal tracking-tight text-[#141312] mb-3">

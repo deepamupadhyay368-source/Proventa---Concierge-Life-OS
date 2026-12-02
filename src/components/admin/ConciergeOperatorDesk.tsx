@@ -250,20 +250,20 @@ export function ConciergeOperatorDesk({
   return (
     <div className="space-y-4">
       {needsHumanTasks.length > 0 && (
-        <div className="rounded-2xl border-2 border-purple-300 bg-purple-50/80 p-5 shadow-xs">
+        <div className="rounded-2xl border-2 border-[#B59A70]/45 bg-[#B59A70]/15 p-5 shadow-xs">
           <div className="flex items-center justify-between gap-4 mb-3">
             <div className="flex items-center gap-2.5">
-              <div className="h-3 w-3 rounded-full bg-purple-600 animate-ping" />
-              <h2 className="text-sm font-bold text-purple-950 uppercase tracking-wider">
+              <div className="h-3 w-3 rounded-full bg-[#A66A20] animate-ping" />
+              <h2 className="text-sm font-bold text-[#263238] uppercase tracking-wider">
                 Senior Concierge Intervention Queue ({needsHumanTasks.length} Escalated)
               </h2>
             </div>
-            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white border border-purple-200 text-purple-800 font-semibold">
+            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white border border-[#B59A70]/35 text-[#7A623E] font-semibold">
               Live Operator Action Required
             </span>
           </div>
 
-          <p className="text-xs text-purple-900 mb-4 leading-relaxed">
+          <p className="text-xs text-[#7A623E] mb-4 leading-relaxed">
             The following tasks require direct human coordination, telephone reservation with partner desks, or bespoke proposal crafting.
           </p>
 
@@ -282,29 +282,29 @@ export function ConciergeOperatorDesk({
               return (
                 <div
                   key={t.id}
-                  className="bg-white border border-purple-200 rounded-xl p-5 shadow-sm space-y-4"
+                  className="bg-white border border-[#B59A70]/35 rounded-xl p-5 shadow-sm space-y-4"
                 >
-                  <div className="flex items-center justify-between gap-2 border-b border-purple-100 pb-3">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#DDE2DB] pb-3">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded">
                         #{t.publicId}
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 bg-purple-100 text-purple-900 font-semibold rounded-full uppercase">
+                      <span className="text-[10px] px-2 py-0.5 bg-[#EEF0EA] text-[#7A623E] font-semibold rounded-full uppercase">
                         {t.category || 'concierge'}
                       </span>
                       <span className="text-[10px] px-2 py-0.5 bg-amber-100 text-amber-900 font-semibold rounded-full uppercase">
                         Execution: Awaiting Human Booking
                       </span>
                     </div>
-                    <span className="text-xs text-neutral-500 font-medium">
+                    <span className="text-xs text-[#68736D] font-medium">
                       Client: <strong className="text-neutral-900">{t.customerName || t.customer?.user?.name || 'VIP Member'}</strong>
                     </span>
                   </div>
 
                   {/* Operational Brief Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div className="space-y-1.5 bg-purple-50/40 p-3 rounded-lg border border-purple-100">
-                      <span className="text-[10px] font-bold text-purple-900 uppercase tracking-wider block">Customer Mandate</span>
+                    <div className="space-y-1.5 bg-[#B59A70]/15 p-3 rounded-lg border border-[#DDE2DB]">
+                      <span className="text-[10px] font-bold text-[#7A623E] uppercase tracking-wider block">Customer Mandate</span>
                       <p className="font-medium text-neutral-900 leading-snug">{t.originalRequest || t.intent}</p>
                     </div>
 
@@ -319,24 +319,24 @@ export function ConciergeOperatorDesk({
                   {/* Key Constraints Row */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-neutral-50 p-3 rounded-lg border border-neutral-100">
                     <div>
-                      <span className="text-[10px] text-neutral-500 block uppercase">Origin / Destination</span>
+                      <span className="text-[10px] text-[#68736D] block uppercase">Origin / Destination</span>
                       <span className="font-semibold text-neutral-900">
                         {origin ? `${origin} ➔ ` : ''}{destination || 'Local Venue'}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-500 block uppercase">Schedule</span>
+                      <span className="text-[10px] text-[#68736D] block uppercase">Schedule</span>
                       <span className="font-semibold text-neutral-900">{dateTime || 'As Requested'}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-500 block uppercase">Party / Budget</span>
+                      <span className="text-[10px] text-[#68736D] block uppercase">Party / Budget</span>
                       <span className="font-semibold text-neutral-900">
                         {partySize ? `${partySize} pax` : '1-2 pax'} · {budget || 'Direct'}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-500 block uppercase">Channel / Partner</span>
-                      <span className="font-semibold text-purple-900">{contactChannel}</span>
+                      <span className="text-[10px] text-[#68736D] block uppercase">Channel / Partner</span>
+                      <span className="font-semibold text-[#7A623E]">{contactChannel}</span>
                     </div>
                   </div>
 
@@ -359,25 +359,25 @@ export function ConciergeOperatorDesk({
                     if (batchHistory.length === 0 && rejectedCount === 0) return null;
 
                     return (
-                      <div className="text-xs bg-purple-50/50 border border-purple-200/60 rounded-lg p-3 space-y-2">
+                      <div className="text-xs bg-[#B59A70]/15 border border-[#B59A70]/35 rounded-lg p-3 space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-purple-900 uppercase text-[10px] tracking-wider">
+                          <span className="font-bold text-[#7A623E] uppercase text-[10px] tracking-wider">
                             Recommendation Cycles ({batchHistory.length} Batches · {rejectedCount} Rejected Options)
                           </span>
                           {currentBatchId && (
-                            <span className="font-mono text-[10px] bg-purple-200/60 text-purple-900 px-2 py-0.5 rounded font-semibold">
+                            <span className="font-mono text-[10px] bg-[#EEF0EA] text-[#7A623E] px-2 py-0.5 rounded font-semibold">
                               Active: {currentBatchId}
                             </span>
                           )}
                         </div>
                         <div className="space-y-1.5">
                           {batchHistory.map((batch: any, bIdx: number) => (
-                            <div key={batch.batchId || bIdx} className="flex items-start justify-between text-[11px] gap-2 border-t border-purple-100/80 pt-1.5 first:border-0 first:pt-0">
+                            <div key={batch.batchId || bIdx} className="flex items-start justify-between text-[11px] gap-2 border-t border-[#DDE2DB] pt-1.5 first:border-0 first:pt-0">
                               <div>
-                                <strong className="font-mono text-purple-950 font-semibold">{batch.batchId}</strong>
-                                <span className="text-purple-700 ml-1.5">({batch.options?.length || 0} options presented)</span>
+                                <strong className="font-mono text-[#263238] font-semibold">{batch.batchId}</strong>
+                                <span className="text-[#7A623E] ml-1.5">({batch.options?.length || 0} options presented)</span>
                                 {batch.feedback && (
-                                  <p className="text-purple-800 italic mt-0.5">&ldquo;{batch.feedback}&rdquo;</p>
+                                  <p className="text-[#7A623E] italic mt-0.5">&ldquo;{batch.feedback}&rdquo;</p>
                                 )}
                               </div>
                               <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${
@@ -397,7 +397,7 @@ export function ConciergeOperatorDesk({
                     <div className="flex items-center gap-2 flex-1">
                       <button
                         onClick={() => openPhoneModal(t)}
-                        className="inline-flex items-center justify-center gap-1.5 py-2 px-4 bg-purple-700 hover:bg-purple-800 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 py-2 px-4 bg-[#173C32] hover:bg-[#173C32] text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
                       >
                         <CheckCircle2 className="h-4 w-4" />
                         <span>Enter Genuine Provider Confirmation</span>
@@ -450,14 +450,14 @@ export function ConciergeOperatorDesk({
       )}
 
       {modalMode === 'INJECT' && selectedTask && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-neutral-200 max-w-lg w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-neutral-900">Inject Concierge Proposal</h3>
-                <p className="text-xs text-neutral-500">Task #{selectedTask.publicId} · Direct client insertion</p>
+                <p className="text-xs text-[#68736D]">Task #{selectedTask.publicId} · Direct client insertion</p>
               </div>
-              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-neutral-100 rounded-lg text-neutral-500">
+              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-neutral-100 rounded-lg text-[#68736D]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -527,7 +527,7 @@ export function ConciergeOperatorDesk({
                 <button
                   type="submit"
                   disabled={submitting || !title.trim() || !providerName.trim()}
-                  className="px-4 py-2 bg-neutral-900 text-white rounded-lg font-medium hover:bg-neutral-800 disabled:opacity-50"
+                  className="px-4 py-2 bg-[#173C32] text-white rounded-lg font-medium hover:bg-[#EEF0EA] disabled:opacity-50"
                 >
                   {submitting ? 'Injecting...' : 'Inject into Client Feed'}
                 </button>
@@ -538,14 +538,14 @@ export function ConciergeOperatorDesk({
       )}
 
       {modalMode === 'LOG_PHONE' && selectedTask && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-neutral-200 max-w-lg w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-neutral-900">Log Offline Telephone Booking</h3>
-                <p className="text-xs text-neutral-500">Task #{selectedTask.publicId} · Record verified reference</p>
+                <p className="text-xs text-[#68736D]">Task #{selectedTask.publicId} · Record verified reference</p>
               </div>
-              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-neutral-100 rounded-lg text-neutral-500">
+              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-neutral-100 rounded-lg text-[#68736D]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -561,25 +561,25 @@ export function ConciergeOperatorDesk({
             {(() => {
               const sheet = extractCallSheet(selectedTask);
               return (
-                <div className="bg-purple-50/60 border border-purple-200/80 rounded-xl p-3.5 space-y-2.5 text-xs text-purple-950">
+                <div className="bg-[#B59A70]/15 border border-[#B59A70]/35 rounded-xl p-3.5 space-y-2.5 text-xs text-[#263238]">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-purple-900 uppercase tracking-wider text-[10px]">
+                    <span className="font-semibold text-[#7A623E] uppercase tracking-wider text-[10px]">
                       {sheet.isFlight ? 'Airline / GDS Flight Dispatch Brief' : 'Venue Call Brief'}
                     </span>
                     {sheet.venuePhone ? (
                       <a
                         href={`tel:${sheet.venuePhone}`}
-                        className="inline-flex items-center gap-1.5 px-2 py-1 bg-purple-700 hover:bg-purple-800 text-white rounded text-[11px] font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2 py-1 bg-[#173C32] hover:bg-[#173C32] text-white rounded text-[11px] font-medium transition-colors"
                       >
                         <Phone className="h-3 w-3" />
                         <span>{sheet.venuePhone}</span>
                       </a>
                     ) : sheet.isFlight ? (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-200/60 text-purple-800 font-semibold">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EEF0EA] text-[#7A623E] font-semibold">
                         GDS / Airline Partner Desk
                       </span>
                     ) : (
-                      <span className="text-[11px] text-purple-400 italic">No phone available</span>
+                      <span className="text-[11px] text-[#A66A20] italic">No phone available</span>
                     )}
                   </div>
 
@@ -587,25 +587,25 @@ export function ConciergeOperatorDesk({
                     <div className="space-y-2">
                       <div className="grid grid-cols-2 gap-2 text-[11px]">
                         <div>
-                          <span className="text-purple-600 block text-[10px]">Flight / Carrier</span>
-                          <span className="font-medium text-purple-950">{sheet.carrier} {sheet.flightNumber}</span>
+                          <span className="text-[#7A623E] block text-[10px]">Flight / Carrier</span>
+                          <span className="font-medium text-[#263238]">{sheet.carrier} {sheet.flightNumber}</span>
                         </div>
                         <div>
-                          <span className="text-purple-600 block text-[10px]">Route</span>
-                          <span className="font-medium text-purple-950">{sheet.route}</span>
+                          <span className="text-[#7A623E] block text-[10px]">Route</span>
+                          <span className="font-medium text-[#263238]">{sheet.route}</span>
                         </div>
                         <div>
-                          <span className="text-purple-600 block text-[10px]">Cabin & Guests</span>
-                          <span className="font-medium text-purple-950">{sheet.cabinClass} ({sheet.partySize} pax)</span>
+                          <span className="text-[#7A623E] block text-[10px]">Cabin & Guests</span>
+                          <span className="font-medium text-[#263238]">{sheet.cabinClass} ({sheet.partySize} pax)</span>
                         </div>
                         <div>
-                          <span className="text-purple-600 block text-[10px]">Date & Time</span>
-                          <span className="font-medium text-purple-950">{sheet.requestedDate} {sheet.requestedTime}</span>
+                          <span className="text-[#7A623E] block text-[10px]">Date & Time</span>
+                          <span className="font-medium text-[#263238]">{sheet.requestedDate} {sheet.requestedTime}</span>
                         </div>
                       </div>
 
                       {sheet.instructions && (
-                        <div className="p-2 bg-purple-100/60 rounded-lg text-[10px] text-purple-900 border border-purple-200/60">
+                        <div className="p-2 bg-[#EEF0EA] rounded-lg text-[10px] text-[#7A623E] border border-[#B59A70]/35">
                           <span className="font-bold block">Operator Dispatch Directive:</span>
                           {sheet.instructions}
                         </div>
@@ -614,40 +614,40 @@ export function ConciergeOperatorDesk({
                   ) : (
                     <div className="grid grid-cols-2 gap-2 text-[11px]">
                       <div>
-                        <span className="text-purple-600 block text-[10px]">Venue</span>
-                        <span className="font-medium text-purple-950">{sheet.venueName}</span>
+                        <span className="text-[#7A623E] block text-[10px]">Venue</span>
+                        <span className="font-medium text-[#263238]">{sheet.venueName}</span>
                       </div>
                       <div>
-                        <span className="text-purple-600 block text-[10px]">Party Size</span>
-                        <span className="font-medium text-purple-950">{sheet.partySize}</span>
+                        <span className="text-[#7A623E] block text-[10px]">Party Size</span>
+                        <span className="font-medium text-[#263238]">{sheet.partySize}</span>
                       </div>
                       <div>
-                        <span className="text-purple-600 block text-[10px]">Date</span>
-                        <span className="font-medium text-purple-950">{sheet.requestedDate}</span>
+                        <span className="text-[#7A623E] block text-[10px]">Date</span>
+                        <span className="font-medium text-[#263238]">{sheet.requestedDate}</span>
                       </div>
                       <div>
-                        <span className="text-purple-600 block text-[10px]">Time</span>
-                        <span className="font-medium text-purple-950">{sheet.requestedTime}</span>
+                        <span className="text-[#7A623E] block text-[10px]">Time</span>
+                        <span className="font-medium text-[#263238]">{sheet.requestedTime}</span>
                       </div>
                     </div>
                   )}
 
                   {sheet.specialRequests !== 'Not provided' && (
-                    <div className="pt-2 border-t border-purple-200/60 text-[11px]">
-                      <span className="text-purple-600 block text-[10px]">Special Requests</span>
-                      <span className="text-purple-900">{sheet.specialRequests}</span>
+                    <div className="pt-2 border-t border-[#B59A70]/35 text-[11px]">
+                      <span className="text-[#7A623E] block text-[10px]">Special Requests</span>
+                      <span className="text-[#7A623E]">{sheet.specialRequests}</span>
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-purple-200/60 flex items-center justify-between text-[11px]">
+                  <div className="pt-2 border-t border-[#B59A70]/35 flex items-center justify-between text-[11px]">
                     <div>
-                      <span className="text-purple-600 block text-[10px]">Member</span>
-                      <span className="font-medium text-purple-950">{sheet.customerName}</span>
+                      <span className="text-[#7A623E] block text-[10px]">Member</span>
+                      <span className="font-medium text-[#263238]">{sheet.customerName}</span>
                     </div>
                     {sheet.customerPhone && (
                       <div className="text-right">
-                        <span className="text-purple-600 block text-[10px]">Member Phone</span>
-                        <a href={`tel:${sheet.customerPhone}`} className="text-purple-700 hover:underline font-mono">
+                        <span className="text-[#7A623E] block text-[10px]">Member Phone</span>
+                        <a href={`tel:${sheet.customerPhone}`} className="text-[#7A623E] hover:underline font-mono">
                           {sheet.customerPhone}
                         </a>
                       </div>
@@ -678,7 +678,7 @@ export function ConciergeOperatorDesk({
                   placeholder={extractCallSheet(selectedTask).isFlight ? "e.g. AI-9X4K2P or 6E-W8P9Q" : "e.g. AGS-TABLE-14 or DUTY-MGR-8891"}
                   value={phoneRef}
                   onChange={(e) => setPhoneRef(e.target.value)}
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg font-mono font-bold focus:outline-none focus:ring-1 focus:ring-purple-700"
+                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg font-mono font-bold focus:outline-none focus:ring-1 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -690,7 +690,7 @@ export function ConciergeOperatorDesk({
                   type="text"
                   value={phoneVendor}
                   onChange={(e) => setPhoneVendor(e.target.value)}
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-700"
+                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -700,7 +700,7 @@ export function ConciergeOperatorDesk({
                   rows={3}
                   value={phoneNotes}
                   onChange={(e) => setPhoneNotes(e.target.value)}
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-700"
+                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -710,7 +710,7 @@ export function ConciergeOperatorDesk({
                   id="phoneAndComplete"
                   checked={phoneAndComplete}
                   onChange={(e) => setPhoneAndComplete(e.target.checked)}
-                  className="rounded border-neutral-300 text-purple-700 focus:ring-purple-700 h-3.5 w-3.5"
+                  className="rounded border-neutral-300 text-[#7A623E] focus:ring-[#173C32] h-3.5 w-3.5"
                 />
                 <label htmlFor="phoneAndComplete" className="text-neutral-700 text-xs font-medium cursor-pointer">
                   Mark task as Completed immediately upon recording confirmation
@@ -728,7 +728,7 @@ export function ConciergeOperatorDesk({
                 <button
                   type="submit"
                   disabled={submitting || !phoneRef.trim()}
-                  className="px-4 py-2 bg-purple-700 text-white rounded-lg font-medium hover:bg-purple-800 disabled:opacity-50"
+                  className="px-4 py-2 bg-[#173C32] text-white rounded-lg font-medium hover:bg-[#173C32] disabled:opacity-50"
                 >
                   {submitting ? 'Confirming...' : 'Mark Confirmed & Issue Pass'}
                 </button>

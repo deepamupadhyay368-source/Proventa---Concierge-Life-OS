@@ -307,7 +307,7 @@ export function LivingArchitecturalJourney() {
   }
 
   return (
-    <div className="relative bg-[#FFFFFF] text-[#202B38]">
+    <div className="relative bg-[#FFFFFF] text-[#263238]">
       {/* =====================================================================
           DESKTOP PINNED CINEMATIC SCROLL-CONTROLLED STAGE (>= 1024px)
           ===================================================================== */}
@@ -319,7 +319,7 @@ export function LivingArchitecturalJourney() {
       >
         <div
           ref={pinnedStageRef}
-          className="relative w-full h-[calc(100dvh-4rem)] overflow-hidden bg-[#141D26]"
+          className="relative w-full h-[calc(100dvh-4rem)] overflow-hidden bg-[#F7F7F2]"
         >
           {/* Layered Architectural Camera Frames */}
           {CHAPTERS.map((ch, idx) => (
@@ -344,7 +344,7 @@ export function LivingArchitecturalJourney() {
                 className={`absolute inset-0 ${
                   ch.motionMode === 'plan-reveal'
                     ? 'bg-gradient-to-r from-[#FFFFFF]/95 via-[#FFFFFF]/70 to-[#FFFFFF]/20'
-                    : 'bg-gradient-to-r from-[#0F1821]/80 via-[#0F1821]/50 to-[#0F1821]/20'
+                    : 'bg-gradient-to-r from-[#263238]/80 via-[#263238]/50 to-[#263238]/20'
                 }`}
               />
             </div>
@@ -353,7 +353,7 @@ export function LivingArchitecturalJourney() {
           {/* Top Continuous Progress Hairline */}
           <div className="absolute top-0 left-0 right-0 h-[3px] bg-white/15 z-40">
             <div
-              className="h-full bg-[#A58A61] transition-[width] duration-75"
+              className="h-full bg-[#B59A70] transition-[width] duration-75"
               style={{ width: `${Math.round(scrollProgress * 100)}%` }}
             />
           </div>
@@ -372,14 +372,14 @@ export function LivingArchitecturalJourney() {
                 >
                   {/* Left Architectural Narrative Panel */}
                   <div className="col-span-7 space-y-5">
-                    <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#29465F] shadow-sm">
-                      <span className="text-[#A58A61] font-mono">{ch.num}</span>
+                    <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#FFFFFF] border border-[#DDE2DB] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#173C32] shadow-sm">
+                      <span className="text-[#B59A70] font-mono">{ch.num}</span>
                       <span>{ch.code}</span>
                     </div>
 
                     <h1
                       className={`text-4xl xl:text-5xl font-bold tracking-tight leading-[1.06] ${
-                        isLightFrame ? 'text-[#202B38]' : 'text-[#FFFFFF]'
+                        isLightFrame ? 'text-[#263238]' : 'text-[#FFFFFF]'
                       }`}
                     >
                       {ch.headline}
@@ -401,17 +401,17 @@ export function LivingArchitecturalJourney() {
                         className="max-w-lg flex gap-2 pt-1"
                       >
                         <div className="relative flex-1">
-                          <Search className="w-4 h-4 text-[#697586] absolute left-3.5 top-3.5" />
+                          <Search className="w-4 h-4 text-[#68736D] absolute left-3.5 top-3.5" />
                           <input
                             type="text"
                             name="q"
                             placeholder="Search Property ID (PV-PROP-...), project, or Ahmedabad locality"
-                            className="w-full h-11 pl-10 pr-3 bg-[#FFFFFF]/95 border border-[#E8EBEF] text-[#202B38] placeholder:text-[#697586] text-xs rounded-xs focus:outline-none focus:border-[#29465F]"
+                            className="w-full h-11 pl-10 pr-3 bg-[#FFFFFF]/95 border border-[#DDE2DB] text-[#263238] placeholder:text-[#68736D] text-xs rounded-xs focus:outline-none focus:border-[#173C32]"
                           />
                         </div>
                         <button
                           type="submit"
-                          className="h-11 px-5 bg-[#29465F] hover:bg-[#1E3549] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors whitespace-nowrap"
+                          className="h-11 px-5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors whitespace-nowrap"
                         >
                           Search
                         </button>
@@ -422,7 +422,7 @@ export function LivingArchitecturalJourney() {
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       <Link
                         href={ch.ctaHref}
-                        className="px-6 py-3 bg-[#29465F] hover:bg-[#1E3549] text-[#FFFFFF] text-xs font-semibold uppercase tracking-[0.1em] rounded-xs inline-flex items-center gap-2 transition-colors shadow-sm"
+                        className="px-6 py-3 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-[0.1em] rounded-xs inline-flex items-center gap-2 transition-colors shadow-sm"
                       >
                         <span>{ch.ctaLabel}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -430,7 +430,7 @@ export function LivingArchitecturalJourney() {
                       {ch.secondaryHref && ch.secondaryLabel && (
                         <Link
                           href={ch.secondaryHref}
-                          className="px-5 py-3 bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] border border-[#E8EBEF] text-[#202B38] text-xs font-semibold uppercase tracking-[0.1em] rounded-xs transition-colors"
+                          className="px-5 py-3 bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] border border-[#DDE2DB] text-[#263238] text-xs font-semibold uppercase tracking-[0.1em] rounded-xs transition-colors"
                         >
                           {ch.secondaryLabel}
                         </Link>
@@ -441,68 +441,68 @@ export function LivingArchitecturalJourney() {
                   {/* Right Contextual Intelligence Card (Live Data / Interactive Controls) */}
                   <div className="col-span-5">
                     {idx === 2 && (
-                      <div className="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] p-5 space-y-3 text-xs shadow-lg">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A58A61]">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
                           Evidence Verification Standard
                         </p>
                         <div className="space-y-2">
-                          <div className="p-2.5 bg-[#F7F8FA] border border-[#E8EBEF] flex justify-between">
-                            <span className="font-semibold text-[#202B38]">Structural &amp; RERA Specs</span>
+                          <div className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] flex justify-between">
+                            <span className="font-semibold text-[#263238]">Structural &amp; RERA Specs</span>
                             <span className="text-[10px] font-semibold text-[#166534] bg-[#F0FDF4] px-2 py-0.5 border border-[#BBF7D0]">VERIFIED</span>
                           </div>
-                          <div className="p-2.5 bg-[#F7F8FA] border border-[#E8EBEF] flex justify-between">
-                            <span className="font-semibold text-[#202B38]">Developer Material Schedule</span>
+                          <div className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] flex justify-between">
+                            <span className="font-semibold text-[#263238]">Developer Material Schedule</span>
                             <span className="text-[10px] font-semibold text-[#92400E] bg-[#FFFBEB] px-2 py-0.5 border border-[#FDE68A]">DECLARED</span>
                           </div>
-                          <div className="p-2.5 bg-[#F7F8FA] border border-[#E8EBEF] flex justify-between">
-                            <span className="font-semibold text-[#202B38]">Site Core-Test Audit</span>
-                            <span className="text-[10px] font-semibold text-[#697586] bg-[#FFFFFF] px-2 py-0.5 border border-[#E8EBEF]">UNAVAILABLE</span>
+                          <div className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] flex justify-between">
+                            <span className="font-semibold text-[#263238]">Site Core-Test Audit</span>
+                            <span className="text-[10px] font-semibold text-[#68736D] bg-[#FFFFFF] px-2 py-0.5 border border-[#DDE2DB]">UNAVAILABLE</span>
                           </div>
                         </div>
                       </div>
                     )}
 
                     {idx === 3 && (
-                      <div className="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] p-5 space-y-3 text-xs shadow-lg">
-                        <div className="flex items-center gap-2 text-[#29465F] font-semibold">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
+                        <div className="flex items-center gap-2 text-[#173C32] font-semibold">
                           <Calculator className="w-4 h-4" />
                           <span>12-Factor &amp; Evidence-Led Valuation</span>
                         </div>
-                        <p className="text-[#697586] leading-relaxed">
+                        <p className="text-[#68736D] leading-relaxed">
                           PROVENTA never fabricates static homepage prices. Launch the live engine to evaluate real Ahmedabad corridors with transparent comparable ledgers and GujRERA carpet-area standards.
                         </p>
                         <div className="grid grid-cols-2 gap-2 pt-1 text-[11px]">
-                          <div className="p-2 bg-[#F7F8FA] border border-[#E8EBEF]">Comparable Sales Ledger</div>
-                          <div className="p-2 bg-[#F7F8FA] border border-[#E8EBEF]">Jantri Floor Distinction</div>
-                          <div className="p-2 bg-[#F7F8FA] border border-[#E8EBEF]">12-Factor Diagnostics</div>
-                          <div className="p-2 bg-[#F7F8FA] border border-[#E8EBEF]">PDF Evidence Dossier</div>
+                          <div className="p-2 bg-[#F7F7F2] border border-[#DDE2DB]">Comparable Sales Ledger</div>
+                          <div className="p-2 bg-[#F7F7F2] border border-[#DDE2DB]">Jantri Floor Distinction</div>
+                          <div className="p-2 bg-[#F7F7F2] border border-[#DDE2DB]">12-Factor Diagnostics</div>
+                          <div className="p-2 bg-[#F7F7F2] border border-[#DDE2DB]">PDF Evidence Dossier</div>
                         </div>
                       </div>
                     )}
 
                     {idx === 4 && (
-                      <div className="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] p-5 space-y-3 text-xs shadow-lg">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A58A61]">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
                             Live Registry Corridor Feed
                           </span>
-                          <TrendingUp className="w-4 h-4 text-[#29465F]" />
+                          <TrendingUp className="w-4 h-4 text-[#173C32]" />
                         </div>
                         {corridors.length > 0 ? (
                           <div className="space-y-2">
                             {corridors.map((c) => (
-                              <div key={c.slug} className="p-2.5 bg-[#F7F8FA] border border-[#E8EBEF] flex items-center justify-between">
+                              <div key={c.slug} className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] flex items-center justify-between">
                                 <div>
-                                  <p className="font-semibold text-[#202B38]">{c.name}</p>
-                                  <p className="text-[10px] text-[#697586]">{c.city}</p>
+                                  <p className="font-semibold text-[#263238]">{c.name}</p>
+                                  <p className="text-[10px] text-[#68736D]">{c.city}</p>
                                 </div>
                                 <div className="text-right">
-                                  <p className="font-mono font-semibold text-[#29465F]">
+                                  <p className="font-mono font-semibold text-[#173C32]">
                                     {c.benchmark?.status === 'RELIABLE' && c.benchmark.formattedMedianPriceSqFt
                                       ? c.benchmark.formattedMedianPriceSqFt
                                       : 'Insufficient Data'}
                                   </p>
-                                  <p className="text-[10px] text-[#697586]">
+                                  <p className="text-[10px] text-[#68736D]">
                                     {c.benchmark?.latestReportingPeriod || 'Verified Feed'}
                                   </p>
                                 </div>
@@ -510,7 +510,7 @@ export function LivingArchitecturalJourney() {
                             ))}
                           </div>
                         ) : (
-                          <p className="text-[#697586]">
+                          <p className="text-[#68736D]">
                             Live Ahmedabad &amp; GIFT City corridor benchmarks load directly from PROVENTA&apos;s verified market observation ledger.
                           </p>
                         )}
@@ -518,12 +518,12 @@ export function LivingArchitecturalJourney() {
                     )}
 
                     {idx === 5 && (
-                      <div className="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] p-5 space-y-3 text-xs shadow-lg">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A58A61]">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
                             Interactive Elevation Selector
                           </span>
-                          <Layers className="w-4 h-4 text-[#29465F]" />
+                          <Layers className="w-4 h-4 text-[#173C32]" />
                         </div>
                         <div className="space-y-1.5">
                           {FLOOR_TIERS.map((tier) => (
@@ -533,31 +533,31 @@ export function LivingArchitecturalJourney() {
                               onClick={() => setSelectedFloor(tier)}
                               className={`w-full text-left px-3 py-2 border transition-colors ${
                                 selectedFloor.id === tier.id
-                                  ? 'bg-[#29465F] text-[#FFFFFF] border-[#29465F] font-semibold'
-                                  : 'bg-[#F7F8FA] text-[#202B38] border-[#E8EBEF] hover:bg-[#EDF1F5]'
+                                  ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32] font-semibold'
+                                  : 'bg-[#F7F7F2] text-[#263238] border-[#DDE2DB] hover:bg-[#EDF1F5]'
                               }`}
                             >
                               {tier.label}
                             </button>
                           ))}
                         </div>
-                        <p className="text-[11px] text-[#697586] pt-1 border-t border-[#E8EBEF]">
+                        <p className="text-[11px] text-[#68736D] pt-1 border-t border-[#DDE2DB]">
                           {selectedFloor.focus}
                         </p>
                       </div>
                     )}
 
                     {idx === 6 && (
-                      <div className="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] p-5 space-y-3 text-xs shadow-lg">
-                        <div className="flex items-center gap-2 text-[#29465F] font-semibold">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
+                        <div className="flex items-center gap-2 text-[#173C32] font-semibold">
                           <ShieldCheck className="w-4 h-4" />
                           <span>Institutional Decision Architecture</span>
                         </div>
                         <div className="space-y-2 text-[11px] text-[#4B5563]">
-                          <p className="p-2.5 bg-[#F7F8FA] border border-[#E8EBEF]">
+                          <p className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB]">
                             <strong>Investment Intelligence:</strong> Yield, cash-flow, and holding-period sensitivity separated from market value.
                           </p>
-                          <p className="p-2.5 bg-[#F7F8FA] border border-[#E8EBEF]">
+                          <p className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB]">
                             <strong>Property OS Vault:</strong> Tenant-isolated ownership, document, and lifecycle records.
                           </p>
                         </div>
@@ -572,7 +572,7 @@ export function LivingArchitecturalJourney() {
           {/* Right Floating Chapter Navigation Rail */}
           <nav
             aria-label="Architectural journey chapters"
-            className="absolute right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2 bg-[#FFFFFF]/90 backdrop-blur-md border border-[#E8EBEF] p-2 rounded-xs shadow-sm"
+            className="absolute right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2 bg-[#FFFFFF] border border-[#DDE2DB] p-2 rounded-xs shadow-sm"
           >
             {CHAPTERS.map((ch, idx) => (
               <button
@@ -581,8 +581,8 @@ export function LivingArchitecturalJourney() {
                 onClick={() => jumpToChapter(idx)}
                 className={`px-2 py-1 text-[10px] font-mono tracking-wider text-left transition-colors rounded-xs ${
                   activeIndex === idx
-                    ? 'bg-[#29465F] text-[#FFFFFF] font-semibold'
-                    : 'text-[#697586] hover:text-[#202B38] hover:bg-[#F3F5F7]'
+                    ? 'bg-[#173C32] text-[#FFFFFF] font-semibold'
+                    : 'text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA]'
                 }`}
                 title={`${ch.num} ${ch.title}`}
               >
@@ -593,10 +593,10 @@ export function LivingArchitecturalJourney() {
 
           {/* Bottom Bar: Scroll Hint + Illustrative Visual Disclosure */}
           <div className="absolute bottom-4 inset-x-8 z-40 flex items-center justify-between text-[11px]">
-            <span className="px-3 py-1.5 bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] text-[#202B38] shadow-sm">
+            <span className="px-3 py-1.5 bg-[#FFFFFF] border border-[#DDE2DB] text-[#263238] shadow-sm">
               Illustrative architectural visuals · Verified market data sourced from PROVENTA Registry
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E8EBEF] text-[#29465F] font-semibold shadow-sm">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFFFF] border border-[#DDE2DB] text-[#173C32] font-semibold shadow-sm">
               <span>Scroll to travel ({activeIndex + 1}/{CHAPTERS.length})</span>
               <ChevronDown className="w-3.5 h-3.5" />
             </span>
@@ -610,15 +610,15 @@ export function LivingArchitecturalJourney() {
           ===================================================================== */}
       <div
         data-living-interface="accessible-stack"
-        className={prefersReducedMotion ? 'block divide-y divide-[#E8EBEF]' : 'lg:hidden divide-y divide-[#E8EBEF]'}
+        className={prefersReducedMotion ? 'block divide-y divide-[#DDE2DB]' : 'lg:hidden divide-y divide-[#DDE2DB]'}
       >
         {/* Mobile Quick Chapter Jump Strip */}
-        <div className="sticky top-16 z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E8EBEF] px-4 py-2.5 overflow-x-auto flex items-center gap-2">
+        <div className="sticky top-16 z-30 bg-[#FFFFFF] border-b border-[#DDE2DB] px-4 py-2.5 overflow-x-auto flex items-center gap-2">
           {CHAPTERS.map((ch) => (
             <a
               key={ch.id}
               href={`#${ch.id}`}
-              className="px-2.5 py-1 text-[11px] font-semibold bg-[#F7F8FA] border border-[#E8EBEF] text-[#29465F] whitespace-nowrap rounded-xs"
+              className="px-2.5 py-1 text-[11px] font-semibold bg-[#F7F7F2] border border-[#DDE2DB] text-[#173C32] whitespace-nowrap rounded-xs"
             >
               {ch.num} · {ch.title}
             </a>
@@ -627,7 +627,7 @@ export function LivingArchitecturalJourney() {
 
         {CHAPTERS.map((ch, idx) => (
           <section key={ch.id} id={ch.id} className="bg-[#FFFFFF]">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141D26]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F7F2]">
               <Image
                 src={ch.image}
                 alt={ch.imageAlt}
@@ -636,22 +636,22 @@ export function LivingArchitecturalJourney() {
                 sizes="100vw"
                 className="object-cover object-center"
               />
-              <div className="absolute bottom-2 left-3 px-2 py-0.5 bg-[#FFFFFF]/90 text-[10px] font-semibold text-[#29465F]">
+              <div className="absolute bottom-2 left-3 px-2 py-0.5 bg-[#FFFFFF]/90 text-[10px] font-semibold text-[#173C32]">
                 {ch.num} · {ch.title}
               </div>
             </div>
             <div className="p-5 space-y-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A58A61]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B59A70]">
                 {ch.code}
               </p>
-              <h2 className="text-2xl font-bold tracking-tight text-[#202B38] leading-tight">
+              <h2 className="text-2xl font-bold tracking-tight text-[#263238] leading-tight">
                 {ch.headline}
               </h2>
-              <p className="text-xs text-[#697586] leading-relaxed">{ch.body}</p>
+              <p className="text-xs text-[#68736D] leading-relaxed">{ch.body}</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <Link
                   href={ch.ctaHref}
-                  className="px-4 py-2.5 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-xs inline-flex items-center gap-1.5"
+                  className="px-4 py-2.5 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-xs inline-flex items-center gap-1.5"
                 >
                   <span>{ch.ctaLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -659,7 +659,7 @@ export function LivingArchitecturalJourney() {
                 {ch.secondaryHref && ch.secondaryLabel && (
                   <Link
                     href={ch.secondaryHref}
-                    className="px-4 py-2.5 border border-[#E8EBEF] text-[#202B38] text-xs font-semibold uppercase tracking-wider rounded-xs"
+                    className="px-4 py-2.5 border border-[#DDE2DB] text-[#263238] text-xs font-semibold uppercase tracking-wider rounded-xs"
                   >
                     {ch.secondaryLabel}
                   </Link>
@@ -669,7 +669,7 @@ export function LivingArchitecturalJourney() {
           </section>
         ))}
 
-        <div className="p-4 bg-[#F7F8FA] text-[11px] text-[#697586]">
+        <div className="p-4 bg-[#F7F7F2] text-[11px] text-[#68736D]">
           Illustrative architectural visuals · Live market benchmarks sourced from PROVENTA Registry.
         </div>
       </div>

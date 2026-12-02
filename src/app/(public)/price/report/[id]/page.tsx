@@ -91,9 +91,9 @@ export default function ValuationReportViewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F5F3ED] flex items-center justify-center p-4">
-        <div className="text-center space-y-3 font-mono text-xs text-[#69717B]">
-          <div className="w-8 h-8 border-2 border-[#547568] border-t-transparent animate-spin rounded-full mx-auto" />
+      <div className="min-h-screen bg-[#F7F7F2] flex items-center justify-center p-4">
+        <div className="text-center space-y-3 font-mono text-xs text-[#68736D]">
+          <div className="w-8 h-8 border-2 border-[#173C32] border-t-transparent animate-spin rounded-full mx-auto" />
           <p className="uppercase tracking-wider">Verifying Cryptographic Ledger & Rendering Report...</p>
         </div>
       </div>
@@ -102,14 +102,14 @@ export default function ValuationReportViewPage() {
 
   if (errorMsg || !reportResult) {
     return (
-      <div className="min-h-screen bg-[#F5F3ED] flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white border border-[#C8C4BA] p-8 text-center space-y-4">
+      <div className="min-h-screen bg-[#F7F7F2] flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white border border-[#DDE2DB] p-8 text-center space-y-4">
           <AlertCircle className="w-10 h-10 text-red-600 mx-auto" />
-          <h2 className="font-editorial text-2xl font-bold text-[#202B3C]">Report Unavailable</h2>
-          <p className="text-xs text-[#69717B]">{errorMsg || 'Could not locate valuation dossier.'}</p>
+          <h2 className="font-editorial text-2xl font-bold text-[#263238]">Report Unavailable</h2>
+          <p className="text-xs text-[#68736D]">{errorMsg || 'Could not locate valuation dossier.'}</p>
           <button
             onClick={() => router.push('/price')}
-            className="w-full h-11 bg-[#202B3C] text-white font-mono text-xs uppercase tracking-wider"
+            className="w-full h-11 bg-[#173C32] text-white font-mono text-xs uppercase tracking-wider"
           >
             Submit New Evaluation
           </button>
@@ -131,7 +131,7 @@ export default function ValuationReportViewPage() {
   } = reportResult;
 
   return (
-    <div className="min-h-screen bg-[#F5F3ED] text-[#202B3C] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
       
       {/* Print Stylesheet */}
       <style jsx global>{`
@@ -158,10 +158,10 @@ export default function ValuationReportViewPage() {
       <div className="max-w-5xl mx-auto space-y-6">
         
         {/* Top Action Bar (hidden in print) */}
-        <div className="no-print bg-white border border-[#C8C4BA] p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+        <div className="no-print bg-white border border-[#DDE2DB] p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 bg-[#547568]" />
-            <span className="font-mono text-xs text-[#202B3C] font-bold uppercase tracking-wider">
+            <span className="w-2.5 h-2.5 bg-[#173C32]" />
+            <span className="font-mono text-xs text-[#263238] font-bold uppercase tracking-wider">
               Free Valuation Access &bull; Dossier {reportRef}
             </span>
           </div>
@@ -169,21 +169,21 @@ export default function ValuationReportViewPage() {
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <a
               href={`/api/price/report/${requestId}?download=pdf`}
-              className="flex-1 sm:flex-initial h-10 px-5 bg-[#547568] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#547568]/90 flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-initial h-10 px-5 bg-[#173C32] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#173C32]/90 flex items-center justify-center gap-2"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
             </a>
             <button
               onClick={handlePrint}
-              className="flex-1 sm:flex-initial h-10 px-5 bg-[#202B3C] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#202B3C]/90 flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-initial h-10 px-5 bg-[#173C32] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#102B24] flex items-center justify-center gap-2"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / Save PDF</span>
             </button>
             <button
               onClick={() => router.push('/dashboard/reports')}
-              className="flex-1 sm:flex-initial h-10 px-4 border border-[#C8C4BA] font-mono text-xs uppercase tracking-wider text-[#202B3C] hover:bg-[#F5F3ED]"
+              className="flex-1 sm:flex-initial h-10 px-4 border border-[#DDE2DB] font-mono text-xs uppercase tracking-wider text-[#263238] hover:bg-[#F7F7F2]"
             >
               My Vault
             </button>
@@ -193,160 +193,160 @@ export default function ValuationReportViewPage() {
         {/* ============================================================== */}
         {/* MAIN INSTITUTIONAL REPORT CANVAS                                */}
         {/* ============================================================== */}
-        <div className="report-container bg-white border border-[#C8C4BA] shadow-xs p-8 sm:p-14 space-y-12">
+        <div className="report-container bg-white border border-[#DDE2DB] shadow-xs p-8 sm:p-14 space-y-12">
           
           {/* 1. Header & Institutional Reference */}
-          <div className="border-b-2 border-[#202B3C] pb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+          <div className="border-b-2 border-[#173C32] pb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#547568]">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#173C32]">
                 PROVENTA REAL ESTATE INTELLIGENCE &bull; INSTITUTIONAL VALUATION DOSSIER
               </span>
-              <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#202B3C]">
+              <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#263238]">
                 Residential Property Valuation Report
               </h1>
-              <p className="text-xs text-[#69717B] max-w-xl">
+              <p className="text-xs text-[#68736D] max-w-xl">
                 Independent empirical market assessment calculated on legal RERA carpet area, micro-market calibration benchmarks, and hedonic floor/age regression models.
               </p>
             </div>
 
-            <div className="border border-[#C8C4BA] p-3 text-right font-mono text-[11px] space-y-1 bg-[#F5F3ED] sm:min-w-[220px]">
+            <div className="border border-[#DDE2DB] p-3 text-right font-mono text-[11px] space-y-1 bg-[#F7F7F2] sm:min-w-[220px]">
               <div>
-                <span className="text-[#69717B] block text-[9px] uppercase">Dossier Reference</span>
-                <span className="font-bold text-[#202B3C] text-xs">{reportRef}</span>
+                <span className="text-[#68736D] block text-[9px] uppercase">Dossier Reference</span>
+                <span className="font-bold text-[#263238] text-xs">{reportRef}</span>
               </div>
-              <div className="pt-1 border-t border-[#C8C4BA]">
-                <span className="text-[#69717B] block text-[9px] uppercase">Generation Date</span>
-                <span className="text-[#202B3C]">{generatedDate}</span>
+              <div className="pt-1 border-t border-[#DDE2DB]">
+                <span className="text-[#68736D] block text-[9px] uppercase">Generation Date</span>
+                <span className="text-[#263238]">{generatedDate}</span>
               </div>
               <div>
-                <span className="text-[#69717B] block text-[9px] uppercase">Methodology</span>
-                <span className="text-[#547568] font-bold">{reportResult.methodologyVersion}</span>
+                <span className="text-[#68736D] block text-[9px] uppercase">Methodology</span>
+                <span className="text-[#173C32] font-bold">{reportResult.methodologyVersion}</span>
               </div>
             </div>
           </div>
 
           {/* 2. Executive Valuation Summary Banner */}
-          <div className="bg-[#202B3C] text-white p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-white/20 pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-white/70">
+          <div className="bg-[#FFFFFF] border-2 border-[#173C32] rounded-[4px] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#68736D]">
                 Executive Valuation Summary
               </span>
-              <span className="px-2.5 py-0.5 bg-[#547568] text-white text-[10px] font-mono font-bold uppercase tracking-widest">
+              <span className="px-2.5 py-0.5 bg-[#173C32] text-white rounded-[3px] text-[10px] font-mono font-bold uppercase tracking-widest">
                 Confidence: {valuation.confidenceLevel} ({valuation.confidenceScore}/100)
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
-                <span className="text-[10px] font-mono uppercase text-white/60 block">
+                <span className="text-[10px] font-mono uppercase text-[#68736D] block">
                   Estimated Market Value Range
                 </span>
-                <div className="font-editorial text-2xl sm:text-3xl font-bold mt-1 text-white">
+                <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold mt-1 text-[#173C32]">
                   ₹{valuation.estimatedValueMinLakhs}L — ₹{valuation.estimatedValueMaxLakhs}L
                 </div>
-                <span className="text-[11px] text-white/70 mt-1 block">
-                  Midpoint Estimate: <strong>₹{valuation.estimatedMidpointLakhs} Lakhs</strong>
+                <span className="text-[11px] text-[#68736D] mt-1 block">
+                  Midpoint Estimate: <strong className="text-[#263238]">₹{valuation.estimatedMidpointLakhs} Lakhs</strong>
                 </span>
               </div>
 
-              <div className="border-t sm:border-t-0 sm:border-l border-white/20 pt-4 sm:pt-0 sm:pl-6">
-                <span className="text-[10px] font-mono uppercase text-white/60 block">
+              <div className="border-t sm:border-t-0 sm:border-l border-[#DDE2DB] pt-4 sm:pt-0 sm:pl-6">
+                <span className="text-[10px] font-mono uppercase text-[#68736D] block">
                   Derived Carpet Area Unit Rate
                 </span>
-                <div className="font-editorial text-2xl sm:text-3xl font-bold mt-1 text-white">
+                <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold mt-1 text-[#263238]">
                   ₹{valuation.estimatedPricePerSqFtCarpet.toLocaleString('en-IN')}
-                  <span className="text-xs font-mono font-normal text-white/70"> / sq.ft</span>
+                  <span className="text-xs font-mono font-normal text-[#68736D]"> / sq.ft</span>
                 </div>
-                <span className="text-[11px] text-white/70 mt-1 block">
+                <span className="text-[11px] text-[#68736D] mt-1 block">
                   Calculated on {propertySummary.carpetAreaSqFt} sq.ft usable carpet
                 </span>
               </div>
 
-              <div className="border-t sm:border-t-0 sm:border-l border-white/20 pt-4 sm:pt-0 sm:pl-6">
-                <span className="text-[10px] font-mono uppercase text-white/60 block">
+              <div className="border-t sm:border-t-0 sm:border-l border-[#DDE2DB] pt-4 sm:pt-0 sm:pl-6">
+                <span className="text-[10px] font-mono uppercase text-[#68736D] block">
                   Government Jantri Benchmark
                 </span>
-                <div className="font-editorial text-2xl sm:text-3xl font-bold mt-1 text-white/90">
+                <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold mt-1 text-[#263238]">
                   ₹{valuation.jantriBenchmarkLakhs} Lakhs
                 </div>
-                <span className="text-[11px] text-white/70 mt-1 block">
+                <span className="text-[11px] text-[#68736D] mt-1 block">
                   Statutory minimum valuation guideline
                 </span>
               </div>
             </div>
 
-            <div className="border-t border-white/20 pt-4 text-xs text-white/80 flex items-start gap-2">
-              <Info className="w-4 h-4 text-[#547568] shrink-0 mt-0.5" />
+            <div className="border-t border-[#DDE2DB] pt-4 text-xs text-[#68736D] flex items-start gap-2">
+              <Info className="w-4 h-4 text-[#B59A70] shrink-0 mt-0.5" />
               <span>
-                {valuation.confidenceRationale} Micro-market dispersion coefficient: <strong>{valuation.dispersionCoefficientPercent}% CV</strong> across {valuation.eligibleCompsCount} indexed data points.
+                {valuation.confidenceRationale} Micro-market dispersion coefficient: <strong className="text-[#263238]">{valuation.dispersionCoefficientPercent}% CV</strong> across {valuation.eligibleCompsCount} indexed data points.
               </span>
             </div>
           </div>
 
           {/* 3. Subject Property Identification Matrix */}
           <div className="space-y-4">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B3C] border-b border-[#C8C4BA] pb-2 flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#547568]" />
+            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] border-b border-[#DDE2DB] pb-2 flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[#173C32]" />
               <span>Section 1 &bull; Subject Property Specification</span>
             </h3>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#F5F3ED] border border-[#C8C4BA] p-5 text-xs font-mono">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#F7F7F2] border border-[#DDE2DB] p-5 text-xs font-mono">
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">Locality</span>
-                <span className="font-bold text-[#202B3C]">{propertySummary.localityName}</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">Locality</span>
+                <span className="font-bold text-[#263238]">{propertySummary.localityName}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">Project / Development</span>
-                <span className="font-bold text-[#202B3C]">{propertySummary.projectName || 'Standalone Society'}</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">Project / Development</span>
+                <span className="font-bold text-[#263238]">{propertySummary.projectName || 'Standalone Society'}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">Typology & Layout</span>
-                <span className="font-bold text-[#202B3C]">{propertySummary.bhk} BHK {propertySummary.propertyType}</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">Typology & Layout</span>
+                <span className="font-bold text-[#263238]">{propertySummary.bhk} BHK {propertySummary.propertyType}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">RERA Carpet Area</span>
-                <span className="font-bold text-[#547568]">{propertySummary.carpetAreaSqFt} Sq.Ft</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">RERA Carpet Area</span>
+                <span className="font-bold text-[#173C32]">{propertySummary.carpetAreaSqFt} Sq.Ft</span>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">Floor Elevation</span>
-                <span className="text-[#202B3C]">{propertySummary.floor || 'N/A'} of {propertySummary.totalFloors || 'N/A'}</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">Floor Elevation</span>
+                <span className="text-[#263238]">{propertySummary.floor || 'N/A'} of {propertySummary.totalFloors || 'N/A'}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">Building Age</span>
-                <span className="text-[#202B3C]">{propertySummary.buildingAgeYears ? `${propertySummary.buildingAgeYears} Years` : 'Under 3 Years'}</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">Building Age</span>
+                <span className="text-[#263238]">{propertySummary.buildingAgeYears ? `${propertySummary.buildingAgeYears} Years` : 'Under 3 Years'}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">Physical Condition</span>
-                <span className="text-[#202B3C]">{propertySummary.condition || 'EXCELLENT'}</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">Physical Condition</span>
+                <span className="text-[#263238]">{propertySummary.condition || 'EXCELLENT'}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase text-[#69717B] block">Furnishing Level</span>
-                <span className="text-[#202B3C]">{propertySummary.furnishingStatus || 'SEMI_FURNISHED'}</span>
+                <span className="text-[10px] uppercase text-[#68736D] block">Furnishing Level</span>
+                <span className="text-[#263238]">{propertySummary.furnishingStatus || 'SEMI_FURNISHED'}</span>
               </div>
             </div>
 
-            <div className="p-3 bg-white border border-[#C8C4BA] text-xs">
-              <span className="text-[10px] font-mono uppercase text-[#69717B] block">Registered Site Address</span>
-              <p className="font-medium text-[#202B3C] mt-0.5">{propertySummary.address}</p>
+            <div className="p-3 bg-white border border-[#DDE2DB] text-xs">
+              <span className="text-[10px] font-mono uppercase text-[#68736D] block">Registered Site Address</span>
+              <p className="font-medium text-[#263238] mt-0.5">{propertySummary.address}</p>
             </div>
           </div>
 
           {/* 4. Registered Sub-Registrar Transaction Evidence */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-[#C8C4BA] pb-2">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B3C] flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#547568]" />
+            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#173C32]" />
                 <span>Section 2 &bull; Registered Sale Deed Instruments (Sub-Registrar Evidence)</span>
               </h3>
-              <span className="text-[10px] font-mono text-[#547568] font-bold">
+              <span className="text-[10px] font-mono text-[#173C32] font-bold">
                 {comparableEvidence.registeredTransactions.length} Verified Deeds
               </span>
             </div>
 
-            <div className="overflow-x-auto border border-[#C8C4BA]">
+            <div className="overflow-x-auto border border-[#DDE2DB]">
               <table className="w-full text-left text-xs font-mono">
-                <thead className="bg-[#202B3C] text-white text-[10px] uppercase tracking-wider">
+                <thead className="bg-[#173C32] text-white text-[10px] uppercase tracking-wider">
                   <tr>
                     <th className="p-3">Deed Reference</th>
                     <th className="p-3">Registration Date</th>
@@ -358,23 +358,23 @@ export default function ValuationReportViewPage() {
                     <th className="p-3 text-right">Hedonic Adjusted Rate</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2DFD8]">
+                <tbody className="divide-y divide-[#DDE2DB]">
                   {comparableEvidence.registeredTransactions.map((tx, idx) => (
-                    <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F5F3ED]'}>
-                      <td className="p-3 font-bold text-[#202B3C]">{tx.deedOrListingId}</td>
-                      <td className="p-3 text-[#69717B]">{new Date(tx.date).toLocaleDateString('en-IN')}</td>
-                      <td className="p-3 font-sans font-medium text-[#202B3C]">{tx.projectName || tx.localityName}</td>
+                    <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F7F2]'}>
+                      <td className="p-3 font-bold text-[#263238]">{tx.deedOrListingId}</td>
+                      <td className="p-3 text-[#68736D]">{new Date(tx.date).toLocaleDateString('en-IN')}</td>
+                      <td className="p-3 font-sans font-medium text-[#263238]">{tx.projectName || tx.localityName}</td>
                       <td className="p-3">{tx.bhk} BHK</td>
                       <td className="p-3 text-right font-bold">{tx.carpetAreaSqFt}</td>
-                      <td className="p-3 text-right font-bold text-[#202B3C]">₹{tx.transactedOrAskingPriceLakhs}L</td>
-                      <td className="p-3 text-right text-[#69717B]">₹{tx.baselineRateSqFt}</td>
-                      <td className="p-3 text-right font-bold text-[#547568]">₹{tx.adjustedRateSqFt}</td>
+                      <td className="p-3 text-right font-bold text-[#263238]">₹{tx.transactedOrAskingPriceLakhs}L</td>
+                      <td className="p-3 text-right text-[#68736D]">₹{tx.baselineRateSqFt}</td>
+                      <td className="p-3 text-right font-bold text-[#173C32]">₹{tx.adjustedRateSqFt}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-[11px] text-[#69717B]">
+            <p className="text-[11px] text-[#68736D]">
               * Hedonic adjustments account for carpet area scale elasticity, floor height premiums (+0.35%/floor), and age differentials relative to subject property.
             </p>
           </div>
@@ -382,19 +382,19 @@ export default function ValuationReportViewPage() {
           {/* 5. Active Advertised Asking Listings (Separately Identified) */}
           {comparableEvidence.askingListings.length > 0 && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#C8C4BA] pb-2">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B3C] flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-[#547568]" />
+              <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-[#173C32]" />
                   <span>Section 3 &bull; Advertised Asking Comps (Subject to -6.5% Market Haircut)</span>
                 </h3>
-                <span className="text-[10px] font-mono text-[#69717B]">
+                <span className="text-[10px] font-mono text-[#68736D]">
                   {comparableEvidence.askingListings.length} Active Listings
                 </span>
               </div>
 
-              <div className="overflow-x-auto border border-[#C8C4BA]">
+              <div className="overflow-x-auto border border-[#DDE2DB]">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-[#69717B] text-white text-[10px] uppercase tracking-wider">
+                  <thead className="bg-[#68736D] text-white text-[10px] uppercase tracking-wider">
                     <tr>
                       <th className="p-3">Source Channel</th>
                       <th className="p-3">Observation Date</th>
@@ -406,17 +406,17 @@ export default function ValuationReportViewPage() {
                       <th className="p-3 text-right">Post-Haircut Rate</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2DFD8]">
+                  <tbody className="divide-y divide-[#DDE2DB]">
                     {comparableEvidence.askingListings.map((list, idx) => (
-                      <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F5F3ED]'}>
-                        <td className="p-3 font-medium text-[#202B3C]">{list.sourceName}</td>
-                        <td className="p-3 text-[#69717B]">{new Date(list.date).toLocaleDateString('en-IN')}</td>
-                        <td className="p-3 font-sans text-[#202B3C]">{list.projectName || list.localityName}</td>
+                      <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F7F2]'}>
+                        <td className="p-3 font-medium text-[#263238]">{list.sourceName}</td>
+                        <td className="p-3 text-[#68736D]">{new Date(list.date).toLocaleDateString('en-IN')}</td>
+                        <td className="p-3 font-sans text-[#263238]">{list.projectName || list.localityName}</td>
                         <td className="p-3">{list.bhk} BHK</td>
                         <td className="p-3 text-right">{list.carpetAreaSqFt}</td>
-                        <td className="p-3 text-right font-bold text-[#202B3C]">₹{list.transactedOrAskingPriceLakhs}L</td>
-                        <td className="p-3 text-right text-[#69717B]">₹{list.baselineRateSqFt}</td>
-                        <td className="p-3 text-right font-bold text-[#547568]">₹{list.adjustedRateSqFt}</td>
+                        <td className="p-3 text-right font-bold text-[#263238]">₹{list.transactedOrAskingPriceLakhs}L</td>
+                        <td className="p-3 text-right text-[#68736D]">₹{list.baselineRateSqFt}</td>
+                        <td className="p-3 text-right font-bold text-[#173C32]">₹{list.adjustedRateSqFt}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -428,12 +428,12 @@ export default function ValuationReportViewPage() {
           {/* 4. 12-Factor Valuation Intelligence Framework Matrix */}
           {twelveFactorResults && twelveFactorResults.length > 0 && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#C8C4BA] pb-2">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B3C] flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#547568]" />
+              <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#173C32]" />
                   <span>Section 4 &bull; 12-Factor Valuation Intelligence Framework Matrix</span>
                 </h3>
-                <span className="text-[10px] font-mono text-[#547568] font-bold">
+                <span className="text-[10px] font-mono text-[#173C32] font-bold">
                   All 12 Institutional Factors Evaluated
                 </span>
               </div>
@@ -442,14 +442,14 @@ export default function ValuationReportViewPage() {
                 {twelveFactorResults.map((factor, idx) => (
                   <div
                     key={factor.factorId || idx}
-                    className="p-4 bg-white border border-[#C8C4BA] space-y-2.5 text-xs font-mono hover:border-[#547568] transition-colors"
+                    className="p-4 bg-white border border-[#DDE2DB] space-y-2.5 text-xs font-mono hover:border-[#173C32] transition-colors"
                   >
-                    <div className="flex items-start justify-between gap-2 border-b border-[#E2DFD8] pb-2">
+                    <div className="flex items-start justify-between gap-2 border-b border-[#DDE2DB] pb-2">
                       <div className="space-y-0.5">
-                        <span className="text-[9px] uppercase tracking-wider text-[#69717B] block">
+                        <span className="text-[9px] uppercase tracking-wider text-[#68736D] block">
                           Factor {String(idx + 1).padStart(2, '0')} &bull; {factor.valuationImpactType.replace('_', ' ')}
                         </span>
-                        <h4 className="font-sans font-bold text-sm text-[#202B3C]">
+                        <h4 className="font-sans font-bold text-sm text-[#263238]">
                           {factor.factorName}
                         </h4>
                       </div>
@@ -468,7 +468,7 @@ export default function ValuationReportViewPage() {
                           {factor.assessmentStatus.replace('_', ' ')}
                         </span>
                         {factor.valuationImpact.adjustmentPercent !== undefined && (
-                          <span className="block text-xs font-bold text-[#547568] mt-0.5">
+                          <span className="block text-xs font-bold text-[#173C32] mt-0.5">
                             {factor.valuationImpact.adjustmentPercent >= 0 ? '+' : ''}
                             {factor.valuationImpact.adjustmentPercent.toFixed(2)}%
                           </span>
@@ -489,7 +489,7 @@ export default function ValuationReportViewPage() {
                       </div>
                     </div>
 
-                    <div className="font-sans text-[11px] text-[#202B3C] leading-relaxed space-y-1">
+                    <div className="font-sans text-[11px] text-[#263238] leading-relaxed space-y-1">
                       {factor.findings.map((finding, fIdx) => (
                         <p key={fIdx}>&bull; {finding}</p>
                       ))}
@@ -504,7 +504,7 @@ export default function ValuationReportViewPage() {
                       </div>
                     )}
 
-                    <div className="pt-2 border-t border-[#E2DFD8] flex items-center justify-between text-[10px] text-[#69717B]">
+                    <div className="pt-2 border-t border-[#DDE2DB] flex items-center justify-between text-[10px] text-[#68736D]">
                       <span className="truncate max-w-[200px]" title={factor.sourceReferences.map((s) => s.sourceName).join(', ')}>
                         Src: {factor.sourceReferences.map((s) => s.sourceName).join(', ') || 'Statutory Benchmarks'}
                       </span>
@@ -519,52 +519,52 @@ export default function ValuationReportViewPage() {
           {/* 5. Statutory Acquisition Taxes & Ownership Cost Schedule (Factor 11) */}
           {ownershipCostSummary && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#C8C4BA] pb-2">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B3C] flex items-center gap-2">
-                  <Scale className="w-4 h-4 text-[#547568]" />
+              <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-[#173C32]" />
                   <span>Section 5 &bull; Statutory Acquisition Taxes & Ownership Cost Schedule (Factor 11)</span>
                 </h3>
-                <span className="text-[10px] font-mono text-[#69717B]">
+                <span className="text-[10px] font-mono text-[#68736D]">
                   Gujarat Revenue Dept / Municipal Act
                 </span>
               </div>
 
-              <div className="bg-[#F5F3ED] border border-[#C8C4BA] p-5 space-y-4">
+              <div className="bg-[#F7F7F2] border border-[#DDE2DB] p-5 space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-                  <div className="p-3 bg-white border border-[#C8C4BA]">
-                    <span className="text-[10px] uppercase text-[#69717B] block">Gujarat Stamp Duty (4.9%)</span>
-                    <span className="font-bold text-[#202B3C] text-sm">
+                  <div className="p-3 bg-white border border-[#DDE2DB]">
+                    <span className="text-[10px] uppercase text-[#68736D] block">Gujarat Stamp Duty (4.9%)</span>
+                    <span className="font-bold text-[#263238] text-sm">
                       ₹{ownershipCostSummary.statutoryCosts.stampDutyRupees.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-[9px] text-[#69717B] block mt-0.5">Statutory state duty</span>
+                    <span className="text-[9px] text-[#68736D] block mt-0.5">Statutory state duty</span>
                   </div>
 
-                  <div className="p-3 bg-white border border-[#C8C4BA]">
-                    <span className="text-[10px] uppercase text-[#69717B] block">Registration Fee (1.0%)</span>
-                    <span className="font-bold text-[#202B3C] text-sm">
+                  <div className="p-3 bg-white border border-[#DDE2DB]">
+                    <span className="text-[10px] uppercase text-[#68736D] block">Registration Fee (1.0%)</span>
+                    <span className="font-bold text-[#263238] text-sm">
                       ₹{ownershipCostSummary.statutoryCosts.registrationFeeRupees.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-[9px] text-[#69717B] block mt-0.5">SRO deed recording</span>
+                    <span className="text-[9px] text-[#68736D] block mt-0.5">SRO deed recording</span>
                   </div>
 
-                  <div className="p-3 bg-white border border-[#C8C4BA]">
-                    <span className="text-[10px] uppercase text-[#69717B] block">AMC Property Tax (Est.)</span>
-                    <span className="font-bold text-[#202B3C] text-sm">
+                  <div className="p-3 bg-white border border-[#DDE2DB]">
+                    <span className="text-[10px] uppercase text-[#68736D] block">AMC Property Tax (Est.)</span>
+                    <span className="font-bold text-[#263238] text-sm">
                       ₹{ownershipCostSummary.annualRecurringCosts.propertyTaxAnnualRupees.toLocaleString('en-IN')}/yr
                     </span>
-                    <span className="text-[9px] text-[#69717B] block mt-0.5">Municipal annual levy</span>
+                    <span className="text-[9px] text-[#68736D] block mt-0.5">Municipal annual levy</span>
                   </div>
 
-                  <div className="p-3 bg-white border border-[#C8C4BA]">
-                    <span className="text-[10px] uppercase text-[#69717B] block">Society Maintenance</span>
-                    <span className="font-bold text-[#547568] text-sm">
+                  <div className="p-3 bg-white border border-[#DDE2DB]">
+                    <span className="text-[10px] uppercase text-[#68736D] block">Society Maintenance</span>
+                    <span className="font-bold text-[#173C32] text-sm">
                       ₹{ownershipCostSummary.annualRecurringCosts.societyMaintenanceAnnualRupees.toLocaleString('en-IN')}/yr
                     </span>
-                    <span className="text-[9px] text-[#69717B] block mt-0.5">Estimated sinking fund</span>
+                    <span className="text-[9px] text-[#68736D] block mt-0.5">Estimated sinking fund</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-white border-l-4 border-l-[#547568] border border-[#C8C4BA] text-xs font-sans text-[#202B3C]">
+                <div className="p-3 bg-white border-l-4 border-l-[#173C32] border border-[#DDE2DB] text-xs font-sans text-[#263238]">
                   <strong>Methodological Governance Note:</strong> {ownershipCostSummary.methodologicalDisclaimer}
                 </div>
               </div>
@@ -574,14 +574,14 @@ export default function ValuationReportViewPage() {
           {/* 6. Asking Price Assessment (if provided) */}
           {askingPriceAssessment && (
             <div className="space-y-4">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B3C] border-b border-[#C8C4BA] pb-2 flex items-center gap-2">
-                <Percent className="w-4 h-4 text-[#547568]" />
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] border-b border-[#DDE2DB] pb-2 flex items-center gap-2">
+                <Percent className="w-4 h-4 text-[#173C32]" />
                 <span>Section 6 &bull; Seller Asking Price Assessment</span>
               </h3>
 
-              <div className="bg-[#F5F3ED] border border-[#C8C4BA] p-5 space-y-3">
+              <div className="bg-[#F7F7F2] border border-[#DDE2DB] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#69717B]">
+                  <span className="font-mono text-xs text-[#68736D]">
                     Target / Asking Price: <strong>₹{askingPriceAssessment.sellerPriceLakhs} Lakhs</strong>
                   </span>
                   <span
@@ -596,7 +596,7 @@ export default function ValuationReportViewPage() {
                     Verdict: {askingPriceAssessment.verdict.replace('_', ' ')}
                   </span>
                 </div>
-                <p className="text-xs font-sans text-[#202B3C] leading-relaxed">
+                <p className="text-xs font-sans text-[#263238] leading-relaxed">
                   {askingPriceAssessment.analysis}
                 </p>
               </div>
@@ -604,18 +604,18 @@ export default function ValuationReportViewPage() {
           )}
 
           {/* 7. Methodology Rules & Statutory Disclaimers */}
-          <div className="space-y-4 pt-4 border-t border-[#C8C4BA]">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B3C] flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#547568]" />
+          <div className="space-y-4 pt-4 border-t border-[#DDE2DB]">
+            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#173C32]" />
               <span>Section 7 &bull; Methodology Governance & Statutory Disclaimers</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 bg-[#F5F3ED] border border-[#C8C4BA] space-y-2">
-                <span className="font-mono font-bold uppercase text-[#202B3C] text-[10px] block">
+              <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] space-y-2">
+                <span className="font-mono font-bold uppercase text-[#263238] text-[10px] block">
                   Methodological Principles
                 </span>
-                <ul className="space-y-1 text-[#69717B] text-[11px] leading-relaxed">
+                <ul className="space-y-1 text-[#68736D] text-[11px] leading-relaxed">
                   <li>&bull; {methodologyHighlights.carpetAreaNormalisation}</li>
                   <li>&bull; {methodologyHighlights.floorAdjustmentRule}</li>
                   <li>&bull; {methodologyHighlights.ageDepreciationRule}</li>
@@ -623,11 +623,11 @@ export default function ValuationReportViewPage() {
                 </ul>
               </div>
 
-              <div className="p-4 bg-[#F5F3ED] border border-[#C8C4BA] space-y-2">
-                <span className="font-mono font-bold uppercase text-[#202B3C] text-[10px] block">
+              <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] space-y-2">
+                <span className="font-mono font-bold uppercase text-[#263238] text-[10px] block">
                   Legal & Regulatory Boundaries
                 </span>
-                <ul className="space-y-1 text-[#69717B] text-[11px] leading-relaxed">
+                <ul className="space-y-1 text-[#68736D] text-[11px] leading-relaxed">
                   {disclaimers.map((disc, idx) => (
                     <li key={idx}>&bull; {disc}</li>
                   ))}
@@ -637,9 +637,9 @@ export default function ValuationReportViewPage() {
           </div>
 
           {/* 8. Institutional Signature & Cryptographic Seal */}
-          <div className="border-t-2 border-[#202B3C] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#69717B] gap-4">
+          <div className="border-t-2 border-[#173C32] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#68736D] gap-4">
             <div>
-              <span className="block font-bold text-[#202B3C]">PROVENTA REAL ESTATE INTELLIGENCE</span>
+              <span className="block font-bold text-[#263238]">PROVENTA REAL ESTATE INTELLIGENCE</span>
               <span className="block text-[10px]">Independent Property Data & Valuation Systems &bull; proventa.in</span>
             </div>
 

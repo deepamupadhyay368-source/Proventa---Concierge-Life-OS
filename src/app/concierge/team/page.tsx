@@ -45,24 +45,24 @@ export default function ConciergeTeamPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-            <Users className="h-6 w-6 text-amber-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-[#263238] flex items-center gap-2.5">
+            <Users className="h-6 w-6 text-[#A66A20]" />
             <span>Concierge Team & Workload</span>
           </h1>
-          <p className="text-xs text-neutral-400 mt-1">
+          <p className="text-xs text-[#68736D] mt-1">
             Real-time staff workload distribution, capacity management, and shift control
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 px-3 py-1.5 rounded-lg text-xs text-neutral-300">
-            <Clock className="h-3.5 w-3.5 text-emerald-400" />
+          <div className="flex items-center gap-2 bg-[#FFFFFF] border border-[#DDE2DB] px-3 py-1.5 rounded-lg text-xs text-[#263238]">
+            <Clock className="h-3.5 w-3.5 text-[#28734D]" />
             <span>{shift.shiftHours}</span>
           </div>
           <button
             onClick={loadTeam}
             disabled={loading}
-            className="flex items-center gap-1.5 text-xs font-medium text-neutral-300 hover:text-white bg-neutral-900 border border-neutral-800 px-3 py-1.5 rounded-lg hover:bg-neutral-800 transition-colors"
+            className="flex items-center gap-1.5 text-xs font-medium text-[#263238] hover:text-[#173C32] bg-[#FFFFFF] border border-[#DDE2DB] px-3 py-1.5 rounded-lg hover:bg-[#EEF0EA] transition-colors"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -72,22 +72,22 @@ export default function ConciergeTeamPage() {
 
       {/* Overview Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-neutral-900/80 border border-neutral-800 p-4 rounded-xl space-y-1">
-          <div className="text-neutral-400 text-xs font-medium">Active Operators</div>
-          <div className="text-2xl font-bold font-mono text-white">{team.length}</div>
-          <div className="text-[11px] text-neutral-500">Online and taking requests</div>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 rounded-xl space-y-1">
+          <div className="text-[#68736D] text-xs font-medium">Active Operators</div>
+          <div className="text-2xl font-bold font-mono text-[#263238]">{team.length}</div>
+          <div className="text-[11px] text-[#68736D]">Online and taking requests</div>
         </div>
 
-        <div className="bg-neutral-900/80 border border-neutral-800 p-4 rounded-xl space-y-1">
-          <div className="text-neutral-400 text-xs font-medium">Total Active In-Flight Tasks</div>
-          <div className="text-2xl font-bold font-mono text-amber-400">{data?.totalActiveTasks || 0}</div>
-          <div className="text-[11px] text-neutral-500">Currently in human execution</div>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 rounded-xl space-y-1">
+          <div className="text-[#68736D] text-xs font-medium">Total Active In-Flight Tasks</div>
+          <div className="text-2xl font-bold font-mono text-[#A66A20]">{data?.totalActiveTasks || 0}</div>
+          <div className="text-[11px] text-[#68736D]">Currently in human execution</div>
         </div>
 
-        <div className="bg-neutral-900/80 border border-neutral-800 p-4 rounded-xl space-y-1">
-          <div className="text-neutral-400 text-xs font-medium">Unassigned Queue Depth</div>
-          <div className="text-2xl font-bold font-mono text-cyan-400">{data?.unassignedTasksCount || 0}</div>
-          <div className="text-[11px] text-neutral-500">Ready for operator claim</div>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 rounded-xl space-y-1">
+          <div className="text-[#68736D] text-xs font-medium">Unassigned Queue Depth</div>
+          <div className="text-2xl font-bold font-mono text-[#173C32]">{data?.unassignedTasksCount || 0}</div>
+          <div className="text-[11px] text-[#68736D]">Ready for operator claim</div>
         </div>
       </div>
 
@@ -100,19 +100,19 @@ export default function ConciergeTeamPage() {
           return (
             <div
               key={operator.id}
-              className="bg-neutral-900/80 border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl space-y-4 transition-all"
+              className="bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#DDE2DB] p-5 rounded-2xl space-y-4 transition-all"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-sm font-bold text-amber-300">
+                  <div className="w-10 h-10 rounded-full bg-[#EEF0EA] border border-[#DDE2DB] flex items-center justify-center text-sm font-bold text-[#A66A20]">
                     {operator.name.charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <div className="font-bold text-sm text-neutral-100">{operator.name}</div>
-                    <div className="text-xs text-neutral-400">{operator.email}</div>
+                    <div className="font-bold text-sm text-[#263238]">{operator.name}</div>
+                    <div className="text-xs text-[#68736D]">{operator.email}</div>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-800 text-amber-400 border border-neutral-700">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EEF0EA] text-[#A66A20] border border-[#DDE2DB]">
                   {operator.primaryRole.replace(/_/g, ' ')}
                 </span>
               </div>
@@ -120,12 +120,12 @@ export default function ConciergeTeamPage() {
               {/* Workload Meter */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-neutral-400">Current Load</span>
-                  <span className="font-mono font-semibold text-neutral-200">
+                  <span className="text-[#68736D]">Current Load</span>
+                  <span className="font-mono font-semibold text-[#263238]">
                     {operator.activeTasksCount} / {operator.capacity} tasks ({load}%)
                   </span>
                 </div>
-                <div className="w-full h-2 bg-neutral-950 rounded-full overflow-hidden border border-neutral-800">
+                <div className="w-full h-2 bg-[#F7F7F2] rounded-full overflow-hidden border border-[#DDE2DB]">
                   <div
                     className={`h-full rounded-full ${
                       isHighLoad ? 'bg-rose-500' : load > 50 ? 'bg-amber-500' : 'bg-emerald-500'
@@ -136,18 +136,18 @@ export default function ConciergeTeamPage() {
               </div>
 
               {/* Task Breakdown */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-neutral-800 text-center text-xs">
-                <div className="p-2 bg-neutral-950/60 rounded-lg">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#DDE2DB] text-center text-xs">
+                <div className="p-2 bg-[#F7F7F2] rounded-lg">
                   <div className="font-mono font-bold text-blue-400">{operator.executingTasksCount}</div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">Executing</div>
+                  <div className="text-[10px] text-[#68736D] mt-0.5">Executing</div>
                 </div>
-                <div className="p-2 bg-neutral-950/60 rounded-lg">
-                  <div className="font-mono font-bold text-rose-400">{operator.escalatedCount}</div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">Escalated</div>
+                <div className="p-2 bg-[#F7F7F2] rounded-lg">
+                  <div className="font-mono font-bold text-[#B44343]">{operator.escalatedCount}</div>
+                  <div className="text-[10px] text-[#68736D] mt-0.5">Escalated</div>
                 </div>
-                <div className="p-2 bg-neutral-950/60 rounded-lg">
-                  <div className="font-mono font-bold text-amber-400">{operator.urgentCount}</div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">Urgent</div>
+                <div className="p-2 bg-[#F7F7F2] rounded-lg">
+                  <div className="font-mono font-bold text-[#A66A20]">{operator.urgentCount}</div>
+                  <div className="text-[10px] text-[#68736D] mt-0.5">Urgent</div>
                 </div>
               </div>
             </div>

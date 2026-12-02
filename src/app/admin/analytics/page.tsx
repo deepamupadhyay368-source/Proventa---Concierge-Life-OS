@@ -152,9 +152,9 @@ export default async function AdminAnalyticsPage() {
         <div className="bg-[#141210] border border-[#23201c] rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between text-[#736f68] mb-2">
             <span className="text-[10px] font-mono uppercase tracking-wider">Escalation Rate</span>
-            <AlertTriangle className="w-4 h-4 text-purple-400" />
+            <AlertTriangle className="w-4 h-4 text-[#B59A70]" />
           </div>
-          <div className="text-2xl font-semibold text-purple-300 font-mono">{escalationRate}%</div>
+          <div className="text-2xl font-semibold text-[#173C32] font-mono">{escalationRate}%</div>
           <div className="text-[11px] text-[#736f68] mt-1 font-mono">
             {escalatedTasks} human escalations logged
           </div>
@@ -245,7 +245,7 @@ export default async function AdminAnalyticsPage() {
 
           <div className="p-4 rounded-xl bg-[#0e0d0c] border border-[#23201c] space-y-3">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-purple-400 flex items-center gap-1.5">
+              <span className="text-[#B59A70] flex items-center gap-1.5">
                 <Headphones className="w-3.5 h-3.5" />
                 <span>Senior Human Concierge</span>
               </span>
@@ -253,7 +253,7 @@ export default async function AdminAnalyticsPage() {
             </div>
             <div className="h-2.5 rounded-full bg-[#1c1916] overflow-hidden">
               <div
-                className="h-full bg-purple-500 rounded-full transition-all"
+                className="h-full bg-[#B59A70]/150 rounded-full transition-all"
                 style={{ width: `${conciergeRatio}%` }}
               />
             </div>

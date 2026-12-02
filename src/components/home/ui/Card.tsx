@@ -8,18 +8,18 @@ interface CardProps {
 
 export function Card({ children, className, as: Tag = 'div' }: CardProps) {
   return (
-    <Tag className={cn('rounded-xl border border-[#E5E3DB] bg-white p-6', className)}>
+    <Tag className={cn('rounded-xl border border-[#DDE2DB] bg-white p-6', className)}>
       {children}
     </Tag>
   );
 }
 
 export function CardHeader({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn('mb-4 border-b border-[#E5E3DB] pb-4', className)}>{children}</div>;
+  return <div className={cn('mb-4 border-b border-[#DDE2DB] pb-4', className)}>{children}</div>;
 }
 
 export function CardTitle({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <h3 className={cn('font-display text-xl font-semibold text-[#171A17]', className)}>{children}</h3>;
+  return <h3 className={cn('font-display text-xl font-semibold text-[#263238]', className)}>{children}</h3>;
 }
 
 export function CardBody({ children, className }: { children: React.ReactNode; className?: string }) {

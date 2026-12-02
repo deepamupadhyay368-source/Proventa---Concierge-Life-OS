@@ -551,10 +551,10 @@ export default function BusinessOnboardingWizardPage() {
 
   if (loadingInitial) {
     return (
-      <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] flex items-center justify-center font-sans">
+      <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex items-center justify-center font-sans">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-2 border-[#C66A42] border-t-transparent animate-spin rounded-full" />
-          <span className="font-mono text-xs uppercase tracking-wider text-[#A8ADB7]">
+          <div className="w-10 h-10 border-2 border-[#173C32] border-t-transparent animate-spin rounded-full" />
+          <span className="font-mono text-xs uppercase tracking-wider text-[#68736D]">
             Loading PROVENTA Business Onboarding...
           </span>
         </div>
@@ -566,9 +566,9 @@ export default function BusinessOnboardingWizardPage() {
     <div className="flex-1 flex flex-col">
       {/* Multi-role Notice Banner */}
       {isMultiRoleOnboarding && (
-        <div className="bg-emerald-950/80 border-b border-emerald-500/60 px-6 py-3">
-          <div className="max-w-6xl mx-auto flex items-center gap-3 text-xs text-emerald-300 font-mono">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="bg-[#28734D]/10 border-b border-emerald-500/60 px-6 py-3">
+          <div className="max-w-6xl mx-auto flex items-center gap-3 text-xs text-[#28734D] font-mono">
+            <CheckCircle2 className="w-4 h-4 text-[#28734D] shrink-0" />
             <span>
               <strong>Active Buyer Account Preserved:</strong> You are registering an official Supplier &amp; Distributor profile. Your existing Buyer projects, RFQs, and account details remain safe and separate.
             </span>
@@ -577,24 +577,24 @@ export default function BusinessOnboardingWizardPage() {
       )}
 
       {/* Header Banner */}
-      <div className="border-b border-[#414957] bg-[#191B20] py-6 sm:py-8 px-6 lg:px-8">
+      <div className="border-b border-[#DDE2DB] bg-[#EEF0EA] py-6 sm:py-8 px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[11px] text-[#536B88] font-bold uppercase tracking-wider">
-              <span className="w-2 h-2 bg-[#C66A42] rounded-full" />
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#173C32] font-bold uppercase tracking-wider">
+              <span className="w-2 h-2 bg-[#173C32] rounded-full" />
               <span>ENTERPRISE REGISTRATION & VERIFICATION</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black uppercase tracking-wider text-[#FFFFFF] mt-1 font-heading">
+            <h1 className="text-xl sm:text-2xl font-black uppercase tracking-wider text-[#263238] mt-1 font-heading">
               PROVENTA Industrial Business Onboarding
             </h1>
-            <p className="text-xs sm:text-sm text-[#A8ADB7] mt-1">
+            <p className="text-xs sm:text-sm text-[#68736D] mt-1">
               Complete your certified enterprise profile to access Gujarat&apos;s direct construction procurement network.
             </p>
           </div>
-          <div className="flex items-center gap-2 self-start sm:self-auto bg-[#252B38] px-3.5 py-1.5 border border-[#414957] rounded-sm">
-            <span className="font-mono text-xs text-[#A8ADB7]">Step {currentStep} of 6</span>
+          <div className="flex items-center gap-2 self-start sm:self-auto bg-[#F7F7F2] px-3.5 py-1.5 border border-[#DDE2DB] rounded-sm">
+            <span className="font-mono text-xs text-[#68736D]">Step {currentStep} of 6</span>
             <span className="text-[#414957]">|</span>
-            <span className="font-mono text-xs text-[#C66A42] font-bold uppercase">
+            <span className="font-mono text-xs text-[#173C32] font-bold uppercase">
               {stepsList[currentStep - 1]?.title}
             </span>
           </div>
@@ -617,25 +617,25 @@ export default function BusinessOnboardingWizardPage() {
                 disabled={!isCompleted && !isCurrent}
                 className={`flex items-center gap-2.5 p-3 rounded-sm text-left transition-all border ${
                   isCurrent
-                    ? 'bg-[#303746] border-[#C66A42] text-[#FFFFFF]'
+                    ? 'bg-[#FFFFFF] border-[#173C32] text-[#263238]'
                     : isCompleted
-                    ? 'bg-[#252B38] border-[#414957] text-[#A8ADB7] hover:border-[#536B88]'
-                    : 'bg-[#191B20]/60 border-[#414957]/50 text-[#6B7280] cursor-not-allowed'
+                    ? 'bg-[#F7F7F2] border-[#DDE2DB] text-[#68736D] hover:border-[#173C32]'
+                    : 'bg-[#EEF0EA] border-[#DDE2DB] text-[#6B7280] cursor-not-allowed'
                 }`}
               >
                 <div
                   className={`w-6 h-6 rounded-full flex items-center justify-center font-mono text-xs font-bold shrink-0 ${
                     isCompleted
-                      ? 'bg-[#536B88] text-[#FFFFFF]'
+                      ? 'bg-[#173C32] text-[#FFFFFF]'
                       : isCurrent
-                      ? 'bg-[#C66A42] text-[#FFFFFF]'
-                      : 'bg-[#292F3D] text-[#6B7280]'
+                      ? 'bg-[#173C32] text-[#FFFFFF]'
+                      : 'bg-[#F7F7F2] text-[#6B7280]'
                   }`}
                 >
                   {isCompleted ? <Check className="w-3.5 h-3.5" /> : s.number}
                 </div>
                 <div className="truncate">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#A8ADB7]">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#68736D]">
                     Step {s.number}
                   </div>
                   <div className="text-xs font-bold truncate">{s.title}</div>
@@ -657,8 +657,8 @@ export default function BusinessOnboardingWizardPage() {
         )}
 
         {successMessage && (
-          <div className="mb-6 p-4 bg-emerald-950/40 border border-emerald-500/60 rounded-sm text-xs sm:text-sm text-emerald-200 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 bg-[#28734D]/10 border border-emerald-500/60 rounded-sm text-xs sm:text-sm text-emerald-200 flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#28734D] shrink-0 mt-0.5" />
             <div>
               <div className="font-bold uppercase tracking-wider">Success</div>
               <div>{successMessage}</div>
@@ -668,20 +668,20 @@ export default function BusinessOnboardingWizardPage() {
 
         {/* STEP 1: BUSINESS IDENTITY */}
         {currentStep === 1 && (
-          <form onSubmit={submitStep1} className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-lg font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-[#C66A42]" />
+          <form onSubmit={submitStep1} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-lg font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                <Building2 className="w-5 h-5 text-[#173C32]" />
                 Step 1: Business Identity & Legal Establishment
               </h2>
-              <p className="text-xs text-[#A8ADB7] mt-1">
+              <p className="text-xs text-[#68736D] mt-1">
                 Provide your certified legal entity information as registered with the Ministry of Corporate Affairs or local registrar.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Legal Entity Name (As per MCA / GST) *
                 </label>
                 <input
@@ -693,12 +693,12 @@ export default function BusinessOnboardingWizardPage() {
                     setLegalName(e.target.value);
                     if (!name) setName(e.target.value);
                   }}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Trade / Brand Name *
                 </label>
                 <input
@@ -707,18 +707,18 @@ export default function BusinessOnboardingWizardPage() {
                   placeholder="e.g. Ram Steel & Cement"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Business Entity Type *
                 </label>
                 <select
                   value={entityType}
                   onChange={(e) => setEntityType(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 >
                   {ENTITY_TYPES.map((t) => (
                     <option key={t.value} value={t.value}>
@@ -729,7 +729,7 @@ export default function BusinessOnboardingWizardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Year of Establishment *
                 </label>
                 <input
@@ -738,12 +738,12 @@ export default function BusinessOnboardingWizardPage() {
                   max={new Date().getFullYear()}
                   value={yearEstablished}
                   onChange={(e) => setYearEstablished(parseInt(e.target.value, 10) || 2020)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Registered Office Address *
                 </label>
                 <input
@@ -752,12 +752,12 @@ export default function BusinessOnboardingWizardPage() {
                   placeholder="Plot / Survey No., Industrial Estate, Street Address"
                   value={addressLine1}
                   onChange={(e) => setAddressLine1(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   City / District *
                 </label>
                 <input
@@ -768,12 +768,12 @@ export default function BusinessOnboardingWizardPage() {
                     setCity(e.target.value);
                     setDistrict(e.target.value);
                   }}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   PIN Code (6 digits) *
                 </label>
                 <input
@@ -782,12 +782,12 @@ export default function BusinessOnboardingWizardPage() {
                   required
                   value={postalCode}
                   onChange={(e) => setPostalCode(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Company Website / Corporate URL (Optional)
                 </label>
                 <input
@@ -795,16 +795,16 @@ export default function BusinessOnboardingWizardPage() {
                   placeholder="https://www.exampleinfra.com"
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end pt-4 border-t border-[#414957]">
+            <div className="flex justify-end pt-4 border-t border-[#DDE2DB]">
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
               >
                 <span>{saving ? 'Saving...' : 'Save & Continue to Step 2'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -815,20 +815,20 @@ export default function BusinessOnboardingWizardPage() {
 
         {/* STEP 2: LEGAL & TAX INFORMATION */}
         {currentStep === 2 && (
-          <form onSubmit={submitStep2} className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-lg font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#C66A42]" />
+          <form onSubmit={submitStep2} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-lg font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                <FileText className="w-5 h-5 text-[#173C32]" />
                 Step 2: Legal & Tax Verification Identifiers
               </h2>
-              <p className="text-xs text-[#A8ADB7] mt-1">
+              <p className="text-xs text-[#68736D] mt-1">
                 Enter your valid Indian tax registration numbers. Real-time verification ensures seamless GST e-invoicing and compliance.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Goods & Services Tax Identification Number (GSTIN) *
                 </label>
                 <div className="relative">
@@ -839,12 +839,12 @@ export default function BusinessOnboardingWizardPage() {
                     placeholder="24AAACG1928K1Z5"
                     value={gstNumber}
                     onChange={(e) => handleGstinChange(e.target.value)}
-                    className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono uppercase tracking-wider"
+                    className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono uppercase tracking-wider"
                   />
                   {gstValidationState && (
                     <div className="absolute right-3 top-2.5">
                       {gstValidationState.valid ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                        <CheckCircle2 className="w-5 h-5 text-[#28734D]" />
                       ) : (
                         <X className="w-5 h-5 text-red-400" />
                       )}
@@ -852,14 +852,14 @@ export default function BusinessOnboardingWizardPage() {
                   )}
                 </div>
                 {gstValidationState && (
-                  <p className={`text-xs mt-1.5 font-mono ${gstValidationState.valid ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <p className={`text-xs mt-1.5 font-mono ${gstValidationState.valid ? 'text-[#28734D]' : 'text-red-400'}`}>
                     {gstValidationState.valid ? `✓ Valid GSTIN — Registered State: ${gstValidationState.stateName}` : gstValidationState.error}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Permanent Account Number (PAN) *
                 </label>
                 <div className="relative">
@@ -870,12 +870,12 @@ export default function BusinessOnboardingWizardPage() {
                     placeholder="AAACG1928K"
                     value={pan}
                     onChange={(e) => handlePanChange(e.target.value)}
-                    className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono uppercase tracking-wider"
+                    className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono uppercase tracking-wider"
                   />
                   {panValidationState && (
                     <div className="absolute right-3 top-2.5">
                       {panValidationState.valid ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                        <CheckCircle2 className="w-5 h-5 text-[#28734D]" />
                       ) : (
                         <X className="w-5 h-5 text-red-400" />
                       )}
@@ -883,7 +883,7 @@ export default function BusinessOnboardingWizardPage() {
                   )}
                 </div>
                 {panValidationState && (
-                  <p className={`text-xs mt-1.5 font-mono ${panValidationState.valid ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <p className={`text-xs mt-1.5 font-mono ${panValidationState.valid ? 'text-[#28734D]' : 'text-red-400'}`}>
                     {panValidationState.valid ? `✓ Valid PAN (Entity identifier: ${panValidationState.entityChar})` : panValidationState.error}
                   </p>
                 )}
@@ -891,7 +891,7 @@ export default function BusinessOnboardingWizardPage() {
 
               {entityType === 'PRIVATE_LIMITED' || entityType === 'PUBLIC_LIMITED' ? (
                 <div>
-                  <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                  <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                     Corporate Identification Number (CIN)
                   </label>
                   <input
@@ -900,12 +900,12 @@ export default function BusinessOnboardingWizardPage() {
                     placeholder="U45200GJ2018PTC104521"
                     value={cin}
                     onChange={(e) => setCin(e.target.value.toUpperCase())}
-                    className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono uppercase"
+                    className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono uppercase"
                   />
                 </div>
               ) : entityType === 'LIMITED_LIABILITY_PARTNERSHIP' ? (
                 <div>
-                  <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                  <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                     LLP Identification Number (LLPIN)
                   </label>
                   <input
@@ -913,13 +913,13 @@ export default function BusinessOnboardingWizardPage() {
                     placeholder="AAB-1234"
                     value={llpin}
                     onChange={(e) => setLlpin(e.target.value.toUpperCase())}
-                    className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono uppercase"
+                    className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono uppercase"
                   />
                 </div>
               ) : null}
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">
                   Udyam Registration Number (MSME, Optional)
                 </label>
                 <input
@@ -927,16 +927,16 @@ export default function BusinessOnboardingWizardPage() {
                   placeholder="UDYAM-GJ-01-0012345"
                   value={udyamNumber}
                   onChange={(e) => setUdyamNumber(e.target.value.toUpperCase())}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2.5 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono uppercase"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2.5 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono uppercase"
                 />
               </div>
             </div>
 
-            <div className="flex justify-between items-center pt-4 border-t border-[#414957]">
+            <div className="flex justify-between items-center pt-4 border-t border-[#DDE2DB]">
               <button
                 type="button"
                 onClick={() => setCurrentStep(1)}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#414957] text-[#A8ADB7] hover:text-[#FFFFFF] text-xs uppercase font-mono rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] text-xs uppercase font-mono rounded-sm transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -944,7 +944,7 @@ export default function BusinessOnboardingWizardPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
               >
                 <span>{saving ? 'Verifying...' : 'Save & Continue to Step 3'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -955,21 +955,21 @@ export default function BusinessOnboardingWizardPage() {
 
         {/* STEP 3: AUTHORIZED CONTACTS */}
         {currentStep === 3 && (
-          <form onSubmit={submitStep3} className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <form onSubmit={submitStep3} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2">
-                  <Users className="w-5 h-5 text-[#C66A42]" />
+                <h2 className="text-lg font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                  <Users className="w-5 h-5 text-[#173C32]" />
                   Step 3: Authorized Business Contacts & Signatories
                 </h2>
-                <p className="text-xs text-[#A8ADB7] mt-1">
+                <p className="text-xs text-[#68736D] mt-1">
                   Designate authorized officers for procurement approval, PO execution, and billing coordination.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={addContact}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#252B38] border border-[#414957] hover:border-[#536B88] text-xs font-mono uppercase text-[#FFFFFF] rounded-sm transition-colors self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#173C32] text-xs font-mono uppercase text-[#263238] rounded-sm transition-colors self-start sm:self-auto"
               >
                 <span>+ Add Another Contact</span>
               </button>
@@ -977,9 +977,9 @@ export default function BusinessOnboardingWizardPage() {
 
             <div className="space-y-4">
               {contacts.map((contact, idx) => (
-                <div key={idx} className="bg-[#252B38] border border-[#414957] p-4 sm:p-5 rounded-sm space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#414957]/60 pb-2">
-                    <span className="font-mono text-xs text-[#536B88] font-bold uppercase">
+                <div key={idx} className="bg-[#F7F7F2] border border-[#DDE2DB] p-4 sm:p-5 rounded-sm space-y-4">
+                  <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">
+                    <span className="font-mono text-xs text-[#173C32] font-bold uppercase">
                       Contact #{idx + 1} {contact.isPrimary && '— Primary Officer'}
                     </span>
                     {contacts.length > 1 && (
@@ -995,7 +995,7 @@ export default function BusinessOnboardingWizardPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                      <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                         Full Name *
                       </label>
                       <input
@@ -1004,12 +1004,12 @@ export default function BusinessOnboardingWizardPage() {
                         placeholder="e.g. Kiritbhai Patel"
                         value={contact.name}
                         onChange={(e) => updateContact(idx, 'name', e.target.value)}
-                        className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                        className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                      <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                         Designation / Role *
                       </label>
                       <input
@@ -1018,12 +1018,12 @@ export default function BusinessOnboardingWizardPage() {
                         placeholder="Director / Procurement Head"
                         value={contact.designation}
                         onChange={(e) => updateContact(idx, 'designation', e.target.value)}
-                        className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                        className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                      <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                         Official Business Email *
                       </label>
                       <input
@@ -1032,12 +1032,12 @@ export default function BusinessOnboardingWizardPage() {
                         placeholder="kirit@company.in"
                         value={contact.email}
                         onChange={(e) => updateContact(idx, 'email', e.target.value)}
-                        className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                        className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                      <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                         Direct Mobile Phone *
                       </label>
                       <input
@@ -1046,18 +1046,18 @@ export default function BusinessOnboardingWizardPage() {
                         placeholder="+91 98250 14829"
                         value={contact.phone}
                         onChange={(e) => updateContact(idx, 'phone', e.target.value)}
-                        className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono"
+                        className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono"
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-6 text-xs text-[#A8ADB7] pt-2">
+                  <div className="flex items-center gap-6 text-xs text-[#68736D] pt-2">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={contact.isPrimary}
                         onChange={(e) => updateContact(idx, 'isPrimary', e.target.checked)}
-                        className="rounded border-[#414957] bg-[#191B20] text-[#C66A42] focus:ring-0"
+                        className="rounded border-[#DDE2DB] bg-[#EEF0EA] text-[#173C32] focus:ring-0"
                       />
                       <span>Primary Point of Contact</span>
                     </label>
@@ -1066,7 +1066,7 @@ export default function BusinessOnboardingWizardPage() {
                         type="checkbox"
                         checked={contact.authorizedSignatory}
                         onChange={(e) => updateContact(idx, 'authorizedSignatory', e.target.checked)}
-                        className="rounded border-[#414957] bg-[#191B20] text-[#C66A42] focus:ring-0"
+                        className="rounded border-[#DDE2DB] bg-[#EEF0EA] text-[#173C32] focus:ring-0"
                       />
                       <span>Authorized Signatory for POs & Contracts</span>
                     </label>
@@ -1075,11 +1075,11 @@ export default function BusinessOnboardingWizardPage() {
               ))}
             </div>
 
-            <div className="flex justify-between items-center pt-4 border-t border-[#414957]">
+            <div className="flex justify-between items-center pt-4 border-t border-[#DDE2DB]">
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#414957] text-[#A8ADB7] hover:text-[#FFFFFF] text-xs uppercase font-mono rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] text-xs uppercase font-mono rounded-sm transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -1087,7 +1087,7 @@ export default function BusinessOnboardingWizardPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
               >
                 <span>{saving ? 'Saving...' : 'Save & Continue to Step 4'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1098,13 +1098,13 @@ export default function BusinessOnboardingWizardPage() {
 
         {/* STEP 4: PLATFORM ROLE SELECTION */}
         {currentStep === 4 && (
-          <form onSubmit={submitStep4} className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-lg font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2">
-                <Layers className="w-5 h-5 text-[#C66A42]" />
+          <form onSubmit={submitStep4} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-lg font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                <Layers className="w-5 h-5 text-[#173C32]" />
                 Step 4: Select Platform Role on PROVENTA
               </h2>
-              <p className="text-xs text-[#A8ADB7] mt-1">
+              <p className="text-xs text-[#68736D] mt-1">
                 Choose how your business participates in the procurement exchange. Dual-role businesses operate through a single account with unified workspace switching.
               </p>
             </div>
@@ -1115,37 +1115,37 @@ export default function BusinessOnboardingWizardPage() {
                 onClick={() => setPlatformRole('BUYER')}
                 className={`p-5 rounded-sm border cursor-pointer transition-all flex flex-col justify-between ${
                   platformRole === 'BUYER'
-                    ? 'bg-[#252B38] border-[#C66A42] ring-1 ring-[#C66A42]'
-                    : 'bg-[#252B38]/60 border-[#414957] hover:border-[#536B88]'
+                    ? 'bg-[#F7F7F2] border-[#173C32] ring-1 ring-[#173C32]'
+                    : 'bg-[#F7F7F2] border-[#DDE2DB] hover:border-[#173C32]'
                 }`}
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-sm bg-[#536B88]/20 text-[#536B88] flex items-center justify-center">
-                    <ShoppingCart className="w-5 h-5 text-[#FFFFFF]" />
+                  <div className="w-10 h-10 rounded-sm bg-[#173C32]/20 text-[#173C32] flex items-center justify-center">
+                    <ShoppingCart className="w-5 h-5 text-[#263238]" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-base uppercase tracking-wider text-[#FFFFFF]">Buyer</h3>
-                    <p className="text-xs text-[#A8ADB7] mt-1">
+                    <h3 className="font-bold text-base uppercase tracking-wider text-[#263238]">Buyer</h3>
+                    <p className="text-xs text-[#68736D] mt-1">
                       For Contractors, Builders, Developers, EPC Firms, and Project Owners.
                     </p>
                   </div>
-                  <ul className="text-xs text-[#D1D5DB] space-y-1.5 pt-2 border-t border-[#414957]/60">
+                  <ul className="text-xs text-[#D1D5DB] space-y-1.5 pt-2 border-t border-[#DDE2DB]">
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Post Multi-Item BOQs & RFQs</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Compare Quotations side-by-side</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Issue POs & Live GPS Fleet Tracking</span>
                     </li>
                   </ul>
                 </div>
                 <div className="pt-4 flex items-center justify-between text-xs font-mono uppercase">
-                  <span className={platformRole === 'BUYER' ? 'text-[#C66A42] font-bold' : 'text-[#6B7280]'}>
+                  <span className={platformRole === 'BUYER' ? 'text-[#173C32] font-bold' : 'text-[#6B7280]'}>
                     {platformRole === 'BUYER' ? '● Selected Role' : 'Select Buyer'}
                   </span>
                 </div>
@@ -1156,37 +1156,37 @@ export default function BusinessOnboardingWizardPage() {
                 onClick={() => setPlatformRole('SUPPLIER')}
                 className={`p-5 rounded-sm border cursor-pointer transition-all flex flex-col justify-between ${
                   platformRole === 'SUPPLIER'
-                    ? 'bg-[#252B38] border-[#C66A42] ring-1 ring-[#C66A42]'
-                    : 'bg-[#252B38]/60 border-[#414957] hover:border-[#536B88]'
+                    ? 'bg-[#F7F7F2] border-[#173C32] ring-1 ring-[#173C32]'
+                    : 'bg-[#F7F7F2] border-[#DDE2DB] hover:border-[#173C32]'
                 }`}
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-sm bg-[#536B88]/20 text-[#536B88] flex items-center justify-center">
-                    <Truck className="w-5 h-5 text-[#FFFFFF]" />
+                  <div className="w-10 h-10 rounded-sm bg-[#173C32]/20 text-[#173C32] flex items-center justify-center">
+                    <Truck className="w-5 h-5 text-[#263238]" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-base uppercase tracking-wider text-[#FFFFFF]">Supplier</h3>
-                    <p className="text-xs text-[#A8ADB7] mt-1">
+                    <h3 className="font-bold text-base uppercase tracking-wider text-[#263238]">Supplier</h3>
+                    <p className="text-xs text-[#68736D] mt-1">
                       For Manufacturers, Distributors, Authorized Dealers, and Stockists.
                     </p>
                   </div>
-                  <ul className="text-xs text-[#D1D5DB] space-y-1.5 pt-2 border-t border-[#414957]/60">
+                  <ul className="text-xs text-[#D1D5DB] space-y-1.5 pt-2 border-t border-[#DDE2DB]">
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Receive Matched Industrial RFQs</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Submit & Revise Itemized Quotes</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Dispatch Orders & Upload Invoices</span>
                     </li>
                   </ul>
                 </div>
                 <div className="pt-4 flex items-center justify-between text-xs font-mono uppercase">
-                  <span className={platformRole === 'SUPPLIER' ? 'text-[#C66A42] font-bold' : 'text-[#6B7280]'}>
+                  <span className={platformRole === 'SUPPLIER' ? 'text-[#173C32] font-bold' : 'text-[#6B7280]'}>
                     {platformRole === 'SUPPLIER' ? '● Selected Role' : 'Select Supplier'}
                   </span>
                 </div>
@@ -1197,51 +1197,51 @@ export default function BusinessOnboardingWizardPage() {
                 onClick={() => setPlatformRole('BOTH')}
                 className={`p-5 rounded-sm border cursor-pointer transition-all flex flex-col justify-between ${
                   platformRole === 'BOTH'
-                    ? 'bg-[#252B38] border-[#C66A42] ring-1 ring-[#C66A42]'
-                    : 'bg-[#252B38]/60 border-[#414957] hover:border-[#536B88]'
+                    ? 'bg-[#F7F7F2] border-[#173C32] ring-1 ring-[#173C32]'
+                    : 'bg-[#F7F7F2] border-[#DDE2DB] hover:border-[#173C32]'
                 }`}
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-sm bg-[#C66A42]/20 text-[#C66A42] flex items-center justify-center">
-                    <Layers className="w-5 h-5 text-[#FFFFFF]" />
+                  <div className="w-10 h-10 rounded-sm bg-[#173C32]/20 text-[#173C32] flex items-center justify-center">
+                    <Layers className="w-5 h-5 text-[#263238]" />
                   </div>
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#C66A42]/20 text-[#C66A42] text-[9px] font-mono font-bold uppercase rounded-sm mb-1">
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#173C32]/20 text-[#173C32] text-[9px] font-mono font-bold uppercase rounded-sm mb-1">
                       Full Access
                     </div>
-                    <h3 className="font-bold text-base uppercase tracking-wider text-[#FFFFFF]">Buyer & Supplier</h3>
-                    <p className="text-xs text-[#A8ADB7] mt-1">
+                    <h3 className="font-bold text-base uppercase tracking-wider text-[#263238]">Buyer & Supplier</h3>
+                    <p className="text-xs text-[#68736D] mt-1">
                       For EPCs & Trading Houses that both procure materials and supply project packages.
                     </p>
                   </div>
-                  <ul className="text-xs text-[#D1D5DB] space-y-1.5 pt-2 border-t border-[#414957]/60">
+                  <ul className="text-xs text-[#D1D5DB] space-y-1.5 pt-2 border-t border-[#DDE2DB]">
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Single Account & Unified Business Entity</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>One-Click Workspace Switcher</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C66A42]" />
+                      <Check className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>Both Buyer Desk & Supplier Portals</span>
                     </li>
                   </ul>
                 </div>
                 <div className="pt-4 flex items-center justify-between text-xs font-mono uppercase">
-                  <span className={platformRole === 'BOTH' ? 'text-[#C66A42] font-bold' : 'text-[#6B7280]'}>
+                  <span className={platformRole === 'BOTH' ? 'text-[#173C32] font-bold' : 'text-[#6B7280]'}>
                     {platformRole === 'BOTH' ? '● Selected Role' : 'Select Both'}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-between items-center pt-4 border-t border-[#414957]">
+            <div className="flex justify-between items-center pt-4 border-t border-[#DDE2DB]">
               <button
                 type="button"
                 onClick={() => setCurrentStep(3)}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#414957] text-[#A8ADB7] hover:text-[#FFFFFF] text-xs uppercase font-mono rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] text-xs uppercase font-mono rounded-sm transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -1249,7 +1249,7 @@ export default function BusinessOnboardingWizardPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
               >
                 <span>{saving ? 'Configuring...' : 'Save & Continue to Step 5'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1260,28 +1260,28 @@ export default function BusinessOnboardingWizardPage() {
 
         {/* STEP 5: ROLE-SPECIFIC ONBOARDING */}
         {currentStep === 5 && (
-          <form onSubmit={submitStep5} className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-lg font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#C66A42]" />
+          <form onSubmit={submitStep5} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-lg font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#173C32]" />
                 Step 5: {platformRole === 'SUPPLIER' ? 'Supplier Capabilities & Catalogue' : platformRole === 'BUYER' ? 'Buyer Procurement Profile & Sites' : 'Enterprise Operational Setup (Buyer & Supplier)'}
               </h2>
-              <p className="text-xs text-[#A8ADB7] mt-1">
+              <p className="text-xs text-[#68736D] mt-1">
                 Customize your category coverage, serviceable districts, site delivery points, and brand authorizations.
               </p>
             </div>
 
             {/* Buyer section */}
             {(platformRole === 'BUYER' || platformRole === 'BOTH') && (
-              <div className="space-y-4 bg-[#252B38] p-5 rounded-sm border border-[#414957]">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2 border-b border-[#414957]/60 pb-2">
-                  <ShoppingCart className="w-4 h-4 text-[#C66A42]" />
+              <div className="space-y-4 bg-[#F7F7F2] p-5 rounded-sm border border-[#DDE2DB]">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2 border-b border-[#DDE2DB] pb-2">
+                  <ShoppingCart className="w-4 h-4 text-[#173C32]" />
                   Buyer Procurement Requirements
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Industry Segment *
                     </label>
                     <input
@@ -1289,25 +1289,25 @@ export default function BusinessOnboardingWizardPage() {
                       required
                       value={industrySegment}
                       onChange={(e) => setIndustrySegment(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Estimated Annual Procurement Budget
                     </label>
                     <input
                       type="text"
                       value={annualBudget}
                       onChange={(e) => setAnnualBudget(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-2 font-bold">
+                  <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-2 font-bold">
                     Primary Materials of Interest (Select all that apply)
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1317,7 +1317,7 @@ export default function BusinessOnboardingWizardPage() {
                         <label
                           key={cat}
                           className={`flex items-center gap-2 p-2.5 rounded-sm border text-xs cursor-pointer transition-colors ${
-                            selected ? 'bg-[#303746] border-[#C66A42] text-[#FFFFFF]' : 'bg-[#191B20] border-[#414957] text-[#A8ADB7]'
+                            selected ? 'bg-[#FFFFFF] border-[#173C32] text-[#263238]' : 'bg-[#EEF0EA] border-[#DDE2DB] text-[#68736D]'
                           }`}
                         >
                           <input
@@ -1328,7 +1328,7 @@ export default function BusinessOnboardingWizardPage() {
                                 prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
                               );
                             }}
-                            className="rounded border-[#414957] bg-[#191B20] text-[#C66A42] focus:ring-0"
+                            className="rounded border-[#DDE2DB] bg-[#EEF0EA] text-[#173C32] focus:ring-0"
                           />
                           <span>{cat}</span>
                         </label>
@@ -1339,25 +1339,25 @@ export default function BusinessOnboardingWizardPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Primary Project / Site Name
                     </label>
                     <input
                       type="text"
                       value={siteName}
                       onChange={(e) => setSiteName(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Site Delivery Address
                     </label>
                     <input
                       type="text"
                       value={siteAddress}
                       onChange={(e) => setSiteAddress(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     />
                   </div>
                 </div>
@@ -1366,21 +1366,21 @@ export default function BusinessOnboardingWizardPage() {
 
             {/* Supplier section */}
             {(platformRole === 'SUPPLIER' || platformRole === 'BOTH') && (
-              <div className="space-y-4 bg-[#252B38] p-5 rounded-sm border border-[#414957]">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2 border-b border-[#414957]/60 pb-2">
-                  <Truck className="w-4 h-4 text-[#C66A42]" />
+              <div className="space-y-4 bg-[#F7F7F2] p-5 rounded-sm border border-[#DDE2DB]">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2 border-b border-[#DDE2DB] pb-2">
+                  <Truck className="w-4 h-4 text-[#173C32]" />
                   Supplier Capabilities & Warehouses
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Supplier Type *
                     </label>
                     <select
                       value={supplierType}
                       onChange={(e) => setSupplierType(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     >
                       {SUPPLIER_TYPES.map((st) => (
                         <option key={st} value={st}>
@@ -1391,44 +1391,44 @@ export default function BusinessOnboardingWizardPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Monthly Supply / Stockyard Capacity
                     </label>
                     <input
                       type="text"
                       value={monthlyCapacity}
                       onChange={(e) => setMonthlyCapacity(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     />
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Authorized Brands Offered (Comma-separated)
                     </label>
                     <input
                       type="text"
                       value={brandsOffered}
                       onChange={(e) => setBrandsOffered(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     />
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-1 font-bold">
+                    <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-1 font-bold">
                       Primary Yard / Warehouse Location
                     </label>
                     <input
                       type="text"
                       value={warehouseLocation}
                       onChange={(e) => setWarehouseLocation(e.target.value)}
-                      className="w-full bg-[#191B20] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                      className="w-full bg-[#EEF0EA] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] mb-2 font-bold">
+                  <label className="block text-[11px] font-mono uppercase text-[#68736D] mb-2 font-bold">
                     Serviceable Operational Districts (Gujarat)
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -1445,8 +1445,8 @@ export default function BusinessOnboardingWizardPage() {
                           }}
                           className={`px-3 py-1.5 rounded-sm border text-xs font-mono transition-colors ${
                             selected
-                              ? 'bg-[#C66A42] border-[#C66A42] text-[#FFFFFF] font-bold'
-                              : 'bg-[#191B20] border-[#414957] text-[#A8ADB7] hover:border-[#536B88]'
+                              ? 'bg-[#173C32] border-[#173C32] text-[#FFFFFF] font-bold'
+                              : 'bg-[#EEF0EA] border-[#DDE2DB] text-[#68736D] hover:border-[#173C32]'
                           }`}
                         >
                           {selected ? `✓ ${dist}` : dist}
@@ -1458,11 +1458,11 @@ export default function BusinessOnboardingWizardPage() {
               </div>
             )}
 
-            <div className="flex justify-between items-center pt-4 border-t border-[#414957]">
+            <div className="flex justify-between items-center pt-4 border-t border-[#DDE2DB]">
               <button
                 type="button"
                 onClick={() => setCurrentStep(4)}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#414957] text-[#A8ADB7] hover:text-[#FFFFFF] text-xs uppercase font-mono rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] text-xs uppercase font-mono rounded-sm transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -1470,7 +1470,7 @@ export default function BusinessOnboardingWizardPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm disabled:opacity-50"
               >
                 <span>{saving ? 'Saving...' : 'Save & Continue to Step 6'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1481,13 +1481,13 @@ export default function BusinessOnboardingWizardPage() {
 
         {/* STEP 6: DOCUMENT MANAGEMENT & VERIFICATION SUBMISSION */}
         {currentStep === 6 && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-lg font-bold uppercase tracking-wider text-[#FFFFFF] flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#C66A42]" />
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm shadow-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-lg font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#173C32]" />
                 Step 6: Compliance Document Management & Submission
               </h2>
-              <p className="text-xs text-[#A8ADB7] mt-1">
+              <p className="text-xs text-[#68736D] mt-1">
                 Attach verification documents to earn the official PROVENTA Verified Enterprise badge and activate full RFQ execution privileges.
               </p>
             </div>
@@ -1506,33 +1506,33 @@ export default function BusinessOnboardingWizardPage() {
                     key={docItem.type}
                     className={`p-4 rounded-sm border flex flex-col justify-between gap-3 ${
                       attached
-                        ? 'bg-[#252B38] border-emerald-500/50'
-                        : 'bg-[#252B38] border-[#414957]'
+                        ? 'bg-[#F7F7F2] border-emerald-500/50'
+                        : 'bg-[#F7F7F2] border-[#DDE2DB]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#FFFFFF]">
+                        <span className="text-xs font-bold text-[#263238]">
                           {docItem.label}
                         </span>
                         {docItem.required && (
-                          <span className="text-[10px] font-mono text-[#C66A42] font-bold uppercase">
+                          <span className="text-[10px] font-mono text-[#173C32] font-bold uppercase">
                             Mandatory
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-[#A8ADB7] mt-1">
+                      <p className="text-[11px] text-[#68736D] mt-1">
                         Formats: PDF, JPG, PNG (Max 10MB)
                       </p>
                     </div>
 
                     {attached ? (
-                      <div className="flex items-center justify-between bg-[#191B20] p-2.5 rounded-sm border border-[#414957]">
+                      <div className="flex items-center justify-between bg-[#EEF0EA] p-2.5 rounded-sm border border-[#DDE2DB]">
                         <div className="flex items-center gap-2 truncate">
-                          <FileCheck2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                          <span className="text-xs text-[#F1F2F4] font-mono truncate">{attached.fileName}</span>
+                          <FileCheck2 className="w-4 h-4 text-[#28734D] shrink-0" />
+                          <span className="text-xs text-[#263238] font-mono truncate">{attached.fileName}</span>
                         </div>
-                        <span className="text-[10px] font-mono uppercase bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-800">
+                        <span className="text-[10px] font-mono uppercase bg-[#28734D]/10 text-[#28734D] px-2 py-0.5 rounded-sm border border-[#28734D]/25">
                           Uploaded
                         </span>
                       </div>
@@ -1541,9 +1541,9 @@ export default function BusinessOnboardingWizardPage() {
                         type="button"
                         disabled={uploadingDoc}
                         onClick={() => handleDocumentUpload(docItem.type)}
-                        className="inline-flex items-center justify-center gap-2 py-2 px-3 bg-[#191B20] hover:bg-[#303746] border border-[#414957] hover:border-[#536B88] text-xs font-mono uppercase text-[#FFFFFF] rounded-sm transition-colors"
+                        className="inline-flex items-center justify-center gap-2 py-2 px-3 bg-[#EEF0EA] hover:bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#173C32] text-xs font-mono uppercase text-[#263238] rounded-sm transition-colors"
                       >
-                        <Upload className="w-3.5 h-3.5 text-[#536B88]" />
+                        <Upload className="w-3.5 h-3.5 text-[#173C32]" />
                         <span>{uploadingDoc ? 'Uploading...' : 'Upload File'}</span>
                       </button>
                     )}
@@ -1553,35 +1553,35 @@ export default function BusinessOnboardingWizardPage() {
             </div>
 
             {/* Checklist Overview */}
-            <div className="p-4 bg-[#191B20] border border-[#414957] rounded-sm space-y-2">
-              <span className="text-xs font-mono uppercase text-[#536B88] font-bold">
+            <div className="p-4 bg-[#EEF0EA] border border-[#DDE2DB] rounded-sm space-y-2">
+              <span className="text-xs font-mono uppercase text-[#173C32] font-bold">
                 Verification Readiness Checklist
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <div className="flex items-center gap-2 text-emerald-400">
+                <div className="flex items-center gap-2 text-[#28734D]">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Legal Business Identity & Registered Office complete</span>
                 </div>
-                <div className="flex items-center gap-2 text-emerald-400">
+                <div className="flex items-center gap-2 text-[#28734D]">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>GSTIN ({gstNumber || 'Provided'}) & PAN registered</span>
                 </div>
-                <div className="flex items-center gap-2 text-emerald-400">
+                <div className="flex items-center gap-2 text-[#28734D]">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Authorized signatory & contact points recorded</span>
                 </div>
-                <div className={`flex items-center gap-2 ${documents.length > 0 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                <div className={`flex items-center gap-2 ${documents.length > 0 ? 'text-[#28734D]' : 'text-[#A66A20]'}`}>
                   {documents.length > 0 ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
                   <span>{documents.length} Verification Document(s) Attached</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-between items-center pt-4 border-t border-[#414957]">
+            <div className="flex justify-between items-center pt-4 border-t border-[#DDE2DB]">
               <button
                 type="button"
                 onClick={() => setCurrentStep(5)}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#414957] text-[#A8ADB7] hover:text-[#FFFFFF] text-xs uppercase font-mono rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] text-xs uppercase font-mono rounded-sm transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -1590,7 +1590,7 @@ export default function BusinessOnboardingWizardPage() {
                 type="button"
                 disabled={saving || documents.length === 0}
                 onClick={submitFinalVerification}
-                className="inline-flex items-center gap-2 px-8 py-3 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-lg disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-8 py-3 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-lg disabled:opacity-50"
               >
                 <span>{saving ? 'Submitting Application...' : 'Submit Profile for Verification'}</span>
                 <ShieldCheck className="w-4 h-4" />

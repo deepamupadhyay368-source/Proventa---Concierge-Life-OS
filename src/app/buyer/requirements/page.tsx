@@ -80,9 +80,9 @@ export default function BuyerRequirementsPage() {
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="px-4 py-2 bg-[#172B3A] hover:bg-[#292F3D] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
+          className="px-4 py-2 bg-[#173C32] hover:bg-[#F7F7F2] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
         >
-          <Plus className="w-4 h-4 text-[#C9A45B]" />
+          <Plus className="w-4 h-4 text-[#B59A70]" />
           <span>{showForm ? 'Close Form' : 'New Requirement'}</span>
         </button>
       }
@@ -91,7 +91,7 @@ export default function BuyerRequirementsPage() {
         <div
           className={`p-3.5 border text-xs flex items-center gap-2 rounded-xs ${
             feedback.type === 'success'
-              ? 'bg-[#0F6B50]/10 border-[#0F6B50] text-[#0F6B50]'
+              ? 'bg-[#173C32]/10 border-[#173C32] text-[#173C32]'
               : 'bg-red-50 border-red-300 text-red-800'
           }`}
         >
@@ -101,8 +101,8 @@ export default function BuyerRequirementsPage() {
       )}
 
       {showForm && (
-        <form onSubmit={handleCreate} className="bg-white border border-[#D5DCE2] p-6 rounded-xs space-y-4 text-xs">
-          <h2 className="text-sm font-bold text-[#172B3A] border-b border-[#E9ECEF] pb-3">
+        <form onSubmit={handleCreate} className="bg-white border border-[#DDE2DB] p-6 rounded-xs space-y-4 text-xs">
+          <h2 className="text-sm font-bold text-[#173C32] border-b border-[#EEF0EA] pb-3">
             Create Material Procurement Requirement
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -112,7 +112,7 @@ export default function BuyerRequirementsPage() {
                 required
                 value={form.projectId}
                 onChange={(e) => setForm({ ...form, projectId: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs bg-white"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs bg-white"
               >
                 <option value="">Select Project</option>
                 {projects.map((p) => (
@@ -127,7 +127,7 @@ export default function BuyerRequirementsPage() {
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. Tower A Podium TMT Steel Lot 2"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -136,7 +136,7 @@ export default function BuyerRequirementsPage() {
                 required
                 value={form.materialName}
                 onChange={(e) => setForm({ ...form, materialName: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -148,7 +148,7 @@ export default function BuyerRequirementsPage() {
                 step="0.01"
                 value={form.quantity}
                 onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -156,7 +156,7 @@ export default function BuyerRequirementsPage() {
               <select
                 value={form.unit}
                 onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs bg-white"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs bg-white"
               >
                 <option value="MT">MT (Metric Tonnes)</option>
                 <option value="BAG">BAG (50 kg)</option>
@@ -172,7 +172,7 @@ export default function BuyerRequirementsPage() {
                 type="date"
                 value={form.requiredDeliveryDate}
                 onChange={(e) => setForm({ ...form, requiredDeliveryDate: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div className="md:col-span-2">
@@ -180,7 +180,7 @@ export default function BuyerRequirementsPage() {
               <input
                 value={form.preferredBrands}
                 onChange={(e) => setForm({ ...form, preferredBrands: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -189,12 +189,12 @@ export default function BuyerRequirementsPage() {
                 type="number"
                 value={form.budgetRupees}
                 onChange={(e) => setForm({ ...form, budgetRupees: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
           </div>
           <div className="flex justify-end gap-2">
-            <button type="submit" className="px-5 py-2 bg-[#0F6B50] text-white font-semibold rounded-xs">
+            <button type="submit" className="px-5 py-2 bg-[#173C32] text-white font-semibold rounded-xs">
               Save Requirement
             </button>
           </div>
@@ -202,22 +202,22 @@ export default function BuyerRequirementsPage() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#D5DCE2] p-10 text-center text-xs text-[#4A5568]">
+        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
           Loading procurement requirements...
         </div>
       ) : requirements.length === 0 ? (
-        <div className="bg-white border border-[#D5DCE2] p-12 text-center space-y-3 rounded-xs">
+        <div className="bg-white border border-[#DDE2DB] p-12 text-center space-y-3 rounded-xs">
           <ClipboardList className="w-8 h-8 text-[#9AA7B4] mx-auto" />
-          <div className="text-sm font-bold text-[#172B3A]">No procurement requirements yet</div>
-          <p className="text-xs text-[#4A5568] max-w-md mx-auto">
+          <div className="text-sm font-bold text-[#173C32]">No procurement requirements yet</div>
+          <p className="text-xs text-[#68736D] max-w-md mx-auto">
             Create a construction project first, then log material requirements to manage approvals and launch RFQs.
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-[#D5DCE2] rounded-xs overflow-x-auto">
+        <div className="bg-white border border-[#DDE2DB] rounded-xs overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#E9ECEF] border-b border-[#D5DCE2] font-mono text-[10px] uppercase text-[#292F3D]">
+              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono text-[10px] uppercase text-[#292F3D]">
                 <th className="p-3">Code</th>
                 <th className="p-3">Project</th>
                 <th className="p-3">Material &amp; Title</th>
@@ -227,26 +227,26 @@ export default function BuyerRequirementsPage() {
                 <th className="p-3">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E9ECEF]">
+            <tbody className="divide-y divide-[#EEF0EA]">
               {requirements.map((r) => (
-                <tr key={r.id} className="hover:bg-[#F3F5F7]">
-                  <td className="p-3 font-mono font-bold text-[#172B3A]">{r.requirementCode}</td>
+                <tr key={r.id} className="hover:bg-[#F7F7F2]">
+                  <td className="p-3 font-mono font-bold text-[#173C32]">{r.requirementCode}</td>
                   <td className="p-3">{r.project?.projectCode || '—'}</td>
                   <td className="p-3">
-                    <div className="font-semibold text-[#172B3A]">{r.title}</div>
-                    <div className="text-[11px] text-[#4A5568]">{r.materialName}</div>
+                    <div className="font-semibold text-[#173C32]">{r.title}</div>
+                    <div className="text-[11px] text-[#68736D]">{r.materialName}</div>
                   </td>
                   <td className="p-3 font-mono tabular-nums">{r.quantity} {r.unit}</td>
                   <td className="p-3 font-mono tabular-nums">{r.budgetFormatted}</td>
                   <td className="p-3">
-                    <span className="px-2 py-0.5 bg-[#E9ECEF] text-[#172B3A] font-mono text-[10px] font-bold rounded-xs">
+                    <span className="px-2 py-0.5 bg-[#EEF0EA] text-[#173C32] font-mono text-[10px] font-bold rounded-xs">
                       {r.status}
                     </span>
                   </td>
                   <td className="p-3">
                     <Link
                       href={`/rfq/new?requirementId=${encodeURIComponent(r.id)}`}
-                      className="inline-flex items-center gap-1 text-[#0F6B50] font-semibold hover:underline"
+                      className="inline-flex items-center gap-1 text-[#173C32] font-semibold hover:underline"
                     >
                       <span>Convert to RFQ</span>
                       <ArrowRight className="w-3 h-3" />

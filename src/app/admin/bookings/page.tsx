@@ -87,26 +87,26 @@ export default async function AdminBookingsPage({
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#E1E5E8] pb-6">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest bg-[#F1F3F5] text-[#1F2933] px-2.5 py-0.5 rounded border border-[#E1E5E8] font-medium">
+            <span className="text-[10px] font-mono uppercase tracking-widest bg-[#EEF0EA] text-[#263238] px-2.5 py-0.5 rounded border border-[#DDE2DB] font-medium">
               Transactions Ledger
             </span>
-            <span className="text-xs text-[#66717C] font-mono">
+            <span className="text-xs text-[#68736D] font-mono">
               Partner Network Reservations &amp; Settlement
             </span>
           </div>
           <h1 className="text-3xl font-serif font-medium text-[#111820] mt-2">
             Master Bookings Ledger
           </h1>
-          <p className="text-xs text-[#66717C] mt-1 max-w-2xl">
+          <p className="text-xs text-[#68736D] mt-1 max-w-2xl">
             Audit confirmed reservations, payment receipts, external reference codes, and venue fulfillment across all categories.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="px-3.5 py-2 rounded-xl bg-white border border-[#E1E5E8] text-xs font-mono text-[#1F2933] shadow-xs">
+          <div className="px-3.5 py-2 rounded-xl bg-white border border-[#DDE2DB] text-xs font-mono text-[#263238] shadow-xs">
             Total Bookings: <span className="font-bold text-[#111820]">{totalAll}</span>
           </div>
         </div>
@@ -114,53 +114,53 @@ export default async function AdminBookingsPage({
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
-          <span className="text-[10px] font-mono text-[#66717C] uppercase block">Total Bookings</span>
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
+          <span className="text-[10px] font-mono text-[#68736D] uppercase block">Total Bookings</span>
           <span className="text-2xl font-bold font-mono text-[#111820] mt-1 block">{totalAll}</span>
-          <span className="text-[11px] text-[#66717C] mt-1 block">Lifetime ledger</span>
+          <span className="text-[11px] text-[#68736D] mt-1 block">Lifetime ledger</span>
         </div>
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
           <span className="text-[10px] font-mono text-emerald-700 uppercase block font-semibold">Confirmed &amp; Active</span>
           <span className="text-2xl font-bold font-mono text-emerald-700 mt-1 block">{confirmedCount}</span>
-          <span className="text-[11px] text-[#66717C] mt-1 block">Fulfillment verified</span>
+          <span className="text-[11px] text-[#68736D] mt-1 block">Fulfillment verified</span>
         </div>
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
           <span className="text-[10px] font-mono text-amber-800 uppercase block font-semibold">Pending Processing</span>
           <span className="text-2xl font-bold font-mono text-amber-800 mt-1 block">{totalAll - confirmedCount}</span>
-          <span className="text-[11px] text-[#66717C] mt-1 block">Awaiting partner lock</span>
+          <span className="text-[11px] text-[#68736D] mt-1 block">Awaiting partner lock</span>
         </div>
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
           <span className="text-[10px] font-mono text-[#111820] uppercase block font-semibold">Captured Volume</span>
           <span className="text-xl font-bold font-mono text-[#111820] mt-1 block truncate" title={totalGMVFormatted}>
             {totalGMVFormatted}
           </span>
-          <span className="text-[11px] text-[#66717C] mt-1 block">Gross merchandise value</span>
+          <span className="text-[11px] text-[#68736D] mt-1 block">Gross merchandise value</span>
         </div>
       </div>
 
       {/* Filters Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-[#E1E5E8] flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+      <div className="p-4 rounded-2xl bg-white border border-[#DDE2DB] flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <form method="GET" action="/admin/bookings" className="flex-1 flex items-center gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#66717C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#68736D] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               name="q"
               defaultValue={searchParams?.q || ''}
               placeholder="Search by confirmation reference, customer name/email, or provider..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] text-xs text-[#111820] placeholder-[#66717C] focus:bg-white focus:outline-hidden focus:border-[#1F2933] transition-colors"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] text-xs text-[#111820] placeholder-[#68736D] focus:bg-white focus:outline-hidden focus:border-[#173C32] transition-colors"
             />
           </div>
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-[#1F2933] hover:bg-[#111820] text-xs font-medium text-white transition-colors cursor-pointer shadow-xs"
+            className="px-4 py-2 rounded-xl bg-[#173C32] hover:bg-[#102B24] text-xs font-medium text-white transition-colors cursor-pointer shadow-xs"
           >
             Filter
           </button>
           {(query || statusFilter) && (
             <Link
               href="/admin/bookings"
-              className="px-3 py-2 text-xs text-[#66717C] hover:text-[#111820] transition-colors font-mono"
+              className="px-3 py-2 text-xs text-[#68736D] hover:text-[#111820] transition-colors font-mono"
             >
               Reset
             </Link>
@@ -180,8 +180,8 @@ export default async function AdminBookingsPage({
                 href={`/admin/bookings?${queryParams.toString()}`}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
                   isCurrent
-                    ? 'bg-[#1F2933] text-white font-medium shadow-xs'
-                    : 'text-[#66717C] hover:text-[#111820] hover:bg-[#F7F8FA]'
+                    ? 'bg-[#173C32] text-white font-medium shadow-xs'
+                    : 'text-[#68736D] hover:text-[#111820] hover:bg-[#F7F7F2]'
                 }`}
               >
                 {st}
@@ -192,14 +192,14 @@ export default async function AdminBookingsPage({
       </div>
 
       {/* Bookings Ledger Table */}
-      <div className="bg-white border border-[#E1E5E8] rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-white border border-[#DDE2DB] rounded-2xl overflow-hidden shadow-xs">
         {bookings.length === 0 ? (
           <div className="p-12 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#F7F8FA] border border-[#E1E5E8] text-[#66717C] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[#F7F7F2] border border-[#DDE2DB] text-[#68736D] flex items-center justify-center mx-auto">
               <CalendarCheck className="w-6 h-6" />
             </div>
             <div className="text-sm font-medium text-[#111820]">No bookings recorded</div>
-            <p className="text-xs text-[#66717C] max-w-sm mx-auto">
+            <p className="text-xs text-[#68736D] max-w-sm mx-auto">
               No confirmed bookings match your filter criteria. Bookings are automatically generated once customer approvals are executed.
             </p>
           </div>
@@ -207,7 +207,7 @@ export default async function AdminBookingsPage({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E1E5E8] bg-[#F7F8FA] text-[#66717C] font-mono uppercase text-[10px]">
+                <tr className="border-b border-[#DDE2DB] bg-[#F7F7F2] text-[#68736D] font-mono uppercase text-[10px]">
                   <th className="py-3 px-4 font-medium">Reference</th>
                   <th className="py-3 px-4 font-medium">Customer</th>
                   <th className="py-3 px-4 font-medium">Provider &amp; Venue</th>
@@ -217,26 +217,26 @@ export default async function AdminBookingsPage({
                   <th className="py-3 px-4 font-medium text-right">Linked Request</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E1E5E8]">
+              <tbody className="divide-y divide-[#DDE2DB]">
                 {bookings.map((b) => {
                   const customerUser = b.customer?.user;
                   const details = b.details as any;
                   return (
-                    <tr key={b.id} className="hover:bg-[#F7F8FA]/60 transition-colors group">
+                    <tr key={b.id} className="hover:bg-[#F7F7F2]/60 transition-colors group">
                       <td className="py-3.5 px-4 font-mono font-bold text-[#111820]">
                         {b.confirmationRef || `BKG-${b.id.slice(0, 8).toUpperCase()}`}
                       </td>
 
                       <td className="py-3.5 px-4 font-mono">
                         <div className="text-[#111820] font-medium">{customerUser?.name || 'Private VIP'}</div>
-                        <div className="text-[#66717C] text-[11px]">{customerUser?.email}</div>
+                        <div className="text-[#68736D] text-[11px]">{customerUser?.email}</div>
                       </td>
 
                       <td className="py-3.5 px-4">
                         <div className="text-[#111820] font-medium">
                           {b.provider?.name || details?.venueName || details?.providerName || 'Curated Partner'}
                         </div>
-                        <div className="text-[#66717C] text-[11px] font-mono">
+                        <div className="text-[#68736D] text-[11px] font-mono">
                           {b.provider?.category?.name || 'Concierge Partner Network'}
                         </div>
                       </td>
@@ -261,16 +261,16 @@ export default async function AdminBookingsPage({
                             <span className="text-emerald-700 font-semibold">
                               ₹{(b.payment.amount / 100).toLocaleString('en-IN')}
                             </span>
-                            <span className="text-[10px] text-[#66717C] block uppercase">
+                            <span className="text-[10px] text-[#68736D] block uppercase">
                               {b.payment.status}
                             </span>
                           </div>
                         ) : (
-                          <span className="text-[#66717C] text-[11px]">Billed on Fulfilment</span>
+                          <span className="text-[#68736D] text-[11px]">Billed on Fulfilment</span>
                         )}
                       </td>
 
-                      <td className="py-3.5 px-4 text-[#66717C] font-mono text-[11px]">
+                      <td className="py-3.5 px-4 text-[#68736D] font-mono text-[11px]">
                         {new Date(b.createdAt).toLocaleDateString('en-IN', {
                           month: 'short',
                           day: 'numeric',
@@ -282,10 +282,10 @@ export default async function AdminBookingsPage({
                         {b.requestId ? (
                           <Link
                             href={`/admin/requests/${b.requestId}`}
-                            className="inline-flex items-center gap-1 text-xs text-[#1F2933] font-medium hover:underline font-mono"
+                            className="inline-flex items-center gap-1 text-xs text-[#263238] font-medium hover:underline font-mono"
                           >
                             <span>#{b.request?.publicId || 'View'}</span>
-                            <ArrowUpRight className="w-3 h-3 text-[#66717C]" />
+                            <ArrowUpRight className="w-3 h-3 text-[#68736D]" />
                           </Link>
                         ) : (
                           <span className="text-[#8C96A0] text-[11px] font-mono">Direct Entry</span>
@@ -301,21 +301,21 @@ export default async function AdminBookingsPage({
 
         {/* Pagination Footer */}
         {totalPages > 1 && (
-          <div className="p-4 border-t border-[#E1E5E8] bg-[#F7F8FA] flex items-center justify-between">
-            <div className="text-xs text-[#66717C] font-mono">
+          <div className="p-4 border-t border-[#DDE2DB] bg-[#F7F7F2] flex items-center justify-between">
+            <div className="text-xs text-[#68736D] font-mono">
               Showing {skip + 1} - {Math.min(skip + pageSize, totalCount)} of {totalCount} bookings
             </div>
             <div className="flex items-center gap-2">
               {currentPage > 1 ? (
                 <Link
                   href={`/admin/bookings?page=${currentPage - 1}${query ? `&q=${query}` : ''}${statusFilter ? `&status=${statusFilter}` : ''}`}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-[#E1E5E8] text-xs text-[#1F2933] hover:bg-[#F7F8FA] flex items-center gap-1 transition-colors shadow-xs"
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#DDE2DB] text-xs text-[#263238] hover:bg-[#F7F7F2] flex items-center gap-1 transition-colors shadow-xs"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
                 </Link>
               ) : (
-                <span className="px-3 py-1.5 rounded-lg bg-[#F7F8FA] border border-[#E1E5E8] text-xs text-[#8C96A0] flex items-center gap-1 cursor-not-allowed">
+                <span className="px-3 py-1.5 rounded-lg bg-[#F7F7F2] border border-[#DDE2DB] text-xs text-[#8C96A0] flex items-center gap-1 cursor-not-allowed">
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
                 </span>
@@ -328,13 +328,13 @@ export default async function AdminBookingsPage({
               {currentPage < totalPages ? (
                 <Link
                   href={`/admin/bookings?page=${currentPage + 1}${query ? `&q=${query}` : ''}${statusFilter ? `&status=${statusFilter}` : ''}`}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-[#E1E5E8] text-xs text-[#1F2933] hover:bg-[#F7F8FA] flex items-center gap-1 transition-colors shadow-xs"
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#DDE2DB] text-xs text-[#263238] hover:bg-[#F7F7F2] flex items-center gap-1 transition-colors shadow-xs"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
               ) : (
-                <span className="px-3 py-1.5 rounded-lg bg-[#F7F8FA] border border-[#E1E5E8] text-xs text-[#8C96A0] flex items-center gap-1 cursor-not-allowed">
+                <span className="px-3 py-1.5 rounded-lg bg-[#F7F7F2] border border-[#DDE2DB] text-xs text-[#8C96A0] flex items-center gap-1 cursor-not-allowed">
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>

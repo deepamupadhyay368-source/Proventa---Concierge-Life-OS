@@ -29,30 +29,30 @@ export default function CustomerDashboardPage() {
   const getStatusBadge = (status: HomeServiceRequest['status']) => {
     switch (status) {
       case 'AWAITING_CUSTOMER_APPROVAL':
-        return <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full animate-pulse">Action Required: Approve Charge</span>;
+        return <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] animate-pulse">Action Required: Approve Charge</span>;
       case 'TECHNICIAN_ASSIGNED':
-        return <span className="bg-blue-100 text-blue-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Technician Assigned</span>;
+        return <span className="bg-blue-100 text-blue-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">Technician Assigned</span>;
       case 'WORK_STARTED':
-        return <span className="bg-indigo-100 text-indigo-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">In Progress</span>;
+        return <span className="bg-[#EEF0EA] text-[#173C32] text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">In Progress</span>;
       case 'WORK_COMPLETED':
       case 'CLOSED':
-        return <span className="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Completed & Verified</span>;
+        return <span className="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">Completed & Verified</span>;
       default:
-        return <span className="bg-stone-100 text-stone-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">{status}</span>;
+        return <span className="bg-stone-100 text-stone-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">{status}</span>;
     }
   };
 
   return (
     <div className="space-y-8">
       {/* Top Welcome & Quick Actions */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase tracking-wider font-semibold text-[#53634A]">Member Dashboard</span>
+            <span className="text-xs uppercase tracking-wider font-semibold text-[#173C32]">Member Dashboard</span>
             <span className="text-stone-300">•</span>
             <span className="text-xs text-stone-500">{customer?.locality}, Ahmedabad</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#171A17]">{customer?.fullName}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#263238]">{customer?.fullName}</h1>
           <p className="text-xs text-stone-500 mt-1">{customer?.apartmentOrSociety}, Flat {customer?.flatOrHouseNumber}</p>
         </div>
 
@@ -61,12 +61,12 @@ export default function CustomerDashboardPage() {
             href="/customer/passport"
             className="inline-flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold px-4 py-2.5 rounded-xl border border-stone-200 transition"
           >
-            <FileText className="w-4 h-4 text-[#53634A]" />
+            <FileText className="w-4 h-4 text-[#173C32]" />
             <span>Home Passport ({passport.length})</span>
           </Link>
           <Link
             href="/customer/book"
-            className="inline-flex items-center gap-1.5 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-md transition"
+            className="inline-flex items-center gap-1.5 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-md transition"
           >
             <PlusCircle className="w-4 h-4" />
             <span>Book a Service</span>
@@ -78,26 +78,26 @@ export default function CustomerDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         {/* Active Plan */}
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Active Subscription</span>
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
               Active Member
             </span>
           </div>
-          <div className="text-2xl font-bold text-[#171A17]">{subscription?.planTier} Plan</div>
+          <div className="text-2xl font-bold text-[#263238]">{subscription?.planTier} Plan</div>
           <div className="text-xs text-stone-600">
             Next renewal: {subscription?.nextBillingDate ? new Date(subscription.nextBillingDate).toLocaleDateString() : 'N/A'} ({subscription?.billingFrequency.toLowerCase()})
           </div>
           <div className="pt-2 border-t border-stone-100">
-            <Link href="/customer/subscription" className="text-xs text-[#53634A] font-semibold hover:underline">
+            <Link href="/customer/subscription" className="text-xs text-[#173C32] font-semibold hover:underline">
               Manage / Upgrade Plan →
             </Link>
           </div>
         </div>
 
         {/* Visit Entitlement Balance */}
-        <div className="bg-[#53634A] text-white p-6 rounded-2xl shadow-md space-y-3">
+        <div className="bg-[#173C32] text-white p-6 rounded-2xl shadow-md space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-200 uppercase tracking-wider">Visits Remaining</span>
             <CalendarCheck className="w-5 h-5 text-emerald-300" />
@@ -112,12 +112,12 @@ export default function CustomerDashboardPage() {
         </div>
 
         {/* Preferred Technician Hub */}
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Assigned Local Hub</span>
-            <Wrench className="w-4 h-4 text-[#53634A]" />
+            <Wrench className="w-4 h-4 text-[#173C32]" />
           </div>
-          <div className="font-bold text-base text-[#171A17]">South Bopal Technician Cluster</div>
+          <div className="font-bold text-base text-[#263238]">South Bopal Technician Cluster</div>
           <div className="text-xs text-stone-600">
             Primary Contact: Jignesh Solanki (Electrical Lead) • 4.88 ★ Rating
           </div>
@@ -129,17 +129,17 @@ export default function CustomerDashboardPage() {
       </div>
 
       {/* Service Requests Table */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-stone-100">
           <div>
-            <h2 className="text-xl font-bold text-[#171A17]">Household Service Requests</h2>
+            <h2 className="text-xl font-bold text-[#263238]">Household Service Requests</h2>
             <p className="text-xs text-stone-500">Track real-time status, approve materials, and view past job logs</p>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/customer/requests" className="text-xs font-semibold text-stone-600 hover:text-[#53634A]">
+            <Link href="/customer/requests" className="text-xs font-semibold text-stone-600 hover:text-[#173C32]">
               View All Requests
             </Link>
-            <Link href="/customer/book" className="text-xs font-semibold text-[#53634A] hover:underline flex items-center gap-1">
+            <Link href="/customer/book" className="text-xs font-semibold text-[#173C32] hover:underline flex items-center gap-1">
               New Request <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -154,7 +154,7 @@ export default function CustomerDashboardPage() {
             {requests.map(req => (
               <div 
                 key={req.id} 
-                className="p-5 rounded-2xl border border-[#E3DFD5] hover:border-[#53634A]/50 bg-stone-50/50 hover:bg-white transition flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="p-5 rounded-2xl border border-[#DDE2DB] hover:border-[#173C32]/50 bg-stone-50/50 hover:bg-white transition flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -163,7 +163,7 @@ export default function CustomerDashboardPage() {
                     <span className="text-xs text-stone-400">• {new Date(req.createdAt).toLocaleDateString()}</span>
                   </div>
 
-                  <h3 className="font-bold text-base text-[#171A17]">{req.serviceName}</h3>
+                  <h3 className="font-bold text-base text-[#263238]">{req.serviceName}</h3>
                   <p className="text-xs text-stone-600 line-clamp-1">{req.issueDescription}</p>
 
                   <div className="flex items-center gap-4 text-xs text-stone-500 pt-1">
@@ -185,7 +185,7 @@ export default function CustomerDashboardPage() {
                   )}
                   <Link
                     href={`/customer/requests/${req.id}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#53634A] hover:text-[#43523B] bg-white px-3.5 py-2 rounded-xl border border-stone-200 hover:border-stone-300 shadow-2xs transition"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#173C32] hover:text-[#102B24] bg-white px-3.5 py-2 rounded-xl border border-stone-200 hover:border-stone-300 shadow-2xs transition"
                   >
                     <span>View Details</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

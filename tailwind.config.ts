@@ -17,7 +17,20 @@ const config: Config = {
       },
       colors: {
         // PROVENTA REAL ESTATE INTELLIGENCE OFFICIAL PALETTE
-        proventa: {
+        institutional: {
+        bg: '#F7F7F2',
+        primary: '#173C32',
+        text: '#263238',
+        secondary: '#68736D',
+        border: '#DDE2DB',
+        accent: '#B59A70',
+        surface: '#FFFFFF',
+        success: '#28734D',
+        warning: '#A66A20',
+        danger: '#B44343',
+        muted: '#EEF0EA',
+      },
+      proventa: {
           navy: '#202B3C',
           ivory: '#F5F3ED',
           green: '#547568',
@@ -94,9 +107,9 @@ const config: Config = {
         xs: '2px',
       },
       boxShadow: {
-        subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.25), 0 1px 2px -1px rgba(0, 0, 0, 0.25)',
-        card: '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3)',
-        elevated: '0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4)',
+        subtle: '0 1px 2px 0 rgba(38, 50, 56, 0.04)',
+        card: '0 1px 3px 0 rgba(38, 50, 56, 0.06), 0 1px 2px -1px rgba(38, 50, 56, 0.04)',
+        elevated: '0 4px 12px -2px rgba(38, 50, 56, 0.08), 0 2px 4px -2px rgba(38, 50, 56, 0.04)',
       },
       animation: {
         'fade-in': 'fadeIn 0.35s ease-out',

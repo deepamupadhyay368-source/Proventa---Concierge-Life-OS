@@ -59,25 +59,25 @@ const PLATFORM_PILLARS = [
 
 export default function RealEstateIntelligenceHomePage() {
   return (
-    <div className="font-sans bg-[#FFFFFF] text-[#202B38] overflow-x-clip">
+    <div className="font-sans bg-[#FFFFFF] text-[#263238] overflow-x-clip">
       {/* PROVENTA LIVING INTERFACE — 7-CHAPTER SCROLL-CONTROLLED ARCHITECTURAL JOURNEY */}
       <LivingArchitecturalJourney />
 
       {/* LIVE API-BACKED GUJARAT MARKET BENCHMARKS */}
-      <section className="bg-[#FFFFFF] border-t border-[#E8EBEF] py-16 lg:py-20">
+      <section className="bg-[#FFFFFF] border-t border-[#DDE2DB] py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E8EBEF] pb-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DDE2DB] pb-5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A58A61]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
                 Verified Market Feed · Ahmedabad &amp; GIFT City
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202B38] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#263238] mt-1">
                 Live Micro-Market Benchmarks
               </h2>
             </div>
             <Link
               href="/market-intelligence"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#29465F] hover:text-[#202B38]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#173C32] hover:text-[#263238]"
             >
               <span>Open Full Market Terminal</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -88,17 +88,17 @@ export default function RealEstateIntelligenceHomePage() {
       </section>
 
       {/* INSTITUTIONAL PLATFORM MODULES */}
-      <section className="bg-[#F7F8FA] border-t border-[#E8EBEF] py-16 lg:py-20">
+      <section className="bg-[#F7F7F2] border-t border-[#DDE2DB] py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A58A61]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
               PROVENTA Platform Architecture
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202B38] mt-1">
-              From Architectural Exploration to Operational Workspace
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#263238] mt-1">
+              From Property Discovery to Operational Intelligence
             </h2>
-            <p className="text-sm text-[#697586] mt-2 leading-relaxed">
-              Every visual chapter connects directly to PROVENTA&apos;s white corporate intelligence workspace — engineered for speed, clarity, and evidence-backed real-estate decisions.
+            <p className="text-sm text-[#68736D] mt-2 leading-relaxed">
+              Every visual chapter connects directly to PROVENTA&apos;s institutional real-estate workspace — built for clarity, independent evidence, valuation discipline, and risk transparency.
             </p>
           </div>
 
@@ -109,51 +109,71 @@ export default function RealEstateIntelligenceHomePage() {
                 <Link
                   key={pillar.href}
                   href={pillar.href}
-                  className="group bg-[#FFFFFF] border border-[#E8EBEF] hover:border-[#29465F] p-6 transition-all duration-200 flex flex-col justify-between gap-4"
+                  className="group bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#173C32] rounded-[4px] p-6 transition-colors duration-200 flex flex-col justify-between gap-4 shadow-[0_1px_2px_rgba(38,50,56,0.04)]"
                 >
                   <div className="space-y-3">
-                    <div className="h-9 w-9 bg-[#F3F5F7] text-[#29465F] flex items-center justify-center group-hover:bg-[#29465F] group-hover:text-[#FFFFFF] transition-colors">
+                    <div className="h-9 w-9 rounded-[3px] bg-[#EEF0EA] text-[#173C32] flex items-center justify-center group-hover:bg-[#173C32] group-hover:text-[#FFFFFF] transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-base font-bold text-[#202B38]">{pillar.title}</h3>
-                    <p className="text-xs text-[#697586] leading-relaxed">{pillar.description}</p>
+                    <h3 className="text-base font-bold text-[#263238]">{pillar.title}</h3>
+                    <p className="text-xs text-[#68736D] leading-relaxed">{pillar.description}</p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#29465F]">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#173C32]">
                     <span>Open Module</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </Link>
               );
             })}
+
+            {/* Risk Intelligence Pillar Card */}
+            <Link
+              href="/dashboard/risk-intelligence"
+              className="group bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#173C32] rounded-[4px] p-6 transition-colors duration-200 flex flex-col justify-between gap-4 shadow-[0_1px_2px_rgba(38,50,56,0.04)]"
+            >
+              <div className="space-y-3">
+                <div className="h-9 w-9 rounded-[3px] bg-[#EEF0EA] text-[#173C32] flex items-center justify-center group-hover:bg-[#173C32] group-hover:text-[#FFFFFF] transition-colors">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <h3 className="text-base font-bold text-[#263238]">Risk Intelligence &amp; Due Diligence</h3>
+                <p className="text-xs text-[#68736D] leading-relaxed">
+                  Structured title-chain indicators, litigation checks, GujRERA escrow disclosures, construction progress, and non-clearance analytical flags.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#173C32]">
+                <span>Open Risk Intelligence</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* EXECUTIVE CTA BAND */}
-      <section className="bg-[#FFFFFF] border-t border-[#E8EBEF] py-16">
+      <section className="bg-[#FFFFFF] border-t border-[#DDE2DB] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#29465F]">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#173C32]">
+              <ShieldCheck className="w-4 h-4 text-[#B59A70]" />
               <span>Evidence-Governed Real Estate Intelligence</span>
             </div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#202B38]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#263238]">
               Enter Your PROVENTA Member Workspace
             </h2>
-            <p className="text-xs text-[#697586]">
-              Access saved properties, valuation dossiers, watchlists, and verified Gujarat market intelligence.
+            <p className="text-xs text-[#68736D]">
+              Access free valuation dossiers, risk indicators, watchlists, property vault storage, and verified Gujarat market intelligence.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/signup"
-              className="px-6 py-3 bg-[#29465F] hover:bg-[#20384C] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors"
+              href="/price"
+              className="px-6 py-3 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors"
             >
-              Create Account
+              Generate Free Valuation
             </Link>
             <Link
               href="/dashboard"
-              className="px-6 py-3 border border-[#E8EBEF] hover:bg-[#F7F8FA] text-[#202B38] text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors"
+              className="px-6 py-3 border border-[#DDE2DB] hover:bg-[#EEF0EA] text-[#263238] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors"
             >
               Open Dashboard
             </Link>

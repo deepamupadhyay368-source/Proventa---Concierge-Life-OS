@@ -91,7 +91,7 @@ export default function AdminProvidersPage() {
           onClick={() => setActiveTab('GATEWAY_INTEGRATIONS')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             activeTab === 'GATEWAY_INTEGRATIONS'
-              ? 'bg-neutral-900 text-white shadow-xs'
+              ? 'bg-[#173C32] text-white shadow-xs'
               : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
           }`}
         >
@@ -101,7 +101,7 @@ export default function AdminProvidersPage() {
           onClick={() => setActiveTab('TRANSACTIONS')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             activeTab === 'TRANSACTIONS'
-              ? 'bg-neutral-900 text-white shadow-xs'
+              ? 'bg-[#173C32] text-white shadow-xs'
               : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
           }`}
         >
@@ -111,7 +111,7 @@ export default function AdminProvidersPage() {
           onClick={() => setActiveTab('LOCAL_NETWORK')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             activeTab === 'LOCAL_NETWORK'
-              ? 'bg-neutral-900 text-white shadow-xs'
+              ? 'bg-[#173C32] text-white shadow-xs'
               : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
           }`}
         >
@@ -123,13 +123,13 @@ export default function AdminProvidersPage() {
       {activeTab === 'GATEWAY_INTEGRATIONS' && (
         <div className="space-y-6">
           {/* OPERATIONAL CAPABILITY STATUS (Private Beta) */}
-          <div className="bg-neutral-900 text-white rounded-2xl p-6 shadow-sm space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-neutral-800">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] text-[#263238] rounded-[4px] p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DDE2DB]">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#c8b99d]">Private Beta Architecture</span>
-                <h2 className="text-base font-bold text-white mt-0.5">Authoritative Operational Capability Status</h2>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#B59A70] font-semibold">Architecture Overview</span>
+                <h2 className="text-base font-bold text-[#263238] mt-0.5">Authoritative Operational Capability Status</h2>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-[3px] bg-[#28734D]/10 text-[#28734D] border border-[#28734D]/25">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Zero-Fabrication Enforced
               </span>
@@ -137,58 +137,58 @@ export default function AdminProvidersPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
               {/* Card 1: DUFFEL FLIGHTS */}
-              <div className="bg-neutral-800/70 border border-neutral-700/60 rounded-xl p-4 space-y-2">
+              <div className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase text-neutral-400">Provider Gateway</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-amber-950/80 text-amber-300 border border-amber-800/60">
+                  <span className="text-[10px] font-mono uppercase text-[#68736D]">Provider Gateway</span>
+                  <span className="px-2 py-0.5 rounded-[3px] text-[10px] font-bold font-mono bg-[#A66A20]/10 text-[#A66A20] border border-[#A66A20]/25">
                     CONFIGURED_BUT_UNVERIFIED
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white">DUFFEL FLIGHTS</h3>
-                <p className="text-[11px] text-neutral-400 leading-snug">
-                  Integrated adapter awaiting live production credentials. Auto-ticketing safely paused; routes to Concierge.
+                <h3 className="text-sm font-bold text-[#263238]">DUFFEL FLIGHTS</h3>
+                <p className="text-[11px] text-[#68736D] leading-snug">
+                  Integrated adapter awaiting live production credentials. Auto-ticketing safely paused; routes to Operations.
                 </p>
               </div>
 
               {/* Card 2: DUFFEL STAYS */}
-              <div className="bg-neutral-800/70 border border-neutral-700/60 rounded-xl p-4 space-y-2">
+              <div className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase text-neutral-400">Provider Gateway</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-amber-950/80 text-amber-300 border border-amber-800/60">
+                  <span className="text-[10px] font-mono uppercase text-[#68736D]">Provider Gateway</span>
+                  <span className="px-2 py-0.5 rounded-[3px] text-[10px] font-bold font-mono bg-[#A66A20]/10 text-[#A66A20] border border-[#A66A20]/25">
                     CONFIGURED_BUT_UNVERIFIED
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white">DUFFEL STAYS</h3>
-                <p className="text-[11px] text-neutral-400 leading-snug">
-                  Integrated adapter awaiting live production credentials. Stays booking safely paused; routes to Concierge.
+                <h3 className="text-sm font-bold text-[#263238]">DUFFEL STAYS</h3>
+                <p className="text-[11px] text-[#68736D] leading-snug">
+                  Integrated adapter awaiting live production credentials. Stays booking safely paused; routes to Operations.
                 </p>
               </div>
 
               {/* Card 3: CONCIERGE FLIGHT EXECUTION */}
-              <div className="bg-neutral-800/70 border border-neutral-700/60 rounded-xl p-4 space-y-2">
+              <div className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase text-neutral-400">Execution Desk</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                  <span className="text-[10px] font-mono uppercase text-[#68736D]">Execution Desk</span>
+                  <span className="px-2 py-0.5 rounded-[3px] text-[10px] font-bold font-mono bg-[#28734D]/10 text-[#28734D] border border-[#28734D]/25">
                     AVAILABLE
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white">CONCIERGE FLIGHT EXECUTION</h3>
-                <p className="text-[11px] text-neutral-400 leading-snug">
-                  Human Concierge Aviation Desk with full PNR verification, schedule locks, and member ticketing.
+                <h3 className="text-sm font-bold text-[#263238]">OPERATIONS FLIGHT EXECUTION</h3>
+                <p className="text-[11px] text-[#68736D] leading-snug">
+                  Verified Operations Aviation Desk with PNR verification, schedule locks, and member ticketing.
                 </p>
               </div>
 
               {/* Card 4: CONCIERGE HOTEL EXECUTION */}
-              <div className="bg-neutral-800/70 border border-neutral-700/60 rounded-xl p-4 space-y-2">
+              <div className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase text-neutral-400">Execution Desk</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                  <span className="text-[10px] font-mono uppercase text-[#68736D]">Execution Desk</span>
+                  <span className="px-2 py-0.5 rounded-[3px] text-[10px] font-bold font-mono bg-[#28734D]/10 text-[#28734D] border border-[#28734D]/25">
                     AVAILABLE
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white">CONCIERGE HOTEL EXECUTION</h3>
-                <p className="text-[11px] text-neutral-400 leading-snug">
-                  Human Concierge Stays Desk with direct CRS confirmation, room upgrades, and property billing.
+                <h3 className="text-sm font-bold text-[#263238]">OPERATIONS HOTEL EXECUTION</h3>
+                <p className="text-[11px] text-[#68736D] leading-snug">
+                  Verified Operations Stays Desk with direct CRS confirmation, room upgrades, and property billing.
                 </p>
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function AdminProvidersPage() {
         <button
           type="submit"
           disabled={adding}
-          className="px-4 py-2 bg-neutral-900 text-white rounded-lg text-xs font-medium hover:bg-neutral-800 disabled:opacity-50"
+          className="px-4 py-2 bg-[#173C32] text-white rounded-lg text-xs font-medium hover:bg-[#102B24] disabled:opacity-50"
         >
           {adding ? 'Saving...' : 'Add Verified Provider'}
         </button>

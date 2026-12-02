@@ -43,10 +43,10 @@ export default function FaqPage() {
       
       {/* Header */}
       <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#53634A] bg-[#53634A]/10 px-3 py-1 rounded-full border border-[#53634A]/20">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#173C32] bg-[#173C32]/10 px-3 py-1 rounded-[3px] border border-[#173C32]/20">
           Frequently Asked Questions
         </span>
-        <h1 className="text-4xl font-bold text-[#171A17]">Common Questions Answered</h1>
+        <h1 className="text-4xl font-bold text-[#263238]">Common Questions Answered</h1>
         <p className="text-stone-600 text-sm">
           Everything you need to know about PROVENTA Home memberships, service coverage, and technician standards.
         </p>
@@ -55,9 +55,9 @@ export default function FaqPage() {
       {/* FAQ list */}
       <div className="space-y-4">
         {faqs.map((faq, idx) => (
-          <div key={idx} className="bg-white rounded-2xl p-6 sm:p-7 border border-[#E3DFD5] shadow-xs space-y-2.5">
-            <h3 className="font-bold text-base text-[#171A17] flex items-start gap-2">
-              <span className="text-[#53634A] font-mono text-sm shrink-0">Q.</span>
+          <div key={idx} className="bg-white rounded-2xl p-6 sm:p-7 border border-[#DDE2DB] shadow-xs space-y-2.5">
+            <h3 className="font-bold text-base text-[#263238] flex items-start gap-2">
+              <span className="text-[#173C32] font-mono text-sm shrink-0">Q.</span>
               <span>{faq.q}</span>
             </h3>
             <p className="text-xs sm:text-sm text-stone-600 pl-6 leading-relaxed">
@@ -68,14 +68,14 @@ export default function FaqPage() {
       </div>
 
       {/* Contact box */}
-      <div className="bg-[#F2F0E9] rounded-2xl p-6 sm:p-8 border border-[#E3DFD5] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-[#F7F7F2] rounded-2xl p-6 sm:p-8 border border-[#DDE2DB] flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h4 className="font-bold text-base text-[#171A17]">Still have questions?</h4>
+          <h4 className="font-bold text-base text-[#263238]">Still have questions?</h4>
           <p className="text-xs text-stone-600">Our Ahmedabad support team is available 24/7 to assist you.</p>
         </div>
         <Link
           href="/contact"
-          className="bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
+          className="bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
         >
           Contact Our Concierge
         </Link>

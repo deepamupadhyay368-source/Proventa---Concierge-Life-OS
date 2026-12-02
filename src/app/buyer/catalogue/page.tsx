@@ -45,14 +45,14 @@ export default function MaterialCataloguePage() {
       actions={
         <Link
           href="/rfq/new"
-          className="px-4 py-2 bg-[#172B3A] hover:bg-[#292F3D] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
+          className="px-4 py-2 bg-[#173C32] hover:bg-[#F7F7F2] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
         >
           <span>Create Specification-Locked RFQ</span>
-          <ArrowRight className="w-3.5 h-3.5 text-[#C9A45B]" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#B59A70]" />
         </Link>
       }
     >
-      <div className="bg-white border border-[#D5DCE2] p-4 rounded-xs flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div className="bg-white border border-[#DDE2DB] p-4 rounded-xs flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="flex flex-wrap gap-1.5">
           {DIVISIONS.map((d) => (
             <button
@@ -61,8 +61,8 @@ export default function MaterialCataloguePage() {
               onClick={() => setDivision(d.key)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-xs transition-colors ${
                 division === d.key
-                  ? 'bg-[#172B3A] text-white'
-                  : 'bg-[#E9ECEF] text-[#292F3D] hover:bg-[#DCE2E8]'
+                  ? 'bg-[#173C32] text-white'
+                  : 'bg-[#EEF0EA] text-[#292F3D] hover:bg-[#DCE2E8]'
               }`}
             >
               {d.label}
@@ -71,54 +71,54 @@ export default function MaterialCataloguePage() {
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[#4A5568] absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-[#68736D] absolute left-3 top-2.5" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search material or IS standard..."
-            className="w-full h-9 pl-9 pr-3 border border-[#D5DCE2] text-xs rounded-xs"
+            className="w-full h-9 pl-9 pr-3 border border-[#DDE2DB] text-xs rounded-xs"
           />
         </div>
       </div>
 
       {loading ? (
-        <div className="bg-white border border-[#D5DCE2] p-10 text-center text-xs text-[#4A5568]">
+        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
           Loading structured material taxonomy...
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {categories.map((cat) => (
-            <div key={cat.slug} className="bg-white border border-[#D5DCE2] p-5 rounded-xs space-y-4">
-              <div className="flex items-start justify-between gap-3 border-b border-[#E9ECEF] pb-3">
+            <div key={cat.slug} className="bg-white border border-[#DDE2DB] p-5 rounded-xs space-y-4">
+              <div className="flex items-start justify-between gap-3 border-b border-[#EEF0EA] pb-3">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#0F6B50] font-bold">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
                     {cat.division.replace(/_/g, ' ')} &bull; {cat.standardReference}
                   </span>
-                  <h2 className="text-base font-bold text-[#172B3A] mt-0.5">{cat.name}</h2>
+                  <h2 className="text-base font-bold text-[#173C32] mt-0.5">{cat.name}</h2>
                 </div>
-                <div className="text-right font-mono text-[10px] text-[#4A5568]">
-                  <div>UNIT: <strong className="text-[#172B3A]">{cat.defaultUnit}</strong></div>
-                  <div>GST: <strong className="text-[#172B3A]">{cat.gstRatePercent}%</strong></div>
+                <div className="text-right font-mono text-[10px] text-[#68736D]">
+                  <div>UNIT: <strong className="text-[#173C32]">{cat.defaultUnit}</strong></div>
+                  <div>GST: <strong className="text-[#173C32]">{cat.gstRatePercent}%</strong></div>
                 </div>
               </div>
 
               <div className="space-y-2">
                 <div className="text-[11px] font-semibold text-[#292F3D] flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#0F6B50]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#173C32]" />
                   <span>Required Technical Specification Attributes</span>
                 </div>
-                <div className="divide-y divide-[#E9ECEF] border border-[#E9ECEF] text-xs">
+                <div className="divide-y divide-[#EEF0EA] border border-[#EEF0EA] text-xs">
                   {cat.specAttributes.map((attr) => (
-                    <div key={attr.key} className="p-2.5 flex items-center justify-between gap-2 bg-[#F3F5F7]/50">
+                    <div key={attr.key} className="p-2.5 flex items-center justify-between gap-2 bg-[#F7F7F2]/50">
                       <div>
-                        <span className="font-semibold text-[#172B3A]">{attr.label}</span>
+                        <span className="font-semibold text-[#173C32]">{attr.label}</span>
                         {attr.materiallyCritical && (
-                          <span className="ml-2 text-[9px] font-mono uppercase px-1.5 py-0.5 bg-[#172B3A] text-[#C9A45B] rounded-xs">
+                          <span className="ml-2 text-[9px] font-mono uppercase px-1.5 py-0.5 bg-[#173C32] text-[#B59A70] rounded-xs">
                             Equivalence Lock
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] text-[#4A5568] truncate max-w-[180px]">
+                      <span className="text-[11px] text-[#68736D] truncate max-w-[180px]">
                         {attr.exampleValues.slice(0, 3).join(', ')}
                       </span>
                     </div>

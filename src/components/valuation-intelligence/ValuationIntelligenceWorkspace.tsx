@@ -388,28 +388,28 @@ export function ValuationIntelligenceWorkspace() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6">
+      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A58A61]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B59A70]">
                 PROVENTA VALUATION INTELLIGENCE ENGINE · GUJARAT & PAN-INDIA
               </p>
               <span className="px-2 py-0.5 bg-[#F0FDF4] border border-[#BBF7D0] text-[#166534] text-[10px] font-semibold uppercase tracking-wider">
                 Valuation Reports Currently Free
               </span>
             </div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#202B38] mt-1">
+            <h2 className="text-2xl font-bold tracking-tight text-[#263238] mt-1">
               Multi-Method Property Valuation &amp; Investment Intelligence
             </h2>
-            <p className="text-xs text-[#697586] mt-1">
+            <p className="text-xs text-[#68736D] mt-1">
               11 Asset Categories · 5 Independent Engines · 4 Outputs · Free generation, preview &amp; PDF download for signed-in accounts
             </p>
           </div>
           <button
             type="button"
             onClick={() => setActiveTab('new')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#29465F] hover:bg-[#20384C] text-[#FFFFFF] text-xs font-semibold rounded-xs shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-xs shrink-0"
           >
             <Plus className="h-4 w-4" />
             <span>New Multi-Method Valuation</span>
@@ -417,7 +417,7 @@ export function ValuationIntelligenceWorkspace() {
         </div>
 
         {/* 10 Subsection Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-[#E8EBEF] pt-4">
+        <div className="mt-5 flex flex-wrap gap-2 border-t border-[#DDE2DB] pt-4">
           {TABS.map((t) => (
             <button
               key={t.key}
@@ -425,8 +425,8 @@ export function ValuationIntelligenceWorkspace() {
               onClick={() => setActiveTab(t.key)}
               className={`px-3 py-1.5 text-xs font-medium rounded-xs border transition-colors ${
                 activeTab === t.key
-                  ? 'bg-[#29465F] text-[#FFFFFF] border-[#29465F]'
-                  : 'bg-[#FFFFFF] text-[#697586] border-[#E8EBEF] hover:text-[#202B38]'
+                  ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32]'
+                  : 'bg-[#FFFFFF] text-[#68736D] border-[#DDE2DB] hover:text-[#263238]'
               }`}
             >
               {t.label}
@@ -438,7 +438,7 @@ export function ValuationIntelligenceWorkspace() {
       {authRequired && (
         <div className="bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#92400E] flex items-center justify-between gap-4">
           <span>Sign in to save valuation cases, upload documents, run all 5 engines, and export PDF reports.</span>
-          <a href="/login?callbackUrl=/price" className="px-3 py-1.5 bg-[#29465F] text-[#FFFFFF] font-semibold rounded-xs shrink-0">
+          <a href="/login?callbackUrl=/price" className="px-3 py-1.5 bg-[#173C32] text-[#FFFFFF] font-semibold rounded-xs shrink-0">
             Sign In
           </a>
         </div>
@@ -453,14 +453,14 @@ export function ValuationIntelligenceWorkspace() {
 
       {/* TAB 1: NEW VALUATION */}
       {activeTab === 'new' && (
-        <form onSubmit={handleCreateAndEvaluate} className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-5">
+        <form onSubmit={handleCreateAndEvaluate} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">1. Asset Category (11 Supported)</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">1. Asset Category (11 Supported)</label>
               <select
                 value={assetCategory}
                 onChange={(e) => setAssetCategory(e.target.value as AssetCategory)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38] bg-[#FFFFFF]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
               >
                 {ALL_ASSET_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -470,19 +470,19 @@ export function ValuationIntelligenceWorkspace() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">2. Property Subtype</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">2. Property Subtype</label>
               <input
                 value={propertySubtype}
                 onChange={(e) => setPropertySubtype(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">10. Valuation Purpose</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">10. Valuation Purpose</label>
               <select
                 value={valuationPurpose}
                 onChange={(e) => setValuationPurpose(e.target.value as ValuationPurpose)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38] bg-[#FFFFFF]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
               >
                 {PURPOSES.map((p) => (
                   <option key={p} value={p}>
@@ -495,52 +495,52 @@ export function ValuationIntelligenceWorkspace() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Property Title / Identifier</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Property Title / Identifier</label>
               <input
                 required
                 value={propertyTitle}
                 onChange={(e) => setPropertyTitle(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">3. City (Gujarat / Pan-India)</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">3. City (Gujarat / Pan-India)</label>
               <input
                 required
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Locality / Micro-Market</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Locality / Micro-Market</label>
               <input
                 required
                 value={locality}
                 onChange={(e) => setLocality(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">5. Area Measurement</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">5. Area Measurement</label>
               <input
                 type="number"
                 min="1"
                 required
                 value={areaValue}
                 onChange={(e) => setAreaValue(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Measurement Unit</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Measurement Unit</label>
               <select
                 value={areaUnit}
                 onChange={(e) => setAreaUnit(e.target.value as MeasurementUnit)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38] bg-[#FFFFFF]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
               >
                 {UNITS.map((u) => (
                   <option key={u} value={u}>
@@ -550,11 +550,11 @@ export function ValuationIntelligenceWorkspace() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Area Definition (Strict)</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Area Definition (Strict)</label>
               <select
                 value={areaDefinition}
                 onChange={(e) => setAreaDefinition(e.target.value as AreaDefinition)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38] bg-[#FFFFFF]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
               >
                 {AREA_DEFS.map((a) => (
                   <option key={a} value={a}>
@@ -567,52 +567,52 @@ export function ValuationIntelligenceWorkspace() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Monthly Rent (INR)</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Monthly Rent (INR)</label>
               <input
                 type="number"
                 value={monthlyRent}
                 onChange={(e) => setMonthlyRent(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Local Cap Rate (%)</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Local Cap Rate (%)</label>
               <input
                 type="number"
                 step="0.1"
                 value={localCapRate}
                 onChange={(e) => setLocalCapRate(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Land Rate (INR/sq.ft)</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Land Rate (INR/sq.ft)</label>
               <input
                 type="number"
                 value={landRateSqFt}
                 onChange={(e) => setLandRateSqFt(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#202B38] mb-1">Gujarat Jantri Ref (INR)</label>
+              <label className="block text-xs font-semibold text-[#263238] mb-1">Gujarat Jantri Ref (INR)</label>
               <input
                 type="number"
                 value={jantriValue}
                 onChange={(e) => setJantriValue(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E8EBEF] text-xs text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
               />
             </div>
           </div>
 
           <div className="pt-2 flex items-center justify-between">
-            <span className="text-[11px] text-[#697586]">
+            <span className="text-[11px] text-[#68736D]">
               All calculations use decimal-safe integer-paise arithmetic and preserve immutable snapshots.
             </span>
             <button
               type="submit"
               disabled={busy}
-              className="px-5 py-2.5 bg-[#29465F] hover:bg-[#20384C] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
+              className="px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
             >
               {busy ? 'Evaluating 5 Engines...' : 'Run Multi-Method Valuation'}
             </button>
@@ -624,57 +624,57 @@ export function ValuationIntelligenceWorkspace() {
       {activeTab === 'dashboard' && (
         <div className="space-y-4">
           {!outputs ? (
-            <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-8 text-center text-xs text-[#697586]">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-8 text-center text-xs text-[#68736D]">
               Run a valuation in <strong>New Valuation</strong> to view all 4 outputs and automatic methodology selection.
             </div>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#697586]">Output 1 · Market Value</p>
-                  <p className="text-xl font-bold text-[#202B38] mt-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 1 · Market Value</p>
+                  <p className="text-xl font-bold text-[#263238] mt-1">
                     {fmtPaiseStr(outputs.marketValueOutput?.estimatedMarketValuePaise as string)}
                   </p>
-                  <p className="text-[11px] text-[#697586] mt-1">
+                  <p className="text-[11px] text-[#68736D] mt-1">
                     Confidence: {String(outputs.evidenceConfidence?.label || 'INSUFFICIENT_EVIDENCE')}
                   </p>
                 </div>
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#697586]">Output 2 · Rental Value</p>
-                  <p className="text-xl font-bold text-[#202B38] mt-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 2 · Rental Value</p>
+                  <p className="text-xl font-bold text-[#263238] mt-1">
                     {fmtPaiseStr(outputs.rentalValueOutput?.estimatedMonthlyRentPaise as string)} / mo
                   </p>
-                  <p className="text-[11px] text-[#697586] mt-1">
+                  <p className="text-[11px] text-[#68736D] mt-1">
                     Gross: {String(outputs.rentalValueOutput?.grossRentalYieldPct ?? 'N/A')}% · Net: {String(outputs.rentalValueOutput?.netRentalYieldPct ?? 'N/A')}%
                   </p>
                 </div>
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#697586]">Output 3 · Investment Value</p>
-                  <p className="text-xl font-bold text-[#202B38] mt-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 3 · Investment Value</p>
+                  <p className="text-xl font-bold text-[#263238] mt-1">
                     {fmtPaiseStr(outputs.investmentValueOutput?.investorAcquisitionValuePaise as string)}
                   </p>
-                  <p className="text-[11px] text-[#697586] mt-1">
+                  <p className="text-[11px] text-[#68736D] mt-1">
                     Property IRR: {String(outputs.investmentValueOutput?.basePropertyIrrPct ?? 'N/A')}% · Equity IRR: {String(outputs.investmentValueOutput?.baseLeveragedEquityIrrPct ?? 'N/A')}%
                   </p>
                 </div>
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#697586]">Output 4 · Risk-Adjusted</p>
-                  <p className="text-xl font-bold text-[#202B38] mt-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 4 · Risk-Adjusted</p>
+                  <p className="text-xl font-bold text-[#263238] mt-1">
                     {Array.isArray(outputs.riskAdjustedOutput?.criticalUnresolvedIssues)
                       ? (outputs.riskAdjustedOutput.criticalUnresolvedIssues as unknown[]).length
                       : 0}{' '}
                     Critical Flags
                   </p>
-                  <p className="text-[11px] text-[#697586] mt-1">Zero arbitrary % deduction</p>
+                  <p className="text-[11px] text-[#68736D] mt-1">Zero arbitrary % deduction</p>
                 </div>
               </div>
 
-              <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5">
-                <h3 className="text-sm font-bold text-[#202B38] mb-3">Automatic Methodology Selection &amp; Independent Engine Outputs</h3>
+              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5">
+                <h3 className="text-sm font-bold text-[#263238] mb-3">Automatic Methodology Selection &amp; Independent Engine Outputs</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#E8EBEF] text-[#697586]">
+                      <tr className="border-b border-[#DDE2DB] text-[#68736D]">
                         <th className="py-2 pr-4">Methodology</th>
                         <th className="py-2 pr-4">Selection Status</th>
                         <th className="py-2 pr-4">Indicated Value</th>
@@ -684,16 +684,16 @@ export function ValuationIntelligenceWorkspace() {
                     </thead>
                     <tbody>
                       {methodResults.map((m) => (
-                        <tr key={String(m.method)} className="border-b border-[#F3F5F7]">
-                          <td className="py-2.5 pr-4 font-semibold text-[#202B38]">{String(m.method).replace(/_/g, ' ')}</td>
+                        <tr key={String(m.method)} className="border-b border-[#EEF0EA]">
+                          <td className="py-2.5 pr-4 font-semibold text-[#263238]">{String(m.method).replace(/_/g, ' ')}</td>
                           <td className="py-2.5 pr-4">
-                            <span className="px-2 py-0.5 text-[10px] font-semibold bg-[#F3F5F7] text-[#29465F] border border-[#E8EBEF]">
+                            <span className="px-2 py-0.5 text-[10px] font-semibold bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]">
                               {String(m.selectionStatus)}
                             </span>
                           </td>
                           <td className="py-2.5 pr-4 font-medium">{fmtPaiseStr(m.indicatedValuePaise as string)}</td>
                           <td className="py-2.5 pr-4">{String(m.evidenceScore ?? 0)} / 100</td>
-                          <td className="py-2.5 text-[#697586]">{String(m.selectionRationale)}</td>
+                          <td className="py-2.5 text-[#68736D]">{String(m.selectionRationale)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -707,14 +707,14 @@ export function ValuationIntelligenceWorkspace() {
 
       {/* TAB 3: MARKET VALUE */}
       {activeTab === 'market' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
-          <h3 className="text-sm font-bold text-[#202B38]">Reconciled Market Value &amp; Gujarat Jantri Distinction</h3>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-4">
+          <h3 className="text-sm font-bold text-[#263238]">Reconciled Market Value &amp; Gujarat Jantri Distinction</h3>
           {outputs ? (
             <div className="space-y-3 text-xs">
               <p><strong>Midpoint:</strong> {fmtPaiseStr(outputs.marketValueOutput?.estimatedMarketValuePaise as string)}</p>
               <p><strong>Range:</strong> {fmtPaiseStr(outputs.marketValueOutput?.rangeMinPaise as string)} — {fmtPaiseStr(outputs.marketValueOutput?.rangeMaxPaise as string)}</p>
               <p><strong>Gujarat Jantri Statutory Reference (Non-Market):</strong> {fmtPaiseStr(outputs.marketValueOutput?.jantriReferencePaise as string)}</p>
-              <p className="text-[#697586]">{String(outputs.marketValueOutput?.jantriDisclaimer || '')}</p>
+              <p className="text-[#68736D]">{String(outputs.marketValueOutput?.jantriDisclaimer || '')}</p>
               {Boolean(outputs.reconciliation?.varianceWarning) && (
                 <div className="p-3 bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E]">
                   {String(outputs.reconciliation.varianceWarning)}
@@ -722,34 +722,34 @@ export function ValuationIntelligenceWorkspace() {
               )}
             </div>
           ) : (
-            <p className="text-xs text-[#697586]">Evaluate a case to inspect Market Value reconciliation.</p>
+            <p className="text-xs text-[#68736D]">Evaluate a case to inspect Market Value reconciliation.</p>
           )}
         </div>
       )}
 
       {/* TAB 4: RENTAL VALUATION */}
       {activeTab === 'rental' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-3 text-xs">
-          <h3 className="text-sm font-bold text-[#202B38]">Rental Valuation &amp; NOI Capitalisation</h3>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-3 text-xs">
+          <h3 className="text-sm font-bold text-[#263238]">Rental Valuation &amp; NOI Capitalisation</h3>
           {outputs ? (
             <>
               <p><strong>Indicative Monthly Rent:</strong> {fmtPaiseStr(outputs.rentalValueOutput?.estimatedMonthlyRentPaise as string)}</p>
               <p><strong>Annual Rental Income:</strong> {fmtPaiseStr(outputs.rentalValueOutput?.annualRentalIncomePaise as string)}</p>
               <p><strong>Gross Rental Yield:</strong> {String(outputs.rentalValueOutput?.grossRentalYieldPct ?? 'N/A')}% | <strong>Net Rental Yield:</strong> {String(outputs.rentalValueOutput?.netRentalYieldPct ?? 'N/A')}%</p>
-              <p className="text-[#697586]">{String(outputs.rentalValueOutput?.disclaimer || '')}</p>
+              <p className="text-[#68736D]">{String(outputs.rentalValueOutput?.disclaimer || '')}</p>
             </>
           ) : (
-            <p className="text-[#697586]">Evaluate a case with rental inputs to inspect Income Capitalisation.</p>
+            <p className="text-[#68736D]">Evaluate a case with rental inputs to inspect Income Capitalisation.</p>
           )}
         </div>
       )}
 
       {/* TAB 5: INVESTMENT VALUATION */}
       {activeTab === 'investment' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-4">
           <div>
-            <h3 className="text-sm font-bold text-[#202B38]">Investor-Specific DCF Scenarios (Distinct From Market Value)</h3>
-            <p className="text-[11px] text-[#697586] mt-0.5">
+            <h3 className="text-sm font-bold text-[#263238]">Investor-Specific DCF Scenarios (Distinct From Market Value)</h3>
+            <p className="text-[11px] text-[#68736D] mt-0.5">
               Property-level unlevered IRR is strictly separated from Leveraged Equity IRR.
             </p>
           </div>
@@ -757,7 +757,7 @@ export function ValuationIntelligenceWorkspace() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E8EBEF] text-[#697586]">
+                  <tr className="border-b border-[#DDE2DB] text-[#68736D]">
                     <th className="py-2 pr-4">Scenario</th>
                     <th className="py-2 pr-4">Discount / Exit Cap</th>
                     <th className="py-2 pr-4">NPV</th>
@@ -768,7 +768,7 @@ export function ValuationIntelligenceWorkspace() {
                 </thead>
                 <tbody>
                   {dcfScenarios.map((s) => (
-                    <tr key={String(s.scenarioName)} className="border-b border-[#F3F5F7]">
+                    <tr key={String(s.scenarioName)} className="border-b border-[#EEF0EA]">
                       <td className="py-2 pr-4 font-semibold">{String(s.scenarioName)}</td>
                       <td className="py-2 pr-4">{String(s.discountRatePct)}% / {String(s.terminalCapRatePct)}%</td>
                       <td className="py-2 pr-4">{fmtPaiseStr(s.npvPaise as string)}</td>
@@ -781,40 +781,40 @@ export function ValuationIntelligenceWorkspace() {
               </table>
             </div>
           ) : (
-            <p className="text-xs text-[#697586]">No DCF scenarios evaluated yet.</p>
+            <p className="text-xs text-[#68736D]">No DCF scenarios evaluated yet.</p>
           )}
         </div>
       )}
 
       {/* TAB 6: RISK-ADJUSTED ASSESSMENT */}
       {activeTab === 'risk' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-3 text-xs">
-          <h3 className="text-sm font-bold text-[#202B38]">Risk-Adjusted Assessment (Legal, Title &amp; RERA Integration)</h3>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-3 text-xs">
+          <h3 className="text-sm font-bold text-[#263238]">Risk-Adjusted Assessment (Legal, Title &amp; RERA Integration)</h3>
           {outputs ? (
             <>
               <p><strong>Unadjusted Market Value:</strong> {fmtPaiseStr(outputs.riskAdjustedOutput?.unadjustedMarketValuePaise as string)}</p>
-              <p className="text-[#202B38]">{String(outputs.riskAdjustedOutput?.qualitativeAssessmentSummary || '')}</p>
-              <ul className="list-disc pl-5 text-[#697586] space-y-1">
+              <p className="text-[#263238]">{String(outputs.riskAdjustedOutput?.qualitativeAssessmentSummary || '')}</p>
+              <ul className="list-disc pl-5 text-[#68736D] space-y-1">
                 {((outputs.riskAdjustedOutput?.requiredProfessionalVerification as string[]) || []).map((v, i) => (
                   <li key={i}>{v}</li>
                 ))}
               </ul>
             </>
           ) : (
-            <p className="text-[#697586]">Evaluate a case to inspect Risk-Adjusted Assessment.</p>
+            <p className="text-[#68736D]">Evaluate a case to inspect Risk-Adjusted Assessment.</p>
           )}
         </div>
       )}
 
       {/* TAB 7: COMPARABLE PROPERTIES */}
       {activeTab === 'comps' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-3">
-          <h3 className="text-sm font-bold text-[#202B38]">Comparable Properties &amp; Transparent Adjustment Ledger</h3>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-3">
+          <h3 className="text-sm font-bold text-[#263238]">Comparable Properties &amp; Transparent Adjustment Ledger</h3>
           {comps.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E8EBEF] text-[#697586]">
+                  <tr className="border-b border-[#DDE2DB] text-[#68736D]">
                     <th className="py-2 pr-4">Comparable</th>
                     <th className="py-2 pr-4">Status</th>
                     <th className="py-2 pr-4">Original Rate</th>
@@ -825,7 +825,7 @@ export function ValuationIntelligenceWorkspace() {
                 </thead>
                 <tbody>
                   {comps.map((c) => (
-                    <tr key={String(c.id)} className="border-b border-[#F3F5F7]">
+                    <tr key={String(c.id)} className="border-b border-[#EEF0EA]">
                       <td className="py-2 pr-4 font-medium">{String(c.label)}</td>
                       <td className="py-2 pr-4">{String(c.verificationStatus)}</td>
                       <td className="py-2 pr-4">INR {Number(c.originalRatePerSqFtRupees).toLocaleString('en-IN')}/sq.ft</td>
@@ -838,18 +838,18 @@ export function ValuationIntelligenceWorkspace() {
               </table>
             </div>
           ) : (
-            <p className="text-xs text-[#697586]">No comparable properties evaluated yet.</p>
+            <p className="text-xs text-[#68736D]">No comparable properties evaluated yet.</p>
           )}
         </div>
       )}
 
       {/* TAB 8: VALUATION HISTORY & REVIEWER WORKFLOW */}
       {activeTab === 'history' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
-          <h3 className="text-sm font-bold text-[#202B38]">Valuation History &amp; Reviewer Sign-Off</h3>
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-4">
+          <h3 className="text-sm font-bold text-[#263238]">Valuation History &amp; Reviewer Sign-Off</h3>
           {selectedCase && (
-            <div className="p-4 bg-[#F7F8FA] border border-[#E8EBEF] space-y-2">
-              <p className="text-xs font-semibold text-[#202B38]">
+            <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] space-y-2">
+              <p className="text-xs font-semibold text-[#263238]">
                 Record Professional Reviewer Approval for {String(selectedCase.referenceCode)}
               </p>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -857,13 +857,13 @@ export function ValuationIntelligenceWorkspace() {
                   value={amendReason}
                   onChange={(e) => setAmendReason(e.target.value)}
                   placeholder="Documented reviewer reason (retains original calculation & audit trail)..."
-                  className="flex-1 h-9 px-3 border border-[#E8EBEF] text-xs bg-[#FFFFFF]"
+                  className="flex-1 h-9 px-3 border border-[#DDE2DB] text-xs bg-[#FFFFFF]"
                 />
                 <button
                   type="button"
                   disabled={busy}
                   onClick={handleReviewerApprove}
-                  className="px-4 h-9 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold rounded-xs"
+                  className="px-4 h-9 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold rounded-xs"
                 >
                   Approve Reconciliation
                 </button>
@@ -872,24 +872,24 @@ export function ValuationIntelligenceWorkspace() {
           )}
           <div className="space-y-2">
             {cases.length === 0 ? (
-              <p className="text-xs text-[#697586]">No persisted valuation cases yet.</p>
+              <p className="text-xs text-[#68736D]">No persisted valuation cases yet.</p>
             ) : (
               cases.map((c) => (
-                <div key={String(c.id)} className="p-3 border border-[#E8EBEF] flex items-center justify-between text-xs">
+                <div key={String(c.id)} className="p-3 border border-[#DDE2DB] flex items-center justify-between text-xs">
                   <div>
-                    <p className="font-semibold text-[#202B38]">{String(c.propertyTitle)} ({String(c.referenceCode)})</p>
-                    <p className="text-[#697586]">{String(c.assetCategory).replace(/_/g, ' ')} · {String(c.locality)}, {String(c.city)} · Status: {String(c.status)}</p>
+                    <p className="font-semibold text-[#263238]">{String(c.propertyTitle)} ({String(c.referenceCode)})</p>
+                    <p className="text-[#68736D]">{String(c.assetCategory).replace(/_/g, ' ')} · {String(c.locality)}, {String(c.city)} · Status: {String(c.status)}</p>
                   </div>
                   <div className="flex items-center gap-3 text-right">
                     <div>
-                      <p className="font-semibold text-[#202B38]">{fmtPaiseStr(c.marketValueMidPaise as string)}</p>
-                      <p className="text-[11px] text-[#697586]">{String(c.confidenceLabel)}</p>
+                      <p className="font-semibold text-[#263238]">{fmtPaiseStr(c.marketValueMidPaise as string)}</p>
+                      <p className="text-[11px] text-[#68736D]">{String(c.confidenceLabel)}</p>
                     </div>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => handleSelectHistoryCase(String(c.id))}
-                      className="px-3 py-1.5 bg-[#29465F] text-[#FFFFFF] text-[11px] font-semibold rounded-xs hover:bg-[#20384C] disabled:opacity-50"
+                      className="px-3 py-1.5 bg-[#173C32] text-[#FFFFFF] text-[11px] font-semibold rounded-xs hover:bg-[#102B24] disabled:opacity-50"
                     >
                       Open Report
                     </button>
@@ -903,16 +903,16 @@ export function ValuationIntelligenceWorkspace() {
 
       {/* TAB 9: MARKET MONITORING */}
       {activeTab === 'monitoring' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-3 text-xs">
-          <h3 className="text-sm font-bold text-[#202B38]">Continuous Valuation Monitoring (Periodic Source Refresh)</h3>
-          <p className="text-[#697586]">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-3 text-xs">
+          <h3 className="text-sm font-bold text-[#263238]">Continuous Valuation Monitoring (Periodic Source Refresh)</h3>
+          <p className="text-[#68736D]">
             Receive alerts when material changes (&ge; 5%) occur in comparable transactions, market rates, rentals, infrastructure status, or property risk indicators.
           </p>
           <button
             type="button"
             disabled={!selectedCase || busy}
             onClick={handleEnableMonitoring}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
           >
             <Bell className="h-3.5 w-3.5" />
             <span>Enable Monthly Valuation Monitoring</span>
@@ -922,7 +922,7 @@ export function ValuationIntelligenceWorkspace() {
 
       {/* TAB 10: REPORTS & SOURCE REGISTRY */}
       {activeTab === 'reports' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-4">
           <div className="p-3 bg-[#F0FDF4] border border-[#BBF7D0] text-xs text-[#166534] flex items-center justify-between gap-3">
             <span>
               <strong>Free Access Active:</strong> Valuation reports, interactive previews, and PDF downloads are currently free for all signed-in Customer and Admin accounts (no payment required).
@@ -931,15 +931,15 @@ export function ValuationIntelligenceWorkspace() {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-sm font-bold text-[#202B38]">Institutional Valuation Intelligence Report</h3>
-              <p className="text-xs text-[#697586]">Includes methodology selection, reconciliation, all 4 outputs, source register, and statutory disclaimer.</p>
+              <h3 className="text-sm font-bold text-[#263238]">Institutional Valuation Intelligence Report</h3>
+              <p className="text-xs text-[#68736D]">Includes methodology selection, reconciliation, all 4 outputs, source register, and statutory disclaimer.</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 disabled={!selectedCase || !evalResult}
                 onClick={() => setShowReportPreview((v) => !v)}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38] text-xs font-semibold rounded-xs disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238] text-xs font-semibold rounded-xs disabled:opacity-50"
               >
                 <FileText className="h-3.5 w-3.5" />
                 <span>{showReportPreview ? 'Hide Report Preview' : 'Preview Report'}</span>
@@ -948,7 +948,7 @@ export function ValuationIntelligenceWorkspace() {
                 type="button"
                 disabled={!selectedCase || !evalResult || busy}
                 onClick={handleGenerateReport}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
               >
                 <FileText className="h-3.5 w-3.5" />
                 <span>Generate Free PDF Report</span>
@@ -957,34 +957,34 @@ export function ValuationIntelligenceWorkspace() {
           </div>
 
           {showReportPreview && selectedCase && outputs && (
-            <div className="p-4 bg-[#F7F8FA] border border-[#E8EBEF] space-y-3 text-xs">
-              <div className="flex items-center justify-between border-b border-[#E8EBEF] pb-2">
-                <span className="font-bold text-[#202B38]">
+            <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] space-y-3 text-xs">
+              <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">
+                <span className="font-bold text-[#263238]">
                   Report Preview · {String(selectedCase.propertyTitle)} ({String(selectedCase.referenceCode)})
                 </span>
-                <span className="font-mono text-[11px] text-[#547568] font-semibold">
+                <span className="font-mono text-[11px] text-[#173C32] font-semibold">
                   FREE ACCESS PREVIEW
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
-                  <p className="text-[10px] uppercase text-[#697586]">Market Value</p>
-                  <p className="font-bold text-[#202B38] mt-0.5">{fmtPaiseStr(outputs.marketValueOutput?.estimatedMarketValuePaise as string)}</p>
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#DDE2DB]">
+                  <p className="text-[10px] uppercase text-[#68736D]">Market Value</p>
+                  <p className="font-bold text-[#263238] mt-0.5">{fmtPaiseStr(outputs.marketValueOutput?.estimatedMarketValuePaise as string)}</p>
                 </div>
-                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
-                  <p className="text-[10px] uppercase text-[#697586]">Rental Value</p>
-                  <p className="font-bold text-[#202B38] mt-0.5">{fmtPaiseStr(outputs.rentalValueOutput?.estimatedMonthlyRentPaise as string)} / mo</p>
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#DDE2DB]">
+                  <p className="text-[10px] uppercase text-[#68736D]">Rental Value</p>
+                  <p className="font-bold text-[#263238] mt-0.5">{fmtPaiseStr(outputs.rentalValueOutput?.estimatedMonthlyRentPaise as string)} / mo</p>
                 </div>
-                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
-                  <p className="text-[10px] uppercase text-[#697586]">Investment Value</p>
-                  <p className="font-bold text-[#202B38] mt-0.5">{fmtPaiseStr(outputs.investmentValueOutput?.investorAcquisitionValuePaise as string)}</p>
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#DDE2DB]">
+                  <p className="text-[10px] uppercase text-[#68736D]">Investment Value</p>
+                  <p className="font-bold text-[#263238] mt-0.5">{fmtPaiseStr(outputs.investmentValueOutput?.investorAcquisitionValuePaise as string)}</p>
                 </div>
-                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
-                  <p className="text-[10px] uppercase text-[#697586]">Confidence</p>
-                  <p className="font-bold text-[#202B38] mt-0.5">{String(outputs.evidenceConfidence?.label || 'MODERATE')}</p>
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#DDE2DB]">
+                  <p className="text-[10px] uppercase text-[#68736D]">Confidence</p>
+                  <p className="font-bold text-[#263238] mt-0.5">{String(outputs.evidenceConfidence?.label || 'MODERATE')}</p>
                 </div>
               </div>
-              <p className="text-[#697586]">{String(outputs.riskAdjustedOutput?.qualitativeAssessmentSummary || '')}</p>
+              <p className="text-[#68736D]">{String(outputs.riskAdjustedOutput?.qualitativeAssessmentSummary || '')}</p>
             </div>
           )}
 
@@ -993,7 +993,7 @@ export function ValuationIntelligenceWorkspace() {
               <span>Report Ready: <strong>{reportInfo.reportReference}</strong> (SHA-256: {reportInfo.sha256.slice(0, 16)}...)</span>
               <a
                 href={reportInfo.downloadUrl}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#29465F] text-[#FFFFFF] font-semibold rounded-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#173C32] text-[#FFFFFF] font-semibold rounded-xs"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Download PDF</span>
@@ -1002,20 +1002,20 @@ export function ValuationIntelligenceWorkspace() {
           )}
 
           {persistedReports.length > 0 && (
-            <div className="pt-2 border-t border-[#E8EBEF] space-y-2">
-              <h4 className="text-xs font-bold text-[#202B38]">Your Completed Valuation PDF Reports ({persistedReports.length})</h4>
+            <div className="pt-2 border-t border-[#DDE2DB] space-y-2">
+              <h4 className="text-xs font-bold text-[#263238]">Your Completed Valuation PDF Reports ({persistedReports.length})</h4>
               <div className="space-y-2">
                 {persistedReports.map((r) => (
-                  <div key={String(r.id)} className="p-3 border border-[#E8EBEF] flex items-center justify-between gap-3 text-xs">
+                  <div key={String(r.id)} className="p-3 border border-[#DDE2DB] flex items-center justify-between gap-3 text-xs">
                     <div>
-                      <p className="font-semibold text-[#202B38]">{String(r.subjectTitle)}</p>
-                      <p className="text-[11px] font-mono text-[#697586]">
+                      <p className="font-semibold text-[#263238]">{String(r.subjectTitle)}</p>
+                      <p className="text-[11px] font-mono text-[#68736D]">
                         {String(r.reportReference)} · {String(r.confidenceLevel)} · {String(r.pageCount)} page(s)
                       </p>
                     </div>
                     <a
                       href={String(r.downloadUrl)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#29465F] text-[#FFFFFF] font-semibold rounded-xs shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#173C32] text-[#FFFFFF] font-semibold rounded-xs shrink-0"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download PDF</span>
@@ -1026,13 +1026,13 @@ export function ValuationIntelligenceWorkspace() {
             </div>
           )}
 
-          <div className="pt-2 border-t border-[#E8EBEF]">
-            <h4 className="text-xs font-bold text-[#202B38] mb-2">Gujarat &amp; Pan-India Data-Source Registry ({sources.length})</h4>
+          <div className="pt-2 border-t border-[#DDE2DB]">
+            <h4 className="text-xs font-bold text-[#263238] mb-2">Gujarat &amp; Pan-India Data-Source Registry ({sources.length})</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {sources.map((s) => (
-                <div key={String(s.id)} className="p-2.5 border border-[#E8EBEF] text-[11px]">
-                  <p className="font-semibold text-[#202B38]">{String(s.sourceName)}</p>
-                  <p className="text-[#697586]">{String(s.evidenceClassification)} · {String(s.availability)}</p>
+                <div key={String(s.id)} className="p-2.5 border border-[#DDE2DB] text-[11px]">
+                  <p className="font-semibold text-[#263238]">{String(s.sourceName)}</p>
+                  <p className="text-[#68736D]">{String(s.evidenceClassification)} · {String(s.availability)}</p>
                 </div>
               ))}
             </div>
@@ -1041,7 +1041,7 @@ export function ValuationIntelligenceWorkspace() {
       )}
 
       {/* Mandatory Part R Statutory Disclaimer */}
-      <div className="bg-[#F7F8FA] border border-[#E8EBEF] p-4 text-[11px] leading-relaxed text-[#697586]">
+      <div className="bg-[#F7F7F2] border border-[#DDE2DB] p-4 text-[11px] leading-relaxed text-[#68736D]">
         {VALUATION_STATUTORY_DISCLAIMER}
       </div>
     </div>

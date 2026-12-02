@@ -46,14 +46,14 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 
 function SeverityPill({ severity }: { severity: string }) {
   const styles: Record<string, string> = {
-    CRITICAL: 'bg-[#B94343]/10 text-[#B94343] border-[#B94343]/30',
-    HIGH: 'bg-[#B94343]/10 text-[#B94343] border-[#B94343]/25',
-    ELEVATED: 'bg-[#B17A30]/10 text-[#B17A30] border-[#B17A30]/30',
-    MODERATE: 'bg-[#A58A61]/10 text-[#A58A61] border-[#A58A61]/30',
-    LOW: 'bg-[#287A55]/10 text-[#287A55] border-[#287A55]/30',
+    CRITICAL: 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/30',
+    HIGH: 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/25',
+    ELEVATED: 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/30',
+    MODERATE: 'bg-[#B59A70]/10 text-[#B59A70] border-[#B59A70]/30',
+    LOW: 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/30',
   };
   return (
-    <span className={`inline-flex px-2 py-0.5 text-[10px] font-mono font-semibold border ${styles[severity] || 'bg-[#F3F5F7] text-[#697586] border-[#E8EBEF]'}`}>
+    <span className={`inline-flex px-2 py-0.5 text-[10px] font-mono font-semibold border ${styles[severity] || 'bg-[#EEF0EA] text-[#68736D] border-[#DDE2DB]'}`}>
       {severity}
     </span>
   );
@@ -242,15 +242,15 @@ export default function RiskIntelligenceDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E8EBEF] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A58A61]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
             PROVENTA Risk Intelligence Engine &bull; Gujarat MVP
           </p>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#202B38] mt-1">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#263238] mt-1">
             Legal, Title &amp; RERA Financial Risk Intelligence
           </h1>
-          <p className="text-xs text-[#697586] mt-1">
+          <p className="text-xs text-[#68736D] mt-1">
             Investigate the property. Examine the promoter. Detect the risk. Verify the evidence.
           </p>
         </div>
@@ -259,7 +259,7 @@ export default function RiskIntelligenceDashboardPage() {
           <button
             type="button"
             onClick={() => setActiveTab('new')}
-            className="h-9 px-4 bg-[#29465F] hover:bg-[#20384C] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1.5"
+            className="h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Investigation</span>
@@ -270,18 +270,18 @@ export default function RiskIntelligenceDashboardPage() {
                 type="button"
                 disabled={busy}
                 onClick={handleRunEngines}
-                className="h-9 px-4 bg-[#FFFFFF] hover:bg-[#F3F5F7] border border-[#E8EBEF] text-[#202B38] text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60"
+                className="h-9 px-4 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60"
               >
-                <Play className="w-3.5 h-3.5 text-[#29465F]" />
+                <Play className="w-3.5 h-3.5 text-[#173C32]" />
                 <span>Run 5 Engines</span>
               </button>
               <button
                 type="button"
                 disabled={busy}
                 onClick={handleGenerateReport}
-                className="h-9 px-4 bg-[#FFFFFF] hover:bg-[#F3F5F7] border border-[#E8EBEF] text-[#202B38] text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60"
+                className="h-9 px-4 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60"
               >
-                <FileText className="w-3.5 h-3.5 text-[#A58A61]" />
+                <FileText className="w-3.5 h-3.5 text-[#B59A70]" />
                 <span>Export PDF Report</span>
               </button>
             </>
@@ -294,8 +294,8 @@ export default function RiskIntelligenceDashboardPage() {
         <div
           className={`p-3 border text-xs font-medium ${
             notice.type === 'ok'
-              ? 'bg-[#287A55]/10 border-[#287A55]/30 text-[#287A55]'
-              : 'bg-[#B94343]/10 border-[#B94343]/30 text-[#B94343]'
+              ? 'bg-[#28734D]/10 border-[#28734D]/30 text-[#28734D]'
+              : 'bg-[#B44343]/10 border-[#B44343]/30 text-[#B44343]'
           }`}
         >
           {notice.text}
@@ -303,7 +303,7 @@ export default function RiskIntelligenceDashboardPage() {
       )}
 
       {/* 10 Subsection Navigation Tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#E8EBEF] pb-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-[#DDE2DB] pb-3">
         {TABS.map((tab) => (
           <button
             key={tab.key}
@@ -311,8 +311,8 @@ export default function RiskIntelligenceDashboardPage() {
             onClick={() => setActiveTab(tab.key)}
             className={`px-3 py-1.5 text-xs font-medium border transition-colors ${
               activeTab === tab.key
-                ? 'bg-[#29465F] text-[#FFFFFF] border-[#29465F]'
-                : 'bg-[#FFFFFF] text-[#697586] border-[#E8EBEF] hover:text-[#202B38] hover:bg-[#F7F8FA]'
+                ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32]'
+                : 'bg-[#FFFFFF] text-[#68736D] border-[#DDE2DB] hover:text-[#263238] hover:bg-[#F7F7F2]'
             }`}
           >
             {tab.label}
@@ -322,13 +322,13 @@ export default function RiskIntelligenceDashboardPage() {
 
       {/* Active Investigation Selector */}
       {investigations.length > 0 && activeTab !== 'new' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-[#697586]">Active Investigation:</span>
+            <span className="font-semibold text-[#68736D]">Active Investigation:</span>
             <select
               value={selectedId || ''}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-1.5 text-xs text-[#202B38] font-medium"
+              className="border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-1.5 text-xs text-[#263238] font-medium"
             >
               {investigations.map((inv) => (
                 <option key={inv.id} value={inv.id}>
@@ -338,7 +338,7 @@ export default function RiskIntelligenceDashboardPage() {
             </select>
           </div>
           {detail && (
-            <div className="text-[11px] font-mono text-[#697586]">
+            <div className="text-[11px] font-mono text-[#68736D]">
               RERA: {detail.reraNumber || 'Not Provided'} &bull; Coverage: {detail.dataCoveragePct}% &bull; Status: {detail.status}
             </div>
           )}
@@ -347,86 +347,86 @@ export default function RiskIntelligenceDashboardPage() {
 
       {/* TAB 1: NEW INVESTIGATION */}
       {activeTab === 'new' && (
-        <form onSubmit={handleCreateInvestigation} className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-5 max-w-3xl">
-          <div className="border-b border-[#E8EBEF] pb-3">
-            <h2 className="text-base font-bold text-[#202B38]">Create New Due Diligence Investigation (Gujarat)</h2>
-            <p className="text-xs text-[#697586] mt-0.5">
+        <form onSubmit={handleCreateInvestigation} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-5 max-w-3xl">
+          <div className="border-b border-[#DDE2DB] pb-3">
+            <h2 className="text-base font-bold text-[#263238]">Create New Due Diligence Investigation (Gujarat)</h2>
+            <p className="text-xs text-[#68736D] mt-0.5">
               Enter known project, RERA, promoter, and land parcel identifiers. Ambiguous entities will be flagged for reviewer confirmation.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">Project / Property Name *</label>
+              <label className="block font-semibold text-[#263238] mb-1">Project / Property Name *</label>
               <input
                 required
                 value={form.subjectName}
                 onChange={(e) => setForm({ ...form, subjectName: e.target.value })}
                 placeholder="e.g. Shilp Revanta, Shela"
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">GujRERA Registration Number</label>
+              <label className="block font-semibold text-[#263238] mb-1">GujRERA Registration Number</label>
               <input
                 value={form.reraNumber}
                 onChange={(e) => setForm({ ...form, reraNumber: e.target.value })}
                 placeholder="PR/GJ/AHMEDABAD/..."
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38] font-mono"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238] font-mono"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">Developer / Legal Entity Name</label>
+              <label className="block font-semibold text-[#263238] mb-1">Developer / Legal Entity Name</label>
               <input
                 value={form.developerName}
                 onChange={(e) => setForm({ ...form, developerName: e.target.value })}
                 placeholder="e.g. ABC Infrastructure Pvt. Ltd."
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">Promoter / Director Name</label>
+              <label className="block font-semibold text-[#263238] mb-1">Promoter / Director Name</label>
               <input
                 value={form.promoterName}
                 onChange={(e) => setForm({ ...form, promoterName: e.target.value })}
                 placeholder="Key promoter or partner"
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">MCA CIN / LLPIN</label>
+              <label className="block font-semibold text-[#263238] mb-1">MCA CIN / LLPIN</label>
               <input
                 value={form.companyCin}
                 onChange={(e) => setForm({ ...form, companyCin: e.target.value })}
                 placeholder="U45200GJ2020PTC..."
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38] font-mono"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238] font-mono"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">Survey / Block / FP Numbers (comma-separated)</label>
+              <label className="block font-semibold text-[#263238] mb-1">Survey / Block / FP Numbers (comma-separated)</label>
               <input
                 value={form.surveyNumbers}
                 onChange={(e) => setForm({ ...form, surveyNumbers: e.target.value })}
                 placeholder="e.g. Survey 412/1, FP 88, TP 204"
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">Locality *</label>
+              <label className="block font-semibold text-[#263238] mb-1">Locality *</label>
               <input
                 required
                 value={form.locality}
                 onChange={(e) => setForm({ ...form, locality: e.target.value })}
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#202B38] mb-1">City *</label>
+              <label className="block font-semibold text-[#263238] mb-1">City *</label>
               <input
                 required
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="w-full h-10 px-3 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38]"
+                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
               />
             </div>
           </div>
@@ -434,7 +434,7 @@ export default function RiskIntelligenceDashboardPage() {
           <button
             type="submit"
             disabled={busy}
-            className="h-10 px-6 bg-[#29465F] hover:bg-[#20384C] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider disabled:opacity-60"
+            className="h-10 px-6 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider disabled:opacity-60"
           >
             {busy ? 'Creating...' : 'Create Investigation'}
           </button>
@@ -445,18 +445,18 @@ export default function RiskIntelligenceDashboardPage() {
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
           {!detail ? (
-            <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-10 text-center space-y-3">
-              <ShieldCheck className="w-7 h-7 text-[#29465F] mx-auto" />
-              <p className="text-sm font-semibold text-[#202B38]">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-10 text-center space-y-3">
+              <ShieldCheck className="w-7 h-7 text-[#173C32] mx-auto" />
+              <p className="text-sm font-semibold text-[#263238]">
                 {loading ? 'Loading investigations...' : 'No Risk Investigations Yet'}
               </p>
-              <p className="text-xs text-[#697586] max-w-md mx-auto">
+              <p className="text-xs text-[#68736D] max-w-md mx-auto">
                 Start a due-diligence investigation for any Gujarat project, land parcel, or developer to run all five risk engines and generate an evidence-linked PDF dossier.
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab('new')}
-                className="px-5 py-2.5 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold"
+                className="px-5 py-2.5 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold"
               >
                 Create First Investigation
               </button>
@@ -465,42 +465,42 @@ export default function RiskIntelligenceDashboardPage() {
             <>
               {/* Score & Coverage Ribbon */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#697586]">Overall Risk Score</span>
-                  <div className="text-2xl font-mono font-bold text-[#202B38] tabular-nums">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
+                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Overall Risk Score</span>
+                  <div className="text-2xl font-mono font-bold text-[#263238] tabular-nums">
                     {detail.overallRiskScore !== null ? `${detail.overallRiskScore} / 100` : 'Pending Run'}
                   </div>
-                  <span className="text-[11px] font-mono text-[#29465F]">Band: {detail.riskBand}</span>
+                  <span className="text-[11px] font-mono text-[#173C32]">Band: {detail.riskBand}</span>
                 </div>
 
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#697586]">Data Coverage</span>
-                  <div className="text-2xl font-mono font-bold text-[#202B38] tabular-nums">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
+                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Data Coverage</span>
+                  <div className="text-2xl font-mono font-bold text-[#263238] tabular-nums">
                     {detail.dataCoveragePct}%
                   </div>
-                  <span className="text-[11px] text-[#697586]">Confidence: {detail.confidenceLevel}</span>
+                  <span className="text-[11px] text-[#68736D]">Confidence: {detail.confidenceLevel}</span>
                 </div>
 
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#697586]">Critical Overrides</span>
-                  <div className="text-2xl font-mono font-bold text-[#B94343] tabular-nums">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
+                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Critical Overrides</span>
+                  <div className="text-2xl font-mono font-bold text-[#B44343] tabular-nums">
                     {detail.criticalOverrideTriggered ? 'TRIGGERED' : 'NONE'}
                   </div>
-                  <span className="text-[11px] text-[#697586]">Non-concealable risk floor</span>
+                  <span className="text-[11px] text-[#68736D]">Non-concealable risk floor</span>
                 </div>
 
-                <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#697586]">Findings &amp; Evidence</span>
-                  <div className="text-2xl font-mono font-bold text-[#202B38] tabular-nums">
+                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
+                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Findings &amp; Evidence</span>
+                  <div className="text-2xl font-mono font-bold text-[#263238] tabular-nums">
                     {detail.findings?.length || 0} / {detail.documents?.length || 0} docs
                   </div>
-                  <span className="text-[11px] text-[#697586]">Human review supported</span>
+                  <span className="text-[11px] text-[#68736D]">Human review supported</span>
                 </div>
               </div>
 
               {/* Weighted Category Breakdown (30/20/15/25/10) */}
-              <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5 space-y-3">
-                <h2 className="text-sm font-bold text-[#202B38]">
+              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3">
+                <h2 className="text-sm font-bold text-[#263238]">
                   Weighted Risk Model Breakdown (Title 30% · Litigation 20% · RERA 15% · Financial 25% · Promoter 10%)
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
@@ -511,9 +511,9 @@ export default function RiskIntelligenceDashboardPage() {
                     { label: 'Financial Anomaly (25%)', val: latestSnapshot?.financialScore },
                     { label: 'Promoter Integrity (10%)', val: latestSnapshot?.promoterScore },
                   ].map((c) => (
-                    <div key={c.label} className="p-3 bg-[#F7F8FA] border border-[#E8EBEF]">
-                      <div className="text-[10px] text-[#697586]">{c.label}</div>
-                      <div className="text-base font-mono font-bold text-[#202B38] mt-1 tabular-nums">
+                    <div key={c.label} className="p-3 bg-[#F7F7F2] border border-[#DDE2DB]">
+                      <div className="text-[10px] text-[#68736D]">{c.label}</div>
+                      <div className="text-base font-mono font-bold text-[#263238] mt-1 tabular-nums">
                         {c.val !== null && c.val !== undefined ? `${c.val}` : 'INSUFFICIENT_DATA'}
                       </div>
                     </div>
@@ -522,43 +522,43 @@ export default function RiskIntelligenceDashboardPage() {
               </div>
 
               {/* Evidence-Linked Findings + Human Review Controls */}
-              <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#E8EBEF] pb-3">
-                  <h2 className="text-sm font-bold text-[#202B38]">Evidence-Linked Findings &amp; Human Review</h2>
-                  <span className="text-[11px] text-[#697586]">{detail.findings?.length || 0} total findings</span>
+              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
+                  <h2 className="text-sm font-bold text-[#263238]">Evidence-Linked Findings &amp; Human Review</h2>
+                  <span className="text-[11px] text-[#68736D]">{detail.findings?.length || 0} total findings</span>
                 </div>
 
                 {(detail.findings || []).length === 0 ? (
-                  <p className="text-xs text-[#697586]">
+                  <p className="text-xs text-[#68736D]">
                     Click <strong>Run 5 Engines</strong> above to execute Title, Litigation, RERA Compliance, Financial Anomaly, and Promoter Integrity analysis.
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {detail.findings.map((f: any) => (
-                      <div key={f.id} className="p-4 bg-[#F7F8FA] border border-[#E8EBEF] space-y-2">
+                      <div key={f.id} className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <SeverityPill severity={f.severity} />
-                            <span className="text-[10px] font-mono px-2 py-0.5 bg-[#FFFFFF] border border-[#E8EBEF] text-[#29465F]">
+                            <span className="text-[10px] font-mono px-2 py-0.5 bg-[#FFFFFF] border border-[#DDE2DB] text-[#173C32]">
                               {f.engine}
                             </span>
-                            <span className="text-[10px] font-mono text-[#697586]">{f.classification}</span>
+                            <span className="text-[10px] font-mono text-[#68736D]">{f.classification}</span>
                           </div>
                           <div className="flex items-center gap-1.5 text-[11px]">
-                            <span className="font-mono text-[#697586]">Review: {f.reviewStatus}</span>
+                            <span className="font-mono text-[#68736D]">Review: {f.reviewStatus}</span>
                             {f.reviewStatus === 'PENDING_REVIEW' && (
                               <>
                                 <button
                                   type="button"
                                   onClick={() => handleReviewFinding(f.id, 'CONFIRMED')}
-                                  className="px-2 py-0.5 bg-[#287A55] text-[#FFFFFF] text-[10px] font-semibold"
+                                  className="px-2 py-0.5 bg-[#28734D] text-[#FFFFFF] text-[10px] font-semibold"
                                 >
                                   Confirm
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleReviewFinding(f.id, 'DISMISSED')}
-                                  className="px-2 py-0.5 bg-[#FFFFFF] border border-[#E8EBEF] text-[#697586] text-[10px] font-semibold"
+                                  className="px-2 py-0.5 bg-[#FFFFFF] border border-[#DDE2DB] text-[#68736D] text-[10px] font-semibold"
                                 >
                                   Dismiss
                                 </button>
@@ -566,9 +566,9 @@ export default function RiskIntelligenceDashboardPage() {
                             )}
                           </div>
                         </div>
-                        <div className="text-xs font-bold text-[#202B38]">{f.title}</div>
-                        <p className="text-xs text-[#697586] leading-relaxed">{f.description}</p>
-                        <div className="text-[11px] text-[#29465F] pt-1">
+                        <div className="text-xs font-bold text-[#263238]">{f.title}</div>
+                        <p className="text-xs text-[#68736D] leading-relaxed">{f.description}</p>
+                        <div className="text-[11px] text-[#173C32] pt-1">
                           <strong>Required Verification:</strong> {f.requiredVerification}
                         </div>
                       </div>
@@ -583,14 +583,14 @@ export default function RiskIntelligenceDashboardPage() {
 
       {/* ENGINE-SPECIFIC FILTERED TABS (TITLE, LITIGATION, RERA, FINANCIAL, PROMOTER) */}
       {(['title', 'litigation', 'rera', 'financial', 'promoter'] as const).includes(activeTab as any) && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
-          <div className="flex items-center gap-2 border-b border-[#E8EBEF] pb-3">
-            {activeTab === 'title' && <Landmark className="w-4 h-4 text-[#29465F]" />}
-            {activeTab === 'litigation' && <Scale className="w-4 h-4 text-[#29465F]" />}
-            {activeTab === 'rera' && <ShieldCheck className="w-4 h-4 text-[#29465F]" />}
-            {activeTab === 'financial' && <AlertTriangle className="w-4 h-4 text-[#A58A61]" />}
-            {activeTab === 'promoter' && <Building2 className="w-4 h-4 text-[#29465F]" />}
-            <h2 className="text-sm font-bold text-[#202B38] uppercase tracking-wider">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#DDE2DB] pb-3">
+            {activeTab === 'title' && <Landmark className="w-4 h-4 text-[#173C32]" />}
+            {activeTab === 'litigation' && <Scale className="w-4 h-4 text-[#173C32]" />}
+            {activeTab === 'rera' && <ShieldCheck className="w-4 h-4 text-[#173C32]" />}
+            {activeTab === 'financial' && <AlertTriangle className="w-4 h-4 text-[#B59A70]" />}
+            {activeTab === 'promoter' && <Building2 className="w-4 h-4 text-[#173C32]" />}
+            <h2 className="text-sm font-bold text-[#263238] uppercase tracking-wider">
               {TABS.find((t) => t.key === activeTab)?.label} Findings
             </h2>
           </div>
@@ -606,7 +606,7 @@ export default function RiskIntelligenceDashboardPage() {
             const list = findingsByEngine(engineMap[activeTab]);
             if (list.length === 0) {
               return (
-                <p className="text-xs text-[#697586]">
+                <p className="text-xs text-[#68736D]">
                   No findings recorded for this engine yet. Select an investigation and click <strong>Run 5 Engines</strong>.
                 </p>
               );
@@ -614,14 +614,14 @@ export default function RiskIntelligenceDashboardPage() {
             return (
               <div className="space-y-3">
                 {list.map((f: any) => (
-                  <div key={f.id} className="p-4 bg-[#F7F8FA] border border-[#E8EBEF] space-y-1.5">
+                  <div key={f.id} className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] space-y-1.5">
                     <div className="flex items-center gap-2">
                       <SeverityPill severity={f.severity} />
-                      <span className="text-[10px] font-mono text-[#697586]">{f.classification}</span>
+                      <span className="text-[10px] font-mono text-[#68736D]">{f.classification}</span>
                     </div>
-                    <div className="text-xs font-bold text-[#202B38]">{f.title}</div>
-                    <p className="text-xs text-[#697586]">{f.description}</p>
-                    <div className="text-[11px] text-[#29465F]">Verification: {f.requiredVerification}</div>
+                    <div className="text-xs font-bold text-[#263238]">{f.title}</div>
+                    <p className="text-xs text-[#68736D]">{f.description}</p>
+                    <div className="text-[11px] text-[#173C32]">Verification: {f.requiredVerification}</div>
                   </div>
                 ))}
               </div>
@@ -632,26 +632,26 @@ export default function RiskIntelligenceDashboardPage() {
 
       {/* TAB: RISK REPORTS */}
       {activeTab === 'reports' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
-          <h2 className="text-sm font-bold text-[#202B38]">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-4">
+          <h2 className="text-sm font-bold text-[#263238]">
             PROVENTA — Real Estate Due Diligence &amp; Risk Intelligence Reports
           </h2>
           {lastReport ? (
-            <div className="p-4 bg-[#F7F8FA] border border-[#E8EBEF] flex flex-wrap items-center justify-between gap-4">
+            <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] flex flex-wrap items-center justify-between gap-4">
               <div className="text-xs space-y-1">
-                <div className="font-bold text-[#202B38]">{lastReport.reportReference}</div>
-                <div className="font-mono text-[11px] text-[#697586]">SHA-256: {lastReport.sha256.slice(0, 24)}...</div>
+                <div className="font-bold text-[#263238]">{lastReport.reportReference}</div>
+                <div className="font-mono text-[11px] text-[#68736D]">SHA-256: {lastReport.sha256.slice(0, 24)}...</div>
               </div>
               <a
                 href={lastReport.downloadUrl}
-                className="px-4 py-2 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1.5"
+                className="px-4 py-2 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PDF</span>
               </a>
             </div>
           ) : (
-            <p className="text-xs text-[#697586]">
+            <p className="text-xs text-[#68736D]">
               Select an investigation and click <strong>Export PDF Report</strong> to generate a versioned 16-section due diligence report with SHA-256 checksum.
             </p>
           )}
@@ -660,18 +660,18 @@ export default function RiskIntelligenceDashboardPage() {
 
       {/* TAB: MONITORING & ALERTS */}
       {activeTab === 'monitoring' && (
-        <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Bell className="w-4 h-4 text-[#29465F]" />
-              <h2 className="text-sm font-bold text-[#202B38]">Ongoing Regulatory &amp; Litigation Monitoring</h2>
+              <Bell className="w-4 h-4 text-[#173C32]" />
+              <h2 className="text-sm font-bold text-[#263238]">Ongoing Regulatory &amp; Litigation Monitoring</h2>
             </div>
             {selectedId && (
               <button
                 type="button"
                 disabled={busy}
                 onClick={handleEnableMonitoring}
-                className="px-4 py-2 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold"
+                className="px-4 py-2 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold"
               >
                 Enable Weekly Monitoring
               </button>
@@ -680,14 +680,14 @@ export default function RiskIntelligenceDashboardPage() {
           {(detail?.monitoringSubscriptions || []).length > 0 ? (
             <div className="space-y-2 text-xs">
               {detail.monitoringSubscriptions.map((m: any) => (
-                <div key={m.id} className="p-3 bg-[#F7F8FA] border border-[#E8EBEF] flex items-center justify-between">
-                  <span className="font-semibold text-[#202B38]">{m.projectName}</span>
-                  <span className="font-mono text-[#287A55]">ACTIVE ({m.alertFrequency})</span>
+                <div key={m.id} className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] flex items-center justify-between">
+                  <span className="font-semibold text-[#263238]">{m.projectName}</span>
+                  <span className="font-mono text-[#28734D]">ACTIVE ({m.alertFrequency})</span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#697586]">
+            <p className="text-xs text-[#68736D]">
               Subscribe to monitor selected Gujarat RERA projects for newly published QPRs, regulatory orders, and insolvency updates.
             </p>
           )}
@@ -697,28 +697,28 @@ export default function RiskIntelligenceDashboardPage() {
       {/* TAB: HISTORY & OFFICIAL SOURCE REGISTRY */}
       {activeTab === 'history' && (
         <div className="space-y-6">
-          <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-3">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-3">
             <div className="flex items-center gap-2">
-              <Database className="w-4 h-4 text-[#29465F]" />
-              <h2 className="text-sm font-bold text-[#202B38]">Official Gujarat &amp; Indian Data Source Registry</h2>
+              <Database className="w-4 h-4 text-[#173C32]" />
+              <h2 className="text-sm font-bold text-[#263238]">Official Gujarat &amp; Indian Data Source Registry</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E8EBEF] bg-[#F3F5F7] text-[10px] font-semibold uppercase text-[#697586]">
+                  <tr className="border-b border-[#DDE2DB] bg-[#EEF0EA] text-[10px] font-semibold uppercase text-[#68736D]">
                     <th className="py-2 px-3">Source</th>
                     <th className="py-2 px-3">Authority</th>
                     <th className="py-2 px-3">Access Classification</th>
                     <th className="py-2 px-3">Verified</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8EBEF]">
+                <tbody className="divide-y divide-[#DDE2DB]">
                   {sources.map((s) => (
                     <tr key={s.code}>
-                      <td className="py-2.5 px-3 font-semibold text-[#202B38]">{s.sourceName}</td>
-                      <td className="py-2.5 px-3 text-[#697586]">{s.authority}</td>
-                      <td className="py-2.5 px-3 font-mono text-[11px] text-[#29465F]">{s.accessClassification}</td>
-                      <td className="py-2.5 px-3 font-mono text-[#697586]">{s.lastVerifiedDate}</td>
+                      <td className="py-2.5 px-3 font-semibold text-[#263238]">{s.sourceName}</td>
+                      <td className="py-2.5 px-3 text-[#68736D]">{s.authority}</td>
+                      <td className="py-2.5 px-3 font-mono text-[11px] text-[#173C32]">{s.accessClassification}</td>
+                      <td className="py-2.5 px-3 font-mono text-[#68736D]">{s.lastVerifiedDate}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -726,19 +726,19 @@ export default function RiskIntelligenceDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-3">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-3">
             <div className="flex items-center gap-2">
-              <History className="w-4 h-4 text-[#29465F]" />
-              <h2 className="text-sm font-bold text-[#202B38]">Immutable Audit Trail</h2>
+              <History className="w-4 h-4 text-[#173C32]" />
+              <h2 className="text-sm font-bold text-[#263238]">Immutable Audit Trail</h2>
             </div>
             {(detail?.auditTrails || []).length === 0 ? (
-              <p className="text-xs text-[#697586]">No audit events recorded yet.</p>
+              <p className="text-xs text-[#68736D]">No audit events recorded yet.</p>
             ) : (
               <div className="space-y-1.5 text-xs">
                 {detail.auditTrails.map((a: any) => (
-                  <div key={a.id} className="p-2.5 bg-[#F7F8FA] border border-[#E8EBEF] flex items-center justify-between font-mono text-[11px]">
-                    <span className="text-[#202B38] font-semibold">{a.action}</span>
-                    <span className="text-[#697586]">{new Date(a.createdAt).toLocaleString()}</span>
+                  <div key={a.id} className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] flex items-center justify-between font-mono text-[11px]">
+                    <span className="text-[#263238] font-semibold">{a.action}</span>
+                    <span className="text-[#68736D]">{new Date(a.createdAt).toLocaleString()}</span>
                   </div>
                 ))}
               </div>
@@ -748,7 +748,7 @@ export default function RiskIntelligenceDashboardPage() {
       )}
 
       {/* Mandatory Legal Disclaimer Footer */}
-      <div className="bg-[#F3F5F7] border border-[#E8EBEF] p-4 text-[11px] text-[#697586] leading-relaxed">
+      <div className="bg-[#EEF0EA] border border-[#DDE2DB] p-4 text-[11px] text-[#68736D] leading-relaxed">
         {RISK_LEGAL_DISCLAIMER}
       </div>
     </div>

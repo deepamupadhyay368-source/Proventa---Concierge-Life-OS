@@ -61,10 +61,10 @@ export default function CustomerPaymentsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Financial Ledger</span>
-          <h1 className="text-3xl font-bold text-[#171A17] mt-1">Invoices & Billing History</h1>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Financial Ledger</span>
+          <h1 className="text-3xl font-bold text-[#263238] mt-1">Invoices & Billing History</h1>
           <p className="text-xs text-stone-500 mt-1">Tax-compliant GST invoices, spare part receipts & auto-renewal records</p>
         </div>
 
@@ -77,24 +77,24 @@ export default function CustomerPaymentsPage() {
 
       {/* Payment Method Card */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Default Payment Method</span>
-            <CreditCard className="w-4 h-4 text-[#53634A]" />
+            <CreditCard className="w-4 h-4 text-[#173C32]" />
           </div>
-          <div className="text-lg font-bold text-[#171A17]">UPI AutoPay (e-Mandate)</div>
+          <div className="text-lg font-bold text-[#263238]">UPI AutoPay (e-Mandate)</div>
           <div className="font-mono text-xs text-stone-600">okhdfcbank@patel</div>
           <div className="pt-2 border-t border-stone-100 text-xs text-emerald-700 font-medium">
             ✓ Auto-debit active on 1st of each month
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Upcoming Renewal</span>
             <Receipt className="w-4 h-4 text-stone-500" />
           </div>
-          <div className="text-2xl font-bold text-[#171A17]">₹707 <span className="text-xs font-normal text-stone-500">incl. 18% GST</span></div>
+          <div className="text-2xl font-bold text-[#263238]">₹707 <span className="text-xs font-normal text-stone-500">incl. 18% GST</span></div>
           <div className="text-xs text-stone-600">
             Scheduled for 25 Dec 2026 (Family Plan)
           </div>
@@ -103,10 +103,10 @@ export default function CustomerPaymentsPage() {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Tax & GSTIN</span>
-            <FileText className="w-4 h-4 text-[#53634A]" />
+            <FileText className="w-4 h-4 text-[#173C32]" />
           </div>
           <div className="text-xs text-stone-700 space-y-1">
             <div><strong>PROVENTA Technologies Pvt Ltd</strong></div>
@@ -117,8 +117,8 @@ export default function CustomerPaymentsPage() {
       </div>
 
       {/* Transaction Table */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
-        <h2 className="text-xl font-bold text-[#171A17]">Payment History & Tax Invoices</h2>
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
+        <h2 className="text-xl font-bold text-[#263238]">Payment History & Tax Invoices</h2>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
@@ -144,7 +144,7 @@ export default function CustomerPaymentsPage() {
                   </td>
                   <td className="py-4 px-4">
                     <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
-                      tx.type === 'MEMBERSHIP' ? 'bg-[#53634A]/10 text-[#53634A]' : 'bg-amber-100 text-amber-800'
+                      tx.type === 'MEMBERSHIP' ? 'bg-[#173C32]/10 text-[#173C32]' : 'bg-amber-100 text-amber-800'
                     }`}>
                       {tx.type}
                     </span>
@@ -159,7 +159,7 @@ export default function CustomerPaymentsPage() {
                   <td className="py-4 px-4 text-right">
                     <button
                       onClick={() => alert(`Downloading Invoice ${tx.invoiceNumber}`)}
-                      className="inline-flex items-center gap-1 text-xs text-[#53634A] hover:underline font-semibold"
+                      className="inline-flex items-center gap-1 text-xs text-[#173C32] hover:underline font-semibold"
                     >
                       <Download className="w-3.5 h-3.5" /> PDF
                     </button>

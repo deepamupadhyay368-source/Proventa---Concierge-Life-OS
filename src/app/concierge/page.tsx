@@ -118,22 +118,22 @@ export default function ConciergeDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-neutral-900 via-neutral-900 to-amber-950/30 border border-neutral-800 p-6 rounded-2xl shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#FFFFFF] border border-[#DDE2DB] p-6 rounded-2xl shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-amber-400 font-mono text-xs tracking-wider uppercase font-semibold">
+            <span className="text-[#A66A20] font-mono text-xs tracking-wider uppercase font-semibold">
               Live Operations Control
             </span>
-            <span className="text-neutral-500">•</span>
-            <span className="text-xs text-neutral-400">Shift Active</span>
+            <span className="text-[#68736D]">•</span>
+            <span className="text-xs text-[#68736D]">Shift Active</span>
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-white">
-            {getGreeting()}, <span className="text-amber-300">{firstName}</span>.
+          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-[#263238]">
+            {getGreeting()}, <span className="text-[#A66A20]">{firstName}</span>.
           </h1>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-[#68736D]">
             Welcome to the Proventa Human Concierge Workspace. You have{' '}
-            <strong className="text-neutral-200">{metrics.myTasks} tasks</strong> assigned to you and{' '}
-            <strong className="text-amber-300">{metrics.unassigned} unassigned</strong> in the operations queue.
+            <strong className="text-[#263238]">{metrics.myTasks} tasks</strong> assigned to you and{' '}
+            <strong className="text-[#A66A20]">{metrics.unassigned} unassigned</strong> in the operations queue.
           </p>
         </div>
 
@@ -141,14 +141,14 @@ export default function ConciergeDashboardPage() {
           <button
             onClick={loadData}
             disabled={loading}
-            className="flex items-center gap-2 text-xs font-medium text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 px-3.5 py-2 rounded-lg border border-neutral-700 transition-colors"
+            className="flex items-center gap-2 text-xs font-medium text-[#263238] hover:text-[#173C32] bg-[#EEF0EA] hover:bg-[#DDE2DB] px-3.5 py-2 rounded-lg border border-[#DDE2DB] transition-colors"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Queue</span>
           </button>
           <Link
             href="/concierge/tasks"
-            className="flex items-center gap-2 text-xs font-semibold text-neutral-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 px-4 py-2 rounded-lg shadow-md shadow-amber-500/20 transition-all"
+            className="flex items-center gap-2 text-xs font-semibold text-neutral-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 px-4 py-2 rounded-lg shadow-md shadow-sm transition-all"
           >
             <Inbox className="h-4 w-4" />
             <span>Open Queue</span>
@@ -158,14 +158,14 @@ export default function ConciergeDashboardPage() {
 
       {/* SLA Alert Banner if urgent/overdue */}
       {(metrics.slaUrgent > 0 || metrics.slaOverdue > 0 || metrics.escalated > 0) && (
-        <div className="bg-rose-950/30 border border-rose-800/40 rounded-xl p-4 flex items-center justify-between gap-4">
+        <div className="bg-[#B44343]/10 border border-[#B44343]/25 rounded-xl p-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-rose-900/50 text-rose-400">
+            <div className="p-2 rounded-lg bg-[#B44343]/10 text-[#B44343]">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-rose-200">Attention Required: Active Operational Pressure</div>
-              <div className="text-xs text-rose-300/80">
+              <div className="text-sm font-semibold text-[#B44343]">Attention Required: Active Operational Pressure</div>
+              <div className="text-xs text-[#B44343]/80">
                 {metrics.slaOverdue > 0 && `${metrics.slaOverdue} Overdue SLA • `}
                 {metrics.slaUrgent > 0 && `${metrics.slaUrgent} SLA Due Soon • `}
                 {metrics.escalated > 0 && `${metrics.escalated} Escalated by Lead`}
@@ -174,7 +174,7 @@ export default function ConciergeDashboardPage() {
           </div>
           <Link
             href="/concierge/tasks?filter=escalated"
-            className="text-xs font-semibold text-rose-300 hover:text-white bg-rose-900/60 px-3 py-1.5 rounded-lg border border-rose-700/60 transition-colors whitespace-nowrap"
+            className="text-xs font-semibold text-[#B44343] hover:text-[#173C32] bg-[#B44343]/10 px-3 py-1.5 rounded-lg border border-[#B44343]/30 transition-colors whitespace-nowrap"
           >
             Resolve Urgent
           </Link>
@@ -185,75 +185,75 @@ export default function ConciergeDashboardPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Link
           href="/concierge/tasks?filter=my_tasks"
-          className="bg-neutral-900/80 border border-neutral-800/80 hover:border-amber-500/40 p-4 rounded-xl space-y-2 transition-all group"
+          className="bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#B59A70]/35 p-4 rounded-xl space-y-2 transition-all group"
         >
-          <div className="flex items-center justify-between text-neutral-400">
+          <div className="flex items-center justify-between text-[#68736D]">
             <span className="text-xs font-medium">My Active Tasks</span>
-            <div className="p-1.5 rounded-md bg-neutral-800 group-hover:bg-amber-500/10 group-hover:text-amber-400 transition-colors">
+            <div className="p-1.5 rounded-md bg-[#EEF0EA] group-hover:bg-[#B59A70]/15 group-hover:text-[#A66A20] transition-colors">
               <Zap className="h-4 w-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-white group-hover:text-amber-300 font-mono transition-colors">
+          <div className="text-2xl font-bold text-[#263238] group-hover:text-[#A66A20] font-mono transition-colors">
             {metrics.myTasks}
           </div>
-          <div className="text-[11px] text-neutral-500">Directly assigned to you</div>
+          <div className="text-[11px] text-[#68736D]">Directly assigned to you</div>
         </Link>
 
         <Link
           href="/concierge/tasks?filter=unassigned"
-          className="bg-neutral-900/80 border border-neutral-800/80 hover:border-amber-500/40 p-4 rounded-xl space-y-2 transition-all group"
+          className="bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#B59A70]/35 p-4 rounded-xl space-y-2 transition-all group"
         >
-          <div className="flex items-center justify-between text-neutral-400">
+          <div className="flex items-center justify-between text-[#68736D]">
             <span className="text-xs font-medium">Unassigned Queue</span>
-            <div className="p-1.5 rounded-md bg-neutral-800 group-hover:bg-amber-500/10 group-hover:text-amber-400 transition-colors">
+            <div className="p-1.5 rounded-md bg-[#EEF0EA] group-hover:bg-[#B59A70]/15 group-hover:text-[#A66A20] transition-colors">
               <Inbox className="h-4 w-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-amber-400 font-mono">{metrics.unassigned}</div>
-          <div className="text-[11px] text-neutral-500">Awaiting operator claim</div>
+          <div className="text-2xl font-bold text-[#A66A20] font-mono">{metrics.unassigned}</div>
+          <div className="text-[11px] text-[#68736D]">Awaiting operator claim</div>
         </Link>
 
         <Link
           href="/concierge/tasks?filter=waiting_provider"
-          className="bg-neutral-900/80 border border-neutral-800/80 hover:border-amber-500/40 p-4 rounded-xl space-y-2 transition-all group"
+          className="bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#B59A70]/35 p-4 rounded-xl space-y-2 transition-all group"
         >
-          <div className="flex items-center justify-between text-neutral-400">
+          <div className="flex items-center justify-between text-[#68736D]">
             <span className="text-xs font-medium">Awaiting Provider</span>
-            <div className="p-1.5 rounded-md bg-neutral-800 group-hover:bg-amber-500/10 group-hover:text-amber-400 transition-colors">
+            <div className="p-1.5 rounded-md bg-[#EEF0EA] group-hover:bg-[#B59A70]/15 group-hover:text-[#A66A20] transition-colors">
               <PhoneCall className="h-4 w-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-cyan-400 font-mono">{metrics.waitingProvider}</div>
-          <div className="text-[11px] text-neutral-500">Called / desk verifying</div>
+          <div className="text-2xl font-bold text-[#173C32] font-mono">{metrics.waitingProvider}</div>
+          <div className="text-[11px] text-[#68736D]">Called / desk verifying</div>
         </Link>
 
         <Link
           href="/concierge/tasks?filter=ready_to_execute"
-          className="bg-neutral-900/80 border border-neutral-800/80 hover:border-amber-500/40 p-4 rounded-xl space-y-2 transition-all group"
+          className="bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#B59A70]/35 p-4 rounded-xl space-y-2 transition-all group"
         >
-          <div className="flex items-center justify-between text-neutral-400">
+          <div className="flex items-center justify-between text-[#68736D]">
             <span className="text-xs font-medium">Approved by Member</span>
-            <div className="p-1.5 rounded-md bg-neutral-800 group-hover:bg-amber-500/10 group-hover:text-amber-400 transition-colors">
+            <div className="p-1.5 rounded-md bg-[#EEF0EA] group-hover:bg-[#B59A70]/15 group-hover:text-[#A66A20] transition-colors">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-emerald-400 font-mono">{metrics.readyToExecute || 0}</div>
-          <div className="text-[11px] text-neutral-500">Ready for provider booking</div>
+          <div className="text-2xl font-bold text-[#28734D] font-mono">{metrics.readyToExecute || 0}</div>
+          <div className="text-[11px] text-[#68736D]">Ready for provider booking</div>
         </Link>
       </div>
 
       {/* Priority Action Tasks Table */}
-      <div className="bg-neutral-900/80 border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg">
-        <div className="p-5 border-b border-neutral-800 flex items-center justify-between">
+      <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl overflow-hidden shadow-lg">
+        <div className="p-5 border-b border-[#DDE2DB] flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold text-white">High Priority Tasks Needing Action</h2>
-            <p className="text-xs text-neutral-400 mt-0.5">
+            <h2 className="text-base font-semibold text-[#263238]">High Priority Tasks Needing Action</h2>
+            <p className="text-xs text-[#68736D] mt-0.5">
               Tasks requiring human execution, provider calls, or VIP offline coordination
             </p>
           </div>
           <Link
             href="/concierge/tasks"
-            className="text-xs font-medium text-amber-400 hover:text-amber-300 flex items-center gap-1"
+            className="text-xs font-medium text-[#A66A20] hover:text-[#A66A20] flex items-center gap-1"
           >
             <span>View All Tasks</span>
             <ArrowRight className="h-3 w-3" />
@@ -261,17 +261,17 @@ export default function ConciergeDashboardPage() {
         </div>
 
         {loading && !data ? (
-          <div className="p-12 text-center text-neutral-500 text-sm">Loading operations queue...</div>
+          <div className="p-12 text-center text-[#68736D] text-sm">Loading operations queue...</div>
         ) : tasksNeedingAction.length === 0 ? (
-          <div className="p-12 text-center text-neutral-400 space-y-2">
+          <div className="p-12 text-center text-[#68736D] space-y-2">
             <CheckCircle2 className="h-8 w-8 text-emerald-500 mx-auto" />
-            <div className="font-medium text-sm text-neutral-200">Queue is clear!</div>
-            <p className="text-xs text-neutral-500">No urgent tasks currently awaiting human intervention.</p>
+            <div className="font-medium text-sm text-[#263238]">Queue is clear!</div>
+            <p className="text-xs text-[#68736D]">No urgent tasks currently awaiting human intervention.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-neutral-950/60 text-neutral-400 font-mono uppercase text-[10px] tracking-wider border-b border-neutral-800">
+              <thead className="bg-[#F7F7F2] text-[#68736D] font-mono uppercase text-[10px] tracking-wider border-b border-[#DDE2DB]">
                 <tr>
                   <th className="py-3 px-4">Task ID & Member</th>
                   <th className="py-3 px-4">Category & Request</th>
@@ -281,29 +281,29 @@ export default function ConciergeDashboardPage() {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-800/60 text-neutral-300">
+              <tbody className="divide-y divide-[#DDE2DB] text-[#263238]">
                 {tasksNeedingAction.slice(0, 8).map((task: any) => {
                   const isClaimedByMe = task.isClaimedByMe;
                   const isUnassigned = !task.assignedOperator;
                   const isUrgent = task.priority === 'CRITICAL' || task.priority === 'URGENT';
 
                   return (
-                    <tr key={task.id} className="hover:bg-neutral-800/40 transition-colors">
+                    <tr key={task.id} className="hover:bg-[#EEF0EA] transition-colors">
                       <td className="py-3.5 px-4 font-mono">
-                        <div className="font-semibold text-neutral-100">{task.publicId}</div>
-                        <div className="text-neutral-400 font-sans text-[11px] mt-0.5">{task.customerName}</div>
+                        <div className="font-semibold text-[#263238]">{task.publicId}</div>
+                        <div className="text-[#68736D] font-sans text-[11px] mt-0.5">{task.customerName}</div>
                       </td>
                       <td className="py-3.5 px-4 max-w-xs">
-                        <div className="font-medium text-neutral-200">{task.category}</div>
-                        <div className="text-neutral-400 truncate text-[11px] mt-0.5">{task.originalRequest}</div>
+                        <div className="font-medium text-[#263238]">{task.category}</div>
+                        <div className="text-[#68736D] truncate text-[11px] mt-0.5">{task.originalRequest}</div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-medium ${
                               isUrgent
-                                ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                                : 'bg-neutral-800 text-neutral-300 border border-neutral-700'
+                                ? 'bg-rose-500/20 text-[#B44343] border border-rose-500/30'
+                                : 'bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]'
                             }`}
                           >
                             {task.priority}
@@ -311,10 +311,10 @@ export default function ConciergeDashboardPage() {
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                               task.slaStatus === 'OVERDUE'
-                                ? 'bg-rose-500/20 text-rose-400'
+                                ? 'bg-rose-500/20 text-[#B44343]'
                                 : task.slaStatus === 'URGENT'
-                                ? 'bg-amber-500/20 text-amber-400'
-                                : 'text-neutral-500'
+                                ? 'bg-[#B59A70]/15 text-[#A66A20]'
+                                : 'text-[#68736D]'
                             }`}
                           >
                             {task.slaStatus}
@@ -322,14 +322,14 @@ export default function ConciergeDashboardPage() {
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-neutral-800 text-neutral-300 border border-neutral-700">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]">
                           {task.status}
                         </span>
                       </td>
                       <td className="py-3.5 px-4">
                         <span
                           className={`text-[11px] ${
-                            isUnassigned ? 'text-amber-400/90 italic font-mono' : 'text-neutral-300'
+                            isUnassigned ? 'text-[#A66A20]/90 italic font-mono' : 'text-[#263238]'
                           }`}
                         >
                           {task.assignedOperator || 'Unassigned'}
@@ -348,7 +348,7 @@ export default function ConciergeDashboardPage() {
                           ) : null}
                           <Link
                             href={`/concierge/tasks/${task.id}`}
-                            className="px-2.5 py-1 text-[11px] font-medium text-neutral-200 hover:text-white bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded transition-colors"
+                            className="px-2.5 py-1 text-[11px] font-medium text-[#263238] hover:text-[#173C32] bg-[#EEF0EA] hover:bg-[#DDE2DB] border border-[#DDE2DB] rounded transition-colors"
                           >
                             Workspace
                           </Link>

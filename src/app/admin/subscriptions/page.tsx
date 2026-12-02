@@ -30,10 +30,10 @@ export default function AdminSubscriptionsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Operations • Revenue & MRR</span>
-          <h1 className="text-3xl font-bold text-[#171A17] mt-1">Household Subscriptions</h1>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Operations • Revenue & MRR</span>
+          <h1 className="text-3xl font-bold text-[#263238] mt-1">Household Subscriptions</h1>
           <p className="text-xs text-stone-500 mt-1">Active memberships, plan distributions & monthly visit consumption</p>
         </div>
 
@@ -44,29 +44,29 @@ export default function AdminSubscriptionsPage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Active MRR</span>
-          <div className="text-2xl font-bold text-[#171A17] mt-1">₹{mrr || 1198}</div>
+          <div className="text-2xl font-bold text-[#263238] mt-1">₹{mrr || 1198}</div>
           <span className="text-[11px] text-emerald-700">Recurring Subscription Revenue</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Subscribed Households</span>
-          <div className="text-2xl font-bold text-[#171A17] mt-1">{activeSubs.length}</div>
+          <div className="text-2xl font-bold text-[#263238] mt-1">{activeSubs.length}</div>
           <span className="text-[11px] text-stone-500">Ahmedabad Western Cluster</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Monthly Visit Utilization</span>
-          <div className="text-2xl font-bold text-indigo-700 mt-1">
+          <div className="text-2xl font-bold text-[#173C32] mt-1">
             {totalVisitsUsed} / {totalVisitsEntitled}
           </div>
           <span className="text-[11px] text-stone-500">Visits consumed this period</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Average Plan ARPU</span>
-          <div className="text-2xl font-bold text-[#171A17] mt-1">₹599</div>
+          <div className="text-2xl font-bold text-[#263238] mt-1">₹599</div>
           <span className="text-[11px] text-stone-500">Family Plan dominant tier</span>
         </div>
       </div>
@@ -74,10 +74,10 @@ export default function AdminSubscriptionsPage() {
       {/* Plans Config Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {HOME_SUBSCRIPTION_PLANS.map((plan: HomeSubscriptionPlan) => (
-          <div key={plan.id} className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+          <div key={plan.id} className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-base text-[#171A17]">{plan.name}</span>
-              <span className="bg-[#53634A]/10 text-[#53634A] text-[11px] font-bold px-2 py-0.5 rounded">
+              <span className="font-bold text-base text-[#263238]">{plan.name}</span>
+              <span className="bg-[#173C32]/10 text-[#173C32] text-[11px] font-bold px-2 py-0.5 rounded">
                 ₹{plan.monthlyPrice}/mo
               </span>
             </div>
@@ -93,8 +93,8 @@ export default function AdminSubscriptionsPage() {
       </div>
 
       {/* Subscriptions Table */}
-      <div className="bg-white rounded-3xl p-6 border border-[#E3DFD5] shadow-xs space-y-4">
-        <h2 className="text-lg font-bold text-[#171A17]">Subscribed Households Roster</h2>
+      <div className="bg-white rounded-3xl p-6 border border-[#DDE2DB] shadow-xs space-y-4">
+        <h2 className="text-lg font-bold text-[#263238]">Subscribed Households Roster</h2>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
@@ -134,7 +134,7 @@ export default function AdminSubscriptionsPage() {
                       {sub.billingFrequency}
                     </td>
                     <td className="py-4 px-4 text-right">
-                      <span className="inline-block bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      <span className="inline-block bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-[3px] border border-emerald-200">
                         {sub.status}
                       </span>
                     </td>

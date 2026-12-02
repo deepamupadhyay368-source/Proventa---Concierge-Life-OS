@@ -50,10 +50,10 @@ export default function PartnerEarningsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Partner Finance</span>
-          <h1 className="text-3xl font-bold text-[#171A17] mt-1">Earnings & Settlements</h1>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Partner Finance</span>
+          <h1 className="text-3xl font-bold text-[#263238] mt-1">Earnings & Settlements</h1>
           <p className="text-xs text-stone-500 mt-1">Weekly direct IMPS payouts, labour visit compensation & parts reimbursement</p>
         </div>
 
@@ -65,7 +65,7 @@ export default function PartnerEarningsPage() {
       {/* Metrics Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Current Pending Balance */}
-        <div className="bg-[#53634A] text-white p-6 rounded-2xl shadow-md space-y-3">
+        <div className="bg-[#173C32] text-white p-6 rounded-2xl shadow-md space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-200 uppercase tracking-wider">Unsettled Balance</span>
             <Clock className="w-5 h-5 text-emerald-300" />
@@ -80,12 +80,12 @@ export default function PartnerEarningsPage() {
         </div>
 
         {/* Bank Account Details */}
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Registered Bank Account</span>
-            <Building className="w-4 h-4 text-[#53634A]" />
+            <Building className="w-4 h-4 text-[#173C32]" />
           </div>
-          <div className="text-lg font-bold text-[#171A17]">HDFC Bank Ltd</div>
+          <div className="text-lg font-bold text-[#263238]">HDFC Bank Ltd</div>
           <div className="font-mono text-xs text-stone-600">A/C: ••••••••8819 (IFSC: HDFC0000288)</div>
           <div className="pt-2 border-t border-stone-100 text-xs text-emerald-700 font-semibold">
             ✓ Auto-credit enabled via PROVENTA Partner CMS
@@ -93,10 +93,10 @@ export default function PartnerEarningsPage() {
         </div>
 
         {/* Compensation Schedule */}
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Rate Card Entitlement</span>
-            <ShieldCheck className="w-4 h-4 text-[#53634A]" />
+            <ShieldCheck className="w-4 h-4 text-[#173C32]" />
           </div>
           <div className="text-xs space-y-1.5 text-stone-700">
             <div className="flex justify-between">
@@ -119,8 +119,8 @@ export default function PartnerEarningsPage() {
       </div>
 
       {/* Payout Settlements History */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
-        <h2 className="text-xl font-bold text-[#171A17]">Weekly Settlement Ledger</h2>
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
+        <h2 className="text-xl font-bold text-[#263238]">Weekly Settlement Ledger</h2>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">

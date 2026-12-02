@@ -38,22 +38,22 @@ export default function MethodologyPage() {
   const classifications = [
     {
       badge: 'VERIFIED',
-      color: 'bg-emerald-50 text-emerald-800 border-emerald-300',
+      color: 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/25',
       definition: 'Data confirmed directly through official public registries, sub-registrar deeds, or RERA regulatory filings. High reliability.',
     },
     {
       badge: 'SOURCE-REPORTED',
-      color: 'bg-blue-50 text-blue-800 border-blue-300',
+      color: 'bg-[#173C32]/10 text-[#173C32] border-[#173C32]/25',
       definition: 'Information supplied by developer brochures, municipal town-planning layouts, or audited industry publications prior to individual deed verification.',
     },
     {
       badge: 'MODEL-ESTIMATED',
-      color: 'bg-amber-50 text-amber-800 border-amber-300',
+      color: 'bg-[#B59A70]/15 text-[#7A623E] border-[#B59A70]/35',
       definition: 'Algorithmic output generated via our hedonic regression model where specific comps are adjusted to match the target property profile.',
     },
     {
       badge: 'USER-SUBMITTED',
-      color: 'bg-purple-50 text-purple-800 border-purple-300',
+      color: 'bg-[#EEF0EA] text-[#263238] border-[#DDE2DB]',
       definition: 'Data entered into the Personal Property Vault by an individual owner. Encrypted and strictly segregated; never mixed into public indexes.',
     },
     {
@@ -66,18 +66,18 @@ export default function MethodologyPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 font-sans">
       {/* Header */}
-      <section className="border-b border-[#C8C4BA] pb-10">
+      <section className="border-b border-[#DDE2DB] pb-10">
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#547568]" />
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#547568] font-bold">
+            <span className="w-1.5 h-1.5 bg-[#173C32]" />
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#173C32] font-bold">
               Transparent Data Architecture
             </span>
           </div>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#202B3C]">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#263238]">
             Evidence before estimates.
           </h1>
-          <p className="text-base sm:text-lg text-[#69717B] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#68736D] leading-relaxed">
             The mathematical and regulatory foundation behind PROVENTA Real Estate Intelligence. How we normalize property data, filter broker speculation, and evaluate true fair market value across Ahmedabad and Gujarat.
           </p>
         </div>
@@ -85,24 +85,24 @@ export default function MethodologyPage() {
 
       {/* The 6 Pillars */}
       <section className="space-y-8">
-        <div className="border-b border-[#C8C4BA] pb-3">
-          <h2 className="font-display text-2xl font-bold text-[#202B3C]">
+        <div className="border-b border-[#DDE2DB] pb-3">
+          <h2 className="font-display text-2xl font-bold text-[#263238]">
             The Six Pillars of PROVENTA Valuation
           </h2>
-          <p className="text-xs text-[#69717B] mt-1">
+          <p className="text-xs text-[#68736D] mt-1">
             An algorithmic hedonic model replacing guesswork with empirical property parameters.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {pillars.map((pillar) => (
-            <div key={pillar.num} className="bg-white border border-[#C8C4BA] p-6 space-y-3 flex flex-col justify-between">
+            <div key={pillar.num} className="bg-white border border-[#DDE2DB] p-6 space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
-                <span className="font-mono text-2xl font-bold text-[#547568]">{pillar.num}</span>
-                <h3 className="font-display text-lg font-bold text-[#202B3C] leading-snug">
+                <span className="font-mono text-2xl font-bold text-[#173C32]">{pillar.num}</span>
+                <h3 className="font-display text-lg font-bold text-[#263238] leading-snug">
                   {pillar.title}
                 </h3>
-                <p className="text-xs text-[#69717B] leading-relaxed">
+                <p className="text-xs text-[#68736D] leading-relaxed">
                   {pillar.desc}
                 </p>
               </div>
@@ -112,23 +112,23 @@ export default function MethodologyPage() {
       </section>
 
       {/* Data Classification Matrix */}
-      <section className="bg-white border border-[#C8C4BA] p-6 md:p-8 space-y-6">
+      <section className="bg-white border border-[#DDE2DB] p-6 md:p-8 space-y-6">
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#202B3C]">
+          <h2 className="font-display text-2xl font-bold text-[#263238]">
             Authoritative Data Classification Standard
           </h2>
-          <p className="text-xs text-[#69717B] mt-1">
+          <p className="text-xs text-[#68736D] mt-1">
             Every record, metric, and estimate on PROVENTA carries an unambiguous classification tag. We never mix estimates with verified sales deeds.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
           {classifications.map((item) => (
-            <div key={item.badge} className="p-4 bg-[#F5F3ED] border border-[#C8C4BA]/50 space-y-2">
+            <div key={item.badge} className="p-4 bg-[#EEF0EA] border border-[#DDE2DB]/50 space-y-2">
               <span className={`inline-block px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider border ${item.color}`}>
                 {item.badge}
               </span>
-              <p className="text-xs text-[#202B3C] leading-relaxed">
+              <p className="text-xs text-[#263238] leading-relaxed">
                 {item.definition}
               </p>
             </div>
@@ -137,25 +137,25 @@ export default function MethodologyPage() {
       </section>
 
       {/* Jantri vs Market Comparison Explainer */}
-      <section className="bg-white border border-[#C8C4BA] p-6 md:p-8 space-y-6">
+      <section className="bg-white border border-[#DDE2DB] p-6 md:p-8 space-y-6">
         <div className="max-w-3xl space-y-2">
-          <span className="text-xs font-mono font-bold text-[#547568] uppercase tracking-wider">
+          <span className="text-xs font-mono font-bold text-[#173C32] uppercase tracking-wider">
             Gujarat Regulatory Context
           </span>
-          <h2 className="font-display text-2xl font-bold text-[#202B3C]">
+          <h2 className="font-display text-2xl font-bold text-[#263238]">
             Understanding Jantri vs. Market Price in Gujarat
           </h2>
-          <p className="text-xs md:text-sm text-[#69717B] leading-relaxed">
+          <p className="text-xs md:text-sm text-[#68736D] leading-relaxed">
             In Gujarat, property transactions involve two distinct valuation regimes that are frequently confused by first-time property buyers:
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          <div className="p-5 bg-[#F5F3ED] border border-[#C8C4BA] space-y-3">
-            <h3 className="font-display text-base font-bold text-[#202B3C]">
+          <div className="p-5 bg-[#EEF0EA] border border-[#DDE2DB] space-y-3">
+            <h3 className="font-display text-base font-bold text-[#263238]">
               Gujarat Jantri (Statutory Ready Reckoner Rate)
             </h3>
-            <ul className="text-xs text-[#69717B] space-y-2 list-disc pl-4">
+            <ul className="text-xs text-[#68736D] space-y-2 list-disc pl-4">
               <li>Determined periodically by the Gujarat Revenue Department and Collectorate.</li>
               <li>Serves exclusively as the legal minimum threshold for stamp duty (4.9% male / exemption for female) and registration fees (1%).</li>
               <li>Does not account for modern club amenities, high-floor views, or interior specifications.</li>
@@ -163,11 +163,11 @@ export default function MethodologyPage() {
             </ul>
           </div>
 
-          <div className="p-5 bg-white border border-[#202B3C] space-y-3">
-            <h3 className="font-display text-base font-bold text-[#202B3C]">
+          <div className="p-5 bg-white border border-[#263238] space-y-3">
+            <h3 className="font-display text-base font-bold text-[#263238]">
               Fair Market Value (PROVENTA Intelligence)
             </h3>
-            <ul className="text-xs text-[#69717B] space-y-2 list-disc pl-4">
+            <ul className="text-xs text-[#68736D] space-y-2 list-disc pl-4">
               <li>Reflects the actual arm’s-length clearing price between a willing buyer and willing seller in the open market.</li>
               <li>Derived from comparable verified transactions and developer primary sale agreements.</li>
               <li>In prime western Ahmedabad (Bodakdev, Satellite, Shela), market clearing rates are commonly 1.8x to 2.8x higher than statutory Jantri.</li>
@@ -178,29 +178,29 @@ export default function MethodologyPage() {
       </section>
 
       {/* Disclaimers & Limits of Model */}
-      <section className="bg-white border border-[#C8C4BA] p-6 md:p-8 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#202B3C] uppercase tracking-wider">
-          <AlertTriangle className="h-4 w-4 text-[#547568]" />
+      <section className="bg-white border border-[#DDE2DB] p-6 md:p-8 space-y-3">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#263238] uppercase tracking-wider">
+          <AlertTriangle className="h-4 w-4 text-[#173C32]" />
           <span>Statutory Disclaimer & Scope of Intelligence</span>
         </div>
-        <p className="text-xs text-[#69717B] leading-relaxed">
+        <p className="text-xs text-[#68736D] leading-relaxed">
           PROVENTA Real Estate Intelligence provides mathematical estimates and market research based on available public records and statistical modeling. PROVENTA is not a registered valuer under the Insolvency and Bankruptcy Board of India (IBBI) or the Companies Act, nor does it issue statutory valuation certificates required for court proceedings, bank mortgage solvency certificates, or capital gains tax disputes. Users must consult licensed advocates for legal title searches and certified chartered engineers for structural evaluations.
         </p>
       </section>
 
       {/* CTA */}
-      <section className="bg-[#202B3C] text-white p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <section className="bg-[#173C32] text-white p-8 md:p-10 rounded-[4px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-2xl font-bold">
+          <h2 className="font-sans text-2xl font-bold">
             Test the Valuation Engine on Your Property
           </h2>
-          <p className="text-xs text-[#C8C4BA] mt-1">
-            Input carpet area, floor level, and society details to see algorithmic pricing in action.
+          <p className="text-xs text-[#DDE2DB] mt-1">
+            Input carpet area, floor level, and society details to inspect evidence-backed valuation analysis.
           </p>
         </div>
         <Link
-          href="/property-intelligence"
-          className="whitespace-nowrap px-6 py-3 bg-white text-[#202B3C] font-semibold text-xs uppercase tracking-wider hover:bg-[#F5F3ED] transition-colors flex items-center gap-2"
+          href="/price"
+          className="whitespace-nowrap px-6 py-3 bg-white text-[#173C32] rounded-[3px] font-semibold text-xs uppercase tracking-wider hover:bg-[#F7F7F2] transition-colors flex items-center gap-2"
         >
           <span>Calculate Property Value</span>
           <ArrowRight className="h-4 w-4" />

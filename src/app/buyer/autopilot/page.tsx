@@ -42,10 +42,10 @@ export default function ProcurementAutopilotPage() {
       title="Procurement Autopilot"
       subtitle="Human-controlled procurement workflow automation for RFQ drafting, explainable supplier matching, quotation analysis, follow-ups, and delivery exception monitoring."
     >
-      <div className="bg-[#172B3A] text-white p-4 rounded-xs border border-[#292F3D] text-xs flex items-start gap-2.5">
-        <ShieldCheck className="w-4 h-4 text-[#C9A45B] shrink-0 mt-0.5" />
+      <div className="bg-[#173C32] text-white p-4 rounded-xs border border-[#292F3D] text-xs flex items-start gap-2.5">
+        <ShieldCheck className="w-4 h-4 text-[#B59A70] shrink-0 mt-0.5" />
         <div>
-          <strong className="text-[#C9A45B]">Human-Controlled Automation Policy:</strong>{' '}
+          <strong className="text-[#B59A70]">Human-Controlled Automation Policy:</strong>{' '}
           {data?.humanControlPolicy ||
             'No automated workflow may approve, award, amend, or commit a purchase without explicit human authorisation.'}
           {' '}AI Provider Status: <strong className="font-mono">{data?.aiProviderConfigured ? 'CONFIGURED' : 'DETERMINISTIC MODE (AI KEY UNCONFIGURED)'}</strong>.
@@ -53,7 +53,7 @@ export default function ProcurementAutopilotPage() {
       </div>
 
       {feedback && (
-        <div className="p-3 bg-[#0F6B50]/10 border border-[#0F6B50] text-[#0F6B50] text-xs flex items-center gap-2 rounded-xs">
+        <div className="p-3 bg-[#173C32]/10 border border-[#173C32] text-[#173C32] text-xs flex items-center gap-2 rounded-xs">
           <CheckCircle2 className="w-4 h-4" />
           <span>{feedback}</span>
         </div>
@@ -76,45 +76,45 @@ export default function ProcurementAutopilotPage() {
 
       {/* Workflow Execution Queue */}
       {loading ? (
-        <div className="bg-white border border-[#D5DCE2] p-10 text-center text-xs text-[#4A5568]">
+        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
           Loading autopilot workflow queue...
         </div>
       ) : (data?.executions?.length || 0) === 0 ? (
-        <div className="bg-white border border-[#D5DCE2] p-12 text-center space-y-2 rounded-xs">
+        <div className="bg-white border border-[#DDE2DB] p-12 text-center space-y-2 rounded-xs">
           <Workflow className="w-8 h-8 text-[#9AA7B4] mx-auto" />
-          <div className="text-sm font-bold text-[#172B3A]">No staged autopilot workflows</div>
-          <p className="text-xs text-[#4A5568] max-w-md mx-auto">
+          <div className="text-sm font-bold text-[#173C32]">No staged autopilot workflows</div>
+          <p className="text-xs text-[#68736D] max-w-md mx-auto">
             Staged RFQ drafts, supplier match recommendations, and follow-up schedules appear here for explicit human confirmation before execution.
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-[#D5DCE2] rounded-xs overflow-x-auto">
+        <div className="bg-white border border-[#DDE2DB] rounded-xs overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#E9ECEF] border-b border-[#D5DCE2] font-mono text-[10px] uppercase text-[#292F3D]">
+              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono text-[10px] uppercase text-[#292F3D]">
                 <th className="p-3">Workflow Type</th>
                 <th className="p-3">Idempotency Key</th>
                 <th className="p-3">Status</th>
                 <th className="p-3">Human Gate</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E9ECEF]">
+            <tbody className="divide-y divide-[#EEF0EA]">
               {data.executions.map((ex: any) => (
                 <tr key={ex.id}>
-                  <td className="p-3 font-mono font-bold text-[#172B3A]">{ex.workflowType}</td>
-                  <td className="p-3 font-mono text-[11px] text-[#4A5568]">{ex.idempotencyKey}</td>
+                  <td className="p-3 font-mono font-bold text-[#173C32]">{ex.workflowType}</td>
+                  <td className="p-3 font-mono text-[11px] text-[#68736D]">{ex.idempotencyKey}</td>
                   <td className="p-3 font-mono text-[10px] font-bold">{ex.status}</td>
                   <td className="p-3">
                     {ex.status === 'DRAFT_AWAITING_CONFIRMATION' ? (
                       <button
                         type="button"
                         onClick={() => confirmExecution(ex.id)}
-                        className="px-3 py-1 bg-[#0F6B50] text-white text-[11px] font-semibold rounded-xs"
+                        className="px-3 py-1 bg-[#173C32] text-white text-[11px] font-semibold rounded-xs"
                       >
                         Confirm &amp; Execute
                       </button>
                     ) : (
-                      <span className="text-[11px] text-[#4A5568]">Audited</span>
+                      <span className="text-[11px] text-[#68736D]">Audited</span>
                     )}
                   </td>
                 </tr>

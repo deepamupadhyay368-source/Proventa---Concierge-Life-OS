@@ -40,7 +40,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
   // Helper for quick preference chips
   const renderPreferenceChips = (chips: string[]) => (
     <div className="space-y-1.5">
-      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C]">
+      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D]">
         Preferences & Amenities
       </label>
       <div className="flex flex-wrap gap-1.5">
@@ -53,8 +53,8 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               onClick={() => togglePreference(chip)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 border cursor-pointer ${
                 isSelected
-                  ? 'bg-[#1F2933] text-white border-[#1F2933] font-semibold shadow-2xs'
-                  : 'bg-[#F7F8FA] hover:bg-white text-[#1F2933] border-[#E1E5E8]'
+                  ? 'bg-[#173C32] text-white border-[#173C32] font-semibold shadow-2xs'
+                  : 'bg-[#F7F7F2] hover:bg-white text-[#263238] border-[#DDE2DB]'
               }`}
             >
               {isSelected && <Check className="h-3 w-3 text-emerald-400" />}
@@ -74,10 +74,10 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
           {/* Trip Type & Cabin Class */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Trip Type
               </label>
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F1F3F5] rounded-xl border border-[#E1E5E8] text-xs">
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#EEF0EA] rounded-xl border border-[#DDE2DB] text-xs">
                 {(['ONE_WAY', 'ROUND_TRIP'] as const).map((t) => (
                   <button
                     key={t}
@@ -85,8 +85,8 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                     onClick={() => onChange({ tripType: t })}
                     className={`py-1.5 text-center rounded-lg font-medium transition-colors cursor-pointer ${
                       form.tripType === t || (!form.tripType && t === 'ONE_WAY')
-                        ? 'bg-white text-[#1F2933] shadow-2xs font-semibold'
-                        : 'text-[#66717C] hover:text-[#1F2933]'
+                        ? 'bg-white text-[#263238] shadow-2xs font-semibold'
+                        : 'text-[#68736D] hover:text-[#263238]'
                     }`}
                   >
                     {t === 'ONE_WAY' ? 'One Way' : 'Round Trip'}
@@ -96,13 +96,13 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Cabin Class
               </label>
               <select
                 value={form.cabinClass || 'ECONOMY'}
                 onChange={(e) => onChange({ cabinClass: e.target.value as any })}
-                className="w-full p-2.5 bg-[#F7F8FA] hover:bg-white focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs font-medium text-[#1F2933] focus:outline-none transition-colors cursor-pointer shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] hover:bg-white focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs font-medium text-[#263238] focus:outline-none transition-colors cursor-pointer shadow-2xs"
               >
                 <option value="ECONOMY">Economy</option>
                 <option value="PREMIUM_ECONOMY">Premium Economy</option>
@@ -135,21 +135,21 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
           {/* Departure & Return Dates */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Departure Date <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
                 required
               />
             </div>
 
             {form.tripType === 'ROUND_TRIP' && (
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                   Return Date
                 </label>
                 <input
@@ -157,7 +157,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                   value={form.returnDate || ''}
                   onChange={(e) => onChange({ returnDate: e.target.value })}
                   min={form.date || undefined}
-                  className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                  className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
                 />
               </div>
             )}
@@ -206,19 +206,19 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Check-in Date <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
                 required
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Check-out Date
               </label>
               <input
@@ -226,7 +226,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.returnDate || ''}
                 onChange={(e) => onChange({ returnDate: e.target.value })}
                 min={form.date || undefined}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
@@ -271,7 +271,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               required
             />
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Event / Pass Type
               </label>
               <input
@@ -279,20 +279,20 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.targetName || ''}
                 onChange={(e) => onChange({ targetName: e.target.value })}
                 placeholder="e.g. Garba passes, Live concert, Sports VIP ticket..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
               Event Date / Schedule
             </label>
             <input
               type="date"
               value={form.date || ''}
               onChange={(e) => onChange({ date: e.target.value })}
-              className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+              className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
             />
           </div>
 
@@ -333,7 +333,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               required
             />
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Movie Name (or Any Acclaimed)
               </label>
               <input
@@ -341,32 +341,32 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.targetName || ''}
                 onChange={(e) => onChange({ targetName: e.target.value })}
                 placeholder="e.g. Any acclaimed movie, Oppenheimer..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Date
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Preferred Show Timing
               </label>
               <select
                 value={form.timeSlot || 'EVENING'}
                 onChange={(e) => onChange({ timeSlot: e.target.value as any })}
-                className="w-full p-2.5 bg-[#F7F8FA] hover:bg-white focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors cursor-pointer shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] hover:bg-white focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors cursor-pointer shadow-2xs"
               >
                 <option value="MORNING">Morning (09:00 AM - 12:00 PM)</option>
                 <option value="AFTERNOON">Afternoon (12:00 PM - 04:00 PM)</option>
@@ -415,7 +415,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               required
             />
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Cuisine or Restaurant Name
               </label>
               <input
@@ -423,31 +423,31 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.targetName || ''}
                 onChange={(e) => onChange({ targetName: e.target.value })}
                 placeholder="e.g. Agashiye, Modern Indian, Rooftop Italian..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Date
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Preferred Time
               </label>
               <select
                 value={form.time || '8:00 PM'}
                 onChange={(e) => onChange({ time: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] hover:bg-white focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors cursor-pointer shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] hover:bg-white focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors cursor-pointer shadow-2xs"
               >
                 <option value="12:30 PM">Lunch — 12:30 PM</option>
                 <option value="1:00 PM">Lunch — 1:00 PM</option>
@@ -501,7 +501,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               required
             />
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Specialty / Doctor Name
               </label>
               <input
@@ -509,31 +509,31 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.targetName || ''}
                 onChange={(e) => onChange({ targetName: e.target.value })}
                 placeholder="e.g. Cardiologist, Dermatologist, Dental, Executive Health..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Preferred Consultation Date
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Preferred Slot
               </label>
               <select
                 value={form.timeSlot || 'MORNING'}
                 onChange={(e) => onChange({ timeSlot: e.target.value as any })}
-                className="w-full p-2.5 bg-[#F7F8FA] hover:bg-white focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors cursor-pointer shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] hover:bg-white focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors cursor-pointer shadow-2xs"
               >
                 <option value="MORNING">Morning Slot (09:00 AM - 12:00 PM)</option>
                 <option value="AFTERNOON">Afternoon Slot (01:00 PM - 05:00 PM)</option>
@@ -581,7 +581,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Pickup Location <span className="text-red-500">*</span>
               </label>
               <input
@@ -589,12 +589,12 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.pickupLocation || ''}
                 onChange={(e) => onChange({ pickupLocation: e.target.value })}
                 placeholder="e.g. SVPIA Airport T2, Home, Bodakdev..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
                 required
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Drop Destination
               </label>
               <input
@@ -602,32 +602,32 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.destination || ''}
                 onChange={(e) => onChange({ destination: e.target.value })}
                 placeholder="e.g. GIFT City Club, ITC Narmada, Airport..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Date
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Pickup Time
               </label>
               <input
                 type="time"
                 value={form.time || '10:00'}
                 onChange={(e) => onChange({ time: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
@@ -670,7 +670,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               required
             />
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Occasion
               </label>
               <input
@@ -678,14 +678,14 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.occasion || ''}
                 onChange={(e) => onChange({ occasion: e.target.value })}
                 placeholder="e.g. Birthday, Anniversary, Diwali, Corporate..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Recipient
               </label>
               <input
@@ -693,18 +693,18 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.recipient || ''}
                 onChange={(e) => onChange({ recipient: e.target.value })}
                 placeholder="e.g. Spouse, Corporate Client, Parents..."
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Delivery Date
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
@@ -741,21 +741,21 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
             />
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C]">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D]">
                   Destination
                 </label>
                 <button
                   type="button"
                   onClick={() => onChange({ isSurpriseDestination: !form.isSurpriseDestination })}
-                  className="text-[11px] font-medium text-[#1F2933] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-medium text-[#263238] hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <Sparkles className="h-3 w-3 text-[#1F2933]" />
+                  <Sparkles className="h-3 w-3 text-[#263238]" />
                   <span>{form.isSurpriseDestination ? 'Enter specific' : 'Surprise me'}</span>
                 </button>
               </div>
               {form.isSurpriseDestination ? (
-                <div className="p-2.5 bg-[#F1F3F5] rounded-xl text-xs font-semibold text-[#1F2933] border border-[#E1E5E8] flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-[#1F2933]" />
+                <div className="p-2.5 bg-[#EEF0EA] rounded-xl text-xs font-semibold text-[#263238] border border-[#DDE2DB] flex items-center gap-2">
+                  <Sparkles className="h-3.5 w-3.5 text-[#263238]" />
                   <span>Curated surprise destination by Proventa</span>
                 </div>
               ) : (
@@ -764,7 +764,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                   value={form.destination || ''}
                   onChange={(e) => onChange({ destination: e.target.value })}
                   placeholder="e.g. Goa, Udaipur, Rann of Kutch, Dubai..."
-                  className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                  className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
                 />
               )}
             </div>
@@ -772,18 +772,18 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Start Date
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 End Date
               </label>
               <input
@@ -791,7 +791,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
                 value={form.returnDate || ''}
                 onChange={(e) => onChange({ returnDate: e.target.value })}
                 min={form.date || undefined}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
@@ -826,7 +826,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
       {form.service === 'OTHER' && (
         <>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
               What can we take care of? <span className="text-red-500">*</span>
             </label>
             <textarea
@@ -834,7 +834,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               value={form.notes || ''}
               onChange={(e) => onChange({ notes: e.target.value, targetName: e.target.value })}
               placeholder="Describe your request in detail... (e.g. Schedule a private stylist, arrange courier from GIFT City, research top schools)"
-              className="w-full p-3.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors placeholder:text-[#A7B0B8] resize-none shadow-2xs"
+              className="w-full p-3.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors placeholder:text-[#68736D] resize-none shadow-2xs"
               required
             />
           </div>
@@ -847,14 +847,14 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
               placeholder="e.g. Ahmedabad, Mumbai"
             />
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Target Date / Deadline
               </label>
               <input
                 type="date"
                 value={form.date || ''}
                 onChange={(e) => onChange({ date: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs"
+                className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs"
               />
             </div>
           </div>
@@ -879,7 +879,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
       {/* Common Special Instructions Notes (for services other than OTHER) */}
       {form.service !== 'OTHER' && (
         <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
             Additional Notes or Special Instructions (Optional)
           </label>
           <input
@@ -887,7 +887,7 @@ export function ServiceSpecificFields({ form, onChange, activeStep }: ServiceSpe
             value={form.notes || ''}
             onChange={(e) => onChange({ notes: e.target.value })}
             placeholder="e.g. Need high floor with quiet view, billing under corporate GST, allergic to shellfish..."
-            className="w-full p-2.5 bg-[#F7F8FA] focus:bg-white border border-[#E1E5E8] focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none transition-colors shadow-2xs placeholder:text-[#A7B0B8]"
+            className="w-full p-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none transition-colors shadow-2xs placeholder:text-[#68736D]"
           />
         </div>
       )}

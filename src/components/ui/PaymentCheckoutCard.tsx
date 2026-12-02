@@ -87,38 +87,38 @@ export function PaymentCheckoutCard({
 
   if (paid) {
     return (
-      <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center justify-between">
+      <div className="p-4 rounded-[4px] bg-[#28734D]/10 border border-[#28734D]/25 text-[#263238] flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs font-semibold">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 text-[#28734D]" />
           <span>Payment Authorized & Settled</span>
         </div>
-        <span className="font-mono text-xs font-bold text-emerald-700">₹{amount.toLocaleString('en-IN')}</span>
+        <span className="font-mono tabular-nums text-xs font-bold text-[#28734D]">₹{amount.toLocaleString('en-IN')}</span>
       </div>
     );
   }
 
   return (
-    <div className="p-4 rounded-xl bg-white border border-[#E1E5E8] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="p-4 rounded-[4px] bg-[#FFFFFF] border border-[#DDE2DB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#1F2933]">
-          <CreditCard className="h-4 w-4 text-[#1F2933]" />
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#263238]">
+          <CreditCard className="h-4 w-4 text-[#173C32]" />
           <span>{itemDescription}</span>
         </div>
-        <p className="text-[11px] text-[#66717C] mt-0.5">
-          Direct concierge disbursement via UPI, NetBanking, or Card
+        <p className="text-[11px] text-[#68736D] mt-0.5">
+          Direct advisory disbursement via UPI, NetBanking, or Card
         </p>
       </div>
 
       <div className="flex items-center gap-3 self-end sm:self-auto">
-        <span className="font-mono text-sm font-bold text-[#1F2933]">
+        <span className="font-mono tabular-nums text-sm font-bold text-[#263238]">
           ₹{amount.toLocaleString('en-IN')}
         </span>
         <button
           onClick={handlePay}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1F2933] hover:bg-[#111820] text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold transition-colors disabled:opacity-50"
         >
-          <Lock className="h-3 w-3 text-[#A7B0B8]" />
+          <Lock className="h-3 w-3 text-[#B59A70]" />
           <span>{loading ? 'Processing...' : 'Authorize Payment'}</span>
         </button>
       </div>

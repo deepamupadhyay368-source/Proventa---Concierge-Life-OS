@@ -19,54 +19,54 @@ export default async function SignUpPage({
   const params = await searchParams;
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#202B38] flex items-center justify-center px-4 py-16 font-sans selection:bg-[#29465F] selection:text-white">
-      <div className="w-full max-w-md space-y-8">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex items-center justify-center px-4 py-16 font-sans selection:bg-[#173C32] selection:text-white">
+      <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex flex-col items-center">
-            <span className="font-editorial text-3xl font-normal tracking-tight text-[#202B38]">PROVENTA</span>
-            <span className="text-[10px] font-mono tracking-widest text-[#29465F] uppercase font-bold">
+            <span className="font-sans text-2xl font-bold tracking-[0.16em] uppercase text-[#173C32]">PROVENTA</span>
+            <span className="text-[10px] font-mono tracking-[0.2em] text-[#B59A70] uppercase font-semibold">
               Real Estate Intelligence
             </span>
           </Link>
-          <p className="text-xs text-[#697586]">
-            Independent, evidence-based property intelligence.
+          <p className="text-xs text-[#68736D]">
+            Know your property. Know its value.
           </p>
         </div>
 
         {params.plan && (
-          <div className="p-3 bg-[#29465F]/10 border border-[#547568]/30 text-xs text-[#FFFFFF] font-medium text-center">
-            Selected Tier: <strong className="uppercase font-mono text-[#29465F]">{params.plan}</strong> ({params.billing || 'monthly'})
+          <div className="p-3 bg-[#EEF0EA] border border-[#DDE2DB] rounded-[4px] text-xs text-[#263238] font-medium text-center">
+            Selected Tier: <strong className="uppercase font-mono text-[#173C32]">{params.plan}</strong> ({params.billing || 'monthly'})
           </div>
         )}
 
-        <div className="border border-[#E8EBEF] bg-white p-8 space-y-6">
-          <div className="border-b border-[#E8EBEF]/50 pb-4">
-            <h1 className="font-editorial text-2xl font-normal text-[#202B38]">
+        <div className="border border-[#DDE2DB] rounded-[4px] bg-[#FFFFFF] p-7 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(38,50,56,0.04)]">
+          <div className="border-b border-[#DDE2DB] pb-4">
+            <h1 className="font-sans text-xl font-semibold text-[#263238]">
               Create Member Account
             </h1>
-            <p className="text-xs text-[#697586] mt-1">
-              Start building your Personal Property Vault and access Ahmedabad benchmarks.
+            <p className="text-xs text-[#68736D] mt-1">
+              Start building your Personal Property Vault and access verified market intelligence.
             </p>
           </div>
 
           <HomeSignUpForm callbackUrl={params.callbackUrl || '/dashboard'} />
         </div>
 
-        <div className="border border-[#E8EBEF] bg-white p-4 text-xs text-[#202B38] flex items-center justify-between shadow-xs">
-          <span className="text-[#697586]">Already have an account?</span>
+        <div className="border border-[#DDE2DB] rounded-[4px] bg-[#FFFFFF] p-4 text-xs text-[#263238] flex items-center justify-between">
+          <span className="text-[#68736D]">Already have an account?</span>
           <Link
             href={
               params.callbackUrl
                 ? `/login?callbackUrl=${encodeURIComponent(params.callbackUrl)}`
                 : '/login'
             }
-            className="text-[#29465F] hover:underline font-bold"
+            className="text-[#173C32] hover:underline font-semibold"
           >
-            Sign In →
+            Sign In &rarr;
           </Link>
         </div>
 
-        <div className="text-center text-[11px] text-[#697586]">
+        <div className="text-center text-[11px] text-[#68736D]">
           <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
           <span className="mx-2">•</span>
           <Link href="/terms" className="hover:underline">Terms of Service</Link>

@@ -116,7 +116,7 @@ export function ConciergeOperatorWorkspace({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-xs animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60  animate-fade-in">
       <div className="w-full max-w-2xl h-full bg-[#12100e] border-l border-[#26211b] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-6 border-b border-[#23201c] flex items-center justify-between bg-[#161311]">
@@ -128,11 +128,11 @@ export function ConciergeOperatorWorkspace({
               </span>
               <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded font-semibold ${
                 task.status === 'CONFIRMED' || task.status === 'COMPLETED'
-                  ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/40'
+                  ? 'bg-[#28734D]/10 text-[#28734D] border border-[#28734D]/25'
                   : task.status === 'NEEDS_HUMAN' || task.isEscalated
-                  ? 'bg-purple-950/60 text-purple-300 border border-purple-800/40'
+                  ? 'bg-[#B59A70]/15 text-[#7A623E] border border-[#B59A70]/35'
                   : task.status === 'AWAITING_APPROVAL'
-                  ? 'bg-amber-950/60 text-amber-300 border border-amber-800/40'
+                  ? 'bg-[#A66A20]/10 text-[#A66A20] border border-[#A66A20]/25'
                   : 'bg-[#26211b] text-[#c8b99d] border border-[#3e352b]'
               }`}>
                 {task.status}
@@ -142,10 +142,10 @@ export function ConciergeOperatorWorkspace({
                   title={task.executionReason || undefined}
                   className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded font-semibold border ${
                     task.executionTier === 'AUTOMATED'
-                      ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800/40'
+                      ? 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/25'
                       : task.executionTier === 'ASSISTED'
                       ? 'bg-cyan-950/60 text-cyan-300 border-cyan-800/40'
-                      : 'bg-amber-950/60 text-amber-300 border-amber-800/40'
+                      : 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/25'
                   }`}
                 >
                   {task.executionTier}
@@ -192,8 +192,8 @@ export function ConciergeOperatorWorkspace({
           </div>
         )}
         {actionSuccess && (
-          <div className="mx-6 mt-4 p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-800/50 text-xs text-emerald-300 flex items-start gap-2.5">
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+          <div className="mx-6 mt-4 p-3.5 rounded-xl bg-[#28734D]/10 border border-[#28734D]/25 text-xs text-[#28734D] flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#28734D] mt-0.5" />
             <div className="flex-1">{actionSuccess}</div>
           </div>
         )}
@@ -208,10 +208,10 @@ export function ConciergeOperatorWorkspace({
                 <div className="flex items-center gap-2.5">
                   <span className={`text-[10px] uppercase px-2 py-0.5 rounded font-bold border ${
                     task.executionTier === 'AUTOMATED'
-                      ? 'bg-emerald-950/70 text-emerald-300 border-emerald-700/60'
+                      ? 'bg-[#28734D]/10 text-[#28734D] border-emerald-700/60'
                       : task.executionTier === 'ASSISTED'
                       ? 'bg-cyan-950/70 text-cyan-300 border-cyan-700/60'
-                      : 'bg-amber-950/70 text-amber-300 border-amber-700/60'
+                      : 'bg-[#A66A20]/10 text-[#A66A20] border-amber-700/60'
                   }`}>
                     {task.executionTier || 'HUMAN'} MODE
                   </span>
@@ -263,7 +263,7 @@ export function ConciergeOperatorWorkspace({
                   <button
                     onClick={() => executeAction('ESCALATE', { notes: 'Lead concierge intervention required.' })}
                     disabled={actionLoading}
-                    className="p-2.5 rounded-lg bg-purple-950/40 border border-purple-800/40 hover:bg-purple-900/40 text-xs font-mono text-purple-300 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                    className="p-2.5 rounded-lg bg-[#B59A70]/15 border border-[#B59A70]/35 hover:bg-[#102B24]/40 text-xs font-mono text-[#7A623E] transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
                   >
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Escalate</span>
@@ -275,7 +275,7 @@ export function ConciergeOperatorWorkspace({
               <div className="p-4 rounded-xl bg-[#181512] border border-[#26211b] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-[#28734D]" />
                     <span className="text-xs font-mono font-semibold text-[#f5f3ef]">
                       Authoritative Provider Confirmation
                     </span>
@@ -333,7 +333,7 @@ export function ConciergeOperatorWorkspace({
                         })
                       }
                       disabled={actionLoading || !providerRef.trim()}
-                      className="flex-1 py-2 px-4 rounded-lg bg-emerald-950/60 border border-emerald-800/60 hover:bg-emerald-900/60 text-xs font-mono text-emerald-300 font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2 px-4 rounded-lg bg-[#28734D]/10 border border-[#28734D]/25 hover:bg-emerald-900/60 text-xs font-mono text-[#28734D] font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
                     >
                       {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                       <span>Record Execution &amp; Confirm Booking</span>
@@ -407,7 +407,7 @@ export function ConciergeOperatorWorkspace({
                   <button
                     onClick={() => executeAction('REQUEST_APPROVAL', { notes: 'Submitted for member approval.' })}
                     disabled={actionLoading}
-                    className="py-2 px-3.5 rounded-lg bg-amber-950/50 border border-amber-800/50 hover:bg-amber-900/50 text-xs font-mono text-amber-300 transition-colors disabled:opacity-50"
+                    className="py-2 px-3.5 rounded-lg bg-[#A66A20]/10 border border-[#A66A20]/25 hover:bg-amber-900/50 text-xs font-mono text-[#A66A20] transition-colors disabled:opacity-50"
                   >
                     Request Member Approval
                   </button>
@@ -471,10 +471,10 @@ export function ConciergeOperatorWorkspace({
                     <span
                       className={`text-[10px] font-mono uppercase px-2.5 py-0.5 rounded font-bold border ${
                         task.executionTier === 'AUTOMATED'
-                          ? 'bg-emerald-950/70 text-emerald-300 border-emerald-700/60'
+                          ? 'bg-[#28734D]/10 text-[#28734D] border-emerald-700/60'
                           : task.executionTier === 'ASSISTED'
                           ? 'bg-cyan-950/70 text-cyan-300 border-cyan-700/60'
-                          : 'bg-amber-950/70 text-amber-300 border-amber-700/60'
+                          : 'bg-[#A66A20]/10 text-[#A66A20] border-amber-700/60'
                       }`}
                     >
                       {task.executionTier} MODE
@@ -583,7 +583,7 @@ export function ConciergeOperatorWorkspace({
                   </div>
                   <div>
                     <span className="text-[#524e47] block text-[10px] uppercase">Provider Ref</span>
-                    <span className="text-emerald-400 font-bold">{task.externalReferenceId || 'Pending'}</span>
+                    <span className="text-[#28734D] font-bold">{task.externalReferenceId || 'Pending'}</span>
                   </div>
                 </div>
               </div>

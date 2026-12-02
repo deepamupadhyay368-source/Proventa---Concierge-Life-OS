@@ -76,16 +76,16 @@ export default function PartnerAvailabilityPage() {
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="border-b border-[#E3DFD5] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-[#DDE2DB] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Roster & Working Hours</span>
-          <h1 className="text-3xl font-bold text-[#171A17] mt-1">Availability & Schedule</h1>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Roster & Working Hours</span>
+          <h1 className="text-3xl font-bold text-[#263238] mt-1">Availability & Schedule</h1>
           <p className="text-xs text-stone-500 mt-1">Configure your weekly arrival shifts, dispatch radius & emergency standby status</p>
         </div>
 
         <button
           onClick={handleSave}
-          className="inline-flex items-center gap-2 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-6 py-2.5 rounded-xl shadow-xs transition self-start sm:self-auto"
+          className="inline-flex items-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-6 py-2.5 rounded-xl shadow-xs transition self-start sm:self-auto"
         >
           <Save className="w-4 h-4" />
           <span>Save Changes</span>
@@ -100,13 +100,13 @@ export default function PartnerAvailabilityPage() {
       )}
 
       {/* Emergency On-call Card */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-xs uppercase font-bold tracking-wider text-amber-700">24/7 Breakdown Roster</span>
             <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">₹150 Surge per Call</span>
           </div>
-          <h3 className="text-lg font-bold text-[#171A17]">Emergency Breakdown Standby</h3>
+          <h3 className="text-lg font-bold text-[#263238]">Emergency Breakdown Standby</h3>
           <p className="text-xs text-stone-500">Allow dispatch for urgent water leakages and main electrical trips during night/early hours</p>
         </div>
 
@@ -114,7 +114,7 @@ export default function PartnerAvailabilityPage() {
           onClick={() => setOnCallEmergency(!onCallEmergency)}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
             onCallEmergency 
-              ? 'bg-[#53634A] text-white' 
+              ? 'bg-[#173C32] text-white' 
               : 'bg-stone-200 text-stone-700'
           }`}
         >
@@ -123,15 +123,15 @@ export default function PartnerAvailabilityPage() {
       </div>
 
       {/* Weekly Shifts Grid */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
-        <h2 className="text-lg font-bold text-[#171A17] flex items-center gap-2">
-          <Clock className="w-4 h-4 text-[#53634A]" /> Standard 2-Hour Arrival Windows
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
+        <h2 className="text-lg font-bold text-[#263238] flex items-center gap-2">
+          <Clock className="w-4 h-4 text-[#173C32]" /> Standard 2-Hour Arrival Windows
         </h2>
 
         <div className="divide-y divide-stone-100">
           {days.map(day => (
             <div key={day.key} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="font-bold text-sm text-[#171A17] sm:w-44">{day.label}</div>
+              <div className="font-bold text-sm text-[#263238] sm:w-44">{day.label}</div>
               
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -176,9 +176,9 @@ export default function PartnerAvailabilityPage() {
       </div>
 
       {/* Operating Locality & Dispatch Radius */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
-        <h2 className="text-lg font-bold text-[#171A17] flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-[#53634A]" /> Operating Localities in Ahmedabad
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
+        <h2 className="text-lg font-bold text-[#263238] flex items-center gap-2">
+          <MapPin className="w-4 h-4 text-[#173C32]" /> Operating Localities in Ahmedabad
         </h2>
 
         <div className="space-y-4">
@@ -192,7 +192,7 @@ export default function PartnerAvailabilityPage() {
                   onClick={() => toggleLocality(loc.name)}
                   className={`px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 ${
                     isSelected
-                      ? 'bg-[#53634A] text-white font-bold shadow-2xs'
+                      ? 'bg-[#173C32] text-white font-bold shadow-2xs'
                       : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                   }`}
                 >

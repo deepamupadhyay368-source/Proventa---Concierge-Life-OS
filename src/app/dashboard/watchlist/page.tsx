@@ -36,19 +36,19 @@ export default function WatchlistPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8EBEF] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#29465F] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
             Asset Tracking
           </span>
-          <h1 className="font-editorial text-2xl font-normal text-[#202B38]">
+          <h1 className="font-editorial text-2xl font-normal text-[#263238]">
             Project & Locality Watchlist
           </h1>
         </div>
 
         <Link
           href="/project-intelligence"
-          className="h-10 px-4 bg-[#29465F] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#29465F]/90"
+          className="h-10 px-4 bg-[#173C32] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#173C32]/90"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Track New Project</span>
@@ -57,34 +57,34 @@ export default function WatchlistPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {watchlist.map((item) => (
-          <div key={item.id} className="bg-white border border-[#E8EBEF] p-5 space-y-3">
+          <div key={item.id} className="bg-white border border-[#DDE2DB] p-5 space-y-3">
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="font-editorial text-lg font-normal text-[#202B38]">{item.name}</h3>
-                <p className="text-xs text-[#697586] flex items-center gap-1 mt-0.5">
-                  <MapPin className="h-3 w-3 text-[#29465F]" />
+                <h3 className="font-editorial text-lg font-normal text-[#263238]">{item.name}</h3>
+                <p className="text-xs text-[#68736D] flex items-center gap-1 mt-0.5">
+                  <MapPin className="h-3 w-3 text-[#173C32]" />
                   <span>{item.locality}</span>
                 </p>
               </div>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 bg-[#29465F]/10 text-[#29465F] font-bold tabular-nums">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 bg-[#173C32]/10 text-[#173C32] font-bold tabular-nums">
                 {item.priceTrendQuarter}
               </span>
             </div>
 
-            <div className="p-3 bg-[#F7F8FA] border border-[#E8EBEF]/40 space-y-1 font-mono text-xs">
-              <div className="flex justify-between text-[#697586]">
+            <div className="p-3 bg-[#F7F7F2] border border-[#DDE2DB]/40 space-y-1 font-mono text-xs">
+              <div className="flex justify-between text-[#68736D]">
                 <span>Typology:</span>
-                <span className="text-[#202B38] font-semibold">{item.typology}</span>
+                <span className="text-[#263238] font-semibold">{item.typology}</span>
               </div>
-              <div className="flex justify-between text-[#697586]">
+              <div className="flex justify-between text-[#68736D]">
                 <span>Price / Sq Ft:</span>
-                <span className="text-[#202B38] font-semibold tabular-nums">{item.askingRangeSqFt}</span>
+                <span className="text-[#263238] font-semibold tabular-nums">{item.askingRangeSqFt}</span>
               </div>
             </div>
 
             <Link
               href="/project-intelligence"
-              className="text-xs font-semibold text-[#202B38] hover:text-[#29465F] flex items-center justify-between pt-1"
+              className="text-xs font-semibold text-[#263238] hover:text-[#173C32] flex items-center justify-between pt-1"
             >
               <span>Explore Project Dossier</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

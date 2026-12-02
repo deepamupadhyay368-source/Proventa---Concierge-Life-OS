@@ -13,10 +13,10 @@ export default function MembershipPage() {
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#53634A] bg-[#53634A]/10 px-3 py-1 rounded-full border border-[#53634A]/20">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#173C32] bg-[#173C32]/10 px-3 py-1 rounded-[3px] border border-[#173C32]/20">
           Transparent Pricing
         </span>
-        <h1 className="text-4xl sm:text-5xl font-bold text-[#171A17]">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#263238]">
           One Membership. Every Household Essential.
         </h1>
         <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
@@ -24,7 +24,7 @@ export default function MembershipPage() {
         </p>
 
         {/* Toggle */}
-        <div className="inline-flex items-center p-1 rounded-xl bg-stone-200/60 border border-[#E3DFD5] text-xs font-semibold mt-4">
+        <div className="inline-flex items-center p-1 rounded-xl bg-stone-200/60 border border-[#DDE2DB] text-xs font-semibold mt-4">
           <button
             onClick={() => setBillingCycle('MONTHLY')}
             className={`px-5 py-2.5 rounded-lg transition ${billingCycle === 'MONTHLY' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600'}`}
@@ -33,7 +33,7 @@ export default function MembershipPage() {
           </button>
           <button
             onClick={() => setBillingCycle('ANNUAL')}
-            className={`px-5 py-2.5 rounded-lg transition flex items-center gap-1.5 ${billingCycle === 'ANNUAL' ? 'bg-[#53634A] text-white shadow-xs' : 'text-stone-600'}`}
+            className={`px-5 py-2.5 rounded-lg transition flex items-center gap-1.5 ${billingCycle === 'ANNUAL' ? 'bg-[#173C32] text-white shadow-xs' : 'text-stone-600'}`}
           >
             <span>Annual Membership (Save up to 20%)</span>
           </button>
@@ -52,34 +52,34 @@ export default function MembershipPage() {
               key={plan.id}
               className={`rounded-2xl p-8 flex flex-col justify-between border transition relative ${
                 plan.isPopular 
-                  ? 'bg-white border-[#53634A] shadow-xl ring-2 ring-[#53634A]/20' 
-                  : 'bg-white border-[#E3DFD5] shadow-xs'
+                  ? 'bg-white border-[#173C32] shadow-xl ring-2 ring-[#173C32]/20' 
+                  : 'bg-white border-[#DDE2DB] shadow-xs'
               }`}
             >
               {plan.isPopular && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#53634A] text-white text-[11px] font-bold tracking-wider uppercase px-4 py-1 rounded-full shadow-sm">
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#173C32] text-white text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-[3px] shadow-sm">
                   Recommended for Most Families
                 </span>
               )}
 
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-bold text-2xl text-[#171A17]">{plan.name}</h3>
+                  <h3 className="font-bold text-2xl text-[#263238]">{plan.name}</h3>
                   <p className="text-xs text-stone-500 mt-1">{plan.tagline}</p>
                 </div>
 
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-[#171A17]">₹{effectiveMonthly}</span>
+                  <span className="text-4xl font-extrabold text-[#263238]">₹{effectiveMonthly}</span>
                   <span className="text-xs text-stone-500">/ month</span>
                 </div>
                 {billingCycle === 'ANNUAL' && (
-                  <p className="text-xs text-[#53634A] font-medium">Billed annually at ₹{plan.annualPrice} (Includes 2 months free)</p>
+                  <p className="text-xs text-[#173C32] font-medium">Billed annually at ₹{plan.annualPrice} (Includes 2 months free)</p>
                 )}
 
                 <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5 text-xs">
-                  <div className="font-bold text-[#171A17] flex items-center justify-between">
+                  <div className="font-bold text-[#263238] flex items-center justify-between">
                     <span>Included Monthly Visits:</span>
-                    <span className="text-[#53634A] text-sm">{plan.includedVisitsPerBillingMonth} Visits</span>
+                    <span className="text-[#173C32] text-sm">{plan.includedVisitsPerBillingMonth} Visits</span>
                   </div>
                   <div className="text-stone-500 text-[11px]">
                     Cap: {plan.visitDurationCapHours} hrs per visit • {plan.visitRolloverAllowed ? 'Rollover up to ' + plan.maxRolloverVisits + ' visits' : 'No rollover'}
@@ -91,7 +91,7 @@ export default function MembershipPage() {
                   <ul className="space-y-2.5 text-xs text-stone-700">
                     {plan.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#53634A] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#173C32] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -104,8 +104,8 @@ export default function MembershipPage() {
                   href={`/join?plan=${plan.tier.toLowerCase()}&frequency=${billingCycle.toLowerCase()}`}
                   className={`w-full py-3.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition ${
                     plan.isPopular
-                      ? 'bg-[#53634A] hover:bg-[#43523B] text-white shadow-md'
-                      : 'bg-[#171A17] hover:bg-stone-800 text-white'
+                      ? 'bg-[#173C32] hover:bg-[#102B24] text-white shadow-md'
+                      : 'bg-[#173C32] hover:bg-[#102B24] text-white'
                   }`}
                 >
                   <span>Subscribe to {plan.name}</span>
@@ -118,8 +118,8 @@ export default function MembershipPage() {
       </div>
 
       {/* Detailed Entitlements Comparison Matrix */}
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
-        <h3 className="font-bold text-xl text-[#171A17]">Plan Comparison Matrix</h3>
+      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
+        <h3 className="font-bold text-xl text-[#263238]">Plan Comparison Matrix</h3>
         
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
@@ -135,14 +135,14 @@ export default function MembershipPage() {
               <tr>
                 <td className="py-3.5 px-4 font-medium">Annual Entitlement</td>
                 <td className="py-3.5 px-4 font-semibold text-stone-900">4 Visits / Year</td>
-                <td className="py-3.5 px-4 font-semibold text-[#53634A]">12 Visits / Year</td>
-                <td className="py-3.5 px-4 font-semibold text-[#53634A]">24 Visits / Year</td>
+                <td className="py-3.5 px-4 font-semibold text-[#173C32]">12 Visits / Year</td>
+                <td className="py-3.5 px-4 font-semibold text-[#173C32]">24 Visits / Year</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-medium">Allocation Interval</td>
                 <td className="py-3.5 px-4">1 visit every 3 months</td>
                 <td className="py-3.5 px-4">1 visit per month</td>
-                <td className="py-3.5 px-4 font-semibold text-[#53634A]">2 visits per month</td>
+                <td className="py-3.5 px-4 font-semibold text-[#173C32]">2 visits per month</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-medium">Max Duration / Visit</td>
@@ -159,8 +159,8 @@ export default function MembershipPage() {
               <tr>
                 <td className="py-3.5 px-4 font-medium">Booking Priority</td>
                 <td className="py-3.5 px-4">Standard</td>
-                <td className="py-3.5 px-4 text-[#53634A] font-semibold">Priority</td>
-                <td className="py-3.5 px-4 text-[#53634A] font-bold">Highest</td>
+                <td className="py-3.5 px-4 text-[#173C32] font-semibold">Priority</td>
+                <td className="py-3.5 px-4 text-[#173C32] font-bold">Highest</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-medium">Minor Plumbing, Electrical & Carpentry</td>
@@ -193,8 +193,8 @@ export default function MembershipPage() {
 
       {/* Fair Usage Policy */}
       <div className="bg-stone-100 rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-3">
-        <h4 className="font-bold text-base text-[#171A17] flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-[#53634A]" />
+        <h4 className="font-bold text-base text-[#263238] flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-[#173C32]" />
           <span>Fair Usage & Entitlement Policy</span>
         </h4>
         <p className="text-xs text-stone-600 leading-relaxed">

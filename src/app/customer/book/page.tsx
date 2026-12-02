@@ -93,10 +93,10 @@ function BookServiceWizard() {
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-12 space-y-8">
       
       {/* Wizard Header */}
-      <div className="flex items-center justify-between border-b border-[#E3DFD5] pb-4">
+      <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
         <div>
-          <span className="text-xs uppercase font-semibold tracking-wider text-[#53634A]">Step {step} of 3</span>
-          <h1 className="text-2xl font-bold text-[#171A17]">Schedule a Household Maintenance Visit</h1>
+          <span className="text-xs uppercase font-semibold tracking-wider text-[#173C32]">Step {step} of 3</span>
+          <h1 className="text-2xl font-bold text-[#263238]">Schedule a Household Maintenance Visit</h1>
         </div>
         <Link href="/customer/dashboard" className="text-xs text-stone-500 hover:text-stone-800">
           Cancel & Exit
@@ -105,22 +105,22 @@ function BookServiceWizard() {
 
       {/* Step Indicators */}
       <div className="grid grid-cols-3 gap-2 text-xs font-semibold">
-        <div className={`p-2.5 rounded-xl border text-center transition ${step >= 1 ? 'bg-[#53634A] text-white border-[#53634A]' : 'bg-white text-stone-400 border-stone-200'}`}>
+        <div className={`p-2.5 rounded-xl border text-center transition ${step >= 1 ? 'bg-[#173C32] text-white border-[#173C32]' : 'bg-white text-stone-400 border-stone-200'}`}>
           1. Select Trade & Issue
         </div>
-        <div className={`p-2.5 rounded-xl border text-center transition ${step >= 2 ? 'bg-[#53634A] text-white border-[#53634A]' : 'bg-white text-stone-400 border-stone-200'}`}>
+        <div className={`p-2.5 rounded-xl border text-center transition ${step >= 2 ? 'bg-[#173C32] text-white border-[#173C32]' : 'bg-white text-stone-400 border-stone-200'}`}>
           2. Slot & Details
         </div>
-        <div className={`p-2.5 rounded-xl border text-center transition ${step >= 3 ? 'bg-[#53634A] text-white border-[#53634A]' : 'bg-white text-stone-400 border-stone-200'}`}>
+        <div className={`p-2.5 rounded-xl border text-center transition ${step >= 3 ? 'bg-[#173C32] text-white border-[#173C32]' : 'bg-white text-stone-400 border-stone-200'}`}>
           3. Entitlement & Review
         </div>
       </div>
 
       {/* STEP 1: CATEGORY & SERVICE PICKER */}
       {step === 1 && (
-        <div className="space-y-6 bg-white p-6 sm:p-8 rounded-3xl border border-[#E3DFD5] shadow-xs">
+        <div className="space-y-6 bg-white p-6 sm:p-8 rounded-3xl border border-[#DDE2DB] shadow-xs">
           <div>
-            <h2 className="text-lg font-bold text-[#171A17]">Select Household Trade</h2>
+            <h2 className="text-lg font-bold text-[#263238]">Select Household Trade</h2>
             <p className="text-xs text-stone-500">What type of maintenance do you need assistance with?</p>
           </div>
 
@@ -135,7 +135,7 @@ function BookServiceWizard() {
                 }}
                 className={`p-4 rounded-2xl border text-left transition flex flex-col justify-between space-y-2 ${
                   selectedCategory === cat.key
-                    ? 'bg-[#53634A]/10 border-[#53634A] text-[#171A17] ring-1 ring-[#53634A]'
+                    ? 'bg-[#173C32]/10 border-[#173C32] text-[#263238] ring-1 ring-[#173C32]'
                     : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'
                 }`}
               >
@@ -146,7 +146,7 @@ function BookServiceWizard() {
           </div>
 
           <div className="space-y-3 pt-4 border-t border-stone-100">
-            <h3 className="text-sm font-bold text-[#171A17]">Standard Services in {currentCategory.name}</h3>
+            <h3 className="text-sm font-bold text-[#263238]">Standard Services in {currentCategory.name}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {currentCategory.services.map(s => (
                 <button
@@ -155,7 +155,7 @@ function BookServiceWizard() {
                   onClick={() => setSelectedServiceCode(s.code)}
                   className={`p-3.5 rounded-xl border text-left text-xs transition flex flex-col justify-between space-y-1.5 ${
                     selectedServiceCode === s.code
-                      ? 'bg-white border-[#53634A] ring-2 ring-[#53634A]/20 shadow-xs'
+                      ? 'bg-white border-[#173C32] ring-2 ring-[#173C32]/20 shadow-xs'
                       : 'bg-stone-50 border-stone-200 hover:bg-white'
                   }`}
                 >
@@ -170,7 +170,7 @@ function BookServiceWizard() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-2 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-6 py-3 rounded-xl shadow-xs transition"
+              className="inline-flex items-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-6 py-3 rounded-xl shadow-xs transition"
             >
               <span>Continue to Schedule</span>
               <ArrowRight className="w-4 h-4" />
@@ -181,9 +181,9 @@ function BookServiceWizard() {
 
       {/* STEP 2: DATE, TIME & DESCRIPTION */}
       {step === 2 && (
-        <div className="space-y-6 bg-white p-6 sm:p-8 rounded-3xl border border-[#E3DFD5] shadow-xs">
+        <div className="space-y-6 bg-white p-6 sm:p-8 rounded-3xl border border-[#DDE2DB] shadow-xs">
           <div>
-            <h2 className="text-lg font-bold text-[#171A17]">Appointment Time & Issue Details</h2>
+            <h2 className="text-lg font-bold text-[#263238]">Appointment Time & Issue Details</h2>
             <p className="text-xs text-stone-500">Technicians arrive within your confirmed 2-hour window.</p>
           </div>
 
@@ -195,7 +195,7 @@ function BookServiceWizard() {
                 required
                 value={preferredDate}
                 onChange={e => setPreferredDate(e.target.value)}
-                className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
               />
             </div>
 
@@ -204,7 +204,7 @@ function BookServiceWizard() {
               <select
                 value={preferredTimeSlot}
                 onChange={e => setPreferredTimeSlot(e.target.value)}
-                className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
               >
                 {AHMEDABAD_TIME_SLOTS.map((slot: string) => (
                   <option key={slot} value={slot}>{slot}</option>
@@ -221,7 +221,7 @@ function BookServiceWizard() {
               placeholder="Please describe symptoms, e.g. 'Kitchen MCB trips whenever geyser and induction are both turned on'..."
               value={issueDescription}
               onChange={e => setIssueDescription(e.target.value)}
-              className="w-full text-sm rounded-xl border border-[#E3DFD5] p-3.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+              className="w-full text-sm rounded-xl border border-[#DDE2DB] p-3.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
             />
           </div>
 
@@ -232,7 +232,7 @@ function BookServiceWizard() {
                 type="button"
                 onClick={() => setUrgency('STANDARD')}
                 className={`p-3 rounded-xl border text-left transition ${
-                  urgency === 'STANDARD' ? 'bg-[#53634A]/10 border-[#53634A] font-semibold text-[#171A17]' : 'bg-stone-50 border-stone-200'
+                  urgency === 'STANDARD' ? 'bg-[#173C32]/10 border-[#173C32] font-semibold text-[#263238]' : 'bg-stone-50 border-stone-200'
                 }`}
               >
                 <div className="font-bold">Standard Appointment</div>
@@ -263,7 +263,7 @@ function BookServiceWizard() {
               type="button"
               disabled={!issueDescription.trim()}
               onClick={handleNext}
-              className="inline-flex items-center gap-2 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-6 py-3 rounded-xl shadow-xs transition disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-6 py-3 rounded-xl shadow-xs transition disabled:opacity-50"
             >
               <span>Review & Confirm</span>
               <ArrowRight className="w-4 h-4" />
@@ -274,9 +274,9 @@ function BookServiceWizard() {
 
       {/* STEP 3: ENTITLEMENT & CONFIRMATION */}
       {step === 3 && (
-        <form onSubmit={handleSubmitBooking} className="space-y-6 bg-white p-6 sm:p-8 rounded-3xl border border-[#E3DFD5] shadow-xs">
+        <form onSubmit={handleSubmitBooking} className="space-y-6 bg-white p-6 sm:p-8 rounded-3xl border border-[#DDE2DB] shadow-xs">
           <div>
-            <h2 className="text-lg font-bold text-[#171A17]">Review Booking & Membership Coverage</h2>
+            <h2 className="text-lg font-bold text-[#263238]">Review Booking & Membership Coverage</h2>
             <p className="text-xs text-stone-500">Confirm visit deduction and service location.</p>
           </div>
 
@@ -321,9 +321,9 @@ function BookServiceWizard() {
               <span className="text-stone-500">Service Address:</span>
               <span className="text-stone-800 text-right max-w-xs">{customer?.apartmentOrSociety}, Flat {customer?.flatOrHouseNumber}, {customer?.locality}, Ahmedabad</span>
             </div>
-            <div className="flex justify-between py-1 text-sm font-bold text-[#171A17]">
+            <div className="flex justify-between py-1 text-sm font-bold text-[#263238]">
               <span>Customer Payable Now:</span>
-              <span className="text-[#53634A]">{isCovered ? '₹0 (Included)' : '₹399'}</span>
+              <span className="text-[#173C32]">{isCovered ? '₹0 (Included)' : '₹399'}</span>
             </div>
           </div>
 
@@ -338,7 +338,7 @@ function BookServiceWizard() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-7 py-3.5 rounded-xl shadow-md transition"
+              className="inline-flex items-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-7 py-3.5 rounded-xl shadow-md transition"
             >
               <span>{isSubmitting ? 'Booking & Allocating Technician...' : 'Confirm Booking'}</span>
               <CheckCircle2 className="w-4 h-4" />

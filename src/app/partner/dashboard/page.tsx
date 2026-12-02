@@ -86,14 +86,14 @@ export default function PartnerDashboardPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 space-y-8">
       
       {/* Top Profile & Availability Toggle */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase tracking-wider font-semibold text-[#53634A]">Partner Console</span>
+            <span className="text-xs uppercase tracking-wider font-semibold text-[#173C32]">Partner Console</span>
             <span className="text-stone-300">•</span>
             <span className="text-xs text-stone-500">{technician?.operatingLocality} Hub (Ahmedabad)</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#171A17]">{technician?.fullName}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#263238]">{technician?.fullName}</h1>
           <div className="flex items-center gap-3 text-xs text-stone-600 mt-1">
             <span className="flex items-center gap-1 font-bold text-amber-600">
               <Star className="w-3.5 h-3.5 fill-current" /> {technician?.ratingAverage} ★ ({technician?.ratingCount} ratings)
@@ -122,19 +122,19 @@ export default function PartnerDashboardPage() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-2">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-2">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Weekly Payout Status</span>
-          <div className="text-3xl font-bold text-[#171A17]">₹4,250</div>
+          <div className="text-3xl font-bold text-[#263238]">₹4,250</div>
           <div className="text-xs text-stone-500">Processed every Tuesday to Axis Bank • 91801004...</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-2">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-2">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Service Coverage</span>
           <div className="text-xl font-bold text-stone-800">{technician?.operatingLocality} + 6 km Radius</div>
           <div className="text-xs text-stone-500">Bopal, South Bopal, Ghuma, Shela</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-2">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-2">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Performance Badge</span>
           <div className="text-base font-bold text-emerald-700 flex items-center gap-1.5">
             <ShieldCheck className="w-5 h-5" /> Top Rated Lead Electrician
@@ -145,14 +145,14 @@ export default function PartnerDashboardPage() {
 
       {/* ACTIVE ASSIGNED JOB CARD */}
       {activeJob && (
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#53634A] shadow-md space-y-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#173C32] shadow-md space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-100">
             <div>
-              <span className="text-xs uppercase font-bold text-[#53634A] tracking-wider">Current Active Job</span>
-              <h2 className="text-xl font-bold text-[#171A17] mt-0.5">{activeJob.serviceName}</h2>
+              <span className="text-xs uppercase font-bold text-[#173C32] tracking-wider">Current Active Job</span>
+              <h2 className="text-xl font-bold text-[#263238] mt-0.5">{activeJob.serviceName}</h2>
               <div className="font-mono text-xs text-stone-500">{activeJob.requestCode}</div>
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 shrink-0">
+            <span className="px-3 py-1 rounded-[3px] text-xs font-bold bg-amber-100 text-amber-800 shrink-0">
               Status: {activeJob.status.replace(/_/g, ' ')}
             </span>
           </div>
@@ -161,7 +161,7 @@ export default function PartnerDashboardPage() {
             <div className="space-y-2.5">
               <span className="font-bold text-stone-400 uppercase tracking-wider">Customer & Site Details</span>
               <div className="space-y-1">
-                <div className="font-bold text-sm text-[#171A17]">{activeJob.customerName}</div>
+                <div className="font-bold text-sm text-[#263238]">{activeJob.customerName}</div>
                 <div className="text-stone-600 flex items-center gap-1 font-mono">
                   <Phone className="w-3.5 h-3.5 text-stone-400" /> {activeJob.customerPhone}
                 </div>
@@ -190,7 +190,7 @@ export default function PartnerDashboardPage() {
             </button>
             <button
               onClick={() => setShowCompleteModal(true)}
-              className="bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5"
+              className="bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Mark Job Completed</span>
@@ -201,10 +201,10 @@ export default function PartnerDashboardPage() {
 
       {/* Part Request Modal */}
       {showPartModal && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex justify-between items-center pb-2 border-b border-stone-100">
-              <h3 className="font-bold text-lg text-[#171A17]">Request Spare Parts Approval</h3>
+              <h3 className="font-bold text-lg text-[#263238]">Request Spare Parts Approval</h3>
               <button onClick={() => setShowPartModal(false)} className="text-stone-400 hover:text-stone-700 text-sm">✕</button>
             </div>
             <p className="text-xs text-stone-500">
@@ -220,7 +220,7 @@ export default function PartnerDashboardPage() {
                   placeholder="e.g. Schneider 32A C-curve MCB + 5m FR wire"
                   value={partData.description}
                   onChange={e => setPartData({ ...partData, description: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50"
+                  className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50"
                 />
               </div>
               <div>
@@ -231,7 +231,7 @@ export default function PartnerDashboardPage() {
                   placeholder="e.g. 680"
                   value={partData.materialCost}
                   onChange={e => setPartData({ ...partData, materialCost: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50"
+                  className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50"
                 />
               </div>
               <div className="pt-3 flex gap-2 justify-end">
@@ -256,10 +256,10 @@ export default function PartnerDashboardPage() {
 
       {/* Job Completion Modal */}
       {showCompleteModal && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex justify-between items-center pb-2 border-b border-stone-100">
-              <h3 className="font-bold text-lg text-[#171A17]">Complete Service Visit</h3>
+              <h3 className="font-bold text-lg text-[#263238]">Complete Service Visit</h3>
               <button onClick={() => setShowCompleteModal(false)} className="text-stone-400 hover:text-stone-700 text-sm">✕</button>
             </div>
 
@@ -272,7 +272,7 @@ export default function PartnerDashboardPage() {
                   placeholder="Describe cause and fix, e.g. 'Found loose neutral wire, replaced burnt terminal, tightened busbar'..."
                   value={completionData.notes}
                   onChange={e => setCompletionData({ ...completionData, notes: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#E3DFD5] p-3.5 bg-stone-50"
+                  className="w-full text-sm rounded-xl border border-[#DDE2DB] p-3.5 bg-stone-50"
                 />
               </div>
               <div>
@@ -281,7 +281,7 @@ export default function PartnerDashboardPage() {
                   type="text"
                   value={completionData.afterPhoto}
                   onChange={e => setCompletionData({ ...completionData, afterPhoto: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 font-mono"
+                  className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 font-mono"
                 />
               </div>
               <div className="pt-3 flex gap-2 justify-end">
@@ -294,7 +294,7 @@ export default function PartnerDashboardPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#53634A] text-white font-semibold"
+                  className="px-5 py-2 rounded-xl bg-[#173C32] text-white font-semibold"
                 >
                   Confirm Completion & Generate Payout
                 </button>
@@ -305,8 +305,8 @@ export default function PartnerDashboardPage() {
       )}
 
       {/* Payout History Ledger */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-4">
-        <h3 className="font-bold text-lg text-[#171A17]">Partner Payout Ledger</h3>
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-4">
+        <h3 className="font-bold text-lg text-[#263238]">Partner Payout Ledger</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead>

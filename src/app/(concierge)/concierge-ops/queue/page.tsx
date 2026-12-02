@@ -248,7 +248,7 @@ export default function ConciergeQueuePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-neutral-900">Concierge Operations Queue</h1>
-          <p className="text-xs text-neutral-500 mt-0.5">Live incoming delegations and escalated agent tasks</p>
+          <p className="text-xs text-[#68736D] mt-0.5">Live incoming delegations and escalated agent tasks</p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -272,9 +272,9 @@ export default function ConciergeQueuePage() {
 
       {/* KPI Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white border border-purple-200 rounded-xl p-4 shadow-2xs">
-          <span className="text-[11px] font-semibold text-purple-700 uppercase">Needs Human (Action Required)</span>
-          <p className="text-2xl font-bold text-purple-900 mt-1">{needsHumanCount}</p>
+        <div className="bg-white border border-[#B59A70]/35 rounded-xl p-4 shadow-2xs">
+          <span className="text-[11px] font-semibold text-[#7A623E] uppercase">Needs Human (Action Required)</span>
+          <p className="text-2xl font-bold text-[#7A623E] mt-1">{needsHumanCount}</p>
         </div>
         <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-2xs">
           <span className="text-[11px] font-semibold text-red-500 uppercase">Urgent / ASAP</span>
@@ -296,15 +296,15 @@ export default function ConciergeQueuePage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-purple-600"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B59A70] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#A66A20]"></span>
               </span>
               <h2 className="text-sm font-bold text-neutral-900 uppercase tracking-wide flex items-center gap-1.5">
-                <PhoneCall className="h-4 w-4 text-purple-700" />
+                <PhoneCall className="h-4 w-4 text-[#7A623E]" />
                 <span>Action Required: Place Venue Call ({phoneReservationTasks.length})</span>
               </h2>
             </div>
-            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900 font-semibold border border-purple-200">
+            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#EEF0EA] text-[#7A623E] font-semibold border border-[#B59A70]/35">
               Live Concierge Call Required
             </span>
           </div>
@@ -316,12 +316,12 @@ export default function ConciergeQueuePage() {
               return (
                 <div
                   key={t.id}
-                  className="bg-white border-2 border-purple-300/90 rounded-2xl p-5 shadow-xs flex flex-col gap-4 relative overflow-hidden"
+                  className="bg-white border-2 border-[#B59A70]/45 rounded-2xl p-5 shadow-xs flex flex-col gap-4 relative overflow-hidden"
                 >
                   {/* Top Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-100 pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DDE2DB] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-mono font-bold px-2.5 py-1 bg-purple-800 text-white rounded-lg">
+                      <span className="text-xs font-mono font-bold px-2.5 py-1 bg-[#173C32] text-white rounded-lg">
                         #{t.publicId}
                       </span>
                       <span className="text-xs font-semibold text-neutral-900">
@@ -330,47 +330,47 @@ export default function ConciergeQueuePage() {
                       {sheet.customerPhone ? (
                         <a
                           href={`tel:${sheet.customerPhone}`}
-                          className="text-xs text-neutral-600 hover:text-purple-700 flex items-center gap-1 bg-neutral-100 px-2 py-0.5 rounded"
+                          className="text-xs text-neutral-600 hover:text-[#7A623E] flex items-center gap-1 bg-neutral-100 px-2 py-0.5 rounded"
                           title="Call VIP Member"
                         >
-                          <Phone className="h-3 w-3 text-neutral-500" />
+                          <Phone className="h-3 w-3 text-[#68736D]" />
                           <span>{sheet.customerPhone}</span>
                         </a>
                       ) : (
-                        <span className="text-[11px] text-neutral-400">Phone: Not provided</span>
+                        <span className="text-[11px] text-[#68736D]">Phone: Not provided</span>
                       )}
                     </div>
 
-                    <span className="text-[10px] uppercase font-bold text-purple-800 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200 self-start sm:self-auto">
+                    <span className="text-[10px] uppercase font-bold text-[#7A623E] bg-[#B59A70]/15 px-2.5 py-0.5 rounded-full border border-[#B59A70]/35 self-start sm:self-auto">
                       HUMAN_CONCIERGE · Awaiting Phone Booking
                     </span>
                   </div>
 
                   {/* Call Sheet Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs bg-purple-50/30 p-3.5 rounded-xl border border-purple-100/80">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs bg-[#B59A70]/15 p-3.5 rounded-xl border border-[#DDE2DB]">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block">Venue Establishment</span>
+                      <span className="text-[10px] uppercase font-bold text-[#68736D] block">Venue Establishment</span>
                       <span className="text-xs font-bold text-neutral-900 block mt-0.5">{sheet.venueName}</span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block">Venue Phone Number</span>
+                      <span className="text-[10px] uppercase font-bold text-[#68736D] block">Venue Phone Number</span>
                       {sheet.venuePhone ? (
                         <a
                           href={`tel:${sheet.venuePhone}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 hover:text-purple-900 hover:underline mt-0.5"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A623E] hover:text-[#7A623E] hover:underline mt-0.5"
                           title="Click to place phone call"
                         >
                           <PhoneCall className="h-3.5 w-3.5" />
                           <span>{sheet.venuePhone}</span>
                         </a>
                       ) : (
-                        <span className="text-xs text-neutral-400 mt-0.5 block">Not provided</span>
+                        <span className="text-xs text-[#68736D] mt-0.5 block">Not provided</span>
                       )}
                     </div>
 
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block">Requested Date & Time</span>
+                      <span className="text-[10px] uppercase font-bold text-[#68736D] block">Requested Date & Time</span>
                       <span className="text-xs font-semibold text-neutral-900 block mt-0.5">
                         {sheet.requestedDate !== 'Not provided'
                           ? `${sheet.requestedDate} · ${sheet.requestedTime}`
@@ -379,7 +379,7 @@ export default function ConciergeQueuePage() {
                     </div>
 
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block">Guests & Dietary / Notes</span>
+                      <span className="text-[10px] uppercase font-bold text-[#68736D] block">Guests & Dietary / Notes</span>
                       <span className="text-xs text-neutral-800 block mt-0.5">
                         <strong>{sheet.partySize !== 'Not provided' ? `${sheet.partySize} guests` : 'Not provided'}</strong>
                         {sheet.specialRequests !== 'Not provided' ? ` · ${sheet.specialRequests}` : ''}
@@ -389,14 +389,14 @@ export default function ConciergeQueuePage() {
 
                   {/* Action Bar */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                    <p className="text-[11px] text-neutral-500 line-clamp-1">
+                    <p className="text-[11px] text-[#68736D] line-clamp-1">
                       Original Request: <span className="text-neutral-700">{t.originalRequest}</span>
                     </p>
 
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={() => openConfirmModal(t)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-bold transition-colors shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#173C32] hover:bg-[#173C32] text-white rounded-xl text-xs font-bold transition-colors shadow-xs"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>Record Phone Booking</span>
@@ -422,7 +422,7 @@ export default function ConciergeQueuePage() {
       {otherEscalatedTasks.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center gap-2">
-            <UserCheck className="h-4 w-4 text-purple-600" />
+            <UserCheck className="h-4 w-4 text-[#7A623E]" />
             <h2 className="text-sm font-semibold text-neutral-900">
               Other Escalated Agent Tasks ({otherEscalatedTasks.length})
             </h2>
@@ -430,19 +430,19 @@ export default function ConciergeQueuePage() {
 
           <div className="grid grid-cols-1 gap-3">
             {otherEscalatedTasks.map((t) => (
-              <div key={t.id} className="p-4 bg-purple-50/40 border border-purple-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div key={t.id} className="p-4 bg-[#B59A70]/15 border border-[#B59A70]/35 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1 max-w-2xl">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 bg-purple-100 text-purple-800 rounded-full">
+                    <span className="text-[10px] font-bold px-2 py-0.5 bg-[#EEF0EA] text-[#7A623E] rounded-full">
                       NEEDS HUMAN
                     </span>
                     <span className="text-xs font-semibold text-neutral-900">
                       {t.customer?.user?.name || 'Customer'}
                     </span>
-                    <span className="text-xs text-neutral-400 font-mono">
+                    <span className="text-xs text-[#68736D] font-mono">
                       #{t.publicId}
                     </span>
-                    <span className="text-[11px] text-neutral-400">
+                    <span className="text-[11px] text-[#68736D]">
                       · {t.assignedAgent}
                     </span>
                   </div>
@@ -451,7 +451,7 @@ export default function ConciergeQueuePage() {
                     {t.originalRequest}
                   </p>
 
-                  <p className="text-[11px] text-purple-800">
+                  <p className="text-[11px] text-[#7A623E]">
                     Reason: {t.failedReason || 'Specialized bespoke coordination or partner negotiation needed.'}
                   </p>
                 </div>
@@ -459,7 +459,7 @@ export default function ConciergeQueuePage() {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => openConfirmModal(t)}
-                    className="px-3 py-1.5 bg-purple-800 text-white rounded-lg text-xs font-medium hover:bg-purple-900 transition-colors shadow-xs"
+                    className="px-3 py-1.5 bg-[#173C32] text-white rounded-lg text-xs font-medium hover:bg-[#102B24] transition-colors shadow-xs"
                   >
                     Confirm
                   </button>
@@ -483,7 +483,7 @@ export default function ConciergeQueuePage() {
             key={tab}
             onClick={() => setFilter(tab)}
             className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
-              filter === tab ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:text-neutral-900'
+              filter === tab ? 'bg-[#173C32] text-white' : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             {tab.replace(/_/g, ' ')}
@@ -494,9 +494,9 @@ export default function ConciergeQueuePage() {
       {/* Requests Table */}
       <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-sm">
         {loading ? (
-          <div className="p-12 text-center text-xs text-neutral-400">Loading triage queue...</div>
+          <div className="p-12 text-center text-xs text-[#68736D]">Loading triage queue...</div>
         ) : filtered.length === 0 ? (
-          <div className="p-12 text-center text-xs text-neutral-400">No requests in this queue view.</div>
+          <div className="p-12 text-center text-xs text-[#68736D]">No requests in this queue view.</div>
         ) : (
           <div className="divide-y divide-neutral-100">
             {filtered.map((r) => {
@@ -514,14 +514,14 @@ export default function ConciergeQueuePage() {
                         </span>
                       )}
                       <span className="text-xs font-semibold text-neutral-900">{r.customer?.user?.name || 'Wave 1 Customer'}</span>
-                      <span className="text-xs text-neutral-400">· {new Date(r.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                      <span className="text-xs text-[#68736D]">· {new Date(r.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                     </div>
 
                     <p className="text-xs font-medium text-neutral-800 line-clamp-1">
                       {r.aiSummary || r.rawInput}
                     </p>
 
-                    <div className="flex items-center gap-3 text-[11px] text-neutral-400">
+                    <div className="flex items-center gap-3 text-[11px] text-[#68736D]">
                       <span>Assigned: <strong className="text-neutral-700 font-medium">{assignedAgent || 'Unassigned'}</strong></span>
                       <span>Category: {r.category?.name || 'General'}</span>
                     </div>
@@ -531,7 +531,7 @@ export default function ConciergeQueuePage() {
                     {!assignedAgent ? (
                       <button
                         onClick={() => claimRequest(r.id)}
-                        className="px-3 py-1.5 bg-neutral-900 text-white rounded-lg text-xs font-medium hover:bg-neutral-800 transition-colors"
+                        className="px-3 py-1.5 bg-[#173C32] text-white rounded-lg text-xs font-medium hover:bg-[#EEF0EA] transition-colors"
                       >
                         Claim & Open
                       </button>
@@ -554,16 +554,16 @@ export default function ConciergeQueuePage() {
 
       {/* Record Phone Booking Modal */}
       {selectedTaskForConfirm && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-neutral-200 max-w-lg w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-neutral-900">Record Phone Booking Confirmation</h3>
-                <p className="text-xs text-neutral-500">Task #{selectedTaskForConfirm.publicId} · Record verified reference</p>
+                <p className="text-xs text-[#68736D]">Task #{selectedTaskForConfirm.publicId} · Record verified reference</p>
               </div>
               <button
                 onClick={() => setSelectedTaskForConfirm(null)}
-                className="p-1 hover:bg-neutral-100 rounded-lg text-neutral-500"
+                className="p-1 hover:bg-neutral-100 rounded-lg text-[#68736D]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -573,25 +573,25 @@ export default function ConciergeQueuePage() {
             {(() => {
               const sheet = extractCallSheet(selectedTaskForConfirm);
               return (
-                <div className="bg-purple-50/60 border border-purple-100 p-3.5 rounded-xl text-xs space-y-2">
+                <div className="bg-[#B59A70]/15 border border-[#DDE2DB] p-3.5 rounded-xl text-xs space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block">
+                      <span className="text-[10px] uppercase font-bold text-[#68736D] block">
                         {sheet.isFlight ? 'Airline / Route' : 'Establishment'}
                       </span>
                       <span className="font-bold text-neutral-900">{sheet.venueName}</span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block">
+                      <span className="text-[10px] uppercase font-bold text-[#68736D] block">
                         {sheet.isFlight ? 'Desk Channel' : 'Phone Line'}
                       </span>
                       {sheet.venuePhone ? (
-                        <a href={`tel:${sheet.venuePhone}`} className="text-purple-700 font-bold hover:underline inline-flex items-center gap-1">
+                        <a href={`tel:${sheet.venuePhone}`} className="text-[#7A623E] font-bold hover:underline inline-flex items-center gap-1">
                           <PhoneCall className="h-3 w-3" />
                           <span>{sheet.venuePhone}</span>
                         </a>
                       ) : (
-                        <span className="text-neutral-500 font-mono text-[10px]">
+                        <span className="text-[#68736D] font-mono text-[10px]">
                           {sheet.isFlight ? 'Airline GDS Desk' : 'Not provided'}
                         </span>
                       )}
@@ -599,7 +599,7 @@ export default function ConciergeQueuePage() {
                   </div>
 
                   {sheet.isFlight ? (
-                    <div className="text-[11px] text-neutral-600 border-t border-purple-100/60 pt-1.5 space-y-1">
+                    <div className="text-[11px] text-neutral-600 border-t border-[#DDE2DB] pt-1.5 space-y-1">
                       <div>
                         Flight: <strong>{sheet.carrier} {sheet.flightNumber}</strong> ({sheet.route}) · {sheet.cabinClass} ({sheet.partySize} pax)
                       </div>
@@ -607,19 +607,19 @@ export default function ConciergeQueuePage() {
                         Date/Time: <strong>{sheet.requestedDate} {sheet.requestedTime}</strong>
                       </div>
                       {sheet.instructions && (
-                        <div className="p-2 bg-purple-100/60 rounded text-[10px] text-purple-950 font-mono mt-1">
+                        <div className="p-2 bg-[#EEF0EA] rounded text-[10px] text-[#263238] font-mono mt-1">
                           {sheet.instructions}
                         </div>
                       )}
                     </div>
                   ) : (
-                    <div className="text-[11px] text-neutral-600 border-t border-purple-100/60 pt-1.5">
+                    <div className="text-[11px] text-neutral-600 border-t border-[#DDE2DB] pt-1.5">
                       Reservation: <strong>{sheet.requestedDate !== 'Not provided' ? `${sheet.requestedDate} at ${sheet.requestedTime}` : 'Not provided'}</strong> · {sheet.partySize !== 'Not provided' ? `${sheet.partySize} guests` : 'Guests: Not provided'}
                     </div>
                   )}
 
                   {sheet.specialRequests !== 'Not provided' && (
-                    <div className="text-[11px] text-purple-900 italic">
+                    <div className="text-[11px] text-[#7A623E] italic">
                       Special requests: {sheet.specialRequests}
                     </div>
                   )}
@@ -655,7 +655,7 @@ export default function ConciergeQueuePage() {
                   placeholder={extractCallSheet(selectedTaskForConfirm).isFlight ? "e.g. AI-9X4K2P or 6E-W8P9Q" : "e.g. AGS-TABLE-14 or DUTY-MGR-8891"}
                   value={confirmRef}
                   onChange={(e) => setConfirmRef(e.target.value)}
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg font-mono font-bold focus:outline-none focus:ring-1 focus:ring-purple-700"
+                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg font-mono font-bold focus:outline-none focus:ring-1 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -668,7 +668,7 @@ export default function ConciergeQueuePage() {
                   placeholder={extractCallSheet(selectedTaskForConfirm).isFlight ? "e.g. Air India / Amadeus" : "e.g. Mr. Hitesh (Floor Manager)"}
                   value={confirmVendor}
                   onChange={(e) => setConfirmVendor(e.target.value)}
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-700"
+                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -679,7 +679,7 @@ export default function ConciergeQueuePage() {
                   placeholder="e.g. Spoke with duty manager. Verified terrace priority seating for 4."
                   value={confirmNotes}
                   onChange={(e) => setConfirmNotes(e.target.value)}
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-700"
+                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -694,7 +694,7 @@ export default function ConciergeQueuePage() {
                 <button
                   type="submit"
                   disabled={submittingConfirm || !confirmRef.trim()}
-                  className="px-4 py-2 bg-purple-700 text-white rounded-lg font-bold hover:bg-purple-800 disabled:opacity-50 shadow-xs"
+                  className="px-4 py-2 bg-[#173C32] text-white rounded-lg font-bold hover:bg-[#173C32] disabled:opacity-50 shadow-xs"
                 >
                   {submittingConfirm ? 'Confirming...' : 'Mark Confirmed & Issue Pass'}
                 </button>

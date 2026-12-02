@@ -200,7 +200,7 @@ export default function AdminWave1Page() {
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#173C32] hover:bg-[#102B24] text-white rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Create Invitation</span>
@@ -266,7 +266,7 @@ export default function AdminWave1Page() {
             key={tab}
             onClick={() => setFilter(tab)}
             className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
-              filter === tab ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:text-neutral-900'
+              filter === tab ? 'bg-[#173C32] text-white' : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             {tab}
@@ -320,7 +320,7 @@ export default function AdminWave1Page() {
                       <button
                         onClick={() => handleInviteRegistration(r.id)}
                         disabled={invitingId === r.id}
-                        className="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                        className="px-3 py-1.5 bg-[#173C32] hover:bg-[#102B24] text-white rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                       >
                         {invitingId === r.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                         <span>Send Invite</span>
@@ -364,7 +364,7 @@ export default function AdminWave1Page() {
 
       {/* Direct Invitation Modal */}
       {createModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/50  z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <h2 className="text-base font-bold text-neutral-900 flex items-center gap-2">
@@ -448,7 +448,7 @@ export default function AdminWave1Page() {
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg font-semibold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shadow-md"
+                  className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-white rounded-lg font-semibold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shadow-md"
                 >
                   {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                   <span>Generate Invitation</span>

@@ -76,33 +76,31 @@ export function MarketingNav() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full transition-all duration-200 font-sans',
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-[#E2E8EF] shadow-xs text-[#243447]'
-          : 'bg-white/80 backdrop-blur-md border-b border-[#E2E8EF]/80 text-[#243447]'
+        'sticky top-0 z-50 w-full transition-colors duration-200 font-sans border-b border-[#DDE2DB] bg-[#FFFFFF] text-[#263238]',
+        isScrolled && 'shadow-[0_1px_2px_rgba(38,50,56,0.06)]'
       )}
     >
       {/* Top Utility Datum Line */}
-      <div className="hidden lg:block bg-[#F4F7FA] border-b border-[#E2E8EF] text-[11px] font-mono text-[#6B7785] py-1.5">
+      <div className="hidden lg:block bg-[#F7F7F2] border-b border-[#DDE2DB] text-[11px] font-mono text-[#68736D] py-1.5">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2 text-[#243447] font-medium tracking-wide">
-              <span className="w-1.5 h-1.5 bg-[#315F91]" />
-              PROVENTA • INDUSTRIAL PROCUREMENT PLATFORM
+            <span className="flex items-center gap-2 text-[#173C32] font-medium tracking-wide">
+              <span className="w-1.5 h-1.5 bg-[#B59A70]" />
+              PROVENTA — REAL ESTATE INTELLIGENCE
             </span>
-            <span className="text-[#AEBBC6]">|</span>
-            <span className="text-[#6B7785]">SOURCE. PROCURE. DELIVER. SETTLE.</span>
+            <span className="text-[#DDE2DB]">|</span>
+            <span className="text-[#68736D]">KNOW YOUR PROPERTY. KNOW ITS VALUE.</span>
           </div>
-          <div className="flex items-center gap-4 text-[#6B7785]">
-            <Link href="/buyer/dashboard" className="hover:text-[#315F91] transition-colors">
+          <div className="flex items-center gap-4 text-[#68736D]">
+            <Link href="/buyer/dashboard" className="hover:text-[#173C32] transition-colors">
               Buyer Portal
             </Link>
-            <span className="text-[#AEBBC6]">•</span>
-            <Link href="/supplier/dashboard" className="hover:text-[#315F91] transition-colors">
+            <span className="text-[#DDE2DB]">•</span>
+            <Link href="/supplier/dashboard" className="hover:text-[#173C32] transition-colors">
               Supplier Portal
             </Link>
-            <span className="text-[#AEBBC6]">•</span>
-            <Link href="/how-it-works" className="hover:text-[#315F91] transition-colors">
+            <span className="text-[#DDE2DB]">•</span>
+            <Link href="/how-it-works" className="hover:text-[#173C32] transition-colors">
               Verification Desk
             </Link>
           </div>
@@ -114,15 +112,15 @@ export function MarketingNav() {
         <div className="flex h-16 sm:h-20 items-center justify-between gap-6">
           {/* Brand Wordmark & Monogram */}
           <Link href="/" className="flex items-center gap-3 focus:outline-none group">
-            <div className="w-7 h-7 bg-[#315F91] text-[#FFFFFF] flex items-center justify-center font-mono font-bold text-xs tracking-tight rounded-xs group-hover:bg-[#264B74] transition-colors">
+            <div className="w-7 h-7 bg-[#173C32] text-[#FFFFFF] flex items-center justify-center font-mono font-bold text-xs tracking-tight rounded-[3px] group-hover:bg-[#102B24] transition-colors">
               P
             </div>
             <div className="flex flex-col">
-              <span className="font-heading text-lg sm:text-xl tracking-[0.18em] uppercase font-black text-[#243447] leading-none">
+              <span className="font-sans text-lg sm:text-xl tracking-[0.16em] uppercase font-bold text-[#173C32] leading-none">
                 {BRAND_CONFIG.name}
               </span>
-              <span className="text-[9px] font-mono tracking-widest text-[#6B7785] uppercase">
-                Architecture &amp; Industry
+              <span className="text-[9px] font-mono tracking-widest text-[#B59A70] font-semibold uppercase">
+                Real Estate Intelligence
               </span>
             </div>
           </Link>
@@ -138,13 +136,13 @@ export function MarketingNav() {
                   className={cn(
                     'relative text-xs uppercase tracking-wider font-semibold transition-colors py-2 text-[12px]',
                     isActive
-                      ? 'text-[#315F91]'
-                      : 'text-[#6B7785] hover:text-[#243447]'
+                      ? 'text-[#173C32]'
+                      : 'text-[#68736D] hover:text-[#263238]'
                   )}
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#315F91]" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#173C32]" />
                   )}
                 </Link>
               );
@@ -159,23 +157,23 @@ export function MarketingNav() {
                   href="/sign-in"
                   className={cn(
                     'relative text-xs uppercase tracking-wider font-semibold transition-colors py-2 font-mono text-[12px]',
-                    pathname === '/sign-in' ? 'text-[#315F91]' : 'text-[#6B7785] hover:text-[#243447]'
+                    pathname === '/sign-in' ? 'text-[#173C32]' : 'text-[#68736D] hover:text-[#263238]'
                   )}
                 >
                   Login
                 </Link>
                 <Link
                   href="/sign-up"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white border border-[#E2E8EF] hover:border-[#AEBBC6] text-[#243447] hover:text-[#315F91] font-semibold text-xs tracking-wider uppercase transition-colors rounded-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#B59A70] text-[#263238] hover:text-[#173C32] font-semibold text-xs tracking-wider uppercase transition-colors rounded-[3px]"
                 >
                   Get Started
                 </Link>
                 <Link
                   href="/rfq/new"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#315F91] hover:bg-[#264B74] text-[#FFFFFF] font-semibold text-xs tracking-wider uppercase transition-colors rounded-xs shadow-xs"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-semibold text-xs tracking-wider uppercase transition-colors rounded-[3px]"
                 >
                   <span>Start Procuring</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#B59A70]" />
                 </Link>
               </>
             ) : (
@@ -185,8 +183,8 @@ export function MarketingNav() {
                   className={cn(
                     'relative text-xs uppercase tracking-wider font-semibold transition-colors py-2 font-mono text-[12px] flex items-center gap-1.5',
                     pathname.startsWith('/buyer/dashboard') || pathname.startsWith('/supplier/dashboard')
-                      ? 'text-[#315F91]'
-                      : 'text-[#6B7785] hover:text-[#243447]'
+                      ? 'text-[#173C32]'
+                      : 'text-[#68736D] hover:text-[#263238]'
                   )}
                 >
                   <LayoutDashboard className="w-3.5 h-3.5" />
@@ -198,24 +196,24 @@ export function MarketingNav() {
                   <button
                     type="button"
                     onClick={() => setAccountMenuOpen(!accountMenuOpen)}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-[#F4F7FA] hover:bg-white border border-[#E2E8EF] hover:border-[#AEBBC6] rounded-xs text-xs font-mono text-[#243447] transition-colors"
+                    className="flex items-center gap-2 px-3 py-1.5 bg-[#F7F7F2] hover:bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#B59A70] rounded-[3px] text-xs font-mono text-[#263238] transition-colors"
                   >
-                    <div className="w-5 h-5 rounded-full bg-[#315F91] text-white flex items-center justify-center text-[10px] font-bold">
+                    <div className="w-5 h-5 rounded-[2px] bg-[#173C32] text-white flex items-center justify-center text-[10px] font-bold">
                       {displayName.charAt(0).toUpperCase()}
                     </div>
                     <span className="max-w-[120px] truncate font-semibold">{displayName}</span>
-                    <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-white text-[#315F91] border border-[#E2E8EF] rounded-xs">
+                    <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#FFFFFF] text-[#173C32] border border-[#DDE2DB] rounded-[2px]">
                       {isSupplier ? 'Supplier' : 'Buyer'}
                     </span>
-                    <ChevronDown className={cn('w-3.5 h-3.5 text-[#6B7785] transition-transform', accountMenuOpen && 'rotate-180')} />
+                    <ChevronDown className={cn('w-3.5 h-3.5 text-[#68736D] transition-transform', accountMenuOpen && 'rotate-180')} />
                   </button>
 
                   {accountMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-64 bg-white border border-[#E2E8EF] rounded-xs shadow-lg py-2 z-50 font-sans text-xs">
+                    <div className="absolute right-0 mt-2 w-64 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] shadow-[0_8px_20px_rgba(38,50,56,0.1)] py-2 z-50 font-sans text-xs">
                       {/* Identity header */}
-                      <div className="px-4 py-2 border-b border-[#E2E8EF]">
-                        <p className="font-semibold text-[#243447] truncate">{displayName}</p>
-                        <p className="font-mono text-[11px] text-[#6B7785] truncate">{userEmail}</p>
+                      <div className="px-4 py-2 border-b border-[#DDE2DB]">
+                        <p className="font-semibold text-[#263238] truncate">{displayName}</p>
+                        <p className="font-mono text-[11px] text-[#68736D] truncate">{userEmail}</p>
                       </div>
 
                       {/* Role-Based Navigation Options */}
@@ -225,49 +223,49 @@ export function MarketingNav() {
                             <Link
                               href="/settings/business-profile"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <User className="w-3.5 h-3.5 text-[#315F91]" />
+                              <User className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>My Profile</span>
                             </Link>
                             <Link
                               href="/settings/business-profile"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <Building2 className="w-3.5 h-3.5 text-[#315F91]" />
+                              <Building2 className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>My Business</span>
                             </Link>
                             <Link
                               href="/buyer/rfqs"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <FileSpreadsheet className="w-3.5 h-3.5 text-[#315F91]" />
+                              <FileSpreadsheet className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>My RFQs</span>
                             </Link>
                             <Link
                               href="/buyer/orders"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <Package className="w-3.5 h-3.5 text-[#315F91]" />
+                              <Package className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>Purchase Orders</span>
                             </Link>
                             <Link
                               href="/buyer/payments"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <FileText className="w-3.5 h-3.5 text-[#315F91]" />
+                              <FileText className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>Payment Intelligence</span>
                             </Link>
                             <Link
                               href="/settings/business-profile"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <Settings className="w-3.5 h-3.5 text-[#315F91]" />
+                              <Settings className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>Account Settings</span>
                             </Link>
                           </>
@@ -276,41 +274,41 @@ export function MarketingNav() {
                             <Link
                               href="/settings/business-profile"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <Building2 className="w-3.5 h-3.5 text-[#315F91]" />
+                              <Building2 className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>My Business Profile</span>
                             </Link>
                             <Link
                               href="/supplier/catalogue"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <Package className="w-3.5 h-3.5 text-[#315F91]" />
+                              <Package className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>Products &amp; Categories</span>
                             </Link>
                             <Link
                               href="/settings/business-profile?tab=tax"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <ShieldCheck className="w-3.5 h-3.5 text-[#315F91]" />
+                              <ShieldCheck className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>Verification Status</span>
                             </Link>
                             <Link
                               href="/supplier/rfqs"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <FileSpreadsheet className="w-3.5 h-3.5 text-[#315F91]" />
+                              <FileSpreadsheet className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>Received RFQs</span>
                             </Link>
                             <Link
                               href="/supplier/payments"
                               onClick={() => setAccountMenuOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2 text-[#243447] hover:bg-[#F4F7FA] hover:text-[#315F91]"
+                              className="flex items-center gap-2.5 px-4 py-2 text-[#263238] hover:bg-[#EEF0EA] hover:text-[#173C32]"
                             >
-                              <FileText className="w-3.5 h-3.5 text-[#315F91]" />
+                              <FileText className="w-3.5 h-3.5 text-[#173C32]" />
                               <span>Payment Intelligence</span>
                             </Link>
                           </>
@@ -318,14 +316,14 @@ export function MarketingNav() {
                       </div>
 
                       {/* Sign Out Action */}
-                      <div className="pt-1 border-t border-[#E2E8EF]">
+                      <div className="pt-1 border-t border-[#DDE2DB]">
                         <button
                           type="button"
                           onClick={() => {
                             setAccountMenuOpen(false);
                             signOut({ callbackUrl: '/' });
                           }}
-                          className="w-full text-left flex items-center gap-2.5 px-4 py-2 text-[#D9534F] hover:bg-[#F4F7FA] font-semibold"
+                          className="w-full text-left flex items-center gap-2.5 px-4 py-2 text-[#B44343] hover:bg-[#EEF0EA] font-semibold"
                         >
                           <LogOut className="w-3.5 h-3.5" />
                           <span>Sign Out</span>
@@ -337,10 +335,10 @@ export function MarketingNav() {
 
                 <Link
                   href="/rfq/new"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#315F91] hover:bg-[#264B74] text-[#FFFFFF] font-semibold text-xs tracking-wider uppercase transition-colors rounded-xs shadow-xs"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-semibold text-xs tracking-wider uppercase transition-colors rounded-[3px]"
                 >
                   <span>Start Procuring</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#B59A70]" />
                 </Link>
               </>
             )}
@@ -350,7 +348,7 @@ export function MarketingNav() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-[#243447] hover:bg-[#F4F7FA] transition-colors rounded-xs"
+            className="lg:hidden p-2 text-[#263238] hover:bg-[#EEF0EA] transition-colors rounded-[3px]"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -360,16 +358,16 @@ export function MarketingNav() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E2E8EF] px-6 py-6 space-y-4 font-sans shadow-lg">
+        <div className="lg:hidden bg-[#FFFFFF] border-b border-[#DDE2DB] px-6 py-6 space-y-4 font-sans shadow-md">
           {isLoggedIn && (
-            <div className="p-3 bg-[#F4F7FA] border border-[#E2E8EF] rounded-xs space-y-1 mb-2">
+            <div className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] space-y-1 mb-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-xs text-[#243447] truncate">{displayName}</span>
-                <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 bg-white text-[#315F91] border border-[#E2E8EF] rounded-xs">
+                <span className="font-semibold text-xs text-[#263238] truncate">{displayName}</span>
+                <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#FFFFFF] text-[#173C32] border border-[#DDE2DB] rounded-[2px]">
                   {isSupplier ? 'Supplier' : 'Buyer'}
                 </span>
               </div>
-              <p className="font-mono text-[10px] text-[#6B7785] truncate">{userEmail}</p>
+              <p className="font-mono text-[10px] text-[#68736D] truncate">{userEmail}</p>
             </div>
           )}
 
@@ -383,23 +381,23 @@ export function MarketingNav() {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     'text-sm uppercase tracking-wider font-semibold py-1.5 flex items-center justify-between',
-                    isActive ? 'text-[#315F91]' : 'text-[#6B7785] hover:text-[#243447]'
+                    isActive ? 'text-[#173C32]' : 'text-[#68736D] hover:text-[#263238]'
                   )}
                 >
                   <span>{item.label}</span>
-                  {isActive && <span className="w-1.5 h-1.5 bg-[#315F91]" />}
+                  {isActive && <span className="w-1.5 h-1.5 bg-[#173C32]" />}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="pt-4 border-t border-[#E2E8EF] flex flex-col gap-3 font-mono">
+          <div className="pt-4 border-t border-[#DDE2DB] flex flex-col gap-3 font-mono">
             {isLoggedIn ? (
               <>
                 <Link
                   href={dashboardHref}
                   onClick={() => setMobileOpen(false)}
-                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#FFFFFF] bg-[#315F91] hover:bg-[#264B74] rounded-xs transition-colors flex items-center justify-center gap-2"
+                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#FFFFFF] bg-[#173C32] hover:bg-[#102B24] rounded-[3px] transition-colors flex items-center justify-center gap-2"
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   <span>Dashboard</span>
@@ -411,7 +409,7 @@ export function MarketingNav() {
                     setMobileOpen(false);
                     signOut({ callbackUrl: '/' });
                   }}
-                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#D9534F] border border-[#E2E8EF] bg-white rounded-xs hover:bg-[#F4F7FA] transition-colors flex items-center justify-center gap-2"
+                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#B44343] border border-[#DDE2DB] bg-[#FFFFFF] rounded-[3px] hover:bg-[#EEF0EA] transition-colors flex items-center justify-center gap-2"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out</span>
@@ -422,14 +420,14 @@ export function MarketingNav() {
                 <Link
                   href="/sign-in"
                   onClick={() => setMobileOpen(false)}
-                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#243447] border border-[#E2E8EF] bg-white hover:bg-[#F4F7FA] rounded-xs"
+                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#263238] border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] rounded-[3px]"
                 >
                   Login
                 </Link>
                 <Link
                   href="/sign-up"
                   onClick={() => setMobileOpen(false)}
-                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#FFFFFF] bg-[#315F91] hover:bg-[#264B74] rounded-xs transition-colors"
+                  className="text-center py-2.5 text-xs uppercase tracking-wider font-bold text-[#FFFFFF] bg-[#173C32] hover:bg-[#102B24] rounded-[3px] transition-colors"
                 >
                   Get Started
                 </Link>
@@ -439,7 +437,7 @@ export function MarketingNav() {
             <Link
               href="/rfq/new"
               onClick={() => setMobileOpen(false)}
-              className="text-center py-2.5 bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#315F91] text-[#243447] hover:text-[#315F91] text-xs uppercase tracking-wider font-bold rounded-xs mt-1"
+              className="text-center py-2.5 bg-[#EEF0EA] border border-[#DDE2DB] hover:border-[#173C32] text-[#263238] hover:text-[#173C32] text-xs uppercase tracking-wider font-bold rounded-[3px] mt-1"
             >
               Start Procuring
             </Link>

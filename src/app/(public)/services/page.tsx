@@ -29,23 +29,23 @@ export default function ServicesPage() {
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#53634A] bg-[#53634A]/10 px-3 py-1 rounded-full border border-[#53634A]/20">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#173C32] bg-[#173C32]/10 px-3 py-1 rounded-[3px] border border-[#173C32]/20">
           Standardized Catalogue
         </span>
-        <h1 className="text-4xl font-bold text-[#171A17]">Our Service Catalogue</h1>
+        <h1 className="text-4xl font-bold text-[#263238]">Our Service Catalogue</h1>
         <p className="text-stone-600 text-sm leading-relaxed">
           Clear inclusions, transparent durations, safety protocols, and upfront material pricing across 7 core domestic trades in Ahmedabad.
         </p>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-[#E3DFD5] pb-4">
+      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-[#DDE2DB] pb-4">
         <button
           onClick={() => setSelectedCategoryKey('ALL')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
             selectedCategoryKey === 'ALL'
-              ? 'bg-[#53634A] text-white'
-              : 'bg-white text-stone-700 hover:bg-stone-100 border border-[#E3DFD5]'
+              ? 'bg-[#173C32] text-white'
+              : 'bg-white text-stone-700 hover:bg-stone-100 border border-[#DDE2DB]'
           }`}
         >
           All Categories
@@ -56,8 +56,8 @@ export default function ServicesPage() {
             onClick={() => setSelectedCategoryKey(cat.key)}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
               selectedCategoryKey === cat.key
-                ? 'bg-[#53634A] text-white'
-                : 'bg-white text-stone-700 hover:bg-stone-100 border border-[#E3DFD5]'
+                ? 'bg-[#173C32] text-white'
+                : 'bg-white text-stone-700 hover:bg-stone-100 border border-[#DDE2DB]'
             }`}
           >
             {cat.name}
@@ -69,9 +69,9 @@ export default function ServicesPage() {
       <div className="space-y-14">
         {filteredCategories.map(cat => (
           <div key={cat.key} className="space-y-6">
-            <div className="border-b border-[#E3DFD5] pb-3 flex items-center justify-between">
+            <div className="border-b border-[#DDE2DB] pb-3 flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-[#171A17]">{cat.name}</h2>
+                <h2 className="text-2xl font-bold text-[#263238]">{cat.name}</h2>
                 <p className="text-xs text-stone-500">{cat.description}</p>
               </div>
               <span className="text-xs font-mono text-stone-400 font-medium">
@@ -81,7 +81,7 @@ export default function ServicesPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {cat.services.map(srv => (
-                <div key={srv.id} className="bg-white rounded-2xl p-6 border border-[#E3DFD5] shadow-xs flex flex-col justify-between space-y-4">
+                <div key={srv.id} className="bg-white rounded-2xl p-6 border border-[#DDE2DB] shadow-xs flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-mono font-bold text-stone-400">{srv.code}</span>
@@ -91,7 +91,7 @@ export default function ServicesPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-base text-[#171A17] leading-snug">{srv.name}</h3>
+                    <h3 className="font-bold text-base text-[#263238] leading-snug">{srv.name}</h3>
                     <p className="text-xs text-stone-600 leading-relaxed">{srv.description}</p>
 
                     {/* Inclusions */}
@@ -124,7 +124,7 @@ export default function ServicesPage() {
                     </div>
                     <Link
                       href={`/customer/book?service=${srv.code}`}
-                      className="inline-flex items-center gap-1.5 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition"
+                      className="inline-flex items-center gap-1.5 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition"
                     >
                       <CalendarCheck className="w-3.5 h-3.5" />
                       <span>Book Service</span>

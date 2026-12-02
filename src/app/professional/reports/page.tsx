@@ -11,40 +11,40 @@ export default function ProfessionalReportsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#C8C4BA] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#547568] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
             Institutional Dossiers
           </span>
-          <h1 className="font-display text-2xl font-bold text-[#202B3C]">
+          <h1 className="font-display text-2xl font-bold text-[#263238]">
             Client Valuation & Advisory Reports
           </h1>
         </div>
 
         <button
           onClick={() => alert('New client advisory dossier generator triggered.')}
-          className="px-3.5 py-2 bg-[#202B3C] text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-[#202B3C]/90 shadow-xs"
+          className="px-3.5 py-2 bg-[#173C32] text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-[#102B24] shadow-xs"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Generate Client Dossier</span>
         </button>
       </div>
 
-      <div className="bg-white border border-[#C8C4BA] divide-y divide-[#C8C4BA]/50">
+      <div className="bg-white border border-[#DDE2DB] divide-y divide-[#DDE2DB]/50">
         {reports.map((r) => (
-          <div key={r.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F5F3ED]/40 transition-colors">
+          <div key={r.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#EEF0EA]/40 transition-colors">
             <div className="flex items-start gap-3">
-              <FileBarChart className="h-5 w-5 text-[#547568] shrink-0 mt-0.5" />
+              <FileBarChart className="h-5 w-5 text-[#173C32] shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs font-mono font-bold text-[#547568] uppercase">{r.client}</p>
-                <h3 className="font-display text-base font-bold text-[#202B3C]">{r.title}</h3>
-                <p className="text-[11px] font-mono text-[#69717B] mt-0.5">{r.format} • {r.pages} pages • {r.date}</p>
+                <p className="text-xs font-mono font-bold text-[#173C32] uppercase">{r.client}</p>
+                <h3 className="font-display text-base font-bold text-[#263238]">{r.title}</h3>
+                <p className="text-[11px] font-mono text-[#68736D] mt-0.5">{r.format} • {r.pages} pages • {r.date}</p>
               </div>
             </div>
 
             <button
               onClick={() => alert(`Downloading institutional dossier: ${r.title}`)}
-              className="px-3 py-1.5 bg-[#202B3C] text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-[#202B3C]/90 self-start sm:self-center"
+              className="px-3 py-1.5 bg-[#173C32] text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-[#102B24] self-start sm:self-center"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Download PDF</span>

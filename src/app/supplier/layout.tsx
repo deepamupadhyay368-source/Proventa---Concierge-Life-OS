@@ -4,7 +4,7 @@ import { SupplierPortalNav } from '@/components/portal/SupplierPortalNav';
 
 export default function SupplierLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col font-sans">
       <PublicNav />
       <SupplierPortalNav />
       <main className="flex-1">{children}</main>

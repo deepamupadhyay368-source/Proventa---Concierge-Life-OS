@@ -37,7 +37,7 @@ export default function WhatWeHandlePage() {
           ))}
         </div>
         <div className="mt-14 text-center">
-          <Link href="/wave1" className="inline-flex items-center px-6 py-3 bg-neutral-900 text-white text-sm font-medium rounded-lg hover:bg-neutral-800 transition-colors">Join Wave 1</Link>
+          <Link href="/wave1" className="inline-flex items-center px-6 py-3 bg-[#173C32] text-white text-sm font-medium rounded-lg hover:bg-[#102B24] transition-colors">Join Wave 1</Link>
         </div>
       </div>
     </div>

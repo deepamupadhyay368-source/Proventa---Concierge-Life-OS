@@ -23,10 +23,10 @@ export default function PartnerProfilePage() {
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="border-b border-[#E3DFD5] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-[#DDE2DB] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Partner Trust & Safety</span>
-          <h1 className="text-3xl font-bold text-[#171A17] mt-1">Technician KYC & Verification</h1>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Partner Trust & Safety</span>
+          <h1 className="text-3xl font-bold text-[#263238] mt-1">Technician KYC & Verification</h1>
           <p className="text-xs text-stone-500 mt-1">Verified identity, trade certifications & safety compliance records</p>
         </div>
 
@@ -36,13 +36,13 @@ export default function PartnerProfilePage() {
       </div>
 
       {/* Profile Overview Card */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-5">
-          <div className="w-16 h-16 rounded-2xl bg-[#53634A] text-white flex items-center justify-center font-bold text-2xl shadow-sm">
+          <div className="w-16 h-16 rounded-2xl bg-[#173C32] text-white flex items-center justify-center font-bold text-2xl shadow-sm">
             JS
           </div>
           <div className="space-y-1">
-            <h2 className="text-2xl font-bold text-[#171A17]">{technician?.fullName || 'Jignesh Solanki'}</h2>
+            <h2 className="text-2xl font-bold text-[#263238]">{technician?.fullName || 'Jignesh Solanki'}</h2>
             <div className="text-xs text-stone-500 flex flex-wrap items-center gap-2">
               <span className="font-semibold text-stone-800">Senior Electrical Specialist</span>
               <span>•</span>
@@ -67,11 +67,11 @@ export default function PartnerProfilePage() {
       {/* 4-Pillar Verification Badges */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-              <span className="font-bold text-sm text-[#171A17]">Govt Aadhaar Verification</span>
+              <span className="font-bold text-sm text-[#263238]">Govt Aadhaar Verification</span>
             </div>
             <span className="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
               VERIFIED
@@ -83,11 +83,11 @@ export default function PartnerProfilePage() {
           <div className="font-mono text-[11px] text-stone-400">UIDAI Ref: ••••••••4912</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-emerald-600" />
-              <span className="font-bold text-sm text-[#171A17]">Police Background Check</span>
+              <span className="font-bold text-sm text-[#263238]">Police Background Check</span>
             </div>
             <span className="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
               CLEAR
@@ -99,11 +99,11 @@ export default function PartnerProfilePage() {
           <div className="font-mono text-[11px] text-stone-400">PVR Cert: GJ-AHM-2026-880</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-emerald-600" />
-              <span className="font-bold text-sm text-[#171A17]">Trade Skill Assessment</span>
+              <span className="font-bold text-sm text-[#263238]">Trade Skill Assessment</span>
             </div>
             <span className="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
               GRADE A
@@ -115,11 +115,11 @@ export default function PartnerProfilePage() {
           <div className="font-mono text-[11px] text-stone-400">Assessment Score: 94 / 100</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Wrench className="w-5 h-5 text-emerald-600" />
-              <span className="font-bold text-sm text-[#171A17]">Safety Equipment & Toolkit</span>
+              <span className="font-bold text-sm text-[#263238]">Safety Equipment & Toolkit</span>
             </div>
             <span className="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
               INSPECTED
@@ -134,8 +134,8 @@ export default function PartnerProfilePage() {
       </div>
 
       {/* Member Feedback Highlights */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-4">
-        <h3 className="text-lg font-bold text-[#171A17]">Recent Member Reviews</h3>
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-4">
+        <h3 className="text-lg font-bold text-[#263238]">Recent Member Reviews</h3>
 
         <div className="space-y-3">
           <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/60 space-y-1">

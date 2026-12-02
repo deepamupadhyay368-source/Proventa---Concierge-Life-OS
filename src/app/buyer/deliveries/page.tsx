@@ -58,7 +58,7 @@ export default function BuyerDeliveriesPage() {
         <div
           className={`p-3.5 border text-xs flex items-center gap-2 rounded-xs ${
             feedback.type === 'success'
-              ? 'bg-[#0F6B50]/10 border-[#0F6B50] text-[#0F6B50]'
+              ? 'bg-[#173C32]/10 border-[#173C32] text-[#173C32]'
               : 'bg-red-50 border-red-300 text-red-800'
           }`}
         >
@@ -68,22 +68,22 @@ export default function BuyerDeliveriesPage() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#D5DCE2] p-10 text-center text-xs text-[#4A5568]">
+        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
           Loading delivery schedules and GRNs...
         </div>
       ) : deliveries.length === 0 ? (
-        <div className="bg-white border border-[#D5DCE2] p-12 text-center space-y-2 rounded-xs">
+        <div className="bg-white border border-[#DDE2DB] p-12 text-center space-y-2 rounded-xs">
           <Truck className="w-8 h-8 text-[#9AA7B4] mx-auto" />
-          <div className="text-sm font-bold text-[#172B3A]">No dispatches recorded yet</div>
-          <p className="text-xs text-[#4A5568]">
+          <div className="text-sm font-bold text-[#173C32]">No dispatches recorded yet</div>
+          <p className="text-xs text-[#68736D]">
             Once a Purchase Order is confirmed and dispatched by a supplier, live tracking and GRN confirmation appear here.
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-[#D5DCE2] rounded-xs overflow-x-auto">
+        <div className="bg-white border border-[#DDE2DB] rounded-xs overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#E9ECEF] border-b border-[#D5DCE2] font-mono text-[10px] uppercase text-[#292F3D]">
+              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono text-[10px] uppercase text-[#292F3D]">
                 <th className="p-3">Delivery / PO</th>
                 <th className="p-3">Vehicle &amp; E-Way Bill</th>
                 <th className="p-3 text-right">Ordered vs Received</th>
@@ -91,22 +91,22 @@ export default function BuyerDeliveriesPage() {
                 <th className="p-3">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E9ECEF]">
+            <tbody className="divide-y divide-[#EEF0EA]">
               {deliveries.map((d) => (
                 <tr key={d.id}>
                   <td className="p-3 font-mono">
-                    <div className="font-bold text-[#172B3A]">{d.deliveryCode}</div>
-                    <div className="text-[11px] text-[#4A5568]">PO: {d.purchaseOrderId}</div>
+                    <div className="font-bold text-[#173C32]">{d.deliveryCode}</div>
+                    <div className="text-[11px] text-[#68736D]">PO: {d.purchaseOrderId}</div>
                   </td>
                   <td className="p-3">
                     <div>{d.vehicleNumber || 'Pending vehicle assignment'}</div>
-                    <div className="text-[11px] text-[#4A5568]">EWB: {d.ewayBillRef || '—'}</div>
+                    <div className="text-[11px] text-[#68736D]">EWB: {d.ewayBillRef || '—'}</div>
                   </td>
                   <td className="p-3 text-right font-mono tabular-nums">
                     {d.receivedQuantity} / {d.orderedQuantity} {d.unit}
                   </td>
                   <td className="p-3">
-                    <span className="px-2 py-0.5 bg-[#E9ECEF] font-mono text-[10px] font-bold rounded-xs">
+                    <span className="px-2 py-0.5 bg-[#EEF0EA] font-mono text-[10px] font-bold rounded-xs">
                       {d.status}
                     </span>
                   </td>
@@ -115,7 +115,7 @@ export default function BuyerDeliveriesPage() {
                       <button
                         type="button"
                         onClick={() => recordGrn(d.id, d.orderedQuantity)}
-                        className="px-3 py-1.5 bg-[#0F6B50] text-white text-[11px] font-semibold rounded-xs"
+                        className="px-3 py-1.5 bg-[#173C32] text-white text-[11px] font-semibold rounded-xs"
                       >
                         Record GRN
                       </button>
