@@ -157,11 +157,9 @@ export async function calculateValuationForRequest(
     throw new Error(`Valuation request not found for ID: ${requestId}`);
   }
 
-  // 2. Strict Paywall Enforcement
-  if (!options.bypassPaymentCheck) {
-    if (!request.payment || request.payment.status !== 'CAPTURED') {
-      throw new Error('ACCESS_DENIED: Valuation cannot be generated without verified payment confirmation.');
-    }
+  // 2. Historical Refund Revocation Guard (Free-Access Policy: no mandatory payment required)
+  if (request.payment?.status === 'REFUNDED') {
+    throw new Error('ACCESS_REVOKED: Valuation cannot be generated for a previously refunded request.');
   }
 
   // 2B. Asset Class Protection: Reject Commercial Properties

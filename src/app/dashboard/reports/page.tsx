@@ -27,6 +27,7 @@ interface ValuationItem {
   paymentStatus: string;
   createdAt: string;
   reportUrl: string;
+  pdfDownloadUrl?: string | null;
   estimatedMidpointLakhs?: number;
   estimatedRange?: string;
   confidenceScore?: number;
@@ -34,17 +35,38 @@ interface ValuationItem {
   downloadCount: number;
 }
 
+interface RealEstatePdfReport {
+  id: string;
+  reportReference: string;
+  reportType: string;
+  subjectTitle: string;
+  geography: string;
+  confidenceLevel: string;
+  pageCount: number;
+  sha256Checksum: string;
+  createdAt: string;
+  downloadUrl: string;
+}
+
 export default function SavedReportsPage() {
   const [valuations, setValuations] = useState<ValuationItem[]>([]);
+  const [pdfReports, setPdfReports] = useState<RealEstatePdfReport[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadValuations() {
       try {
-        const res = await fetch('/api/customer/valuations');
-        const json = await res.json();
+        const [vRes, rRes] = await Promise.all([
+          fetch('/api/customer/valuations'),
+          fetch('/api/real-estate/reports'),
+        ]);
+        const json = await vRes.json();
         if (json.success && json.items) {
           setValuations(json.items);
+        }
+        if (rRes.ok) {
+          const rJson = await rRes.json();
+          setPdfReports(rJson.reports || []);
         }
       } catch (err) {
         console.error('Failed to load valuations:', err);
@@ -62,11 +84,14 @@ export default function SavedReportsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8EBEF] pb-4">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-wider text-[#29465F] font-bold">
-            PROVENTA PRICE &bull; Research & Valuation Vault
+            PROVENTA PRICE &bull; Research &amp; Valuation Vault
           </span>
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#202B38]">
-            Purchased Property Valuation Reports
+            Property Valuation &amp; Intelligence Reports
           </h1>
+          <p className="text-xs text-[#547568] font-medium mt-1">
+            Valuation reports are currently free for all signed-in accounts — generate, preview, and download reports without payment.
+          </p>
         </div>
 
         <Link
@@ -74,8 +99,43 @@ export default function SavedReportsPage() {
           className="h-10 px-5 bg-[#29465F] text-white text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#29465F]/90 shadow-xs"
         >
           <PlusCircle className="h-3.5 w-3.5" />
-          <span>New Property Valuation</span>
+          <span>New Free Property Valuation</span>
         </Link>
+      </div>
+
+      {/* Institutional PDF Reports (Multi-Method Valuation & Real Estate Intelligence) */}
+      <div className="space-y-4">
+        <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B38] flex items-center gap-2">
+          <FileText className="w-4 h-4 text-[#29465F]" />
+          <span>Generated Institutional PDF Reports ({pdfReports.length})</span>
+        </h2>
+        {!loading && pdfReports.length > 0 && (
+          <div className="bg-white border border-[#E8EBEF] divide-y divide-[#E2DFD8]">
+            {pdfReports.map((r) => (
+              <div key={r.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 font-mono text-[10px]">
+                    <span className="font-bold text-[#202B38]">{r.reportReference}</span>
+                    <span className="text-[#C8C4BA]">&bull;</span>
+                    <span className="text-[#697586]">{new Date(r.createdAt).toLocaleDateString('en-IN')}</span>
+                    <span className="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 uppercase font-bold">
+                      {r.confidenceLevel}
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-base font-bold text-[#202B38]">{r.subjectTitle}</h3>
+                  <p className="text-xs text-[#697586]">{r.geography} &bull; {r.pageCount} page PDF</p>
+                </div>
+                <a
+                  href={r.downloadUrl}
+                  className="h-9 px-4 bg-[#29465F] text-white text-xs font-mono uppercase tracking-wider font-bold inline-flex items-center gap-1.5 hover:bg-[#29465F]/90 self-start sm:self-center"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download PDF</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Valuations Section */}
@@ -93,15 +153,15 @@ export default function SavedReportsPage() {
         ) : valuations.length === 0 ? (
           <div className="p-8 text-center bg-white border border-[#E8EBEF] space-y-3">
             <Building2 className="w-8 h-8 text-[#C8C4BA] mx-auto" />
-            <h3 className="font-editorial text-base font-bold text-[#202B38]">No Active Property Valuations</h3>
+            <h3 className="font-editorial text-base font-bold text-[#202B38]">No 12-Factor Valuation Dossiers Yet</h3>
             <p className="text-xs text-[#697586] max-w-md mx-auto">
-              You haven&apos;t commissioned any property valuations yet. Submit property details to receive an evidence-backed market range based on registered deed instruments.
+              Generate free, evidence-backed property valuation reports across all supported categories without payment.
             </p>
             <Link
               href="/price"
-              className="inline-block mt-2 h-9 px-4 bg-[#29465F] text-white font-mono text-xs uppercase tracking-wider font-bold hover:bg-[#29465F]/90"
+              className="inline-flex items-center mt-2 h-9 px-4 bg-[#29465F] text-white font-mono text-xs uppercase tracking-wider font-bold hover:bg-[#29465F]/90"
             >
-              Evaluate a Property Now (₹999)
+              Generate Free Valuation Report
             </Link>
           </div>
         ) : (
@@ -145,16 +205,21 @@ export default function SavedReportsPage() {
                   )}
                 </div>
 
-                <div className="flex items-center gap-3 self-start sm:self-center">
+                <div className="flex items-center gap-2 self-start sm:self-center">
+                  {v.pdfDownloadUrl && (
+                    <a
+                      href={v.pdfDownloadUrl}
+                      className="h-9 px-3 border border-[#C8C4BA] text-[#202B38] text-xs font-mono uppercase tracking-wider font-bold inline-flex items-center gap-1.5 hover:bg-[#F5F3ED]"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>PDF</span>
+                    </a>
+                  )}
                   <Link
                     href={v.reportUrl}
-                    className={`h-9 px-4 text-xs font-mono uppercase tracking-wider font-bold inline-flex items-center gap-1.5 ${
-                      v.status === 'COMPLETED'
-                        ? 'bg-[#29465F] text-white hover:bg-[#29465F]/90'
-                        : 'bg-[#29465F] text-white hover:bg-[#29465F]/90'
-                    }`}
+                    className="h-9 px-4 bg-[#29465F] text-white text-xs font-mono uppercase tracking-wider font-bold inline-flex items-center gap-1.5 hover:bg-[#29465F]/90"
                   >
-                    <span>{v.status === 'COMPLETED' ? 'View Report' : 'Complete Purchase'}</span>
+                    <span>{v.status === 'COMPLETED' ? 'View Report' : 'Generate Report'}</span>
                     <ArrowUpRight className="h-3 w-3" />
                   </Link>
                 </div>

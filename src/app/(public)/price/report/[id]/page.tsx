@@ -162,17 +162,24 @@ export default function ValuationReportViewPage() {
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 bg-[#547568]" />
             <span className="font-mono text-xs text-[#202B3C] font-bold uppercase tracking-wider">
-              Official Valuation Dossier &bull; {reportRef}
+              Free Valuation Access &bull; Dossier {reportRef}
             </span>
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <a
+              href={`/api/price/report/${requestId}?download=pdf`}
+              className="flex-1 sm:flex-initial h-10 px-5 bg-[#547568] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#547568]/90 flex items-center justify-center gap-2"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download PDF</span>
+            </a>
             <button
               onClick={handlePrint}
               className="flex-1 sm:flex-initial h-10 px-5 bg-[#202B3C] text-white font-mono text-xs uppercase tracking-wider hover:bg-[#202B3C]/90 flex items-center justify-center gap-2"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save as PDF</span>
+              <span>Print / Save PDF</span>
             </button>
             <button
               onClick={() => router.push('/dashboard/reports')}

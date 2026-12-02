@@ -101,12 +101,15 @@ export function ValuationIntelligenceWorkspace() {
   const [jantriValue, setJantriValue] = useState('18500000');
   const [amendReason, setAmendReason] = useState('');
   const [reportInfo, setReportInfo] = useState<{ reportReference: string; downloadUrl: string; sha256: string } | null>(null);
+  const [persistedReports, setPersistedReports] = useState<Array<Record<string, unknown>>>([]);
+  const [showReportPreview, setShowReportPreview] = useState(false);
 
   async function loadCasesAndSources() {
     try {
-      const [cRes, sRes] = await Promise.all([
+      const [cRes, sRes, rRes] = await Promise.all([
         fetch('/api/real-estate/valuation/cases'),
         fetch('/api/real-estate/valuation/sources'),
+        fetch('/api/real-estate/reports'),
       ]);
       if (cRes.status === 401 || sRes.status === 401) {
         setAuthRequired(true);
@@ -121,8 +124,59 @@ export function ValuationIntelligenceWorkspace() {
         const sj = await sRes.json();
         setSources(sj.sources ?? []);
       }
+      if (rRes.ok) {
+        const rj = await rRes.json();
+        setPersistedReports(rj.reports ?? []);
+      }
     } catch {
       // ignore transient load failure
+    }
+  }
+
+  async function handleSelectHistoryCase(caseId: string) {
+    setBusy(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch(`/api/real-estate/valuation/cases/${caseId}`);
+      const json = await res.json();
+      if (!res.ok || !json.valuationCase) {
+        throw new Error(json.error || 'Failed to load saved valuation case.');
+      }
+      const vc = json.valuationCase as Record<string, any>;
+      const latestRec = Array.isArray(vc.reconciliations) ? vc.reconciliations[0] : null;
+      setSelectedCase(vc);
+      setEvalResult(
+        latestRec
+          ? {
+              reconciliationId: latestRec.id,
+              versionNumber: latestRec.versionNumber,
+              methodResults: vc.methodOutputs ?? [],
+              dcfScenarios: vc.dcfScenarios ?? [],
+              adjustedComparables: [],
+              outputs: {
+                reconciliation: {
+                  weights: latestRec.weightsJson ?? [],
+                  singleApproachReliance: latestRec.singleApproachReliance,
+                  singleApproachNote: latestRec.singleApproachNote,
+                  interMethodVariancePct: latestRec.interMethodVariancePct,
+                  varianceWarning: latestRec.varianceWarning,
+                },
+                marketValueOutput: latestRec.marketOutputJson ?? {},
+                rentalValueOutput: latestRec.rentalOutputJson ?? {},
+                investmentValueOutput: latestRec.investmentOutputJson ?? {},
+                riskAdjustedOutput: latestRec.riskAdjustedOutputJson ?? {},
+                twelveFactorSummary: latestRec.twelveFactorJson ?? {},
+                evidenceConfidence: latestRec.confidenceJson ?? {},
+              },
+            }
+          : null
+      );
+      setStatusMsg(`Loaded saved case ${String(vc.referenceCode)}.`);
+      setActiveTab('dashboard');
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to open valuation case.');
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -273,7 +327,9 @@ export function ValuationIntelligenceWorkspace() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Report generation failed.');
       setReportInfo(data);
-      setStatusMsg(`Generated institutional PDF report ${data.reportReference}.`);
+      setShowReportPreview(true);
+      setStatusMsg(`Generated free institutional PDF report ${data.reportReference}.`);
+      await loadCasesAndSources();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to generate report.');
     } finally {
@@ -335,14 +391,19 @@ export function ValuationIntelligenceWorkspace() {
       <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A58A61]">
-              PROVENTA VALUATION INTELLIGENCE ENGINE · GUJARAT & PAN-INDIA
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A58A61]">
+                PROVENTA VALUATION INTELLIGENCE ENGINE · GUJARAT & PAN-INDIA
+              </p>
+              <span className="px-2 py-0.5 bg-[#F0FDF4] border border-[#BBF7D0] text-[#166534] text-[10px] font-semibold uppercase tracking-wider">
+                Valuation Reports Currently Free
+              </span>
+            </div>
             <h2 className="text-2xl font-bold tracking-tight text-[#202B38] mt-1">
               Multi-Method Property Valuation &amp; Investment Intelligence
             </h2>
             <p className="text-xs text-[#697586] mt-1">
-              11 Asset Categories · 5 Independent Engines (Sales Comparison, Income Cap, Cost, Land Residual, DCF) · 4 Distinct Outputs
+              11 Asset Categories · 5 Independent Engines · 4 Outputs · Free generation, preview &amp; PDF download for signed-in accounts
             </p>
           </div>
           <button
@@ -819,9 +880,19 @@ export function ValuationIntelligenceWorkspace() {
                     <p className="font-semibold text-[#202B38]">{String(c.propertyTitle)} ({String(c.referenceCode)})</p>
                     <p className="text-[#697586]">{String(c.assetCategory).replace(/_/g, ' ')} · {String(c.locality)}, {String(c.city)} · Status: {String(c.status)}</p>
                   </div>
-                  <div className="text-right">
-                    <p className="font-semibold text-[#202B38]">{fmtPaiseStr(c.marketValueMidPaise as string)}</p>
-                    <p className="text-[11px] text-[#697586]">{String(c.confidenceLabel)}</p>
+                  <div className="flex items-center gap-3 text-right">
+                    <div>
+                      <p className="font-semibold text-[#202B38]">{fmtPaiseStr(c.marketValueMidPaise as string)}</p>
+                      <p className="text-[11px] text-[#697586]">{String(c.confidenceLabel)}</p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => handleSelectHistoryCase(String(c.id))}
+                      className="px-3 py-1.5 bg-[#29465F] text-[#FFFFFF] text-[11px] font-semibold rounded-xs hover:bg-[#20384C] disabled:opacity-50"
+                    >
+                      Open Report
+                    </button>
                   </div>
                 </div>
               ))
@@ -852,21 +923,70 @@ export function ValuationIntelligenceWorkspace() {
       {/* TAB 10: REPORTS & SOURCE REGISTRY */}
       {activeTab === 'reports' && (
         <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-6 space-y-4">
+          <div className="p-3 bg-[#F0FDF4] border border-[#BBF7D0] text-xs text-[#166534] flex items-center justify-between gap-3">
+            <span>
+              <strong>Free Access Active:</strong> Valuation reports, interactive previews, and PDF downloads are currently free for all signed-in Customer and Admin accounts (no payment required).
+            </span>
+          </div>
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-sm font-bold text-[#202B38]">Institutional Valuation Intelligence PDF Report</h3>
+              <h3 className="text-sm font-bold text-[#202B38]">Institutional Valuation Intelligence Report</h3>
               <p className="text-xs text-[#697586]">Includes methodology selection, reconciliation, all 4 outputs, source register, and statutory disclaimer.</p>
             </div>
-            <button
-              type="button"
-              disabled={!selectedCase || !evalResult || busy}
-              onClick={handleGenerateReport}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              <span>Generate PDF Report</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={!selectedCase || !evalResult}
+                onClick={() => setShowReportPreview((v) => !v)}
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#E8EBEF] bg-[#F7F8FA] text-[#202B38] text-xs font-semibold rounded-xs disabled:opacity-50"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                <span>{showReportPreview ? 'Hide Report Preview' : 'Preview Report'}</span>
+              </button>
+              <button
+                type="button"
+                disabled={!selectedCase || !evalResult || busy}
+                onClick={handleGenerateReport}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#29465F] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                <span>Generate Free PDF Report</span>
+              </button>
+            </div>
           </div>
+
+          {showReportPreview && selectedCase && outputs && (
+            <div className="p-4 bg-[#F7F8FA] border border-[#E8EBEF] space-y-3 text-xs">
+              <div className="flex items-center justify-between border-b border-[#E8EBEF] pb-2">
+                <span className="font-bold text-[#202B38]">
+                  Report Preview · {String(selectedCase.propertyTitle)} ({String(selectedCase.referenceCode)})
+                </span>
+                <span className="font-mono text-[11px] text-[#547568] font-semibold">
+                  FREE ACCESS PREVIEW
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
+                  <p className="text-[10px] uppercase text-[#697586]">Market Value</p>
+                  <p className="font-bold text-[#202B38] mt-0.5">{fmtPaiseStr(outputs.marketValueOutput?.estimatedMarketValuePaise as string)}</p>
+                </div>
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
+                  <p className="text-[10px] uppercase text-[#697586]">Rental Value</p>
+                  <p className="font-bold text-[#202B38] mt-0.5">{fmtPaiseStr(outputs.rentalValueOutput?.estimatedMonthlyRentPaise as string)} / mo</p>
+                </div>
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
+                  <p className="text-[10px] uppercase text-[#697586]">Investment Value</p>
+                  <p className="font-bold text-[#202B38] mt-0.5">{fmtPaiseStr(outputs.investmentValueOutput?.investorAcquisitionValuePaise as string)}</p>
+                </div>
+                <div className="p-2.5 bg-[#FFFFFF] border border-[#E8EBEF]">
+                  <p className="text-[10px] uppercase text-[#697586]">Confidence</p>
+                  <p className="font-bold text-[#202B38] mt-0.5">{String(outputs.evidenceConfidence?.label || 'MODERATE')}</p>
+                </div>
+              </div>
+              <p className="text-[#697586]">{String(outputs.riskAdjustedOutput?.qualitativeAssessmentSummary || '')}</p>
+            </div>
+          )}
 
           {reportInfo && (
             <div className="p-3 bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-between text-xs">
@@ -878,6 +998,31 @@ export function ValuationIntelligenceWorkspace() {
                 <Download className="h-3.5 w-3.5" />
                 <span>Download PDF</span>
               </a>
+            </div>
+          )}
+
+          {persistedReports.length > 0 && (
+            <div className="pt-2 border-t border-[#E8EBEF] space-y-2">
+              <h4 className="text-xs font-bold text-[#202B38]">Your Completed Valuation PDF Reports ({persistedReports.length})</h4>
+              <div className="space-y-2">
+                {persistedReports.map((r) => (
+                  <div key={String(r.id)} className="p-3 border border-[#E8EBEF] flex items-center justify-between gap-3 text-xs">
+                    <div>
+                      <p className="font-semibold text-[#202B38]">{String(r.subjectTitle)}</p>
+                      <p className="text-[11px] font-mono text-[#697586]">
+                        {String(r.reportReference)} · {String(r.confidenceLevel)} · {String(r.pageCount)} page(s)
+                      </p>
+                    </div>
+                    <a
+                      href={String(r.downloadUrl)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#29465F] text-[#FFFFFF] font-semibold rounded-xs shrink-0"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

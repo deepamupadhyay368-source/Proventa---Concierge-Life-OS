@@ -5,38 +5,54 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const localities = await db.locality.findMany({
-      where: { activeStatus: true },
-      include: {
-        projects: {
-          select: {
-            id: true,
-            slug: true,
-            name: true,
-            developer: true,
-            buildingType: true,
-            carpetAreaRangeMin: true,
-            carpetAreaRangeMax: true,
-            possessionStatus: true,
-          },
-          orderBy: { name: 'asc' },
-        },
-      },
-      orderBy: { name: 'asc' },
-    });
+    let localities: Array<Record<string, unknown>> = [];
+    let pricingConfig: { priceRupees: number; discountedPriceRupees: number | null; currency: string; gstPercent: number } | null = null;
+    let schemaUnavailable = false;
 
-    const pricingConfig = await db.valuationPricingConfig.findFirst({
-      where: { reportType: 'RESIDENTIAL_STANDARD', active: true },
-    });
+    try {
+      localities = await db.locality.findMany({
+        where: { activeStatus: true },
+        include: {
+          projects: {
+            select: {
+              id: true,
+              slug: true,
+              name: true,
+              developer: true,
+              buildingType: true,
+              carpetAreaRangeMin: true,
+              carpetAreaRangeMax: true,
+              possessionStatus: true,
+            },
+            orderBy: { name: 'asc' },
+          },
+        },
+        orderBy: { name: 'asc' },
+      });
+
+      pricingConfig = await db.valuationPricingConfig.findFirst({
+        where: { reportType: 'RESIDENTIAL_STANDARD', active: true },
+      });
+    } catch (dbErr: any) {
+      if (dbErr?.code === 'P2021') {
+        schemaUnavailable = true;
+      } else {
+        throw dbErr;
+      }
+    }
 
     return NextResponse.json({
       success: true,
       localities,
+      schemaUnavailable,
+      freeAccess: true,
       pricing: {
-        priceRupees: pricingConfig?.priceRupees || 999,
+        priceRupees: 0,
+        standardPriceRupees: pricingConfig?.priceRupees || 999,
         discountedPriceRupees: pricingConfig?.discountedPriceRupees || 1999,
         currency: pricingConfig?.currency || 'INR',
-        gstPercent: pricingConfig?.gstPercent || 18,
+        gstPercent: 0,
+        isFree: true,
       },
     });
   } catch (error: any) {

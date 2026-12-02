@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import { ValuationIntelligenceWorkspace } from '@/components/valuation-intelligence/ValuationIntelligenceWorkspace';
 import {
   Building2,
@@ -41,6 +42,7 @@ interface LocalityItem {
 
 export default function ProventaPricePage() {
   const router = useRouter();
+  const { data: authSession, status: sessionStatus } = useSession();
   const [workspaceMode, setWorkspaceMode] = useState<'MULTI_METHOD' | 'RESIDENTIAL_12_FACTOR'>('MULTI_METHOD');
 
   // Wizard state (1 to 5)
@@ -141,8 +143,8 @@ export default function ProventaPricePage() {
       }
     }
     if (currentStep === 4) {
-      if (!formData.contactEmail.trim() || !formData.contactEmail.includes('@')) {
-        setErrorMsg('Please provide a valid email address to receive your valuation dossier.');
+      if (!authSession?.user?.id && (!formData.contactEmail.trim() || !formData.contactEmail.includes('@'))) {
+        setErrorMsg('Please sign in or enter your contact email address.');
         return false;
       }
     }
@@ -177,6 +179,10 @@ export default function ProventaPricePage() {
       });
 
       const data = await res.json();
+      if (res.status === 401) {
+        router.push('/login?callbackUrl=/price');
+        return;
+      }
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to submit property parameters.');
       }
@@ -632,18 +638,20 @@ export default function ProventaPricePage() {
                     <input
                       type="text"
                       placeholder="e.g. Rajiv Shah"
-                      value={formData.contactName}
+                      value={formData.contactName || authSession?.user?.name || ''}
                       onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
                       className="w-full h-10 bg-white border border-[#C8C4BA] px-3"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#202B3C] mb-1">Email Address *</label>
+                    <label className="block font-semibold text-[#202B3C] mb-1">
+                      Email Address {authSession?.user?.email ? '(Account Linked)' : '*'}
+                    </label>
                     <input
                       type="email"
-                      required
+                      required={!authSession?.user?.id}
                       placeholder="e.g. rajiv@shahinvestments.com"
-                      value={formData.contactEmail}
+                      value={formData.contactEmail || authSession?.user?.email || ''}
                       onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
                       className="w-full h-10 bg-white border border-[#C8C4BA] px-3 font-mono"
                     />
@@ -673,7 +681,7 @@ export default function ProventaPricePage() {
                   <span>Step 5: Review Property Specifications</span>
                 </h2>
                 <p className="text-xs text-[#69717B] mt-1">
-                  Confirm accuracy before generating the pre-payment evidence coverage preview.
+                  Confirm accuracy before opening your free evidence coverage preview and valuation report.
                 </p>
               </div>
 
@@ -727,18 +735,23 @@ export default function ProventaPricePage() {
                 </div>
               </div>
 
-              {/* Paywall Disclosure Notice */}
+              {/* Free Access Disclosure Notice */}
               <div className="p-4 bg-white border border-[#C8C4BA] text-xs space-y-2">
                 <div className="flex items-center gap-2 font-bold text-[#202B3C]">
-                  <Lock className="w-4 h-4 text-[#547568]" />
-                  <span>Institutional Paywall & Evidence Disclosure</span>
+                  <Sparkles className="w-4 h-4 text-[#547568]" />
+                  <span>Free Valuation Report Access (No Payment Required)</span>
                 </div>
                 <p className="text-[#69717B] leading-relaxed">
-                  Upon submission, you will see a transparent <strong>Report Coverage Preview</strong> outlining the verified registered deed count, active portal listings, and methodology parameters available for this micro-market.
+                  Upon submission, you will see a transparent <strong>Report Coverage Preview</strong> outlining the verified registered deed count, active listings, and methodology parameters available for this micro-market.
                 </p>
                 <p className="text-[#69717B] leading-relaxed">
-                  The complete valuation band, transacted comparable prices, and downloadable institutional PDF report are unlocked immediately upon payment verification (₹999 inclusive of GST).
+                  Valuation reports are currently <strong>free for all signed-in accounts</strong> — generate, inspect, and download your institutional PDF report without payment.
                 </p>
+                {sessionStatus !== 'authenticated' && (
+                  <p className="text-amber-800 font-medium">
+                    Sign in is required before generating your report (<a href="/login?callbackUrl=/price" className="underline">Sign In here</a>).
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -774,10 +787,10 @@ export default function ProventaPricePage() {
                 className="h-11 px-8 bg-[#547568] text-white text-xs font-mono uppercase tracking-wider font-bold hover:bg-[#547568]/90 transition-colors flex items-center gap-2 shadow-xs disabled:opacity-50"
               >
                 {loading ? (
-                  <span>Generating Preview...</span>
+                  <span>Opening Preview...</span>
                 ) : (
                   <>
-                    <span>Generate Evidence Preview</span>
+                    <span>Continue to Free Report Preview</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </>
                 )}
