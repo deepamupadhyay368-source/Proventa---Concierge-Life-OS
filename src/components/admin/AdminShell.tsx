@@ -36,6 +36,10 @@ export function AdminShell({
   sessionUser?: unknown;
 }) {
   const pathname = usePathname();
+  if (pathname === '/admin/login') {
+    return <>{children}</>;
+  }
+
   const activeLink = ADMIN_GROUPS.flatMap((g) => g.links).find((item) =>
     item.href === '/admin' ? pathname === '/admin' : pathname?.startsWith(item.href),
   );

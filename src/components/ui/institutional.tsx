@@ -227,7 +227,7 @@ export function MetricDisplay({
         </span>
         {badge}
       </div>
-      <div className="font-mono tabular-nums text-2xl sm:text-[26px] font-bold text-[#263238] tracking-tight leading-none">
+      <div className="font-mono tabular-nums text-lg sm:text-xl xl:text-[22px] font-bold text-[#263238] tracking-tight leading-snug break-words">
         {value}
       </div>
       {subtext && <p className="text-xs text-[#68736D] leading-snug">{subtext}</p>}
@@ -268,7 +268,11 @@ export function ExecutiveBanner({
                 {eyebrow}
               </span>
             )}
-            {badges}
+            {badges && (
+              <div className="flex flex-wrap items-center gap-2 [&>*]:bg-white/15 [&>*]:text-[#FFFFFF] [&>*]:border-white/25">
+                {badges}
+              </div>
+            )}
           </div>
           <h1 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#FFFFFF]">
             {title}

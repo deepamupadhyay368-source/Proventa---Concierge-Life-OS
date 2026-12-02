@@ -21,6 +21,14 @@ import {
 
 export const dynamic = 'force-dynamic';
 
+async function safeCount(fn: () => Promise<number>): Promise<number> {
+  try {
+    return await fn();
+  } catch {
+    return 0;
+  }
+}
+
 export default async function AdminOverviewPage() {
   const [
     totalRegistryProperties,
@@ -34,20 +42,24 @@ export default async function AdminOverviewPage() {
     totalReports,
     totalWatchlists,
   ] = await Promise.all([
-    db.registryProperty.count({ where: { deletedAt: null } }),
-    db.registryProperty.count({ where: { deletedAt: null, verificationStatus: 'VERIFIED' } }),
-    db.registryProperty.count({ where: { deletedAt: null, verificationStatus: 'USER_SUBMITTED' } }),
-    db.marketObservation.count({
-      where: { verificationStatus: { in: ['VERIFIED', 'EXTERNALLY_SOURCED', 'ADMIN_SUBMITTED'] } },
-    }),
-    db.marketObservation.count({
-      where: { verificationStatus: { in: ['UNVERIFIED', 'USER_SUBMITTED', 'SYNTHETIC_TEST_DATA'] } },
-    }),
-    db.project.count(),
-    db.infrastructureAsset.count(),
-    db.propertyPassport.count({ where: { deletedAt: null } }),
-    db.realEstateReport.count(),
-    db.realEstateWatchlist.count(),
+    safeCount(() => db.registryProperty.count({ where: { deletedAt: null } })),
+    safeCount(() => db.registryProperty.count({ where: { deletedAt: null, verificationStatus: 'VERIFIED' } })),
+    safeCount(() => db.registryProperty.count({ where: { deletedAt: null, verificationStatus: 'USER_SUBMITTED' } })),
+    safeCount(() =>
+      db.marketObservation.count({
+        where: { verificationStatus: { in: ['VERIFIED', 'EXTERNALLY_SOURCED', 'ADMIN_SUBMITTED'] } },
+      }),
+    ),
+    safeCount(() =>
+      db.marketObservation.count({
+        where: { verificationStatus: { in: ['UNVERIFIED', 'USER_SUBMITTED', 'SYNTHETIC_TEST_DATA'] } },
+      }),
+    ),
+    safeCount(() => db.project.count()),
+    safeCount(() => db.infrastructureAsset.count()),
+    safeCount(() => db.propertyPassport.count({ where: { deletedAt: null } })),
+    safeCount(() => db.realEstateReport.count()),
+    safeCount(() => db.realEstateWatchlist.count()),
   ]);
 
   return (
