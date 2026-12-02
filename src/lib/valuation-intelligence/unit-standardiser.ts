@@ -57,7 +57,12 @@ export function standardiseMeasurement(params: {
   let notes: string;
 
   if (params.unit === 'BIGHA') {
-    variantUsed = params.regionalVariant || 'GUJARAT_STANDARD_BIGHA';
+    if (!params.regionalVariant || !(params.regionalVariant in BIGHA_TO_SQ_M)) {
+      throw new Error(
+        'BIGHA conversion requires an explicit Gujarat regionalVariant (GUJARAT_STANDARD_BIGHA, SAURASHTRA_BIGHA, or GUJARAT_PUCCA_BIGHA); do not assume one universal Bigha.'
+      );
+    }
+    variantUsed = params.regionalVariant;
     factorSqM = BIGHA_TO_SQ_M[variantUsed];
     notes = `Converted ${params.value} Bigha using explicit ${variantUsed} factor (${factorSqM.toFixed(4)} sq.m/Bigha). Original land-record unit preserved.`;
   } else {

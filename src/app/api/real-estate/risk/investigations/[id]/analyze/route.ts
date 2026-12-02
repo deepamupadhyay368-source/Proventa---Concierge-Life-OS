@@ -8,7 +8,14 @@ import { runLitigationEngine } from '@/lib/risk-intelligence/engines/litigation-
 import { runReraComplianceEngine } from '@/lib/risk-intelligence/engines/rera-compliance-engine';
 import { runFinancialAnomalyEngine } from '@/lib/risk-intelligence/engines/financial-anomaly-engine';
 import { runPromoterIntegrityEngine } from '@/lib/risk-intelligence/engines/promoter-engine';
+import { analyzeConstructionDeliveryRisk } from '@/lib/risk-intelligence/engines/construction-delivery-engine';
+import { analyzePlanningRegulatoryRisk } from '@/lib/risk-intelligence/engines/planning-regulatory-engine';
 import { computeUnifiedRiskScore } from '@/lib/risk-intelligence/scoring-engine';
+import {
+  buildRiskToValuationPayloadFromSixDimensions,
+  computeSixDimensionRiskAssessment,
+} from '@/lib/risk-intelligence/six-dimension-scoring';
+import { resolveCanonicalEntity } from '@/lib/shared-intelligence/entity-resolver';
 
 const analyzePayloadSchema = z
   .object({
@@ -102,6 +109,35 @@ const analyzePayloadSchema = z
         regulatoryPenaltiesCount: z.number().int().min(0).optional(),
       })
       .optional(),
+    constructionDelivery: z
+      .object({
+        originalCompletionDateIso: z.string().optional().nullable(),
+        revisedCompletionDateIso: z.string().optional().nullable(),
+        extensionCount: z.number().int().min(0).optional().nullable(),
+        reportedPhysicalProgressPct: z.number().min(0).max(100).optional().nullable(),
+        expectedScheduleProgressPct: z.number().min(0).max(100).optional().nullable(),
+        buOrOcStatus: z
+          .enum(['GRANTED', 'PARTIAL', 'PENDING', 'NOT_APPLICABLE_UNDER_CONSTRUCTION', 'UNKNOWN'])
+          .optional(),
+        structuralAuditStatus: z.enum(['VERIFIED_PASS', 'REMEDIATION_REQUIRED', 'UNKNOWN']).optional(),
+        sourceUrl: z.string().url().optional().nullable(),
+      })
+      .optional(),
+    planningRegulatory: z
+      .object({
+        jurisdictionAuthority: z.string().min(2).max(40).default('AUDA'),
+        naOrderStatus: z
+          .enum(['VERIFIED_NA', 'AGRICULTURAL_PENDING_NA', 'RESTRICTED_NEW_TENURE', 'UNKNOWN'])
+          .optional(),
+        tpSchemeZoningStatus: z
+          .enum(['CONFORMING_ZONE', 'MIXED_CONDITIONAL', 'NON_CONFORMING_OR_GREENBELT', 'UNKNOWN'])
+          .optional(),
+        sanctionedPlanStatus: z.enum(['VERIFIED_MATCH', 'DEVIATION_REPORTED', 'UNAVAILABLE']).optional(),
+        landAcquisitionNoticePresent: z.boolean().optional(),
+        acquisitionNoticeReference: z.string().max(180).optional().nullable(),
+        sourceUrl: z.string().url().optional().nullable(),
+      })
+      .optional(),
   })
   .optional();
 
@@ -149,65 +185,102 @@ export async function POST(
   }
   const payload = parsed.data || {};
 
-  // Persist any newly supplied structured evidence records
+  // Persist only non-duplicate newly supplied structured evidence records
   if (payload.titleRecords?.length) {
-    await db.riskTitleRecord.createMany({
-      data: payload.titleRecords.map((r) => ({
-        investigationId: inv.id,
-        surveyNumber: r.surveyNumber || null,
-        blockNumber: r.blockNumber || null,
-        citySurveyNumber: r.citySurveyNumber || null,
-        fpNumber: r.fpNumber || null,
-        areaSqM: r.areaSqM ?? null,
-        recordedOwners: r.recordedOwners,
-        encumbranceType: r.encumbranceType || null,
-        encumbranceDetails: r.encumbranceDetails || null,
-        recordDate: r.recordDate ? new Date(r.recordDate) : null,
-      })),
+    const existingTitleKeys = new Set(
+      inv.titleRecords.map(
+        (r) => `${(r.surveyNumber || '').toUpperCase()}|${(r.citySurveyNumber || '').toUpperCase()}|${(r.fpNumber || '').toUpperCase()}|${(r.encumbranceType || '').toUpperCase()}`
+      )
+    );
+    const newTitles = payload.titleRecords.filter((r) => {
+      const k = `${(r.surveyNumber || '').toUpperCase()}|${(r.citySurveyNumber || '').toUpperCase()}|${(r.fpNumber || '').toUpperCase()}|${(r.encumbranceType || '').toUpperCase()}`;
+      if (existingTitleKeys.has(k)) return false;
+      existingTitleKeys.add(k);
+      return true;
     });
+    if (newTitles.length > 0) {
+      await db.riskTitleRecord.createMany({
+        data: newTitles.map((r) => ({
+          investigationId: inv.id,
+          surveyNumber: r.surveyNumber || null,
+          blockNumber: r.blockNumber || null,
+          citySurveyNumber: r.citySurveyNumber || null,
+          fpNumber: r.fpNumber || null,
+          areaSqM: r.areaSqM ?? null,
+          recordedOwners: r.recordedOwners,
+          encumbranceType: r.encumbranceType || null,
+          encumbranceDetails: r.encumbranceDetails || null,
+          recordDate: r.recordDate ? new Date(r.recordDate) : null,
+        })),
+      });
+    }
   }
 
   if (payload.litigationCases?.length) {
-    await db.riskLitigationCase.createMany({
-      data: payload.litigationCases.map((c) => ({
-        investigationId: inv.id,
-        caseNumber: c.caseNumber,
-        courtOrTribunal: c.courtOrTribunal,
-        partiesJson: c.parties,
-        filingDate: c.filingDate ? new Date(c.filingDate) : null,
-        category: c.category,
-        proceduralStatus: c.proceduralStatus,
-        findingNature: c.findingNature,
-        latestOrderSummary: c.latestOrderSummary || null,
-        entityMatchConfidence: c.entityMatchConfidence,
-        entityMatchEvidence: c.entityMatchEvidence,
-        sourceUrl: c.sourceUrl || null,
-      })),
+    const existingLitKeys = new Set(
+      inv.litigationCases.map(
+        (c) => `${c.caseNumber.trim().toUpperCase()}|${c.courtOrTribunal.trim().toUpperCase()}`
+      )
+    );
+    const newCases = payload.litigationCases.filter((c) => {
+      const k = `${c.caseNumber.trim().toUpperCase()}|${c.courtOrTribunal.trim().toUpperCase()}`;
+      if (existingLitKeys.has(k)) return false;
+      existingLitKeys.add(k);
+      return true;
     });
+    if (newCases.length > 0) {
+      await db.riskLitigationCase.createMany({
+        data: newCases.map((c) => ({
+          investigationId: inv.id,
+          caseNumber: c.caseNumber,
+          courtOrTribunal: c.courtOrTribunal,
+          partiesJson: c.parties,
+          filingDate: c.filingDate ? new Date(c.filingDate) : null,
+          category: c.category,
+          proceduralStatus: c.proceduralStatus,
+          findingNature: c.findingNature,
+          latestOrderSummary: c.latestOrderSummary || null,
+          entityMatchConfidence: c.entityMatchConfidence,
+          entityMatchEvidence: c.entityMatchEvidence,
+          sourceUrl: c.sourceUrl || null,
+        })),
+      });
+    }
   }
 
   if (payload.financialPeriods?.length) {
-    await db.riskReraFinancialPeriod.createMany({
-      data: payload.financialPeriods.map((p) => ({
-        investigationId: inv.id,
-        reraNumber: inv.reraNumber || 'UNSPECIFIED',
-        reportingPeriod: p.reportingPeriod,
-        asOfDate: new Date(p.asOfDate),
-        estimatedLandCostPaise: toPaise(p.estimatedLandCostRupees),
-        estimatedConstructionCostPaise: toPaise(p.estimatedConstructionCostRupees),
-        totalEstimatedCostPaise: toPaise(p.totalEstimatedCostRupees),
-        collectionsReportedPaise: toPaise(p.collectionsReportedRupees),
-        depositedIn70PctAccountPaise: toPaise(p.depositedIn70PctAccountRupees),
-        withdrawnAmountPaise: toPaise(p.withdrawnAmountRupees),
-        expenditureReportedPaise: toPaise(p.expenditureReportedRupees),
-        reportedPhysicalProgressPct: p.reportedPhysicalProgressPct ?? null,
-        reportedFinancialProgressPct: p.reportedFinancialProgressPct ?? null,
-        form1Present: p.form1Present,
-        form2Present: p.form2Present,
-        form3Present: p.form3Present,
-        form5Present: p.form5Present,
-      })),
+    const existingPeriods = new Set(
+      inv.financialPeriods.map((p) => p.reportingPeriod.trim().toUpperCase())
+    );
+    const newPeriods = payload.financialPeriods.filter((p) => {
+      const k = p.reportingPeriod.trim().toUpperCase();
+      if (existingPeriods.has(k)) return false;
+      existingPeriods.add(k);
+      return true;
     });
+    if (newPeriods.length > 0) {
+      await db.riskReraFinancialPeriod.createMany({
+        data: newPeriods.map((p) => ({
+          investigationId: inv.id,
+          reraNumber: inv.reraNumber || 'UNSPECIFIED',
+          reportingPeriod: p.reportingPeriod,
+          asOfDate: new Date(p.asOfDate),
+          estimatedLandCostPaise: toPaise(p.estimatedLandCostRupees),
+          estimatedConstructionCostPaise: toPaise(p.estimatedConstructionCostRupees),
+          totalEstimatedCostPaise: toPaise(p.totalEstimatedCostRupees),
+          collectionsReportedPaise: toPaise(p.collectionsReportedRupees),
+          depositedIn70PctAccountPaise: toPaise(p.depositedIn70PctAccountRupees),
+          withdrawnAmountPaise: toPaise(p.withdrawnAmountRupees),
+          expenditureReportedPaise: toPaise(p.expenditureReportedRupees),
+          reportedPhysicalProgressPct: p.reportedPhysicalProgressPct ?? null,
+          reportedFinancialProgressPct: p.reportedFinancialProgressPct ?? null,
+          form1Present: p.form1Present,
+          form2Present: p.form2Present,
+          form3Present: p.form3Present,
+          form5Present: p.form5Present,
+        })),
+      });
+    }
   }
 
   // Reload complete evidence set from DB
@@ -273,12 +346,25 @@ export async function POST(
     })),
   });
 
+  const constructionDeliveryOut = analyzeConstructionDeliveryRisk({
+    projectName: inv.subjectName,
+    reraRegistrationNo: inv.reraNumber,
+    ...(payload.constructionDelivery || {}),
+  });
+
+  const planningRegulatoryOut = analyzePlanningRegulatoryRisk({
+    jurisdictionAuthority: payload.planningRegulatory?.jurisdictionAuthority || 'AUDA',
+    ...(payload.planningRegulatory || {}),
+  });
+
   const allFindings = [
     ...titleOut.findings,
     ...litigationFindings,
     ...reraFindings,
     ...financialFindings,
     ...promoterFindings,
+    ...constructionDeliveryOut.findings,
+    ...planningRegulatoryOut.findings,
   ];
 
   const score = computeUnifiedRiskScore({
@@ -291,6 +377,55 @@ export async function POST(
       promoterIntegrity: Boolean(inv.companyCin || inv.developerName || inv.promoterName),
     },
     missingDocuments: titleOut.missingDocuments,
+  });
+
+  const canonicalEntity = resolveCanonicalEntity({
+    propertyId: inv.id,
+    projectName: inv.subjectName,
+    reraRegistrationNo: inv.reraNumber ?? undefined,
+    locality: inv.locality,
+    city: inv.city,
+    surveyOrFpNumber: inv.surveyNumbers[0] ?? undefined,
+  });
+
+  const sixDimensionBuckets = {
+    LEGAL_AND_TITLE: {
+      findings: [...titleOut.findings, ...litigationFindings],
+      hasAnyData: allTitleRecords.length > 0 || allLitCases.length > 0,
+    },
+    RERA_COMPLIANCE: {
+      findings: reraFindings,
+      hasAnyData: Boolean(inv.reraNumber),
+    },
+    ESCROW_AND_FINANCIAL_INTEGRITY: {
+      findings: financialFindings,
+      hasAnyData: allFinPeriods.length > 0,
+    },
+    CONSTRUCTION_AND_DELIVERY: {
+      findings: constructionDeliveryOut.findings,
+      hasAnyData: constructionDeliveryOut.hasAnyData,
+      unresolvedQuestions: constructionDeliveryOut.unresolvedQuestions,
+    },
+    PROMOTER_AND_DEVELOPER: {
+      findings: promoterFindings,
+      hasAnyData: Boolean(inv.companyCin || inv.developerName || inv.promoterName),
+    },
+    PLANNING_AND_REGULATORY: {
+      findings: planningRegulatoryOut.findings,
+      hasAnyData: planningRegulatoryOut.hasAnyData,
+      unresolvedQuestions: planningRegulatoryOut.unresolvedQuestions,
+    },
+  };
+
+  const sixDimensionAssessment = computeSixDimensionRiskAssessment({
+    canonicalEntityKey: canonicalEntity.canonicalEntityKey,
+    buckets: sixDimensionBuckets,
+  });
+
+  const riskToValuationPayload = buildRiskToValuationPayloadFromSixDimensions({
+    assessment: sixDimensionAssessment,
+    riskInvestigationId: inv.id,
+    buckets: sixDimensionBuckets,
   });
 
   // Replace pending findings from prior runs while preserving human-reviewed findings
@@ -370,6 +505,8 @@ export async function POST(
 
   return NextResponse.json({
     score,
+    sixDimensionAssessment,
+    riskToValuationPayload,
     snapshot,
     findingsCount: allFindings.length,
     titleClearanceDisclaimer: titleOut.titleClearanceDisclaimer,

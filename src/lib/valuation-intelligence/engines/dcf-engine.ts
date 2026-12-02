@@ -257,12 +257,20 @@ export function runDcfEngine(params: {
     !input ||
     selectionStatus === 'INAPPLICABLE' ||
     selectionStatus === 'INSUFFICIENT_EVIDENCE' ||
+    !Number.isFinite(input.initialAcquisitionPriceRupees) ||
     input.initialAcquisitionPriceRupees <= 0 ||
-    input.year1GrossRentRupees <= 0
+    !Number.isFinite(input.year1GrossRentRupees) ||
+    input.year1GrossRentRupees <= 0 ||
+    !Number.isFinite(input.discountRatePct) ||
+    input.discountRatePct <= 0 ||
+    !Number.isFinite(input.terminalCapRatePct) ||
+    input.terminalCapRatePct <= 0 ||
+    !Number.isFinite(input.holdingPeriodYears) ||
+    input.holdingPeriodYears < 1
   ) {
     return {
       method: 'DCF',
-      selectionStatus: !input ? 'INSUFFICIENT_EVIDENCE' : selectionStatus,
+      selectionStatus: selectionStatus === 'INAPPLICABLE' ? 'INAPPLICABLE' : 'INSUFFICIENT_EVIDENCE',
       selectionRationale,
       indicatedValuePaise: null,
       rangeMinPaise: null,

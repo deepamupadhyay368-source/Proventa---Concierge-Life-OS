@@ -17,9 +17,11 @@ import { runCostApproachEngine } from '@/lib/valuation-intelligence/engines/cost
 import { runLandResidualEngine } from '@/lib/valuation-intelligence/engines/land-residual-engine';
 import { runDcfEngine } from '@/lib/valuation-intelligence/engines/dcf-engine';
 import { runExtendedTwelveFactorAnalysis } from '@/lib/valuation-intelligence/twelve-factor-adapter';
-import { buildRiskAdjustedAssessment } from '@/lib/valuation-intelligence/risk-integration';
+import { buildRiskAdjustedAssessment, type RiskIndicatorInput } from '@/lib/valuation-intelligence/risk-integration';
 import { reconcileValuation } from '@/lib/valuation-intelligence/reconciliation-engine';
 import { VALUATION_DATA_SOURCE_REGISTRY } from '@/lib/valuation-intelligence/source-registry';
+import { evaluateControlledRiskToValuation, type RiskDimensionKey } from '@/lib/shared-intelligence/risk-valuation-bridge';
+import { resolveCanonicalEntity } from '@/lib/shared-intelligence/entity-resolver';
 import { toJsonSafe } from '@/lib/valuation-intelligence/json-safe';
 import type { AreaDefinition, AssetCategory, ValuationPurpose } from '@/lib/valuation-intelligence/types';
 
@@ -218,8 +220,14 @@ export async function POST(
 
   const d = parsed.data;
   const primaryArea = valCase.areaSpecs[0];
-  const areaSqFt = primaryArea?.standardisedSqFt ?? 1000;
-  const areaDefinition = (primaryArea?.areaDefinition ?? 'CARPET') as AreaDefinition;
+  if (!primaryArea || !Number.isFinite(primaryArea.standardisedSqFt) || primaryArea.standardisedSqFt <= 0) {
+    return NextResponse.json(
+      { error: 'Valuation case is missing a valid standardised area specification (areaSqFt > 0).' },
+      { status: 400 }
+    );
+  }
+  const areaSqFt = primaryArea.standardisedSqFt;
+  const areaDefinition = (primaryArea.areaDefinition ?? 'CARPET') as AreaDefinition;
   const assetCategory = valCase.assetCategory as AssetCategory;
   const valuationPurpose = valCase.valuationPurpose as ValuationPurpose;
 
@@ -290,20 +298,81 @@ export async function POST(
 
   const allMethodResults = [salesOut, incomeOut, costOut, residualOut, dcfOut];
 
-  // 3. Extended 12-Factor Analysis (Part H)
+  // 3. Linked Risk Investigation Integration (with tenant isolation & anti-double-counting)
+  const mergedRiskIndicators: RiskIndicatorInput[] = [...d.riskIndicators];
+  const seenRiskTitles = new Set(d.riskIndicators.map((r) => r.title.trim().toLowerCase()));
+  let linkedRiskCheckedAtIso = new Date().toISOString();
+
+  if (valCase.linkedRiskInvestigationId) {
+    const linkedInv = await db.riskInvestigation.findUnique({
+      where: { id: valCase.linkedRiskInvestigationId },
+      include: {
+        findings: {
+          where: {
+            reviewStatus: { not: 'DISMISSED' },
+            classification: { not: 'INSUFFICIENT_INFORMATION' },
+          },
+          orderBy: [{ isCriticalOverride: 'desc' }, { createdAt: 'desc' }],
+        },
+      },
+    });
+    if (!linkedInv) {
+      return NextResponse.json(
+        { error: 'Linked risk investigation not found.' },
+        { status: 404 }
+      );
+    }
+    if (linkedInv.ownerUserId !== session.user.id) {
+      return NextResponse.json(
+        { error: 'Forbidden: cross-tenant risk investigation linkage denied.' },
+        { status: 403 }
+      );
+    }
+    if (linkedInv.lastAnalyzedAt) {
+      linkedRiskCheckedAtIso = linkedInv.lastAnalyzedAt.toISOString();
+    }
+    for (const f of linkedInv.findings) {
+      const normTitle = f.title.trim().toLowerCase();
+      if (seenRiskTitles.has(normTitle)) continue; // Anti-double-counting guard
+      seenRiskTitles.add(normTitle);
+      const mappedCat: RiskIndicatorInput['category'] =
+        f.engine === 'TITLE'
+          ? 'TITLE_OWNERSHIP'
+          : f.engine === 'LITIGATION'
+            ? 'LITIGATION'
+            : f.engine === 'RERA_COMPLIANCE'
+              ? 'RERA_COMPLIANCE'
+              : f.engine === 'FINANCIAL_ANOMALY'
+                ? 'FINANCIAL_ANOMALY'
+                : 'DEVELOPER_PROMOTER';
+      const mappedSev: RiskIndicatorInput['severity'] =
+        f.severity === 'ELEVATED' ? 'MODERATE' : (f.severity as RiskIndicatorInput['severity']);
+      mergedRiskIndicators.push({
+        category: mappedCat,
+        severity: mappedSev,
+        title: f.title,
+        description: f.description,
+        evidenceReference: f.evidenceDocumentId || f.sourceUrl || linkedInv.referenceCode,
+        quantifiedExposureRupees: null,
+        quantifiedFormulaNote: null,
+      });
+    }
+  }
+
+  // 4. Extended 12-Factor Analysis (Part H)
   const twelveFactor = runExtendedTwelveFactorAnalysis({
     assetCategory,
     comparableEvidenceScore: salesOut.evidenceScore,
     infrastructureStage: d.infrastructureStage ?? 'OPERATIONAL',
-    legalRegulatoryStatus: d.riskIndicators.some((r) => r.severity === 'CRITICAL' || r.severity === 'HIGH')
+    legalRegulatoryStatus: mergedRiskIndicators.some((r) => r.severity === 'CRITICAL' || r.severity === 'HIGH')
       ? 'ISSUES_FLAGGED'
       : 'PENDING_VERIFICATION',
   });
 
-  // 4. Risk-Adjusted Assessment (Output 4 — Part J)
+  // 5. Risk-Adjusted Assessment (Output 4 — Part J, reconciled with midPaise inside reconcileValuation)
   const riskAssessment = buildRiskAdjustedAssessment({
     unadjustedMarketValuePaise: null,
-    riskIndicators: d.riskIndicators,
+    riskIndicators: mergedRiskIndicators,
     evidenceConfidence: 'MEDIUM',
   });
 
@@ -442,6 +511,62 @@ export async function POST(
     },
   });
 
+  const canonicalEntity = resolveCanonicalEntity({
+    propertyId: valCase.id,
+    projectName: valCase.propertyTitle,
+    reraRegistrationNo: valCase.reraNumber ?? undefined,
+    locality: valCase.locality,
+    city: valCase.city,
+    surveyOrFpNumber: valCase.surveyOrPlotNumber ?? undefined,
+  });
+
+  const controlledRiskBridge = evaluateControlledRiskToValuation({
+    unadjustedMarketValueRupees:
+      outputs.marketValueOutput.estimatedMarketValuePaise !== null
+        ? Number(outputs.marketValueOutput.estimatedMarketValuePaise) / 100
+        : null,
+    payload: {
+      canonicalEntityKey: canonicalEntity.canonicalEntityKey,
+      riskInvestigationId: valCase.linkedRiskInvestigationId ?? null,
+      overallRiskBand: mergedRiskIndicators.some((r) => r.severity === 'CRITICAL')
+        ? 'CRITICAL'
+        : mergedRiskIndicators.some((r) => r.severity === 'HIGH')
+          ? 'HIGH'
+          : mergedRiskIndicators.length > 0
+            ? 'MODERATE'
+            : 'INSUFFICIENT_DATA',
+      criticalOverrideTriggered: mergedRiskIndicators.some((r) => r.severity === 'CRITICAL'),
+      generatedAtIso: new Date().toISOString(),
+      items: mergedRiskIndicators.map((r, idx) => {
+        const dimMap: Record<RiskIndicatorInput['category'], RiskDimensionKey> = {
+          TITLE_OWNERSHIP: 'LEGAL_AND_TITLE',
+          LITIGATION: 'LEGAL_AND_TITLE',
+          RERA_COMPLIANCE: 'RERA_COMPLIANCE',
+          CONSTRUCTION_APPROVAL: 'PLANNING_AND_REGULATORY',
+          FINANCIAL_ANOMALY: 'ESCROW_AND_FINANCIAL_INTEGRITY',
+          DEVELOPER_PROMOTER: 'PROMOTER_AND_DEVELOPER',
+          LIQUIDITY: 'PLANNING_AND_REGULATORY',
+          DOCUMENTATION_GAP: 'LEGAL_AND_TITLE',
+        };
+        return {
+          findingId: `val-risk-${idx + 1}`,
+          dimension: dimMap[r.category],
+          severity: r.severity,
+          confidence: r.evidenceReference ? 'HIGH' : 'MEDIUM',
+          title: r.title,
+          summary: r.description,
+          evidenceReference: r.evidenceReference || 'UNVERIFIED_USER_DISCLOSURE',
+          sourceReliability: r.evidenceReference ? 'TIER_2_AUDITED_DISCLOSURE' : 'TIER_6_UNVERIFIED_OR_UNKNOWN',
+          relevanceToValue: 'Evaluated under controlled Risk-to-Valuation bridge.',
+          quantifiedExposureRupees: r.quantifiedExposureRupees ?? null,
+          treatmentFormula: r.quantifiedFormulaNote ?? null,
+          dateLastCheckedIso: linkedRiskCheckedAtIso,
+          requiresHumanReview: true,
+        };
+      }),
+    },
+  });
+
   return NextResponse.json({
     reconciliationId: reconciliationRow.id,
     versionNumber: nextVersion,
@@ -450,6 +575,7 @@ export async function POST(
     incomeSensitivity: toJsonSafe(incomeOut.sensitivityMatrix),
     residualSensitivity: toJsonSafe(residualOut.sensitivityScenarios),
     dcfScenarios: toJsonSafe(dcfOut.scenarios),
+    controlledRiskBridge: toJsonSafe(controlledRiskBridge),
     outputs: toJsonSafe(outputs),
   });
 }

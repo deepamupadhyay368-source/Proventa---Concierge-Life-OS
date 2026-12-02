@@ -82,8 +82,32 @@ export function runIncomeCapitalisationEngine(params: {
   }
 
   const effectiveMonthlyRent = input.monthlyContractualRentRupees ?? input.monthlyMarketRentRupees ?? 0;
+  if (!Number.isFinite(effectiveMonthlyRent) || effectiveMonthlyRent <= 0 || !Number.isFinite(input.vacancyRatePct) || input.vacancyRatePct < 0 || input.vacancyRatePct >= 100) {
+    return {
+      method: 'INCOME_CAPITALISATION',
+      selectionStatus: 'INSUFFICIENT_EVIDENCE',
+      selectionRationale,
+      indicatedValuePaise: null,
+      rangeMinPaise: null,
+      rangeMaxPaise: null,
+      unitRatePaise: null,
+      unitRateBasis: 'INR per sq.ft',
+      evidenceScore: 0,
+      assumptions: [],
+      limitations: ['Invalid rental rate or vacancy percentage (must be 0% <= vacancy < 100%) for Income Capitalisation.'],
+      calculationTrace: {},
+      grossAnnualRentPaise: null,
+      effectiveGrossIncomePaise: null,
+      totalOpexPaise: null,
+      noiAnnualPaise: null,
+      grossYieldPct: null,
+      netCapRatePct: null,
+      sensitivityMatrix: [],
+    };
+  }
+
   const grossAnnualRentRupees = effectiveMonthlyRent * 12;
-  const vacancyLossRupees = grossAnnualRentRupees * (Math.max(0, Math.min(60, input.vacancyRatePct)) / 100);
+  const vacancyLossRupees = grossAnnualRentRupees * (Math.max(0, Math.min(99, input.vacancyRatePct)) / 100);
   const egiRupees = grossAnnualRentRupees - vacancyLossRupees;
 
   const itemisedOpex =
@@ -99,7 +123,8 @@ export function runIncomeCapitalisationEngine(params: {
         ? input.operatingExpensesAnnualRupees
         : egiRupees * 0.15; // Explicitly disclosed 15% benchmark opex allowance if unitemised
 
-  const noiRupees = Math.max(0, egiRupees - totalOpexRupees);
+  const rawNoiRupees = egiRupees - totalOpexRupees;
+  const noiRupees = Math.max(0, rawNoiRupees);
   const capRateDecimal = input.localCapRatePct / 100;
   const indicatedValueRupees = capRateDecimal > 0 ? noiRupees / capRateDecimal : 0;
 
@@ -138,6 +163,11 @@ export function runIncomeCapitalisationEngine(params: {
   }
   if (itemisedOpex === 0 && input.operatingExpensesAnnualRupees == null) {
     limitations.push('Operating expenses were not itemised; a 15% EGI operating-expense allowance was applied.');
+  }
+  if (rawNoiRupees < 0) {
+    limitations.push(
+      `Operating expenses (INR ${totalOpexRupees.toFixed(0)}) exceed Effective Gross Income (INR ${egiRupees.toFixed(0)}); Net Operating Income was floored at INR 0.`
+    );
   }
 
   return {

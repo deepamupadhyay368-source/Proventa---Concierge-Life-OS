@@ -45,12 +45,17 @@ const createCaseSchema = z.object({
   surveyOrPlotNumber: z.string().trim().max(120).optional().nullable(),
   reraNumber: z.string().trim().max(120).optional().nullable(),
   linkedRiskInvestigationId: z.string().trim().optional().nullable(),
-  areaSpec: z.object({
-    areaDefinition: z.enum(['CARPET', 'BUILT_UP', 'SUPER_BUILT_UP', 'PLOT', 'LAND_RECORD']),
-    originalValue: z.number().positive(),
-    originalUnit: z.enum(['SQ_FT', 'SQ_M', 'SQ_YD', 'ACRE', 'HECTARE', 'BIGHA']),
-    regionalVariant: z.enum(['GUJARAT_STANDARD_BIGHA', 'SAURASHTRA_BIGHA', 'GUJARAT_PUCCA_BIGHA']).optional().nullable(),
-  }),
+  areaSpec: z
+    .object({
+      areaDefinition: z.enum(['CARPET', 'BUILT_UP', 'SUPER_BUILT_UP', 'PLOT', 'LAND_RECORD']),
+      originalValue: z.number().positive(),
+      originalUnit: z.enum(['SQ_FT', 'SQ_M', 'SQ_YD', 'ACRE', 'HECTARE', 'BIGHA']),
+      regionalVariant: z.enum(['GUJARAT_STANDARD_BIGHA', 'SAURASHTRA_BIGHA', 'GUJARAT_PUCCA_BIGHA']).optional().nullable(),
+    })
+    .refine(
+      (spec) => spec.originalUnit !== 'BIGHA' || Boolean(spec.regionalVariant),
+      { message: 'Explicit Gujarat regionalVariant is required when originalUnit is BIGHA; do not assume one universal Bigha.' }
+    ),
   inputSnapshot: z.record(z.string(), z.unknown()).optional(),
 });
 

@@ -232,10 +232,20 @@ export function reconcileValuation(params: {
     'No data is not equivalent to zero risk; no adverse record found is not proof of clear title.',
   ];
 
-  // Attach reconciled unadjusted market value to risk output if not already populated
+  // Attach reconciled unadjusted market value to risk output and recompute quantified scenario if needed
+  const effectiveUnadjustedPaise = params.riskAdjustedOutput.unadjustedMarketValuePaise ?? midPaise;
+  const totalQuantifiedPaise = params.riskAdjustedOutput.quantifiedFinancialExposurePaise;
+  const recomputedScenarioPaise =
+    effectiveUnadjustedPaise !== null && totalQuantifiedPaise !== null
+      ? effectiveUnadjustedPaise > totalQuantifiedPaise
+        ? effectiveUnadjustedPaise - totalQuantifiedPaise
+        : BigInt(0)
+      : params.riskAdjustedOutput.riskAdjustedIndicativeScenarioPaise;
+
   const finalRiskOutput: RiskAdjustedAssessmentOutput = {
     ...params.riskAdjustedOutput,
-    unadjustedMarketValuePaise: params.riskAdjustedOutput.unadjustedMarketValuePaise ?? midPaise,
+    unadjustedMarketValuePaise: effectiveUnadjustedPaise,
+    riskAdjustedIndicativeScenarioPaise: recomputedScenarioPaise,
     evidenceConfidence: confidenceLabel,
   };
 
