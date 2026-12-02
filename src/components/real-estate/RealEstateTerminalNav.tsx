@@ -77,30 +77,57 @@ export function RealEstateTerminalNav({
           : 'bg-[#FFFFFF] border-b border-[#DDE2DB]'
       } text-[#263238]`}
     >
+      {/* Institutional Registry Utility Strip */}
+      <div className="bg-[#173C32] text-[#FFFFFF] border-b border-[#102B24]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-7 flex items-center justify-between text-[10px] font-mono tracking-[0.12em] uppercase">
+          <div className="flex items-center gap-2 truncate">
+            <span className="inline-block w-1.5 h-1.5 bg-[#B59A70] shrink-0" />
+            <span className="truncate">
+              PROVENTA Institutional Intelligence &middot; Know Your Property. Know Its Value.
+            </span>
+          </div>
+          <div className="hidden md:flex items-center gap-4 text-[#DDE2DB] shrink-0">
+            <span>Ahmedabad &amp; GIFT City</span>
+            <span className="text-[#B59A70]">|</span>
+            <Link href="/price" className="text-[#FFFFFF] hover:text-[#B59A70] transition-colors">
+              Free Valuation Active
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between gap-6">
-          {/* Left: PROVENTA Wordmark */}
-          <Link href="/" className="flex flex-col leading-none shrink-0 group">
-            <span className="text-base font-bold tracking-[0.2em] text-[#263238] group-hover:text-[#173C32] transition-colors">
-              PROVENTA
-            </span>
-            <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-[#68736D] mt-0.5">
-              Real Estate Intelligence
-            </span>
+          {/* Left: PROVENTA Architectural Mark & Wordmark */}
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <div className="w-8 h-8 bg-[#173C32] border border-[#102B24] rounded-[3px] flex flex-col items-center justify-center shrink-0">
+              <span className="text-[11px] font-bold tracking-tighter text-[#FFFFFF] leading-none">
+                PV
+              </span>
+              <span className="w-4 h-[2px] bg-[#B59A70] mt-0.5" />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="text-base font-bold tracking-[0.2em] text-[#263238] group-hover:text-[#173C32] transition-colors">
+                PROVENTA
+              </span>
+              <span className="text-[9px] font-mono font-medium uppercase tracking-[0.16em] text-[#68736D] mt-0.5">
+                Real Estate Intelligence
+              </span>
+            </div>
           </Link>
 
-          {/* Centre: Consistent Floating Navigation */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+          {/* Centre: Consistent Institutional Navigation */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Primary">
             {navLinks.map((item) => {
               const active = pathname === item.href || pathname?.startsWith(item.href + '/');
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-xs font-medium tracking-wide transition-colors py-1 ${
+                  className={`text-xs font-medium tracking-wide transition-colors py-1.5 border-b-2 ${
                     active
-                      ? 'text-[#173C32] border-b-2 border-[#173C32] font-semibold'
-                      : 'text-[#68736D] hover:text-[#263238]'
+                      ? 'text-[#173C32] border-[#173C32] font-semibold'
+                      : 'text-[#68736D] border-transparent hover:text-[#263238] hover:border-[#DDE2DB]'
                   }`}
                 >
                   {item.label}
@@ -113,7 +140,7 @@ export function RealEstateTerminalNav({
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {isHydrating ? (
               <div
-                className="h-9 w-44 bg-[#F3F5F7] border border-[#DDE2DB] rounded-xs animate-pulse"
+                className="h-9 w-44 bg-[#EEF0EA] border border-[#DDE2DB] rounded-[3px] animate-pulse"
                 aria-hidden="true"
               />
             ) : resolvedUser ? (
@@ -148,7 +175,7 @@ export function RealEstateTerminalNav({
               <>
                 <Link
                   href="/login"
-                  className="px-4 py-2 text-xs font-semibold text-[#263238] hover:text-[#173C32] transition-colors"
+                  className="px-4 py-2 text-xs font-semibold text-[#263238] border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#F7F7F2] hover:border-[#173C32] rounded-[3px] transition-colors"
                 >
                   Sign In
                 </Link>

@@ -190,31 +190,159 @@ export function MetricDisplay({
   value,
   subtext,
   badge,
+  accent = 'forest',
   className,
 }: {
   label: string;
   value: React.ReactNode;
   subtext?: string;
   badge?: React.ReactNode;
+  accent?: 'forest' | 'brass' | 'success' | 'warning' | 'danger' | 'none';
+  className?: string;
+}) {
+  const accentBorder =
+    accent === 'forest'
+      ? 'border-t-2 border-t-[#173C32]'
+      : accent === 'brass'
+      ? 'border-t-2 border-t-[#B59A70]'
+      : accent === 'success'
+      ? 'border-t-2 border-t-[#28734D]'
+      : accent === 'warning'
+      ? 'border-t-2 border-t-[#A66A20]'
+      : accent === 'danger'
+      ? 'border-t-2 border-t-[#B44343]'
+      : '';
+
+  return (
+    <div
+      className={cn(
+        'bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-4 sm:p-5 flex flex-col justify-between gap-2.5 shadow-[0_1px_2px_rgba(38,50,56,0.03)]',
+        accentBorder,
+        className,
+      )}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#68736D]">
+          {label}
+        </span>
+        {badge}
+      </div>
+      <div className="font-mono tabular-nums text-2xl sm:text-[26px] font-bold text-[#263238] tracking-tight leading-none">
+        {value}
+      </div>
+      {subtext && <p className="text-xs text-[#68736D] leading-snug">{subtext}</p>}
+    </div>
+  );
+}
+
+export function ExecutiveBanner({
+  eyebrow,
+  title,
+  description,
+  badges,
+  actions,
+  metrics,
+  className,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  badges?: React.ReactNode;
+  actions?: React.ReactNode;
+  metrics?: Array<{ label: string; value: React.ReactNode }>;
   className?: string;
 }) {
   return (
     <div
       className={cn(
-        'bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-4 sm:p-5 flex flex-col justify-between gap-2',
+        'bg-[#173C32] text-[#FFFFFF] border border-[#102B24] rounded-[4px] p-6 sm:p-8 relative overflow-hidden',
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#68736D]">
-          {label}
-        </span>
-        {badge}
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#B59A70]" aria-hidden="true" />
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {eyebrow && (
+              <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-[#B59A70]">
+                {eyebrow}
+              </span>
+            )}
+            {badges}
+          </div>
+          <h1 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#FFFFFF]">
+            {title}
+          </h1>
+          {description && (
+            <p className="text-xs sm:text-sm text-[#DDE2DB] leading-relaxed max-w-2xl">
+              {description}
+            </p>
+          )}
+        </div>
+        {actions && <div className="flex flex-wrap items-center gap-2.5 shrink-0">{actions}</div>}
       </div>
-      <div className="font-mono tabular-nums text-2xl sm:text-[26px] font-semibold text-[#263238] tracking-tight">
-        {value}
+
+      {metrics && metrics.length > 0 && (
+        <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {metrics.map((m) => (
+            <div key={m.label} className="space-y-0.5">
+              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#DDE2DB]/80">
+                {m.label}
+              </div>
+              <div className="text-base sm:text-lg font-mono font-semibold text-[#FFFFFF] tabular-nums">
+                {m.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function UnderlineTabBar<T extends string>({
+  tabs,
+  activeId,
+  onSelect,
+  className,
+}: {
+  tabs: ReadonlyArray<{ id: T; label: string; count?: number | string }>;
+  activeId: T;
+  onSelect: (id: T) => void;
+  className?: string;
+}) {
+  return (
+    <div className={cn('border-b border-[#DDE2DB] overflow-x-auto', className)}>
+      <div className="flex items-center gap-1 min-w-max">
+        {tabs.map((tab) => {
+          const active = tab.id === activeId;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => onSelect(tab.id)}
+              className={cn(
+                'px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer inline-flex items-center gap-1.5',
+                active
+                  ? 'border-[#173C32] text-[#173C32]'
+                  : 'border-transparent text-[#68736D] hover:text-[#263238] hover:border-[#DDE2DB]',
+              )}
+            >
+              <span>{tab.label}</span>
+              {tab.count !== undefined && (
+                <span
+                  className={cn(
+                    'text-[10px] font-mono px-1.5 py-0.5 rounded-[2px]',
+                    active ? 'bg-[#173C32] text-white' : 'bg-[#EEF0EA] text-[#68736D]',
+                  )}
+                >
+                  {tab.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
-      {subtext && <p className="text-xs text-[#68736D] leading-snug">{subtext}</p>}
     </div>
   );
 }

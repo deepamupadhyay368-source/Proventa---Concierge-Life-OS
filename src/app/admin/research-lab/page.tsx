@@ -16,6 +16,14 @@ import {
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
+import {
+  ExecutiveBanner,
+  InstitutionalCard,
+  InstitutionalCardContent,
+  InstitutionalCardHeader,
+  MetricDisplay,
+  StatusBadge,
+} from '@/components/ui/institutional';
 
 interface Stage4EConnectorCard {
   connectorId:
@@ -327,38 +335,33 @@ export default function AdminResearchLabPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] p-6 lg:p-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDE2DB] pb-5">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B59A70]">
-            PROVENTA · Stage 4E Live Public Data Extraction &amp; Research Lab
-          </p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#263238] mt-1">
-            Operational Research, Live Connector &amp; Human-Review Governance
-          </h1>
-          <p className="text-xs text-[#68736D] mt-1">
-            Displays genuine live retrieval metrics, SHA-256 document provenance, and immutable Admin review state. Zero fabricated numbers or silent auto-ingestion.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={loadOverview}
-          disabled={loading}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#102B24] disabled:opacity-50"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          <span>Refresh Telemetry</span>
-        </button>
-      </div>
+    <div className="space-y-6">
+      <ExecutiveBanner
+        eyebrow="PROVENTA · Stage 4E/5 Live Public Data Extraction & Research Lab"
+        title="Operational Research, Live Connector & Human-Review Governance"
+        description="Displays genuine live retrieval metrics, SHA-256 document provenance, and immutable Admin review state. Zero fabricated numbers or silent auto-ingestion."
+        badges={<StatusBadge tone="accent">Evidence Gated</StatusBadge>}
+        actions={
+          <button
+            type="button"
+            onClick={loadOverview}
+            disabled={loading}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-semibold uppercase tracking-wider rounded-[3px] disabled:opacity-50 cursor-pointer"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <span>Refresh Telemetry</span>
+          </button>
+        }
+      />
 
       {error && (
-        <div className="bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] p-4 text-xs font-medium">
+        <div className="bg-[#B44343]/10 border border-[#B44343]/30 rounded-[4px] text-[#B44343] p-4 text-xs font-medium">
           {error}
         </div>
       )}
 
       {actionMessage && (
-        <div className="bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] p-4 text-xs font-medium">
+        <div className="bg-[#28734D]/10 border border-[#28734D]/30 rounded-[4px] text-[#28734D] p-4 text-xs font-medium">
           {actionMessage}
         </div>
       )}
@@ -367,137 +370,156 @@ export default function AdminResearchLabPage() {
         <>
           {/* Top KPI Strip — Strictly Real Database Counts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 space-y-1">
-              <div className="flex items-center justify-between text-[#68736D] text-[11px] uppercase tracking-wider">
-                <span>Retrieved Public Docs</span>
-                <FileSearch className="w-4 h-4 text-[#173C32]" />
-              </div>
-              <p className="text-2xl font-bold font-mono">{stage4e?.funnel.retrieved ?? 0}</p>
-              <p className="text-[11px] text-[#68736D]">
-                {stage4e?.funnel.validated ?? 0} validated · {stage4e?.funnel.ingested ?? 0} approved/ingested
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 space-y-1">
-              <div className="flex items-center justify-between text-[#68736D] text-[11px] uppercase tracking-wider">
-                <span>Verified Transactions (AVM)</span>
-                <Database className="w-4 h-4 text-[#173C32]" />
-              </div>
-              <p className="text-2xl font-bold font-mono">
-                {data.avmReadiness.verifiedRegisteredTransactions} / {data.avmReadiness.minimumRequiredTransactions}
-              </p>
-              <p className="text-[11px] text-[#68736D]">
-                AVM Mode: <span className="font-semibold text-[#173C32]">{data.avmReadiness.mode}</span>
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 space-y-1">
-              <div className="flex items-center justify-between text-[#68736D] text-[11px] uppercase tracking-wider">
-                <span>Construction Benchmarks</span>
-                <Layers className="w-4 h-4 text-[#173C32]" />
-              </div>
-              <p className="text-2xl font-bold font-mono">
-                {data.constructionCatalog.domainsWithPublishedCpwdSchedules ?? 0} / {data.constructionCatalog.totalDomains}
-              </p>
-              <p className="text-[11px] text-[#68736D]">
-                CPWD schedules ingested · {data.constructionCatalog.domainsWithVerifiedLabData} lab-tested
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 space-y-1">
-              <div className="flex items-center justify-between text-[#68736D] text-[11px] uppercase tracking-wider">
-                <span>Malware Scanner &amp; Uploads</span>
-                {data.malwareScanner.scannerOperational ? (
-                  <ShieldCheck className="w-4 h-4 text-[#166534]" />
+            <MetricDisplay
+              label="Retrieved Public Docs"
+              value={stage4e?.funnel.retrieved ?? 0}
+              subtext={`${stage4e?.funnel.validated ?? 0} validated · ${stage4e?.funnel.ingested ?? 0} approved/ingested`}
+              accent="forest"
+              badge={<FileSearch className="w-4 h-4 text-[#173C32]" />}
+            />
+            <MetricDisplay
+              label="Verified Transactions (AVM)"
+              value={`${data.avmReadiness.verifiedRegisteredTransactions} / ${data.avmReadiness.minimumRequiredTransactions}`}
+              subtext={`AVM Mode: ${data.avmReadiness.mode}`}
+              accent="brass"
+              badge={<Database className="w-4 h-4 text-[#B59A70]" />}
+            />
+            <MetricDisplay
+              label="Construction Benchmarks"
+              value={`${data.constructionCatalog.domainsWithPublishedCpwdSchedules ?? 0} / ${data.constructionCatalog.totalDomains}`}
+              subtext={`CPWD schedules ingested · ${data.constructionCatalog.domainsWithVerifiedLabData} lab-tested`}
+              accent="success"
+              badge={<Layers className="w-4 h-4 text-[#28734D]" />}
+            />
+            <MetricDisplay
+              label="Malware Scanner & Uploads"
+              value={data.malwareScanner.scannerOperational ? 'OPERATIONAL' : 'FAIL-CLOSED'}
+              subtext={`Valuation=${String(data.malwareScanner.valuationUploadsEnabled)}, Risk=${String(data.malwareScanner.riskUploadsEnabled)}`}
+              accent={data.malwareScanner.scannerOperational ? 'success' : 'warning'}
+              badge={
+                data.malwareScanner.scannerOperational ? (
+                  <ShieldCheck className="w-4 h-4 text-[#28734D]" />
                 ) : (
-                  <ShieldAlert className="w-4 h-4 text-[#92400E]" />
-                )}
-              </div>
-              <p className="text-sm font-bold text-[#263238]">
-                {data.malwareScanner.scannerOperational ? 'OPERATIONAL' : 'FAIL-CLOSED (UNPROVISIONED)'}
-              </p>
-              <p className="text-[11px] text-[#68736D]">
-                Uploads disabled: Valuation={String(data.malwareScanner.valuationUploadsEnabled)}, Risk={String(data.malwareScanner.riskUploadsEnabled)}
-              </p>
-            </div>
+                  <ShieldAlert className="w-4 h-4 text-[#A66A20]" />
+                )
+              }
+            />
           </div>
 
           {/* 7-Stage Extraction & Review Funnel */}
           {stage4e && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+            <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#173C32]">
+              <InstitutionalCardHeader className="bg-[#F7F7F2]/70">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238]">
                   Live 7-Stage Extraction &amp; Human-Review Funnel
                 </h2>
-                <span className="text-[11px] text-[#68736D]">
-                  Rejected: {stage4e.funnel.rejected} · Flagged: {stage4e.funnel.flaggedForCorrection} · Dead-Letter: {stage4e.funnel.deadLetter}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-                {[
-                  { label: '1. Discovered', value: stage4e.funnel.discovered },
-                  { label: '2. Retrieved', value: stage4e.funnel.retrieved },
-                  { label: '3. Parsed', value: stage4e.funnel.parsed },
-                  { label: '4. Validated', value: stage4e.funnel.validated },
-                  { label: '5. Human Review', value: stage4e.funnel.humanReview },
-                  { label: '6. Approved', value: stage4e.funnel.approved },
-                  { label: '7. Ingested', value: stage4e.funnel.ingested },
-                ].map((step) => (
-                  <div key={step.label} className="bg-[#F7F7F2] border border-[#DDE2DB] p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">{step.label}</p>
-                    <p className="text-xl font-bold font-mono text-[#263238] mt-1">{step.value}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                  <StatusBadge tone="danger">Rejected: {stage4e.funnel.rejected}</StatusBadge>
+                  <StatusBadge tone="warning">Flagged: {stage4e.funnel.flaggedForCorrection}</StatusBadge>
+                  <StatusBadge tone="neutral">DLQ: {stage4e.funnel.deadLetter}</StatusBadge>
+                </div>
+              </InstitutionalCardHeader>
+              <InstitutionalCardContent>
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                  {[
+                    { label: '1. Discovered', value: stage4e.funnel.discovered },
+                    { label: '2. Retrieved', value: stage4e.funnel.retrieved },
+                    { label: '3. Parsed', value: stage4e.funnel.parsed },
+                    { label: '4. Validated', value: stage4e.funnel.validated },
+                    { label: '5. Human Review', value: stage4e.funnel.humanReview },
+                    { label: '6. Approved', value: stage4e.funnel.approved },
+                    { label: '7. Ingested', value: stage4e.funnel.ingested },
+                  ].map((step) => (
+                    <div
+                      key={step.label}
+                      className="bg-[#F7F7F2] border border-[#DDE2DB] border-t-2 border-t-[#173C32] rounded-[3px] p-3"
+                    >
+                      <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68736D]">
+                        {step.label}
+                      </p>
+                      <p className="text-xl font-bold font-mono text-[#263238] mt-1 tabular-nums">
+                        {step.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </InstitutionalCardContent>
+            </InstitutionalCard>
           )}
 
-          {/* Five Stage 4E Public Connectors Health & Trigger Panel */}
+          {/* Stage 4E/5 Public Connectors Health & Trigger Panel */}
           {stage4e && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
-                  Stage 4E/5 Live Public Extraction Connectors ({stage4e.connectors.length} Categories)
-                </h2>
-                <span className="text-[11px] text-[#68736D]">SSRF + Redirect Allowlist + SHA-256 Enforced</span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-                {stage4e.connectors.map((c) => (
-                  <div key={c.connectorId} className="border border-[#DDE2DB] bg-[#F7F7F2] p-3.5 flex flex-col justify-between gap-3">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#263238]">{c.connectorId}</span>
-                        <span className={`text-[10px] font-mono px-1.5 py-0.5 border ${statusPillClass(c.healthStatus)}`}>
-                          {c.healthStatus}
-                        </span>
-                      </div>
-                      <p className="text-[11px] font-medium text-[#263238] leading-snug">{c.displayName}</p>
-                      <p className="text-[10px] font-mono text-[#68736D]">{c.datasetClass}</p>
-                      <div className="grid grid-cols-2 gap-1 text-[10px] text-[#4B5563] pt-1">
-                        <span>Docs: <strong>{c.documentsRetrieved}</strong></span>
-                        <span>Review: <strong>{c.humanReviewCount}</strong></span>
-                        <span>Ingested: <strong>{c.ingestedCount}</strong></span>
-                        <span>DLQ: <strong>{c.deadLetterCount}</strong></span>
-                      </div>
-                      {c.blockerReason && (
-                        <p className="text-[10px] text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] p-1.5 leading-snug">
-                          {c.blockerReason}
-                        </p>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleRunConnector(c.connectorId)}
-                      disabled={runningConnector !== null}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#173C32] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-wider rounded-xs hover:bg-[#102B24] disabled:opacity-50"
+            <InstitutionalCard className="overflow-hidden">
+              <InstitutionalCardHeader className="bg-[#F7F7F2]/70">
+                <div>
+                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238]">
+                    Stage 4E/5 Live Public Extraction Connectors ({stage4e.connectors.length} Categories)
+                  </h2>
+                  <p className="text-[11px] text-[#68736D] mt-0.5">
+                    SSRF + Redirect Allowlist + SHA-256 Enforced
+                  </p>
+                </div>
+              </InstitutionalCardHeader>
+              <InstitutionalCardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {stage4e.connectors.map((c) => (
+                    <div
+                      key={c.connectorId}
+                      className="border border-[#DDE2DB] border-l-2 border-l-[#173C32] bg-[#F7F7F2] rounded-[4px] p-4 flex flex-col justify-between gap-3 overflow-hidden"
                     >
-                      <Play className="w-3 h-3" />
-                      <span>{runningConnector === c.connectorId ? 'Running...' : 'Run Live'}</span>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
+                      <div className="space-y-2 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-xs font-mono font-bold text-[#263238]">
+                            {c.connectorId}
+                          </span>
+                          <span
+                            className={`text-[10px] font-mono px-2 py-0.5 border rounded-[2px] shrink-0 ${statusPillClass(
+                              c.healthStatus,
+                            )}`}
+                          >
+                            {c.healthStatus}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-[#263238] leading-snug">
+                          {c.displayName}
+                        </p>
+                        <p className="text-[10px] font-mono text-[#68736D] break-words">
+                          {c.datasetClass}
+                        </p>
+                        <div className="grid grid-cols-4 gap-1.5 text-[10px] font-mono text-[#68736D] pt-2 border-t border-[#DDE2DB]">
+                          <div>
+                            Docs: <strong className="text-[#263238]">{c.documentsRetrieved}</strong>
+                          </div>
+                          <div>
+                            Review: <strong className="text-[#263238]">{c.humanReviewCount}</strong>
+                          </div>
+                          <div>
+                            Ingested: <strong className="text-[#28734D]">{c.ingestedCount}</strong>
+                          </div>
+                          <div>
+                            DLQ: <strong className="text-[#263238]">{c.deadLetterCount}</strong>
+                          </div>
+                        </div>
+                        {c.blockerReason && (
+                          <div className="text-[10px] font-mono text-[#B44343] bg-[#B44343]/10 border border-[#B44343]/25 rounded-[3px] p-2 leading-relaxed break-words overflow-hidden">
+                            {c.blockerReason}
+                          </div>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRunConnector(c.connectorId)}
+                        disabled={runningConnector !== null}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#173C32] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-wider rounded-[3px] hover:bg-[#102B24] disabled:opacity-50 cursor-pointer"
+                      >
+                        <Play className="w-3 h-3" />
+                        <span>{runningConnector === c.connectorId ? 'Running...' : 'Run Live'}</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </InstitutionalCardContent>
+            </InstitutionalCard>
           )}
 
           {/* Human-Review & Ingested Observations Queue */}

@@ -23,6 +23,16 @@ import {
   type MeasurementUnit,
   type ValuationPurpose,
 } from '@/lib/valuation-intelligence/types';
+import {
+  DataTable,
+  ExecutiveBanner,
+  InstitutionalCard,
+  InstitutionalCardContent,
+  InstitutionalCardHeader,
+  MetricDisplay,
+  StatusBadge,
+  UnderlineTabBar,
+} from '@/components/ui/institutional';
 
 type TabKey =
   | 'new'
@@ -387,319 +397,371 @@ export function ValuationIntelligenceWorkspace() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B59A70]">
-                PROVENTA VALUATION INTELLIGENCE ENGINE · GUJARAT & PAN-INDIA
-              </p>
-              <span className="px-2 py-0.5 bg-[#F0FDF4] border border-[#BBF7D0] text-[#166534] text-[10px] font-semibold uppercase tracking-wider">
-                Valuation Reports Currently Free
-              </span>
-            </div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#263238] mt-1">
-              Multi-Method Property Valuation &amp; Investment Intelligence
-            </h2>
-            <p className="text-xs text-[#68736D] mt-1">
-              11 Asset Categories · 5 Independent Engines · 4 Outputs · Free generation, preview &amp; PDF download for signed-in accounts
-            </p>
-          </div>
+      {/* Executive Valuation Workstation Masthead */}
+      <ExecutiveBanner
+        eyebrow="PROVENTA Valuation Intelligence Engine · Gujarat & Pan-India"
+        title="Multi-Method Property Valuation & Investment Intelligence"
+        description="Evaluate any of 11 asset classes using 5 independent methodologies — separating Market Value, Rental Income, Investor IRR, and Non-Clearance Risk Flags."
+        badges={<StatusBadge tone="accent">Valuation Reports Currently Free</StatusBadge>}
+        actions={
           <button
             type="button"
             onClick={() => setActiveTab('new')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-xs shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-semibold rounded-[3px] shrink-0 transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>New Multi-Method Valuation</span>
           </button>
-        </div>
+        }
+        metrics={[
+          { label: 'Asset Categories', value: '11 Supported' },
+          { label: 'Calculation Engines', value: '5 Independent' },
+          { label: 'Outputs Produced', value: '4 Distinct' },
+          { label: 'Fee Policy', value: '₹0 · Payment Waived' },
+        ]}
+      />
 
-        {/* 10 Subsection Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-[#DDE2DB] pt-4">
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setActiveTab(t.key)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-xs border transition-colors ${
-                activeTab === t.key
-                  ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32]'
-                  : 'bg-[#FFFFFF] text-[#68736D] border-[#DDE2DB] hover:text-[#263238]'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* Clean Single-Row Horizontal Underline Tabs */}
+      <UnderlineTabBar
+        tabs={TABS.map((t) => ({ id: t.key, label: t.label }))}
+        activeId={activeTab}
+        onSelect={setActiveTab}
+      />
 
       {authRequired && (
-        <div className="bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#92400E] flex items-center justify-between gap-4">
-          <span>Sign in to save valuation cases, upload documents, run all 5 engines, and export PDF reports.</span>
-          <a href="/login?callbackUrl=/price" className="px-3 py-1.5 bg-[#173C32] text-[#FFFFFF] font-semibold rounded-xs shrink-0">
+        <div className="bg-[#A66A20]/10 border border-[#A66A20]/30 rounded-[4px] p-4 text-xs text-[#263238] flex items-center justify-between gap-4">
+          <span>Sign in to save valuation cases, upload documents, run all 5 engines, and export free institutional PDF reports.</span>
+          <a href="/login?callbackUrl=/price" className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-semibold rounded-[3px] shrink-0">
             Sign In
           </a>
         </div>
       )}
 
       {errorMsg && (
-        <div className="bg-[#FEF2F2] border border-[#FECACA] p-3 text-xs text-[#991B1B]">{errorMsg}</div>
+        <div className="bg-[#B44343]/10 border border-[#B44343]/30 rounded-[4px] p-3.5 text-xs text-[#B44343] font-medium">{errorMsg}</div>
       )}
       {statusMsg && (
-        <div className="bg-[#F0FDF4] border border-[#BBF7D0] p-3 text-xs text-[#166534]">{statusMsg}</div>
+        <div className="bg-[#28734D]/10 border border-[#28734D]/30 rounded-[4px] p-3.5 text-xs text-[#28734D] font-medium">{statusMsg}</div>
       )}
 
-      {/* TAB 1: NEW VALUATION */}
+      {/* TAB 1: NEW VALUATION — 2-COLUMN WORKSTATION */}
       {activeTab === 'new' && (
-        <form onSubmit={handleCreateAndEvaluate} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">1. Asset Category (11 Supported)</label>
-              <select
-                value={assetCategory}
-                onChange={(e) => setAssetCategory(e.target.value as AssetCategory)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
-              >
-                {ALL_ASSET_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat.replace(/_/g, ' ')}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">2. Property Subtype</label>
-              <input
-                value={propertySubtype}
-                onChange={(e) => setPropertySubtype(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">10. Valuation Purpose</label>
-              <select
-                value={valuationPurpose}
-                onChange={(e) => setValuationPurpose(e.target.value as ValuationPurpose)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
-              >
-                {PURPOSES.map((p) => (
-                  <option key={p} value={p}>
-                    {p.replace(/_/g, ' ')}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+        <form onSubmit={handleCreateAndEvaluate} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left 8 Columns: Structured Parameter Panels */}
+          <InstitutionalCard className="lg:col-span-8 overflow-hidden">
+            <div className="divide-y divide-[#DDE2DB]">
+              {/* Group 01 */}
+              <div className="p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#B59A70]">
+                    01 &middot; Asset Classification &amp; Purpose
+                  </span>
+                  <span className="text-[10px] font-mono text-[#68736D]">11 Categories</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">1. Asset Category *</label>
+                    <select
+                      value={assetCategory}
+                      onChange={(e) => setAssetCategory(e.target.value as AssetCategory)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    >
+                      {ALL_ASSET_CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat.replace(/_/g, ' ')}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">2. Property Subtype</label>
+                    <input
+                      value={propertySubtype}
+                      onChange={(e) => setPropertySubtype(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">10. Valuation Purpose</label>
+                    <select
+                      value={valuationPurpose}
+                      onChange={(e) => setValuationPurpose(e.target.value as ValuationPurpose)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    >
+                      {PURPOSES.map((p) => (
+                        <option key={p} value={p}>
+                          {p.replace(/_/g, ' ')}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Property Title / Identifier</label>
-              <input
-                required
-                value={propertyTitle}
-                onChange={(e) => setPropertyTitle(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">3. City (Gujarat / Pan-India)</label>
-              <input
-                required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Locality / Micro-Market</label>
-              <input
-                required
-                value={locality}
-                onChange={(e) => setLocality(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-          </div>
+              {/* Group 02 */}
+              <div className="p-5 sm:p-6 space-y-4 bg-[#F7F7F2]/40">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#B59A70]">
+                    02 &middot; Property Identity &amp; Carpet Measurement
+                  </span>
+                  <span className="text-[10px] font-mono text-[#68736D]">RERA Normalized</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Property Title / Identifier *</label>
+                    <input
+                      required
+                      value={propertyTitle}
+                      onChange={(e) => setPropertyTitle(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">3. City (Gujarat / Pan-India) *</label>
+                    <input
+                      required
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Locality / Micro-Market *</label>
+                    <input
+                      required
+                      value={locality}
+                      onChange={(e) => setLocality(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    />
+                  </div>
+                </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">5. Area Measurement</label>
-              <input
-                type="number"
-                min="1"
-                required
-                value={areaValue}
-                onChange={(e) => setAreaValue(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">5. Area Measurement *</label>
+                    <input
+                      type="number"
+                      min="1"
+                      required
+                      value={areaValue}
+                      onChange={(e) => setAreaValue(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF] font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Measurement Unit</label>
+                    <select
+                      value={areaUnit}
+                      onChange={(e) => setAreaUnit(e.target.value as MeasurementUnit)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    >
+                      {UNITS.map((u) => (
+                        <option key={u} value={u}>
+                          {u}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Area Definition (Strict)</label>
+                    <select
+                      value={areaDefinition}
+                      onChange={(e) => setAreaDefinition(e.target.value as AreaDefinition)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF]"
+                    >
+                      {AREA_DEFS.map((a) => (
+                        <option key={a} value={a}>
+                          {a.replace(/_/g, ' ')}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* Group 03 */}
+              <div className="p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#B59A70]">
+                    03 &middot; Income, Benchmark &amp; Statutory Inputs
+                  </span>
+                  <span className="text-[10px] font-mono text-[#68736D]">Integer-Paise Exact</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Monthly Rent (INR)</label>
+                    <input
+                      type="number"
+                      value={monthlyRent}
+                      onChange={(e) => setMonthlyRent(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF] font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Local Cap Rate (%)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      value={localCapRate}
+                      onChange={(e) => setLocalCapRate(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF] font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Land Rate (INR/sq.ft)</label>
+                    <input
+                      type="number"
+                      value={landRateSqFt}
+                      onChange={(e) => setLandRateSqFt(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF] font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#263238] mb-1">Gujarat Jantri Ref (INR)</label>
+                    <input
+                      type="number"
+                      value={jantriValue}
+                      onChange={(e) => setJantriValue(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] bg-[#FFFFFF] font-mono"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Measurement Unit</label>
-              <select
-                value={areaUnit}
-                onChange={(e) => setAreaUnit(e.target.value as MeasurementUnit)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
+          </InstitutionalCard>
+
+          {/* Right 4 Columns: Live Valuation Specification & Execute Panel */}
+          <InstitutionalCard className="lg:col-span-4 border-t-2 border-t-[#173C32] overflow-hidden lg:sticky lg:top-24">
+            <InstitutionalCardHeader className="bg-[#F7F7F2]/80">
+              <div>
+                <p className="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#B59A70]">
+                  Execution Mandate
+                </p>
+                <h3 className="text-sm font-bold text-[#263238]">Live Subject Summary</h3>
+              </div>
+              <StatusBadge tone="success">Free Run</StatusBadge>
+            </InstitutionalCardHeader>
+
+            <InstitutionalCardContent className="space-y-4">
+              <div className="space-y-2.5 text-xs font-mono border-b border-[#DDE2DB] pb-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#68736D]">Asset Class</span>
+                  <span className="font-semibold text-[#263238] truncate">{assetCategory.replace(/_/g, ' ')}</span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#68736D]">Location</span>
+                  <span className="font-semibold text-[#263238] truncate">{locality}, {city}</span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#68736D]">Normalized Area</span>
+                  <span className="font-semibold text-[#173C32]">{areaValue} {areaUnit} ({areaDefinition})</span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#68736D]">Purpose</span>
+                  <span className="font-semibold text-[#263238]">{valuationPurpose.replace(/_/g, ' ')}</span>
+                </div>
+              </div>
+
+              <div className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] space-y-1.5 text-[11px] text-[#68736D]">
+                <div className="font-semibold text-[#263238] flex items-center gap-1.5">
+                  <Calculator className="w-3.5 h-3.5 text-[#173C32]" />
+                  <span>Integer-Paise Precision &amp; Abstention</span>
+                </div>
+                <p className="leading-relaxed">
+                  All calculations preserve immutable snapshots and generate downloadable institutional reports without payment verification.
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full h-11 px-5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-[3px] disabled:opacity-50 transition-colors cursor-pointer"
               >
-                {UNITS.map((u) => (
-                  <option key={u} value={u}>
-                    {u}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Area Definition (Strict)</label>
-              <select
-                value={areaDefinition}
-                onChange={(e) => setAreaDefinition(e.target.value as AreaDefinition)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238] bg-[#FFFFFF]"
-              >
-                {AREA_DEFS.map((a) => (
-                  <option key={a} value={a}>
-                    {a.replace(/_/g, ' ')}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Monthly Rent (INR)</label>
-              <input
-                type="number"
-                value={monthlyRent}
-                onChange={(e) => setMonthlyRent(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Local Cap Rate (%)</label>
-              <input
-                type="number"
-                step="0.1"
-                value={localCapRate}
-                onChange={(e) => setLocalCapRate(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Land Rate (INR/sq.ft)</label>
-              <input
-                type="number"
-                value={landRateSqFt}
-                onChange={(e) => setLandRateSqFt(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#263238] mb-1">Gujarat Jantri Ref (INR)</label>
-              <input
-                type="number"
-                value={jantriValue}
-                onChange={(e) => setJantriValue(e.target.value)}
-                className="w-full h-10 px-3 border border-[#DDE2DB] text-xs text-[#263238]"
-              />
-            </div>
-          </div>
-
-          <div className="pt-2 flex items-center justify-between">
-            <span className="text-[11px] text-[#68736D]">
-              All calculations use decimal-safe integer-paise arithmetic and preserve immutable snapshots.
-            </span>
-            <button
-              type="submit"
-              disabled={busy}
-              className="px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-xs disabled:opacity-50"
-            >
-              {busy ? 'Evaluating 5 Engines...' : 'Run Multi-Method Valuation'}
-            </button>
-          </div>
+                {busy ? 'Evaluating 5 Engines...' : 'Run Multi-Method Valuation →'}
+              </button>
+            </InstitutionalCardContent>
+          </InstitutionalCard>
         </form>
       )}
 
       {/* TAB 2: VALUATION DASHBOARD */}
       {activeTab === 'dashboard' && (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {!outputs ? (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-8 text-center text-xs text-[#68736D]">
-              Run a valuation in <strong>New Valuation</strong> to view all 4 outputs and automatic methodology selection.
-            </div>
+            <InstitutionalCard className="p-10 text-center space-y-3">
+              <Calculator className="w-7 h-7 text-[#173C32] mx-auto" />
+              <p className="text-sm font-semibold text-[#263238]">No Active Evaluation Loaded</p>
+              <p className="text-xs text-[#68736D] max-w-md mx-auto">
+                Run a multi-method valuation in the New Valuation studio or select a saved case in Valuation History to inspect all 4 outputs and engine weights.
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveTab('new')}
+                className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-[3px] cursor-pointer"
+              >
+                Go to New Valuation
+              </button>
+            </InstitutionalCard>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 1 · Market Value</p>
-                  <p className="text-xl font-bold text-[#263238] mt-1">
-                    {fmtPaiseStr(outputs.marketValueOutput?.estimatedMarketValuePaise as string)}
-                  </p>
-                  <p className="text-[11px] text-[#68736D] mt-1">
-                    Confidence: {String(outputs.evidenceConfidence?.label || 'INSUFFICIENT_EVIDENCE')}
-                  </p>
-                </div>
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 2 · Rental Value</p>
-                  <p className="text-xl font-bold text-[#263238] mt-1">
-                    {fmtPaiseStr(outputs.rentalValueOutput?.estimatedMonthlyRentPaise as string)} / mo
-                  </p>
-                  <p className="text-[11px] text-[#68736D] mt-1">
-                    Gross: {String(outputs.rentalValueOutput?.grossRentalYieldPct ?? 'N/A')}% · Net: {String(outputs.rentalValueOutput?.netRentalYieldPct ?? 'N/A')}%
-                  </p>
-                </div>
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 3 · Investment Value</p>
-                  <p className="text-xl font-bold text-[#263238] mt-1">
-                    {fmtPaiseStr(outputs.investmentValueOutput?.investorAcquisitionValuePaise as string)}
-                  </p>
-                  <p className="text-[11px] text-[#68736D] mt-1">
-                    Property IRR: {String(outputs.investmentValueOutput?.basePropertyIrrPct ?? 'N/A')}% · Equity IRR: {String(outputs.investmentValueOutput?.baseLeveragedEquityIrrPct ?? 'N/A')}%
-                  </p>
-                </div>
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">Output 4 · Risk-Adjusted</p>
-                  <p className="text-xl font-bold text-[#263238] mt-1">
-                    {Array.isArray(outputs.riskAdjustedOutput?.criticalUnresolvedIssues)
-                      ? (outputs.riskAdjustedOutput.criticalUnresolvedIssues as unknown[]).length
-                      : 0}{' '}
-                    Critical Flags
-                  </p>
-                  <p className="text-[11px] text-[#68736D] mt-1">Zero arbitrary % deduction</p>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <MetricDisplay
+                  label="Output 1 · Market Value"
+                  value={fmtPaiseStr(outputs.marketValueOutput?.estimatedMarketValuePaise as string)}
+                  subtext={`Confidence: ${String(outputs.evidenceConfidence?.label || 'INSUFFICIENT_EVIDENCE')}`}
+                  accent="forest"
+                />
+                <MetricDisplay
+                  label="Output 2 · Rental Value"
+                  value={`${fmtPaiseStr(outputs.rentalValueOutput?.estimatedMonthlyRentPaise as string)} / mo`}
+                  subtext={`Gross: ${String(outputs.rentalValueOutput?.grossRentalYieldPct ?? 'N/A')}% · Net: ${String(outputs.rentalValueOutput?.netRentalYieldPct ?? 'N/A')}%`}
+                  accent="brass"
+                />
+                <MetricDisplay
+                  label="Output 3 · Investment Value"
+                  value={fmtPaiseStr(outputs.investmentValueOutput?.investorAcquisitionValuePaise as string)}
+                  subtext={`Prop IRR: ${String(outputs.investmentValueOutput?.basePropertyIrrPct ?? 'N/A')}% · Eq IRR: ${String(outputs.investmentValueOutput?.baseLeveragedEquityIrrPct ?? 'N/A')}%`}
+                  accent="success"
+                />
+                <MetricDisplay
+                  label="Output 4 · Risk-Adjusted"
+                  value={`${Array.isArray(outputs.riskAdjustedOutput?.criticalUnresolvedIssues) ? (outputs.riskAdjustedOutput.criticalUnresolvedIssues as unknown[]).length : 0} Flags`}
+                  subtext="Zero arbitrary % deduction"
+                  accent="warning"
+                />
               </div>
 
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5">
-                <h3 className="text-sm font-bold text-[#263238] mb-3">Automatic Methodology Selection &amp; Independent Engine Outputs</h3>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-[#DDE2DB] text-[#68736D]">
-                        <th className="py-2 pr-4">Methodology</th>
-                        <th className="py-2 pr-4">Selection Status</th>
-                        <th className="py-2 pr-4">Indicated Value</th>
-                        <th className="py-2 pr-4">Evidence Score</th>
-                        <th className="py-2">Rationale</th>
+              <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#173C32]">
+                <InstitutionalCardHeader className="bg-[#F7F7F2]/60">
+                  <h3 className="text-sm font-bold text-[#263238]">
+                    Automatic Methodology Selection &amp; Independent Engine Outputs
+                  </h3>
+                </InstitutionalCardHeader>
+                <DataTable className="border-0 rounded-none">
+                  <thead>
+                    <tr className="border-b border-[#DDE2DB] bg-[#EEF0EA] text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68736D]">
+                      <th className="py-3 px-4">Methodology</th>
+                      <th className="py-3 px-4">Selection Status</th>
+                      <th className="py-3 px-4">Indicated Value</th>
+                      <th className="py-3 px-4">Evidence Score</th>
+                      <th className="py-3 px-4">Rationale</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#DDE2DB] text-xs">
+                    {methodResults.map((m) => (
+                      <tr key={String(m.method)} className="hover:bg-[#F7F7F2]">
+                        <td className="py-3 px-4 font-semibold text-[#263238]">{String(m.method).replace(/_/g, ' ')}</td>
+                        <td className="py-3 px-4">
+                          <StatusBadge tone="primary">{String(m.selectionStatus)}</StatusBadge>
+                        </td>
+                        <td className="py-3 px-4 font-mono font-semibold tabular-nums">{fmtPaiseStr(m.indicatedValuePaise as string)}</td>
+                        <td className="py-3 px-4 font-mono tabular-nums">{String(m.evidenceScore ?? 0)} / 100</td>
+                        <td className="py-3 px-4 text-[#68736D]">{String(m.selectionRationale)}</td>
                       </tr>
-                    </thead>
-                    <tbody>
-                      {methodResults.map((m) => (
-                        <tr key={String(m.method)} className="border-b border-[#EEF0EA]">
-                          <td className="py-2.5 pr-4 font-semibold text-[#263238]">{String(m.method).replace(/_/g, ' ')}</td>
-                          <td className="py-2.5 pr-4">
-                            <span className="px-2 py-0.5 text-[10px] font-semibold bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]">
-                              {String(m.selectionStatus)}
-                            </span>
-                          </td>
-                          <td className="py-2.5 pr-4 font-medium">{fmtPaiseStr(m.indicatedValuePaise as string)}</td>
-                          <td className="py-2.5 pr-4">{String(m.evidenceScore ?? 0)} / 100</td>
-                          <td className="py-2.5 text-[#68736D]">{String(m.selectionRationale)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+                    ))}
+                  </tbody>
+                </DataTable>
+              </InstitutionalCard>
             </>
           )}
         </div>

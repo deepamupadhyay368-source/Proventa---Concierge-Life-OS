@@ -2,26 +2,32 @@ import Link from 'next/link';
 
 export function RealEstateTerminalFooter() {
   return (
-    <footer className="bg-[#FFFFFF] text-[#68736D] border-t border-[#DDE2DB]">
+    <footer className="bg-[#FFFFFF] text-[#68736D] border-t-2 border-[#173C32]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-4">
-            <div className="leading-none">
-              <div className="text-base font-bold tracking-[0.18em] text-[#173C32]">PROVENTA</div>
-              <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#B59A70] mt-1">
-                Real Estate Intelligence
+            <div className="flex items-center gap-3 leading-none">
+              <div className="w-8 h-8 bg-[#173C32] border border-[#102B24] rounded-[3px] flex flex-col items-center justify-center shrink-0">
+                <span className="text-[11px] font-bold tracking-tighter text-[#FFFFFF] leading-none">PV</span>
+                <span className="w-4 h-[2px] bg-[#B59A70] mt-0.5" />
+              </div>
+              <div>
+                <div className="text-base font-bold tracking-[0.18em] text-[#173C32]">PROVENTA</div>
+                <div className="text-[9px] font-mono font-medium uppercase tracking-[0.16em] text-[#B59A70] mt-1">
+                  Real Estate Intelligence
+                </div>
               </div>
             </div>
             <p className="text-xs text-[#68736D] leading-relaxed max-w-sm">
               Independent, evidence-governed real estate intelligence for property owners, institutional buyers, investors, developers, and advisors across Ahmedabad, Gandhinagar, and Gujarat.
             </p>
-            <p className="text-[11px] font-medium text-[#173C32]">
+            <p className="text-[11px] font-mono uppercase tracking-[0.12em] font-semibold text-[#173C32]">
               Know your property. Know its value.
             </p>
           </div>
 
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#263238]">
+            <h3 className="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#263238] border-b border-[#DDE2DB] pb-2">
               Intelligence
             </h3>
             <ul className="space-y-2 text-xs">
@@ -35,7 +41,7 @@ export function RealEstateTerminalFooter() {
           </div>
 
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#263238]">
+            <h3 className="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#263238] border-b border-[#DDE2DB] pb-2">
               Workspace &amp; Reports
             </h3>
             <ul className="space-y-2 text-xs">
@@ -48,7 +54,7 @@ export function RealEstateTerminalFooter() {
           </div>
 
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#263238]">
+            <h3 className="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#263238] border-b border-[#DDE2DB] pb-2">
               Company &amp; Legal
             </h3>
             <ul className="space-y-2 text-xs">
@@ -60,10 +66,12 @@ export function RealEstateTerminalFooter() {
             </ul>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 pt-6 border-t border-[#DDE2DB] flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-[#68736D]">
+      <div className="bg-[#EEF0EA]/70 border-t border-[#DDE2DB] py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-mono text-[#68736D]">
           <span>&copy; {new Date().getFullYear()} PROVENTA Real Estate Intelligence. All rights reserved.</span>
-          <span>Ahmedabad &bull; Gandhinagar &bull; GIFT City &bull; Gujarat, India</span>
+          <span>Ahmedabad &bull; Gandhinagar &bull; GIFT City &bull; Evidence-Governed Analytics</span>
         </div>
       </div>
     </footer>

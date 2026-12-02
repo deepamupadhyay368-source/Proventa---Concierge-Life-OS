@@ -12,6 +12,12 @@ import {
 } from 'lucide-react';
 import { db } from '@/lib/db';
 import { AHMEDABAD_GANDHINAGAR_LOCALITIES } from '@/lib/real-estate-intelligence/market-engine';
+import {
+  ExecutiveBanner,
+  InstitutionalCard,
+  MetricDisplay,
+  StatusBadge,
+} from '@/components/ui/institutional';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,140 +51,117 @@ export default async function AdminOverviewPage() {
   ]);
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
-        <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32] font-mono">
-            Live PostgreSQL Intelligence Operations Centre
-          </span>
-          <h1 className="text-3xl font-normal text-[#263238] mt-1 font-editorial">
-            PROVENTA Intelligence Console
-          </h1>
-          <p className="text-xs text-[#68736D] mt-1">
-            Ahmedabad &amp; Gandhinagar Real Estate Intelligence &bull; Zero Hardcoded Statistics &bull; Live Database Counts
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/admin/properties"
-            className="inline-flex items-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-bold uppercase tracking-wider h-10 px-4 transition"
-          >
-            <span>Moderate Registry ({pendingRegistryProperties} pending)</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
+    <div className="space-y-6">
+      <ExecutiveBanner
+        eyebrow="Live PostgreSQL Intelligence Operations Centre"
+        title="PROVENTA Intelligence Console"
+        description="Ahmedabad & Gandhinagar real-estate telemetry — live database counts, human-review governance, and zero fabricated statistics."
+        badges={<StatusBadge tone="accent">Live Telemetry</StatusBadge>}
+        actions={
+          <>
+            <Link
+              href="/admin/properties"
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-bold uppercase tracking-wider h-10 px-4 rounded-[3px] transition-colors"
+            >
+              <span>Moderate Registry ({pendingRegistryProperties} pending)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/admin/research-lab"
+              className="inline-flex items-center gap-2 border border-white/30 hover:bg-white/10 text-[#FFFFFF] text-xs font-bold uppercase tracking-wider h-10 px-4 rounded-[3px] transition-colors"
+            >
+              <span>Open Research Lab</span>
+            </Link>
+          </>
+        }
+      />
 
       {/* Live Database Metric Tiles */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-[#DDE2DB] p-5 space-y-1 shadow-2xs">
-          <span className="text-[11px] font-mono text-[#68736D] uppercase tracking-wider flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#173C32]" /> Monitored Corridors
-          </span>
-          <div className="font-mono text-2xl font-bold text-[#263238]">
-            {AHMEDABAD_GANDHINAGAR_LOCALITIES.length} Corridors
-          </div>
-          <p className="text-[11px] text-[#173C32] font-mono">
-            {totalInfraAssets} infrastructure assets tracked
-          </p>
-        </div>
-
-        <div className="bg-white border border-[#DDE2DB] p-5 space-y-1 shadow-2xs">
-          <span className="text-[11px] font-mono text-[#68736D] uppercase tracking-wider flex items-center gap-1.5">
-            <Database className="w-3.5 h-3.5 text-[#173C32]" /> Sourced Market Observations
-          </span>
-          <div className="font-mono text-2xl font-bold text-[#263238]">
-            {sourcedMarketObservations > 0 ? sourcedMarketObservations.toLocaleString('en-IN') : 'INSUFFICIENT_DATA'}
-          </div>
-          <p className="text-[11px] text-[#68736D] font-mono">
-            Excludes {unverifiedMarketObservations} unverified / synthetic rows
-          </p>
-        </div>
-
-        <div className="bg-white border border-[#DDE2DB] p-5 space-y-1 shadow-2xs">
-          <span className="text-[11px] font-mono text-[#68736D] uppercase tracking-wider flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#173C32]" /> Living Property Registry
-          </span>
-          <div className="font-mono text-2xl font-bold text-[#263238]">
-            {totalRegistryProperties.toLocaleString('en-IN')}
-          </div>
-          <p className="text-[11px] text-[#173C32] font-mono">
-            {verifiedRegistryProperties} VERIFIED &middot; {pendingRegistryProperties} USER_SUBMITTED
-          </p>
-        </div>
-
-        <div className="bg-white border border-[#DDE2DB] p-5 space-y-1 shadow-2xs">
-          <span className="text-[11px] font-mono text-[#68736D] uppercase tracking-wider flex items-center gap-1.5">
-            <Building className="w-3.5 h-3.5 text-[#173C32]" /> RERA Project Records
-          </span>
-          <div className="font-mono text-2xl font-bold text-[#263238]">
-            {totalProjects.toLocaleString('en-IN')}
-          </div>
-          <p className="text-[11px] text-[#68736D] font-mono">Live Prisma Project table</p>
-        </div>
+        <MetricDisplay
+          label="Monitored Corridors"
+          value={`${AHMEDABAD_GANDHINAGAR_LOCALITIES.length} Corridors`}
+          subtext={`${totalInfraAssets} infrastructure assets tracked`}
+          accent="forest"
+          badge={<MapPin className="w-4 h-4 text-[#173C32]" />}
+        />
+        <MetricDisplay
+          label="Sourced Market Observations"
+          value={sourcedMarketObservations > 0 ? sourcedMarketObservations.toLocaleString('en-IN') : 'INSUFFICIENT_DATA'}
+          subtext={`Excludes ${unverifiedMarketObservations} unverified / synthetic rows`}
+          accent="brass"
+          badge={<Database className="w-4 h-4 text-[#B59A70]" />}
+        />
+        <MetricDisplay
+          label="Living Property Registry"
+          value={totalRegistryProperties.toLocaleString('en-IN')}
+          subtext={`${verifiedRegistryProperties} VERIFIED · ${pendingRegistryProperties} USER_SUBMITTED`}
+          accent="success"
+          badge={<ShieldCheck className="w-4 h-4 text-[#28734D]" />}
+        />
+        <MetricDisplay
+          label="RERA Project Records"
+          value={totalProjects.toLocaleString('en-IN')}
+          subtext="Live Prisma Project table"
+          accent="forest"
+          badge={<Building className="w-4 h-4 text-[#173C32]" />}
+        />
       </div>
 
       {/* Private Property OS & Governance Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white border border-[#DDE2DB] p-5 space-y-1">
-          <span className="text-[11px] font-mono text-[#68736D] uppercase tracking-wider flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#173C32]" /> Private Property OS Passports
-          </span>
-          <div className="font-mono text-2xl font-bold text-[#263238]">{totalPassports}</div>
-          <p className="text-[11px] text-[#68736D]">Aggregate count only; owner dossiers remain strictly isolated.</p>
-        </div>
-
-        <div className="bg-white border border-[#DDE2DB] p-5 space-y-1">
-          <span className="text-[11px] font-mono text-[#68736D] uppercase tracking-wider flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5 text-[#173C32]" /> Persisted PDF Reports
-          </span>
-          <div className="font-mono text-2xl font-bold text-[#263238]">{totalReports}</div>
-          <p className="text-[11px] text-[#68736D]">Server-generated SHA-256 PDFs in PostgreSQL.</p>
-        </div>
-
-        <div className="bg-white border border-[#DDE2DB] p-5 space-y-1">
-          <span className="text-[11px] font-mono text-[#68736D] uppercase tracking-wider flex items-center gap-1.5">
-            <Bell className="w-3.5 h-3.5 text-[#173C32]" /> Active User Watchlists
-          </span>
-          <div className="font-mono text-2xl font-bold text-[#263238]">{totalWatchlists}</div>
-          <p className="text-[11px] text-[#68736D]">Monitored properties, projects &amp; corridors.</p>
-        </div>
+        <MetricDisplay
+          label="Private Property OS Passports"
+          value={totalPassports}
+          subtext="Aggregate count only; owner dossiers remain strictly isolated."
+          accent="none"
+          badge={<Lock className="w-4 h-4 text-[#173C32]" />}
+        />
+        <MetricDisplay
+          label="Persisted PDF Reports"
+          value={totalReports}
+          subtext="Server-generated SHA-256 PDFs in PostgreSQL."
+          accent="none"
+          badge={<FileText className="w-4 h-4 text-[#173C32]" />}
+        />
+        <MetricDisplay
+          label="Active User Watchlists"
+          value={totalWatchlists}
+          subtext="Monitored properties, projects & corridors."
+          accent="none"
+          badge={<Bell className="w-4 h-4 text-[#173C32]" />}
+        />
       </div>
 
       {/* Quick Admin Navigation */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Link
-          href="/admin/properties"
-          className="bg-white border border-[#DDE2DB] p-4 hover:border-[#173C32] transition flex items-center justify-between"
-        >
-          <div>
-            <p className="text-sm font-bold text-[#263238]">Registry Verification &amp; Market Ingestion</p>
-            <p className="text-xs text-[#68736D]">Approve/reject properties &amp; record sourced market observations</p>
-          </div>
-          <ArrowRight className="w-4 h-4 text-[#263238]" />
-        </Link>
-        <Link
-          href="/admin/projects"
-          className="bg-white border border-[#DDE2DB] p-4 hover:border-[#173C32] transition flex items-center justify-between"
-        >
-          <div>
-            <p className="text-sm font-bold text-[#263238]">RERA Project Management</p>
-            <p className="text-xs text-[#68736D]">Inspect and govern Gujarat RERA project database</p>
-          </div>
-          <ArrowRight className="w-4 h-4 text-[#263238]" />
-        </Link>
-        <Link
-          href="/admin/audit"
-          className="bg-white border border-[#DDE2DB] p-4 hover:border-[#173C32] transition flex items-center justify-between"
-        >
-          <div>
-            <p className="text-sm font-bold text-[#263238]">Security &amp; Payment Audit Logs</p>
-            <p className="text-xs text-[#68736D]">Inspect Phase 6.8 payment ledger and RBAC events</p>
-          </div>
-          <ArrowRight className="w-4 h-4 text-[#263238]" />
-        </Link>
+        {[
+          {
+            href: '/admin/properties',
+            title: 'Registry Verification & Market Ingestion',
+            desc: 'Approve/reject properties & record sourced market observations',
+          },
+          {
+            href: '/admin/projects',
+            title: 'RERA Project Management',
+            desc: 'Inspect and govern Gujarat RERA project database',
+          },
+          {
+            href: '/admin/audit',
+            title: 'Security & Payment Audit Logs',
+            desc: 'Inspect payment ledger and RBAC events',
+          },
+        ].map((nav) => (
+          <Link key={nav.href} href={nav.href} className="group block">
+            <InstitutionalCard className="p-5 h-full border-t-2 border-t-[#173C32] group-hover:border-[#173C32] flex items-center justify-between gap-4 transition-colors">
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-[#263238] group-hover:text-[#173C32]">{nav.title}</p>
+                <p className="text-xs text-[#68736D]">{nav.desc}</p>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[#173C32] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            </InstitutionalCard>
+          </Link>
+        ))}
       </div>
     </div>
   );

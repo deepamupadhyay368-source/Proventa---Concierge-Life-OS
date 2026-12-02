@@ -193,13 +193,29 @@ export default function ValuationReportViewPage() {
         {/* ============================================================== */}
         {/* MAIN INSTITUTIONAL REPORT CANVAS                                */}
         {/* ============================================================== */}
-        <div className="report-container bg-white border border-[#DDE2DB] shadow-xs p-8 sm:p-14 space-y-12">
-          
+        <div className="report-container bg-white border border-[#DDE2DB] rounded-[4px] shadow-[0_1px_3px_rgba(38,50,56,0.05)] overflow-hidden">
+          {/* Institutional Top Pine Band */}
+          <div className="bg-[#173C32] text-white px-8 sm:px-14 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#B59A70]">
+            <div className="flex items-center gap-3">
+              <div className="w-7 h-7 bg-[#102B24] border border-[#B59A70]/60 rounded-[2px] flex flex-col items-center justify-center">
+                <span className="text-[10px] font-bold text-white leading-none">PV</span>
+                <span className="w-3 h-[1.5px] bg-[#B59A70] mt-0.5" />
+              </div>
+              <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-[#DDE2DB]">
+                PROVENTA REAL ESTATE INTELLIGENCE &bull; CERTIFIED DOSSIER
+              </span>
+            </div>
+            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#B59A70] font-semibold">
+              Know Your Property. Know Its Value.
+            </span>
+          </div>
+
+          <div className="p-8 sm:p-14 space-y-12">
           {/* 1. Header & Institutional Reference */}
           <div className="border-b-2 border-[#173C32] pb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#173C32]">
-                PROVENTA REAL ESTATE INTELLIGENCE &bull; INSTITUTIONAL VALUATION DOSSIER
+                INSTITUTIONAL VALUATION DOSSIER
               </span>
               <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#263238]">
                 Residential Property Valuation Report
@@ -649,6 +665,7 @@ export default function ValuationReportViewPage() {
             </div>
           </div>
 
+          </div>
         </div>
 
       </div>

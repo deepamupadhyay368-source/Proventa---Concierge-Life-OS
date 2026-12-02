@@ -463,15 +463,18 @@ export function LivingArchitecturalJourney() {
                     )}
 
                     {idx === 3 && (
-                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
-                        <div className="flex items-center gap-2 text-[#173C32] font-semibold">
-                          <Calculator className="w-4 h-4" />
-                          <span>12-Factor &amp; Evidence-Led Valuation</span>
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] border-t-2 border-t-[#173C32] p-5 space-y-3 text-xs shadow-sm rounded-[4px]">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 text-[#173C32] font-semibold">
+                            <Calculator className="w-4 h-4" />
+                            <span>12-Factor &amp; Evidence-Led Valuation</span>
+                          </div>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#B59A70] font-semibold">Free Access</span>
                         </div>
                         <p className="text-[#68736D] leading-relaxed">
                           PROVENTA never fabricates static homepage prices. Launch the live engine to evaluate real Ahmedabad corridors with transparent comparable ledgers and GujRERA carpet-area standards.
                         </p>
-                        <div className="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+                        <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-medium text-[#263238]">
                           <div className="p-2 bg-[#F7F7F2] border border-[#DDE2DB]">Comparable Sales Ledger</div>
                           <div className="p-2 bg-[#F7F7F2] border border-[#DDE2DB]">Jantri Floor Distinction</div>
                           <div className="p-2 bg-[#F7F7F2] border border-[#DDE2DB]">12-Factor Diagnostics</div>
@@ -481,9 +484,9 @@ export function LivingArchitecturalJourney() {
                     )}
 
                     {idx === 4 && (
-                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] border-t-2 border-t-[#173C32] p-5 space-y-3 text-xs shadow-sm rounded-[4px]">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
                             Live Registry Corridor Feed
                           </span>
                           <TrendingUp className="w-4 h-4 text-[#173C32]" />
@@ -518,9 +521,9 @@ export function LivingArchitecturalJourney() {
                     )}
 
                     {idx === 5 && (
-                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] border-t-2 border-t-[#173C32] p-5 space-y-3 text-xs shadow-sm rounded-[4px]">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
                             Interactive Elevation Selector
                           </span>
                           <Layers className="w-4 h-4 text-[#173C32]" />
@@ -534,7 +537,7 @@ export function LivingArchitecturalJourney() {
                               className={`w-full text-left px-3 py-2 border transition-colors ${
                                 selectedFloor.id === tier.id
                                   ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32] font-semibold'
-                                  : 'bg-[#F7F7F2] text-[#263238] border-[#DDE2DB] hover:bg-[#EDF1F5]'
+                                  : 'bg-[#F7F7F2] text-[#263238] border-[#DDE2DB] hover:bg-[#EEF0EA]'
                               }`}
                             >
                               {tier.label}
@@ -548,17 +551,17 @@ export function LivingArchitecturalJourney() {
                     )}
 
                     {idx === 6 && (
-                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3 text-xs shadow-lg">
+                      <div className="bg-[#FFFFFF] border border-[#DDE2DB] border-t-2 border-t-[#173C32] p-5 space-y-3 text-xs shadow-sm rounded-[4px]">
                         <div className="flex items-center gap-2 text-[#173C32] font-semibold">
                           <ShieldCheck className="w-4 h-4" />
                           <span>Institutional Decision Architecture</span>
                         </div>
-                        <div className="space-y-2 text-[11px] text-[#4B5563]">
+                        <div className="space-y-2 text-[11px] text-[#68736D]">
                           <p className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB]">
-                            <strong>Investment Intelligence:</strong> Yield, cash-flow, and holding-period sensitivity separated from market value.
+                            <strong className="text-[#263238]">Investment Intelligence:</strong> Yield, cash-flow, and holding-period sensitivity separated from market value.
                           </p>
                           <p className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB]">
-                            <strong>Property OS Vault:</strong> Tenant-isolated ownership, document, and lifecycle records.
+                            <strong className="text-[#263238]">Property OS Vault:</strong> Tenant-isolated ownership, document, and lifecycle records.
                           </p>
                         </div>
                       </div>

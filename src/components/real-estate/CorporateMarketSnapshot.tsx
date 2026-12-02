@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Building2, CheckCircle2, MapPin, TrendingUp } from 'lucide-react';
+import { DataTable, PageContainer, SectionHeader, StatusBadge } from '@/components/ui/institutional';
 
 interface CorridorBenchmark {
   slug: string;
@@ -160,93 +161,87 @@ export function CorporateMarketSnapshot() {
       </section>
 
       {/* SECTION 5 — MARKET INTELLIGENCE */}
-      <section className="bg-[#F7F7F2] border-b border-[#DDE2DB] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
-                Market Intelligence
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#263238]">
-                Sourced Locality Benchmarks &amp; Market Comparisons
-              </h2>
-              <p className="text-sm text-[#68736D]">
-                Every benchmark is computed directly from verified database observations with explicit reporting periods and provenance. Corridors with fewer than 3 observations display <span className="font-mono text-[#A66A20]">INSUFFICIENT_DATA</span>.
-              </p>
-            </div>
-            <Link
-              href="/market-intelligence"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px] transition-colors self-start md:self-auto"
-            >
-              <TrendingUp className="w-3.5 h-3.5 text-[#173C32]" />
-              <span>Compare All 13 Corridors</span>
-            </Link>
-          </div>
+      <section className="bg-[#F7F7F2] border-t border-[#DDE2DB] py-16 lg:py-20">
+        <PageContainer className="space-y-8">
+          <SectionHeader
+            eyebrow="Market Intelligence · Verified Feed"
+            title="Sourced Locality Benchmarks & Market Comparisons"
+            subtitle="Every benchmark is computed directly from verified database observations with explicit reporting periods and provenance. Corridors with fewer than 3 observations disclose INSUFFICIENT_DATA."
+            actions={
+              <Link
+                href="/market-intelligence"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px] transition-colors"
+              >
+                <TrendingUp className="w-3.5 h-3.5 text-[#173C32]" />
+                <span>Compare All 13 Corridors</span>
+              </Link>
+            }
+          />
 
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#DDE2DB] bg-[#EEF0EA]/70 text-[10px] font-semibold uppercase tracking-wider text-[#68736D]">
-                  <th className="py-3 px-5">Locality / Corridor</th>
-                  <th className="py-3 px-4">Median Rate</th>
-                  <th className="py-3 px-4">Relative Index</th>
-                  <th className="py-3 px-4">Rental Yield</th>
-                  <th className="py-3 px-4">Observations</th>
-                  <th className="py-3 px-5">Source Date &amp; Provenance</th>
+          <DataTable className="border-t-2 border-t-[#173C32]">
+            <thead>
+              <tr className="border-b border-[#DDE2DB] bg-[#EEF0EA] text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#68736D]">
+                <th className="py-3.5 px-5">Locality / Corridor</th>
+                <th className="py-3.5 px-4">Median Rate</th>
+                <th className="py-3.5 px-4">Relative Index</th>
+                <th className="py-3.5 px-4">Rental Yield</th>
+                <th className="py-3.5 px-4">Status &amp; Obs.</th>
+                <th className="py-3.5 px-5">Source Date &amp; Provenance</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#DDE2DB] text-xs">
+              {topCorridors.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="py-8 px-5 text-center text-[#68736D]">
+                    {loading
+                      ? 'Loading live market intelligence benchmarks…'
+                      : 'Open Market Intelligence to inspect all 13 Ahmedabad and Gandhinagar corridors.'}
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-[#DDE2DB]">
-                {topCorridors.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} className="py-8 px-5 text-center text-[#68736D]">
-                      {loading
-                        ? 'Loading live market intelligence benchmarks…'
-                        : 'Open Market Intelligence to inspect all 13 Ahmedabad and Gandhinagar corridors.'}
-                    </td>
-                  </tr>
-                ) : (
-                  topCorridors.map((c) => {
-                    const paise = Number(c.benchmark?.medianPriceSqFtPaise || 0);
-                    const pct = c.benchmark.status === 'RELIABLE' && paise > 0 ? Math.max(12, Math.round((paise / maxPaise) * 100)) : 0;
-                    return (
-                      <tr key={c.slug} className="hover:bg-[#F7F7F2]">
-                        <td className="py-3.5 px-5 font-semibold text-[#263238]">
-                          <Link href={`/market-intelligence?locality=${encodeURIComponent(c.name)}`} className="hover:text-[#173C32] inline-flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-[#173C32]" />
-                            <span>{c.name}</span>
-                            <span className="text-[10px] font-normal text-[#68736D]">({c.city})</span>
-                          </Link>
-                        </td>
-                        <td className="py-3.5 px-4 font-mono tabular-nums font-semibold text-[#263238]">
-                          {c.benchmark.status === 'RELIABLE' && c.benchmark.formattedMedianPriceSqFt
-                            ? c.benchmark.formattedMedianPriceSqFt
-                            : <span className="text-[#A66A20] font-normal">INSUFFICIENT_DATA</span>}
-                        </td>
-                        <td className="py-3.5 px-4 w-40">
-                          <div className="h-2 w-full bg-[#EEF0EA] overflow-hidden rounded-[2px]">
-                            {pct > 0 && <div className="h-full bg-[#173C32]" style={{ width: `${pct}%` }} />}
-                          </div>
-                        </td>
-                        <td className="py-3.5 px-4 font-mono tabular-nums text-[#263238]">
-                          {c.benchmark.averageRentalYieldPct !== null
-                            ? `${c.benchmark.averageRentalYieldPct.toFixed(2)}%`
-                            : '—'}
-                        </td>
-                        <td className="py-3.5 px-4 font-mono tabular-nums text-[#68736D]">
-                          {c.benchmark.observationCount}
-                        </td>
-                        <td className="py-3.5 px-5 text-[#68736D]">
-                          {c.benchmark.latestReportingPeriod || 'Awaiting ≥3 verified records'}
-                          {c.benchmark.sources?.length ? ` · ${c.benchmark.sources[0]}` : ''}
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+              ) : (
+                topCorridors.map((c) => {
+                  const paise = Number(c.benchmark?.medianPriceSqFtPaise || 0);
+                  const pct = c.benchmark.status === 'RELIABLE' && paise > 0 ? Math.max(12, Math.round((paise / maxPaise) * 100)) : 0;
+                  return (
+                    <tr key={c.slug} className="hover:bg-[#F7F7F2]/80 transition-colors">
+                      <td className="py-3.5 px-5 font-semibold text-[#263238]">
+                        <Link href={`/market-intelligence?locality=${encodeURIComponent(c.name)}`} className="hover:text-[#173C32] inline-flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#173C32]" />
+                          <span>{c.name}</span>
+                          <span className="text-[10px] font-normal text-[#68736D]">({c.city})</span>
+                        </Link>
+                      </td>
+                      <td className="py-3.5 px-4 font-mono tabular-nums font-semibold text-[#263238]">
+                        {c.benchmark.status === 'RELIABLE' && c.benchmark.formattedMedianPriceSqFt
+                          ? c.benchmark.formattedMedianPriceSqFt
+                          : '—'}
+                      </td>
+                      <td className="py-3.5 px-4 w-40">
+                        <div className="h-2 w-full bg-[#EEF0EA] overflow-hidden rounded-[2px]">
+                          {pct > 0 && <div className="h-full bg-[#173C32]" style={{ width: `${pct}%` }} />}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4 font-mono tabular-nums text-[#263238]">
+                        {c.benchmark.averageRentalYieldPct !== null
+                          ? `${c.benchmark.averageRentalYieldPct.toFixed(2)}%`
+                          : '—'}
+                      </td>
+                      <td className="py-3.5 px-4 font-mono tabular-nums">
+                        <StatusBadge tone={c.benchmark.status === 'RELIABLE' ? 'success' : 'warning'}>
+                          {c.benchmark.status === 'RELIABLE' ? `RELIABLE · ${c.benchmark.observationCount}` : `INSUFFICIENT_DATA · ${c.benchmark.observationCount}`}
+                        </StatusBadge>
+                      </td>
+                      <td className="py-3.5 px-5 text-[#68736D]">
+                        {c.benchmark.latestReportingPeriod || 'Awaiting ≥3 verified records'}
+                        {c.benchmark.sources?.length ? ` · ${c.benchmark.sources[0]}` : ''}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </DataTable>
+        </PageContainer>
       </section>
     </>
   );

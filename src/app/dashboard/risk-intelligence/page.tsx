@@ -18,6 +18,54 @@ import {
   Download,
 } from 'lucide-react';
 import { RISK_LEGAL_DISCLAIMER } from '@/lib/risk-intelligence/types';
+import {
+  ExecutiveBanner,
+  InstitutionalCard,
+  InstitutionalCardContent,
+  InstitutionalCardHeader,
+  MetricDisplay,
+  RiskIndicator,
+  StatusBadge,
+  UnderlineTabBar,
+} from '@/components/ui/institutional';
+
+const ENGINE_OVERVIEW_CARDS = [
+  {
+    code: '01',
+    name: 'Title & Land Screening',
+    weight: '30%',
+    desc: 'Survey/TP/FP ownership continuity, encumbrances, NA permission & 7/12 consistency.',
+    icon: Landmark,
+  },
+  {
+    code: '02',
+    name: 'Litigation Intelligence',
+    weight: '20%',
+    desc: 'Civil, NCLT, consumer forum & High Court dispute matching with entity confidence flags.',
+    icon: Scale,
+  },
+  {
+    code: '03',
+    name: 'GujRERA Compliance',
+    weight: '15%',
+    desc: 'Project registration validity, quarterly updates, escrow discipline & possession variance.',
+    icon: ShieldCheck,
+  },
+  {
+    code: '04',
+    name: 'Financial Anomaly',
+    weight: '25%',
+    desc: 'Promoter leverage, charge registry, GST/statutory arrears & cash-flow strain signals.',
+    icon: AlertTriangle,
+  },
+  {
+    code: '05',
+    name: 'Builder Integrity',
+    weight: '10%',
+    desc: 'Historical delivery track record, sister-entity delays & director disqualification checks.',
+    icon: Building2,
+  },
+];
 
 type TabKey =
   | 'dashboard'
@@ -45,18 +93,7 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 ];
 
 function SeverityPill({ severity }: { severity: string }) {
-  const styles: Record<string, string> = {
-    CRITICAL: 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/30',
-    HIGH: 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/25',
-    ELEVATED: 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/30',
-    MODERATE: 'bg-[#B59A70]/10 text-[#B59A70] border-[#B59A70]/30',
-    LOW: 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/30',
-  };
-  return (
-    <span className={`inline-flex px-2 py-0.5 text-[10px] font-mono font-semibold border ${styles[severity] || 'bg-[#EEF0EA] text-[#68736D] border-[#DDE2DB]'}`}>
-      {severity}
-    </span>
-  );
+  return <RiskIndicator level={severity} />;
 }
 
 export default function RiskIntelligenceDashboardPage() {
@@ -241,58 +278,52 @@ export default function RiskIntelligenceDashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-5">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
-            PROVENTA Risk Intelligence Engine &bull; Gujarat MVP
-          </p>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#263238] mt-1">
-            Legal, Title &amp; RERA Financial Risk Intelligence
-          </h1>
-          <p className="text-xs text-[#68736D] mt-1">
-            Investigate the property. Examine the promoter. Detect the risk. Verify the evidence.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setActiveTab('new')}
-            className="h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1.5"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>New Investigation</span>
-          </button>
-          {selectedId && (
-            <>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleRunEngines}
-                className="h-9 px-4 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60"
-              >
-                <Play className="w-3.5 h-3.5 text-[#173C32]" />
-                <span>Run 5 Engines</span>
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleGenerateReport}
-                className="h-9 px-4 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60"
-              >
-                <FileText className="w-3.5 h-3.5 text-[#B59A70]" />
-                <span>Export PDF Report</span>
-              </button>
-            </>
-          )}
-        </div>
-      </div>
+      {/* Executive Risk Masthead */}
+      <ExecutiveBanner
+        eyebrow="PROVENTA Risk Intelligence Engine · Gujarat MVP"
+        title="Legal, Title & RERA Financial Risk Intelligence"
+        description="Investigate the property. Examine the promoter. Detect the risk. Verify the evidence across five weighted institutional engines."
+        badges={<StatusBadge tone="accent">5-Engine Screening</StatusBadge>}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => setActiveTab('new')}
+              className="h-9 px-4 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-semibold rounded-[3px] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>New Investigation</span>
+            </button>
+            {selectedId && (
+              <>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleRunEngines}
+                  className="h-9 px-4 border border-white/30 hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold rounded-[3px] inline-flex items-center gap-1.5 disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5 text-[#B59A70]" />
+                  <span>Run 5 Engines</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleGenerateReport}
+                  className="h-9 px-4 border border-white/30 hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold rounded-[3px] inline-flex items-center gap-1.5 disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5 text-[#B59A70]" />
+                  <span>Export PDF Report</span>
+                </button>
+              </>
+            )}
+          </>
+        }
+      />
 
       {/* Notice Banner */}
       {notice && (
         <div
-          className={`p-3 border text-xs font-medium ${
+          className={`p-3.5 border rounded-[4px] text-xs font-medium ${
             notice.type === 'ok'
               ? 'bg-[#28734D]/10 border-[#28734D]/30 text-[#28734D]'
               : 'bg-[#B44343]/10 border-[#B44343]/30 text-[#B44343]'
@@ -302,33 +333,24 @@ export default function RiskIntelligenceDashboardPage() {
         </div>
       )}
 
-      {/* 10 Subsection Navigation Tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#DDE2DB] pb-3">
-        {TABS.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            onClick={() => setActiveTab(tab.key)}
-            className={`px-3 py-1.5 text-xs font-medium border transition-colors ${
-              activeTab === tab.key
-                ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32]'
-                : 'bg-[#FFFFFF] text-[#68736D] border-[#DDE2DB] hover:text-[#263238] hover:bg-[#F7F7F2]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      {/* Clean Single-Row Horizontal Underline Tabs */}
+      <UnderlineTabBar
+        tabs={TABS.map((t) => ({ id: t.key, label: t.label }))}
+        activeId={activeTab}
+        onSelect={setActiveTab}
+      />
 
       {/* Active Investigation Selector */}
       {investigations.length > 0 && activeTab !== 'new' && (
-        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-[#68736D]">Active Investigation:</span>
+        <InstitutionalCard className="p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs">
+            <span className="font-mono font-semibold uppercase tracking-wider text-[10px] text-[#68736D]">
+              Active Investigation
+            </span>
             <select
               value={selectedId || ''}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-1.5 text-xs text-[#263238] font-medium"
+              className="border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] px-3 py-1.5 text-xs text-[#263238] font-medium"
             >
               {investigations.map((inv) => (
                 <option key={inv.id} value={inv.id}>
@@ -338,168 +360,211 @@ export default function RiskIntelligenceDashboardPage() {
             </select>
           </div>
           {detail && (
-            <div className="text-[11px] font-mono text-[#68736D]">
-              RERA: {detail.reraNumber || 'Not Provided'} &bull; Coverage: {detail.dataCoveragePct}% &bull; Status: {detail.status}
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#68736D]">
+              <StatusBadge tone="neutral">RERA: {detail.reraNumber || 'Not Provided'}</StatusBadge>
+              <StatusBadge tone="primary">Coverage: {detail.dataCoveragePct}%</StatusBadge>
+              <StatusBadge tone="accent">{detail.status}</StatusBadge>
             </div>
           )}
-        </div>
+        </InstitutionalCard>
       )}
 
       {/* TAB 1: NEW INVESTIGATION */}
       {activeTab === 'new' && (
-        <form onSubmit={handleCreateInvestigation} className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-5 max-w-3xl">
-          <div className="border-b border-[#DDE2DB] pb-3">
-            <h2 className="text-base font-bold text-[#263238]">Create New Due Diligence Investigation (Gujarat)</h2>
-            <p className="text-xs text-[#68736D] mt-0.5">
-              Enter known project, RERA, promoter, and land parcel identifiers. Ambiguous entities will be flagged for reviewer confirmation.
-            </p>
-          </div>
+        <InstitutionalCard className="p-6 sm:p-8 max-w-3xl border-t-2 border-t-[#173C32]">
+          <form onSubmit={handleCreateInvestigation} className="space-y-5">
+            <div className="border-b border-[#DDE2DB] pb-3">
+              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#B59A70] font-semibold">
+                Case Initiation
+              </p>
+              <h2 className="font-editorial text-xl font-normal text-[#263238] mt-0.5">
+                Create New Due Diligence Investigation (Gujarat)
+              </h2>
+              <p className="text-xs text-[#68736D] mt-1">
+                Enter known project, RERA, promoter, and land parcel identifiers. Ambiguous entities are automatically flagged for reviewer confirmation.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">Project / Property Name *</label>
-              <input
-                required
-                value={form.subjectName}
-                onChange={(e) => setForm({ ...form, subjectName: e.target.value })}
-                placeholder="e.g. Shilp Revanta, Shela"
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">Project / Property Name *</label>
+                <input
+                  required
+                  value={form.subjectName}
+                  onChange={(e) => setForm({ ...form, subjectName: e.target.value })}
+                  placeholder="e.g. Shilp Revanta, Shela"
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238]"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">GujRERA Registration Number</label>
+                <input
+                  value={form.reraNumber}
+                  onChange={(e) => setForm({ ...form, reraNumber: e.target.value })}
+                  placeholder="PR/GJ/AHMEDABAD/..."
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238] font-mono"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">Developer / Legal Entity Name</label>
+                <input
+                  value={form.developerName}
+                  onChange={(e) => setForm({ ...form, developerName: e.target.value })}
+                  placeholder="e.g. ABC Infrastructure Pvt. Ltd."
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238]"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">Promoter / Director Name</label>
+                <input
+                  value={form.promoterName}
+                  onChange={(e) => setForm({ ...form, promoterName: e.target.value })}
+                  placeholder="Key promoter or partner"
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238]"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">MCA CIN / LLPIN</label>
+                <input
+                  value={form.companyCin}
+                  onChange={(e) => setForm({ ...form, companyCin: e.target.value })}
+                  placeholder="U45200GJ2020PTC..."
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238] font-mono"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">Survey / Block / FP Numbers (comma-separated)</label>
+                <input
+                  value={form.surveyNumbers}
+                  onChange={(e) => setForm({ ...form, surveyNumbers: e.target.value })}
+                  placeholder="e.g. Survey 412/1, FP 88, TP 204"
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238]"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">Locality *</label>
+                <input
+                  required
+                  value={form.locality}
+                  onChange={(e) => setForm({ ...form, locality: e.target.value })}
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238]"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#263238] mb-1">City *</label>
+                <input
+                  required
+                  value={form.city}
+                  onChange={(e) => setForm({ ...form, city: e.target.value })}
+                  className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] rounded-[3px] text-[#263238]"
+                />
+              </div>
             </div>
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">GujRERA Registration Number</label>
-              <input
-                value={form.reraNumber}
-                onChange={(e) => setForm({ ...form, reraNumber: e.target.value })}
-                placeholder="PR/GJ/AHMEDABAD/..."
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238] font-mono"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">Developer / Legal Entity Name</label>
-              <input
-                value={form.developerName}
-                onChange={(e) => setForm({ ...form, developerName: e.target.value })}
-                placeholder="e.g. ABC Infrastructure Pvt. Ltd."
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">Promoter / Director Name</label>
-              <input
-                value={form.promoterName}
-                onChange={(e) => setForm({ ...form, promoterName: e.target.value })}
-                placeholder="Key promoter or partner"
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">MCA CIN / LLPIN</label>
-              <input
-                value={form.companyCin}
-                onChange={(e) => setForm({ ...form, companyCin: e.target.value })}
-                placeholder="U45200GJ2020PTC..."
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238] font-mono"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">Survey / Block / FP Numbers (comma-separated)</label>
-              <input
-                value={form.surveyNumbers}
-                onChange={(e) => setForm({ ...form, surveyNumbers: e.target.value })}
-                placeholder="e.g. Survey 412/1, FP 88, TP 204"
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">Locality *</label>
-              <input
-                required
-                value={form.locality}
-                onChange={(e) => setForm({ ...form, locality: e.target.value })}
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#263238] mb-1">City *</label>
-              <input
-                required
-                value={form.city}
-                onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="w-full h-10 px-3 border border-[#DDE2DB] bg-[#F7F7F2] text-[#263238]"
-              />
-            </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={busy}
-            className="h-10 px-6 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider disabled:opacity-60"
-          >
-            {busy ? 'Creating...' : 'Create Investigation'}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={busy}
+              className="h-10 px-6 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-[3px] disabled:opacity-60 cursor-pointer"
+            >
+              {busy ? 'Creating...' : 'Create Investigation'}
+            </button>
+          </form>
+        </InstitutionalCard>
       )}
 
       {/* TAB 2: INVESTIGATION DASHBOARD */}
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
           {!detail ? (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-10 text-center space-y-3">
-              <ShieldCheck className="w-7 h-7 text-[#173C32] mx-auto" />
-              <p className="text-sm font-semibold text-[#263238]">
-                {loading ? 'Loading investigations...' : 'No Risk Investigations Yet'}
-              </p>
-              <p className="text-xs text-[#68736D] max-w-md mx-auto">
-                Start a due-diligence investigation for any Gujarat project, land parcel, or developer to run all five risk engines and generate an evidence-linked PDF dossier.
-              </p>
-              <button
-                type="button"
-                onClick={() => setActiveTab('new')}
-                className="px-5 py-2.5 bg-[#173C32] text-[#FFFFFF] text-xs font-semibold"
-              >
-                Create First Investigation
-              </button>
+            <div className="space-y-6">
+              {/* 5-Engine Architectural Screening Matrix */}
+              <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#173C32]">
+                <InstitutionalCardHeader className="bg-[#F7F7F2]/70">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#B59A70] font-semibold">
+                      Institutional Due Diligence Architecture
+                    </span>
+                    <h2 className="text-base font-bold text-[#263238] mt-0.5">
+                      Weighted 5-Engine Risk Screening Framework
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('new')}
+                    className="h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-[3px] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>{loading ? 'Loading…' : 'Create First Investigation'}</span>
+                  </button>
+                </InstitutionalCardHeader>
+                <InstitutionalCardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    {ENGINE_OVERVIEW_CARDS.map((eng) => {
+                      const EngIcon = eng.icon;
+                      return (
+                        <div
+                          key={eng.code}
+                          className="bg-[#F7F7F2] border border-[#DDE2DB] border-l-2 border-l-[#173C32] rounded-[3px] p-4 flex flex-col justify-between gap-3"
+                        >
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-[11px] font-bold text-[#B59A70]">
+                                {eng.code}
+                              </span>
+                              <StatusBadge tone="primary">{eng.weight} WT</StatusBadge>
+                            </div>
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-[#263238]">
+                              <EngIcon className="w-3.5 h-3.5 text-[#173C32] shrink-0" />
+                              <span>{eng.name}</span>
+                            </div>
+                            <p className="text-[11px] text-[#68736D] leading-relaxed">
+                              {eng.desc}
+                            </p>
+                          </div>
+                          <div className="pt-2 border-t border-[#DDE2DB] flex items-center justify-between text-[10px] font-mono text-[#68736D]">
+                            <span>Non-Concealable</span>
+                            <span className="text-[#173C32] font-semibold">READY</span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </InstitutionalCardContent>
+              </InstitutionalCard>
             </div>
           ) : (
             <>
               {/* Score & Coverage Ribbon */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Overall Risk Score</span>
-                  <div className="text-2xl font-mono font-bold text-[#263238] tabular-nums">
-                    {detail.overallRiskScore !== null ? `${detail.overallRiskScore} / 100` : 'Pending Run'}
-                  </div>
-                  <span className="text-[11px] font-mono text-[#173C32]">Band: {detail.riskBand}</span>
-                </div>
-
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Data Coverage</span>
-                  <div className="text-2xl font-mono font-bold text-[#263238] tabular-nums">
-                    {detail.dataCoveragePct}%
-                  </div>
-                  <span className="text-[11px] text-[#68736D]">Confidence: {detail.confidenceLevel}</span>
-                </div>
-
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Critical Overrides</span>
-                  <div className="text-2xl font-mono font-bold text-[#B44343] tabular-nums">
-                    {detail.criticalOverrideTriggered ? 'TRIGGERED' : 'NONE'}
-                  </div>
-                  <span className="text-[11px] text-[#68736D]">Non-concealable risk floor</span>
-                </div>
-
-                <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase text-[#68736D]">Findings &amp; Evidence</span>
-                  <div className="text-2xl font-mono font-bold text-[#263238] tabular-nums">
-                    {detail.findings?.length || 0} / {detail.documents?.length || 0} docs
-                  </div>
-                  <span className="text-[11px] text-[#68736D]">Human review supported</span>
-                </div>
+                <MetricDisplay
+                  label="Overall Risk Score"
+                  value={detail.overallRiskScore !== null ? `${detail.overallRiskScore} / 100` : 'Pending Run'}
+                  subtext={`Band: ${detail.riskBand}`}
+                  accent="forest"
+                  badge={<RiskIndicator level={detail.riskBand} />}
+                />
+                <MetricDisplay
+                  label="Data Coverage"
+                  value={`${detail.dataCoveragePct}%`}
+                  subtext={`Confidence: ${detail.confidenceLevel}`}
+                  accent="brass"
+                />
+                <MetricDisplay
+                  label="Critical Overrides"
+                  value={detail.criticalOverrideTriggered ? 'TRIGGERED' : 'NONE'}
+                  subtext="Non-concealable risk floor"
+                  accent={detail.criticalOverrideTriggered ? 'danger' : 'success'}
+                />
+                <MetricDisplay
+                  label="Findings & Evidence"
+                  value={`${detail.findings?.length || 0} / ${detail.documents?.length || 0} docs`}
+                  subtext="Human review supported"
+                  accent="forest"
+                />
               </div>
 
               {/* Weighted Category Breakdown (30/20/15/25/10) */}
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-3">
+              <InstitutionalCard className="p-5 space-y-4">
                 <h2 className="text-sm font-bold text-[#263238]">
                   Weighted Risk Model Breakdown (Title 30% · Litigation 20% · RERA 15% · Financial 25% · Promoter 10%)
                 </h2>
@@ -510,22 +575,33 @@ export default function RiskIntelligenceDashboardPage() {
                     { label: 'RERA Compliance (15%)', val: latestSnapshot?.reraScore },
                     { label: 'Financial Anomaly (25%)', val: latestSnapshot?.financialScore },
                     { label: 'Promoter Integrity (10%)', val: latestSnapshot?.promoterScore },
-                  ].map((c) => (
-                    <div key={c.label} className="p-3 bg-[#F7F7F2] border border-[#DDE2DB]">
-                      <div className="text-[10px] text-[#68736D]">{c.label}</div>
-                      <div className="text-base font-mono font-bold text-[#263238] mt-1 tabular-nums">
-                        {c.val !== null && c.val !== undefined ? `${c.val}` : 'INSUFFICIENT_DATA'}
+                  ].map((c) => {
+                    const score = typeof c.val === 'number' ? Math.min(100, Math.max(0, c.val)) : 0;
+                    return (
+                      <div key={c.label} className="p-3.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] space-y-2">
+                        <div className="text-[10px] font-medium text-[#68736D]">{c.label}</div>
+                        <div className="text-base font-mono font-bold text-[#263238] tabular-nums">
+                          {c.val !== null && c.val !== undefined ? `${c.val}` : 'INSUFFICIENT_DATA'}
+                        </div>
+                        <div className="h-1.5 w-full bg-[#DDE2DB] rounded-[1px] overflow-hidden">
+                          {typeof c.val === 'number' && (
+                            <div
+                              className={`h-full ${score >= 70 ? 'bg-[#B44343]' : score >= 40 ? 'bg-[#A66A20]' : 'bg-[#28734D]'}`}
+                              style={{ width: `${Math.max(6, score)}%` }}
+                            />
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
-              </div>
+              </InstitutionalCard>
 
               {/* Evidence-Linked Findings + Human Review Controls */}
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-4">
+              <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
                   <h2 className="text-sm font-bold text-[#263238]">Evidence-Linked Findings &amp; Human Review</h2>
-                  <span className="text-[11px] text-[#68736D]">{detail.findings?.length || 0} total findings</span>
+                  <span className="text-[11px] font-mono text-[#68736D]">{detail.findings?.length || 0} total findings</span>
                 </div>
 
                 {(detail.findings || []).length === 0 ? (
@@ -535,7 +611,7 @@ export default function RiskIntelligenceDashboardPage() {
                 ) : (
                   <div className="space-y-3">
                     {detail.findings.map((f: any) => (
-                      <div key={f.id} className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] space-y-2">
+                      <div key={f.id} className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <SeverityPill severity={f.severity} />

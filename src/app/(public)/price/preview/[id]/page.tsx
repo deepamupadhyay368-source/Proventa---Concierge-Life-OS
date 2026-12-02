@@ -20,6 +20,7 @@ import {
   Scale,
   Sparkles,
 } from 'lucide-react';
+import { ExecutiveBanner, StatusBadge } from '@/components/ui/institutional';
 
 interface PreviewData {
   requestId: string;
@@ -187,35 +188,19 @@ export default function ValuationPreviewPage() {
   const { propertySummary, coverage, pricing, deliveryExpectations } = data;
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans antialiased py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans antialiased py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
-        
-        {/* Header Breadcrumb & Status */}
-        <div className="border-b border-[#DDE2DB] pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="inline-block w-2.5 h-2.5 bg-[#173C32]" />
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#173C32]">
-                REPORT PREVIEW &bull; COVERAGE VERIFIED
-              </span>
-            </div>
-            <h1 className="font-editorial text-2xl sm:text-4xl font-bold text-[#263238] tracking-tight">
-              Evidence Coverage Preview
-            </h1>
-            <p className="text-xs font-mono text-[#68736D] mt-1">
-              Reference: <strong className="text-[#263238]">{data.referenceNo}</strong> &bull; Micro-Market: {coverage.localityName}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 self-start sm:self-center">
-            <span className="px-3 py-1 bg-[#173C32] text-white text-[10px] font-mono uppercase tracking-wider font-bold">
-              Free Report Access
-            </span>
-            <span className="px-3 py-1 bg-[#173C32]/10 text-[#173C32] border border-[#173C32]/30 text-[10px] font-mono font-bold uppercase tracking-wider">
-              Coverage: {coverage.coverageLevel}
-            </span>
-          </div>
-        </div>
+        <ExecutiveBanner
+          eyebrow="REPORT PREVIEW · COVERAGE VERIFIED"
+          title="Evidence Coverage Preview"
+          description={`Reference: ${data.referenceNo} · Micro-Market: ${coverage.localityName}`}
+          badges={
+            <>
+              <StatusBadge tone="accent">Free Report Access</StatusBadge>
+              <StatusBadge tone="primary">Coverage: {coverage.coverageLevel}</StatusBadge>
+            </>
+          }
+        />
 
         {generationError && (
           <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-3">

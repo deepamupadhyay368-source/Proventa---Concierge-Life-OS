@@ -195,36 +195,36 @@ export default function ProventaPricePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans antialiased py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto space-y-6">
-        {/* Unified Valuation Intelligence Mode Switcher (Preserves 100% of existing 12-Factor Residential Dossier) */}
-        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Clean Institutional Mode Switcher */}
+        <div className="border-b border-[#DDE2DB] bg-[#FFFFFF] border rounded-[4px] px-5 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-6 overflow-x-auto">
             <button
               type="button"
               onClick={() => setWorkspaceMode('MULTI_METHOD')}
-              className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors ${
+              className={`py-3 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'MULTI_METHOD'
-                  ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32]'
-                  : 'bg-[#FFFFFF] text-[#68736D] border-[#DDE2DB] hover:text-[#263238]'
+                  ? 'border-[#173C32] text-[#173C32]'
+                  : 'border-transparent text-[#68736D] hover:text-[#263238]'
               }`}
             >
-              Valuation Intelligence Engine (All 11 Asset Classes · 5 Methods)
+              Multi-Method Valuation Engine (11 Asset Classes &middot; 5 Engines)
             </button>
             <button
               type="button"
               onClick={() => setWorkspaceMode('RESIDENTIAL_12_FACTOR')}
-              className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors ${
+              className={`py-3 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'RESIDENTIAL_12_FACTOR'
-                  ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32]'
-                  : 'bg-[#FFFFFF] text-[#68736D] border-[#DDE2DB] hover:text-[#263238]'
+                  ? 'border-[#173C32] text-[#173C32]'
+                  : 'border-transparent text-[#68736D] hover:text-[#263238]'
               }`}
             >
-              12-Factor Residential Dossier (Certified Preview Flow)
+              12-Factor Residential Dossier (Step-by-Step Flow)
             </button>
           </div>
-          <span className="text-[11px] text-[#68736D]">
-            Route: <code className="font-mono">/price</code> · Unified PROVENTA Valuation Experience
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#B59A70] pb-2 sm:pb-0 font-semibold">
+            Free Access Policy Active
           </span>
         </div>
 
