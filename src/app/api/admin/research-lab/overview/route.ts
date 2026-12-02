@@ -108,10 +108,17 @@ export async function GET() {
   for (const item of stage4e.reviewQueue) {
     if (item.connectorId === 'CPWD' && item.reviewStatus === 'INGESTED') {
       const cat = String((item.observation as Partial<Stage4ECandidateRecord['observation']> & { category?: string })?.category || '');
+      if (cat.includes('FOUNDATION')) ingestedCpwdDomains.add('STRUCTURAL_SYSTEMS');
+      if (cat.includes('STRUCTURAL')) ingestedCpwdDomains.add('STRUCTURAL_SYSTEMS');
+      if (cat.includes('CEMENT')) ingestedCpwdDomains.add('CEMENT_AND_CONCRETE');
+      if (cat.includes('STEEL')) ingestedCpwdDomains.add('REINFORCEMENT_STEEL');
+      if (cat.includes('MASONRY')) ingestedCpwdDomains.add('MASONRY_AND_BLOCKS');
+      if (cat.includes('FLOORING')) ingestedCpwdDomains.add('FLOORING_AND_FINISHES');
+      if (cat.includes('DOOR') || cat.includes('WINDOW')) ingestedCpwdDomains.add('DOORS_AND_WINDOWS');
+      if (cat.includes('PLUMBING')) ingestedCpwdDomains.add('PLUMBING');
       if (cat.includes('ELECTRICAL')) ingestedCpwdDomains.add('ELECTRICAL_INSTALLATIONS');
       if (cat.includes('HVAC')) ingestedCpwdDomains.add('HVAC_AND_FIRE_SAFETY');
-      if (cat.includes('STRUCTURAL')) ingestedCpwdDomains.add('STRUCTURAL_SYSTEMS');
-      if (cat.includes('PLUMBING')) ingestedCpwdDomains.add('PLUMBING');
+      if (cat.includes('WATERPROOFING') || cat.includes('ROOFING')) ingestedCpwdDomains.add('WATERPROOFING_AND_ENVELOPE');
     }
   }
 

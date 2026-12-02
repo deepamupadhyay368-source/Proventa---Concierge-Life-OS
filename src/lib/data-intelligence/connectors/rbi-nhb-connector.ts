@@ -291,10 +291,12 @@ export function parseRbiHpiReleaseText(params: {
 
 export async function runRbiNhbLiveConnector(options?: {
   maxPdfDownloads?: number;
+  maxRbiReleases?: number;
   fetchImpl?: typeof fetch;
 }): Promise<ConnectorExecutionReport<MacroMarketIndicatorObservation>> {
   const startedAtIso = new Date().toISOString();
-  const maxPdfDownloads = options?.maxPdfDownloads ?? 2;
+  const maxPdfDownloads = options?.maxPdfDownloads ?? 6;
+  const maxRbiReleases = options?.maxRbiReleases ?? 4;
   const discoveredUrls: string[] = [];
   const retrievedDocuments: ConnectorExtractedDocument[] = [];
   const deadLetters: ConnectorDeadLetterItem[] = [];
@@ -402,7 +404,8 @@ export async function runRbiNhbLiveConnector(options?: {
     const rbiHtml = rbiIndexRes.buffer.toString('utf8');
     const hpiLinkRx = /<a\b[^>]*href=["']([^"']*BS_PressReleaseDisplay\.aspx\?prid=\d+[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
     let hm: RegExpExecArray | null;
-    while ((hm = hpiLinkRx.exec(rbiHtml)) !== null) {
+    let rbiExtractedCount = 0;
+    while ((hm = hpiLinkRx.exec(rbiHtml)) !== null && rbiExtractedCount < maxRbiReleases) {
       const label = hm[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       if (!/house price index/i.test(label)) continue;
       const prUrl = new URL(hm[1], 'https://www.rbi.org.in/Scripts/').toString();
@@ -413,6 +416,7 @@ export async function runRbiNhbLiveConnector(options?: {
         fetchImpl: options?.fetchImpl,
       });
       if (prRes.ok) {
+        rbiExtractedCount++;
         retrievedDocuments.push({
           url: prUrl,
           finalUrl: prRes.finalUrl,
@@ -434,7 +438,6 @@ export async function runRbiNhbLiveConnector(options?: {
         validatedRecords.push(...parsedRbi.validatedRecords);
         rejectedRecords.push(...parsedRbi.rejectedRecords);
       }
-      break; // extract latest available HPI press release on index
     }
   } else {
     deadLetters.push({

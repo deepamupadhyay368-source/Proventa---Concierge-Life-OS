@@ -17,7 +17,7 @@ function isAdminSession(session: Awaited<ReturnType<typeof getSession>>): boolea
 }
 
 const triggerSchema = z.object({
-  connectorId: z.enum(['CPWD', 'RBI_NHB', 'AUDA', 'GMRC', 'GUJRERA']),
+  connectorId: z.enum(['CPWD', 'RBI_NHB', 'AUDA', 'GMRC', 'GUJRERA', 'GARVI_STATUTORY', 'GUJARAT_INFRA']),
 });
 
 export async function GET() {

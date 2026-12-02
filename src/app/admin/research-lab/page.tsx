@@ -18,7 +18,14 @@ import {
 } from 'lucide-react';
 
 interface Stage4EConnectorCard {
-  connectorId: 'CPWD' | 'RBI_NHB' | 'AUDA' | 'GMRC' | 'GUJRERA';
+  connectorId:
+    | 'CPWD'
+    | 'RBI_NHB'
+    | 'AUDA'
+    | 'GMRC'
+    | 'GUJRERA'
+    | 'GARVI_STATUTORY'
+    | 'GUJARAT_INFRA';
   sourceCode: string;
   displayName: string;
   datasetClass: string;
@@ -209,6 +216,19 @@ function boundaryWarningPill(item: Stage4EReviewItem): string {
   }
   if (item.connectorId === 'GUJRERA') {
     return 'PUBLIC DISCLOSURE · NOT TITLE/ESCROW PROOF';
+  }
+  if (item.connectorId === 'GARVI_STATUTORY') {
+    const sub = String(obs.recordSubtype || '');
+    return sub === 'REGISTRATION_PERFORMANCE_STATS'
+      ? 'AGGREGATE STATS ONLY · NOT INDIVIDUAL TRANSACTION'
+      : 'STATUTORY JANTRI/SRO REF · NEVER PROPERTY TRANSACTION';
+  }
+  if (item.connectorId === 'GUJARAT_INFRA') {
+    const st = String(obs.status || 'UNDER_CONSTRUCTION');
+    if (st === 'SPECIFICATION_GUIDELINE') return 'R&B GUIDELINE REF · NOT INSTALLED PROOF';
+    return st === 'OPERATIONAL'
+      ? 'OPERATIONAL ZONE/CORRIDOR VERIFIED'
+      : `${st} · NON-OPERATIONAL · NO CONFIRMED CONNECTIVITY`;
   }
   return item.datasetClass;
 }
@@ -437,11 +457,11 @@ export default function AdminResearchLabPage() {
             <div className="bg-[#FFFFFF] border border-[#E8EBEF] p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-[#202B38]">
-                  Stage 4E Live Public Extraction Connectors (5 Categories)
+                  Stage 4E/5 Live Public Extraction Connectors ({stage4e.connectors.length} Categories)
                 </h2>
                 <span className="text-[11px] text-[#697586]">SSRF + Redirect Allowlist + SHA-256 Enforced</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                 {stage4e.connectors.map((c) => (
                   <div key={c.connectorId} className="border border-[#E8EBEF] bg-[#F7F8FA] p-3.5 flex flex-col justify-between gap-3">
                     <div className="space-y-1.5">

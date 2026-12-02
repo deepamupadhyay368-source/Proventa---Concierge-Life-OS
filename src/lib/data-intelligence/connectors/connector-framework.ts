@@ -17,7 +17,14 @@ import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { z } from 'zod';
 
-export type Stage4EConnectorId = 'CPWD' | 'RBI_NHB' | 'AUDA' | 'GMRC' | 'GUJRERA';
+export type Stage4EConnectorId =
+  | 'CPWD'
+  | 'RBI_NHB'
+  | 'AUDA'
+  | 'GMRC'
+  | 'GUJRERA'
+  | 'GARVI_STATUTORY'
+  | 'GUJARAT_INFRA';
 
 export type PipelineLifecycleStage =
   | 'DISCOVERED'
@@ -40,7 +47,8 @@ export interface ConnectorDefinition {
     | 'MACRO_MARKET_INDICATOR'
     | 'PLANNING_AND_DEVELOPMENT_CONTEXT'
     | 'INFRASTRUCTURE_CONTEXT'
-    | 'REGULATORY_PROJECT_DISCLOSURE';
+    | 'REGULATORY_PROJECT_DISCLOSURE'
+    | 'STATUTORY_AND_GUIDANCE_CONTEXT';
   allowedHostnames: string[];
   rateLimitPerMinute: number;
   seedUrls: string[];
@@ -113,6 +121,44 @@ export const STAGE4E_CONNECTORS: Record<Stage4EConnectorId, ConnectorDefinition>
     governanceNote:
       'Public statutory disclosures only; stops honestly if SPA/CAPTCHA/auth gate blocks static access. Never infers escrow balances, diversion, fraud, or clear title.',
   },
+  GARVI_STATUTORY: {
+    connectorId: 'GARVI_STATUTORY',
+    sourceCode: 'STAGE5_GARVI_STATUTORY_AND_JANTRI',
+    displayName: 'Gujarat IGR / gARVI Statutory Directory, Registration Stats & Jantri GRs',
+    datasetClass: 'STATUTORY_AND_GUIDANCE_CONTEXT',
+    allowedHostnames: ['garvi.gujarat.gov.in'],
+    rateLimitPerMinute: 4,
+    seedUrls: [
+      'https://garvi.gujarat.gov.in/FrmDailyData_New.aspx',
+      'https://garvi.gujarat.gov.in/Download/HelpFile/gARVI_SRO_Office_list.xlsx',
+      'https://garvi.gujarat.gov.in/PDF/GR_Jantry_2023.PDF',
+      'https://garvi.gujarat.gov.in/Download/HelpFile/Jantri2024%20Vandha%20Suchan%20GR%2020.11.2024.pdf',
+      'https://garvi.gujarat.gov.in/frmIndex2_New.aspx',
+    ],
+    governanceNote:
+      'Retrieves ONLY CAPTCHA-free public SRO directory XLSX, registration performance statistics, and official Jantri Government Resolutions. Strictly flags CAPTCHA/OTP-gated Index-2 lookup as blocked without bypass and NEVER treats guidance/stats as registered sale transactions.',
+  },
+  GUJARAT_INFRA: {
+    connectorId: 'GUJARAT_INFRA',
+    sourceCode: 'STAGE5_GUJARAT_CORRIDORS_AND_RNB_SPECS',
+    displayName: 'NHSRCL Bullet Train, GIFT City & Gujarat R&B Public Bulletins',
+    datasetClass: 'INFRASTRUCTURE_CONTEXT',
+    allowedHostnames: [
+      'www.nhsrcl.in',
+      'nhsrcl.in',
+      'www.giftgujarat.in',
+      'api.giftgujarat.in',
+      'rnb.gujarat.gov.in',
+    ],
+    rateLimitPerMinute: 6,
+    seedUrls: [
+      'https://www.nhsrcl.in/all-stations.aspx',
+      'https://www.giftgujarat.in/',
+      'https://rnb.gujarat.gov.in/Pages/Contents/Publication',
+    ],
+    governanceNote:
+      'Extracts non-CAPTCHA corridor station milestones (NHSRCL Mumbai–Ahmedabad HSR), GIFT City statutory brochures, and Gujarat R&B building guidelines. Stops cleanly on CAPTCHA-gated lookups.',
+  },
 };
 
 export const ALLOWED_CONTENT_TYPES = [
@@ -122,6 +168,7 @@ export const ALLOWED_CONTENT_TYPES = [
   'text/csv',
   'application/json',
   'text/plain',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 ] as const;
 
 export const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024; // 10 MB hard ceiling
@@ -366,7 +413,8 @@ export async function safeFetchDocument(options: SafeFetchOptions): Promise<Safe
         try {
           const headers: Record<string, string> = {
             'User-Agent': 'PROVENTA-ResearchLab/1.0 (+https://www.proventa.in; lawful-public-research)',
-            Accept: 'text/html,application/xhtml+xml,application/pdf,text/csv,application/json,text/plain;q=0.9',
+            Accept:
+              'text/html,application/xhtml+xml,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,application/json,text/plain,*/*;q=0.8',
           };
           if (options.cookieHeader) {
             headers.Cookie = options.cookieHeader;
@@ -529,6 +577,22 @@ export async function safeFetchDocument(options: SafeFetchOptions): Promise<Safe
               httpStatus: res.status,
               errorCode: pdfCheck.reason || 'INVALID_PDF',
               errorMessage: `PDF safety/magic-byte check failed: ${pdfCheck.reason}`,
+              retrievedAtIso: new Date().toISOString(),
+              attemptsUsed: attempt,
+              deadLettered: true,
+            };
+          }
+        }
+        if (ctCheck.normalizedMime === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+          if (buffer.length < 22 || buffer[0] !== 0x50 || buffer[1] !== 0x4b) {
+            return {
+              ok: false,
+              requestedUrl: options.url,
+              finalUrl: currentUrl,
+              redirectChain,
+              httpStatus: res.status,
+              errorCode: 'INVALID_XLSX_MAGIC_BYTES',
+              errorMessage: 'Spreadsheet payload failed ZIP/OOXML magic-byte verification.',
               retrievedAtIso: new Date().toISOString(),
               attemptsUsed: attempt,
               deadLettered: true,
@@ -942,12 +1006,169 @@ export const gujReraDisclosureObservationSchema = z.object({
 });
 export type GujReraDisclosureObservation = z.infer<typeof gujReraDisclosureObservationSchema>;
 
+export const garviStatutoryObservationSchema = z.object({
+  datasetClass: z.enum(['OFFICIAL_GUIDANCE_VALUE', 'OFFICIAL_MACRO_INDICATOR']),
+  treatedAsIndividualTransaction: z.literal(false),
+  authority: z.literal('IGR_GUJARAT_GARVI'),
+  recordSubtype: z.enum([
+    'REGISTRATION_PERFORMANCE_STATS',
+    'SRO_OFFICE_DIRECTORY',
+    'JANTRI_GR_NOTIFICATION',
+  ]),
+  title: z.string().min(3).max(240),
+  district: z.string().max(100).nullable(),
+  localityOrJurisdiction: z.string().max(240).nullable(),
+  officeAddress: z.string().max(380).nullable(),
+  statutoryStatus: z.enum(['APPROVED_EFFECTIVE', 'PROPOSED_OBJECTION_DRAFT', 'AGGREGATE_PUBLIC_METRIC']),
+  publicationOrAsOfDateIso: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+  metricsJson: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])),
+  extractionLimitationNote: z.string().max(320).nullable(),
+  sourceDocumentUrl: z.string().url(),
+  documentSha256: z.string().length(64),
+});
+export type GarviStatutoryObservation = z.infer<typeof garviStatutoryObservationSchema>;
+
+export const gujaratInfraObservationSchema = z.object({
+  datasetClass: z.enum(['OFFICIAL_INFRASTRUCTURE_RECORD', 'PROJECT_SPECIFICATION']),
+  authority: z.enum(['NHSRCL', 'GIFT_CITY', 'GUJARAT_RNB']),
+  corridorOrProjectName: z.string().min(3).max(200),
+  milestoneOrAssetName: z.string().min(2).max(200),
+  city: z.string().min(2).max(100),
+  status: z.enum(['ANNOUNCED', 'APPROVED', 'UNDER_CONSTRUCTION', 'TRIAL_RUN', 'OPERATIONAL', 'SPECIFICATION_GUIDELINE']),
+  maySupportConfirmedConnectivityClaim: z.boolean(),
+  provesInstalledQuality: z.literal(false),
+  publicationOrMilestoneDateIso: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+  sourceDocumentUrl: z.string().url(),
+  documentSha256: z.string().length(64),
+}).refine(
+  (d) => !(d.maySupportConfirmedConnectivityClaim && d.status !== 'OPERATIONAL'),
+  {
+    message:
+      'INVARIANT_VIOLATION: Only OPERATIONAL infrastructure records may set maySupportConfirmedConnectivityClaim=true.',
+  }
+);
+export type GujaratInfraObservation = z.infer<typeof gujaratInfraObservationSchema>;
+
 export type AnyStage4EObservation =
   | CpwdCostItemObservation
   | MacroMarketIndicatorObservation
   | AudaPlanningObservation
   | GmrcInfrastructureObservation
-  | GujReraDisclosureObservation;
+  | GujReraDisclosureObservation
+  | GarviStatutoryObservation
+  | GujaratInfraObservation;
+
+/**
+ * Deterministic zero-dependency OOXML (.xlsx) worksheet text-row extractor using Node zlib.
+ * Bounds uncompressed entry expansion to <= 20 MB to stay safe against zip bombs.
+ */
+export function extractXlsxRowsDeterministic(buffer: Buffer, maxRows = 300): string[][] {
+  if (!buffer || buffer.length < 22 || buffer[0] !== 0x50 || buffer[1] !== 0x4b) return [];
+  let eocd = -1;
+  for (let i = buffer.length - 22; i >= Math.max(0, buffer.length - 65558); i--) {
+    if (buffer.readUInt32LE(i) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return [];
+
+  const cdOffset = buffer.readUInt32LE(eocd + 16);
+  const cdTotal = buffer.readUInt16LE(eocd + 10);
+  const entries = new Map<string, Buffer>();
+  let p = cdOffset;
+  let totalDecompressed = 0;
+
+  for (let k = 0; k < cdTotal && p + 46 <= buffer.length; k++) {
+    if (buffer.readUInt32LE(p) !== 0x02014b50) break;
+    const compMethod = buffer.readUInt16LE(p + 10);
+    const compSize = buffer.readUInt32LE(p + 20);
+    const uncompSize = buffer.readUInt32LE(p + 24);
+    const nameLen = buffer.readUInt16LE(p + 28);
+    const extraLen = buffer.readUInt16LE(p + 30);
+    const commentLen = buffer.readUInt16LE(p + 32);
+    const localOff = buffer.readUInt32LE(p + 42);
+    const name = buffer.subarray(p + 46, p + 46 + nameLen).toString('utf8');
+    p += 46 + nameLen + extraLen + commentLen;
+
+    if (!name.startsWith('xl/sharedStrings.xml') && !/^xl\/worksheets\/sheet\d+\.xml$/i.test(name)) {
+      continue;
+    }
+    if (uncompSize > 10 * 1024 * 1024 || totalDecompressed + uncompSize > 20 * 1024 * 1024) continue;
+    if (localOff + 30 > buffer.length) continue;
+
+    const lNameLen = buffer.readUInt16LE(localOff + 26);
+    const lExtraLen = buffer.readUInt16LE(localOff + 28);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    if (dataStart + compSize > buffer.length) continue;
+
+    try {
+      const raw = buffer.subarray(dataStart, dataStart + compSize);
+      const out = compMethod === 8 ? zlib.inflateRawSync(raw) : raw;
+      totalDecompressed += out.length;
+      entries.set(name, out);
+    } catch {
+      // skip corrupt XML entry
+    }
+  }
+
+  const sharedStringsXml = entries.get('xl/sharedStrings.xml')?.toString('utf8') || '';
+  const sharedStrings: string[] = [];
+  if (sharedStringsXml) {
+    const siRx = /<si\b[^>]*>([\s\S]*?)<\/si>/gi;
+    let siMatch: RegExpExecArray | null;
+    while ((siMatch = siRx.exec(sharedStringsXml)) !== null) {
+      const textParts = [...siMatch[1].matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/gi)].map((m) =>
+        m[1]
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+      );
+      sharedStrings.push(textParts.join('').replace(/\s+/g, ' ').trim());
+    }
+  }
+
+  const sheetXml = entries.get('xl/worksheets/sheet1.xml')?.toString('utf8') || '';
+  if (!sheetXml) return [];
+
+  const rows: string[][] = [];
+  const rowRx = /<row\b[^>]*>([\s\S]*?)<\/row>/gi;
+  let rowMatch: RegExpExecArray | null;
+  while ((rowMatch = rowRx.exec(sheetXml)) !== null && rows.length < maxRows) {
+    const rowCells: string[] = [];
+    const cellRx = /<c\b([^>]*)>([\s\S]*?)<\/c>/gi;
+    let cellMatch: RegExpExecArray | null;
+    while ((cellMatch = cellRx.exec(rowMatch[1])) !== null) {
+      const attrs = cellMatch[1];
+      const body = cellMatch[2];
+      const tMatch = attrs.match(/\bt=["']([^"']+)["']/i);
+      const cellType = tMatch ? tMatch[1] : '';
+      let val = '';
+      if (cellType === 'inlineStr') {
+        val = (body.match(/<t\b[^>]*>([\s\S]*?)<\/t>/i)?.[1] || '').trim();
+      } else {
+        const vMatch = body.match(/<v>([\s\S]*?)<\/v>/i);
+        const rawV = vMatch ? vMatch[1].trim() : '';
+        if (cellType === 's') {
+          const idx = Number(rawV);
+          val = Number.isInteger(idx) && sharedStrings[idx] !== undefined ? sharedStrings[idx] : '';
+        } else {
+          val = rawV;
+        }
+      }
+      // Strip spreadsheet formula injection prefixes cleanly
+      const sanitized = val.replace(/^[=+\-@]+/, '').replace(/\s+/g, ' ').trim();
+      rowCells.push(sanitized);
+    }
+    if (rowCells.some((c) => c.length > 0)) {
+      rows.push(rowCells);
+    }
+  }
+
+  return rows;
+}
 
 export interface ConnectorExtractedDocument {
   url: string;

@@ -30,6 +30,8 @@ import { runRbiNhbLiveConnector } from './rbi-nhb-connector';
 import { runAudaLiveConnector } from './auda-connector';
 import { runGmrcLiveConnector } from './gmrc-connector';
 import { runGujReraLiveConnector } from './gujrera-connector';
+import { runGarviStatutoryLiveConnector } from './garvi-connector';
+import { runGujaratInfraLiveConnector } from './gujarat-infra-connector';
 
 export const STAGE4E_SOURCE_CODES = Object.values(STAGE4E_CONNECTORS).map((c) => c.sourceCode);
 
@@ -133,6 +135,10 @@ export async function runSingleConnectorLive(
       return runGmrcLiveConnector();
     case 'GUJRERA':
       return runGujReraLiveConnector();
+    case 'GARVI_STATUTORY':
+      return runGarviStatutoryLiveConnector();
+    case 'GUJARAT_INFRA':
+      return runGujaratInfraLiveConnector();
   }
 }
 
@@ -249,7 +255,9 @@ export async function executeAndPersistConnectorRun(params: {
 
     if (existingRow) {
       const existing = JSON.parse(existingRow.value) as Stage4ECandidateRecord;
-      if (existing.documentSha256 === rec.payload.documentSha256) {
+      // Preserve prior verified/flagged/rejected review state when semantic dedupeKey is unchanged
+      // (avoids resetting reviewed rows solely due to dynamic HTML __VIEWSTATE or timestamp nonces).
+      if (existing.documentSha256 === rec.payload.documentSha256 || existing.dedupeKey === rec.dedupeKey) {
         existingDuplicatesSkipped++;
         persistedCandidateIds.push(candidateId);
         continue;
@@ -452,61 +460,166 @@ export async function applyHumanReviewDecision(params: {
   if (params.action === 'APPROVE_AND_INGEST' && !ingestedTargetId) {
     const obs = candidate.observation;
     if (obs.datasetClass === 'CONSTRUCTION_COST_REFERENCE') {
-      const isAreaBasedCivilRate = obs.unit === 'SQ_M' || obs.unit === 'SQ_FT';
+      const isAreaBasedPlinthRate =
+        (obs.unit === 'SQ_M' || obs.unit === 'SQ_FT') &&
+        (obs.category === 'STRUCTURAL_SYSTEMS' || obs.category === 'STRUCTURAL_AND_CIVIL_BUILDING');
       const isAdditiveModifier = /^\s*add\s+(?:extra|for)\b/i.test(obs.itemDescription);
-      if (isAreaBasedCivilRate && !isAdditiveModifier) {
+      if (isAreaBasedPlinthRate && !isAdditiveModifier) {
         const SQ_FT_PER_SQ_M = 10.7639104167;
         const rateInrPerSqM = obs.unit === 'SQ_M' ? obs.rateInr : obs.rateInr * SQ_FT_PER_SQ_M;
         const rateInrPerSqFt = obs.unit === 'SQ_FT' ? obs.rateInr : obs.rateInr / SQ_FT_PER_SQ_M;
-        const row = await db.valuationCostBenchmark.create({
-          data: {
-            state: 'All-India',
-            city: 'National Reference',
-            assetCategory: `${obs.category}:${obs.itemCode}`,
-            constructionGrade: obs.unit,
-            ratePerSqFtPaise: BigInt(Math.round(rateInrPerSqFt * 100)),
-            ratePerSqMPaise: BigInt(Math.round(rateInrPerSqM * 100)),
-            sourceAuthority: `${obs.scheduleEdition.slice(0, 60)}|SHA:${obs.documentSha256.slice(0, 12)}`,
-            sourceUrl: obs.sourceDocumentUrl,
-            effectiveDate: obs.publicationDateIso
-              ? new Date(`${obs.publicationDateIso}T00:00:00.000Z`)
-              : new Date(Date.UTC(obs.scheduleYear ?? 2012, 0, 1)),
-          },
-        });
+        const sourceAuthTag = `${obs.scheduleEdition.slice(0, 60)}|SHA:${obs.documentSha256.slice(0, 12)}`;
+        const existingBench =
+          typeof db.valuationCostBenchmark?.findFirst === 'function'
+            ? await db.valuationCostBenchmark.findFirst({
+                where: {
+                  assetCategory: `${obs.category}:${obs.itemCode}`,
+                  sourceAuthority: sourceAuthTag,
+                },
+              })
+            : null;
+        const row =
+          existingBench ??
+          (await db.valuationCostBenchmark.create({
+            data: {
+              state: 'All-India',
+              city: 'National Reference',
+              assetCategory: `${obs.category}:${obs.itemCode}`,
+              constructionGrade: obs.unit,
+              ratePerSqFtPaise: BigInt(Math.round(rateInrPerSqFt * 100)),
+              ratePerSqMPaise: BigInt(Math.round(rateInrPerSqM * 100)),
+              sourceAuthority: sourceAuthTag,
+              sourceUrl: obs.sourceDocumentUrl,
+              effectiveDate: obs.publicationDateIso
+                ? new Date(`${obs.publicationDateIso}T00:00:00.000Z`)
+                : new Date(Date.UTC(obs.scheduleYear ?? 2012, 0, 1)),
+            },
+          }));
         ingestedTargetTable = 'val_cost_benchmarks';
         ingestedTargetId = row.id;
+      } else if (
+        obs.unit !== 'KVA' &&
+        obs.unit !== 'TR' &&
+        obs.unit !== 'HP' &&
+        obs.unit !== 'KWP' &&
+        !isAdditiveModifier &&
+        typeof db.priceObservation?.create === 'function'
+      ) {
+        // Material & component schedule items (DSR bricks, marble, steel, bitumen, pipe fittings, doors)
+        // ingest into `material_price_observations` tagged strictly as historical SPECIFIED schedule reference.
+        const slugMap: Record<string, string> = {
+          FOUNDATIONS_AND_PILING: 'foundations-and-piling',
+          STRUCTURAL_SYSTEMS: 'structural-systems',
+          CEMENT_AND_CONCRETE: 'cement-and-concrete',
+          REINFORCEMENT_STEEL: 'reinforcement-steel',
+          MASONRY_AND_BLOCKS: 'masonry-and-blocks',
+          WATERPROOFING_AND_ENVELOPE: 'waterproofing-and-envelope',
+          ROOFING_SYSTEMS: 'roofing-systems',
+          FLOORING_AND_FINISHES: 'flooring-and-finishes',
+          DOORS_AND_WINDOWS: 'doors-and-windows',
+          ELECTRICAL_INSTALLATIONS: 'electrical-installations',
+          PLUMBING: 'plumbing',
+          HVAC_AND_FIRE_SAFETY: 'hvac-and-fire-safety',
+          LIFTS_AND_SPECIAL_EQUIPMENT: 'lifts-and-special-equipment',
+        };
+        const slug = slugMap[obs.category] || 'general-cpwd-schedule';
+        const supportingRef = `${obs.sourceDocumentUrl}#sha256=${obs.documentSha256}&code=${obs.itemCode}`;
+        const existingObs =
+          typeof db.priceObservation?.findFirst === 'function'
+            ? await db.priceObservation.findFirst({
+                where: { supportingDocumentRef: supportingRef, materialName: obs.itemDescription.slice(0, 180) },
+              })
+            : null;
+        const unitPaise = BigInt(Math.round(obs.rateInr * 100));
+        const obsDate = obs.publicationDateIso
+          ? new Date(`${obs.publicationDateIso}T00:00:00.000Z`)
+          : new Date(Date.UTC(obs.scheduleYear ?? 2014, 0, 1));
+        const row =
+          existingObs ??
+          (await db.priceObservation.create({
+            data: {
+              organisationId: null,
+              materialCategorySlug: slug,
+              materialName: obs.itemDescription.slice(0, 180),
+              brand: obs.scheduleEdition.slice(0, 80),
+              grade: obs.itemCode,
+              specificationsJson: {
+                scheduleEdition: obs.scheduleEdition,
+                scheduleYear: obs.scheduleYear,
+                category: obs.category,
+                itemCode: obs.itemCode,
+                chainStage: 'SPECIFIED_SCHEDULE_BENCHMARK',
+                isActualContractorQuote: false,
+                provesInstalledQuality: false,
+                isHistoricalScheduleReference: true,
+              },
+              unit: obs.unit,
+              quantity: 1,
+              supplierBusinessId: null,
+              supplierName: 'CPWD Published Schedule Reference (Not Supplier Quote)',
+              city: 'National Reference',
+              locality: null,
+              basePriceUnitPaise: unitPaise,
+              gstRatePercent: 0,
+              gstUnitPaise: BigInt(0),
+              freightUnitPaise: BigInt(0),
+              loadingUnloadingPaise: BigInt(0),
+              otherChargesUnitPaise: BigInt(0),
+              landedPriceUnitPaise: unitPaise,
+              currency: 'INR',
+              observationDate: obsDate,
+              sourceType: 'PUBLIC_MARKET_REF',
+              verificationStatus: 'VERIFIED',
+              supportingDocumentRef: supportingRef,
+              createdByUserId: params.reviewerUserId,
+            },
+          }));
+        ingestedTargetTable = 'material_price_observations';
+        ingestedTargetId = row.id;
       } else {
-        // Non-area equipment rates (KVA, TR, HP, KWP, RUNNING_M) or differential add-ons ("Add for...")
-        // must NEVER populate sq.m./sq.ft. plinth-area benchmark columns.
+        // Non-area E&M capacity rates (KVA, TR, HP, KWP) or differential add-ons ("Add for...")
         ingestedTargetTable = 'system_settings (stage4e_verified_context)';
         ingestedTargetId = candidate.id;
       }
-    } else if (obs.datasetClass === 'INFRASTRUCTURE_CONTEXT') {
+    } else if (obs.datasetClass === 'INFRASTRUCTURE_CONTEXT' || obs.datasetClass === 'OFFICIAL_INFRASTRUCTURE_RECORD') {
       const mappedStatus =
         obs.status === 'OPERATIONAL'
           ? 'OPERATIONAL'
           : obs.status === 'UNDER_CONSTRUCTION' || obs.status === 'TRIAL_RUN'
             ? 'UNDER_CONSTRUCTION'
             : 'PROPOSED';
-      const row = await db.infrastructureAsset.create({
-        data: {
-          name: obs.milestoneOrStationName.slice(0, 180),
-          locality: candidate.localityOrRegion || obs.city,
-          corridor: obs.corridorOrProjectName.slice(0, 180),
-          city: obs.city,
-          category: 'METRO',
-          status: mappedStatus,
-          expectedCompletionYear:
-            mappedStatus !== 'OPERATIONAL' && obs.effectiveOrMilestoneDateIso
-              ? Number(obs.effectiveOrMilestoneDateIso.slice(0, 4))
-              : null,
-          sourceReference: `${obs.sourceDocumentUrl}#sha256=${obs.documentSha256}`,
-          lastVerifiedAt: now,
-        },
-      });
+      const assetName = ('milestoneOrStationName' in obs ? obs.milestoneOrStationName : obs.milestoneOrAssetName).slice(0, 180);
+      const dateIso =
+        'effectiveOrMilestoneDateIso' in obs ? obs.effectiveOrMilestoneDateIso : obs.publicationOrMilestoneDateIso;
+      const existingInfra =
+        typeof db.infrastructureAsset?.findFirst === 'function'
+          ? await db.infrastructureAsset.findFirst({
+              where: { name: assetName, city: obs.city },
+            })
+          : null;
+      const row =
+        existingInfra ??
+        (await db.infrastructureAsset.create({
+          data: {
+            name: assetName,
+            locality: candidate.localityOrRegion || obs.city,
+            corridor: obs.corridorOrProjectName.slice(0, 180),
+            city: obs.city,
+            category: obs.authority === 'NHSRCL' ? 'HSR' : obs.authority === 'GIFT_CITY' ? 'COMMERCIAL_HUB' : 'METRO',
+            status: mappedStatus,
+            expectedCompletionYear:
+              mappedStatus !== 'OPERATIONAL' && dateIso
+                ? Number(dateIso.slice(0, 4))
+                : null,
+            sourceReference: `${obs.sourceDocumentUrl}#sha256=${obs.documentSha256}`,
+            lastVerifiedAt: now,
+          },
+        }));
       ingestedTargetTable = 'real_estate_infrastructure_assets';
       ingestedTargetId = row.id;
-    } else if (obs.datasetClass === 'MACRO_MARKET_INDICATOR' || obs.datasetClass === 'PLANNING_AND_DEVELOPMENT_CONTEXT') {
+    } else {
+      // MACRO_MARKET_INDICATOR, OFFICIAL_MACRO_INDICATOR, PLANNING_AND_DEVELOPMENT_CONTEXT,
+      // OFFICIAL_GUIDANCE_VALUE, PROJECT_SPECIFICATION remain strictly isolated from AVM transactions & plinth rates.
       ingestedTargetTable = 'system_settings (stage4e_verified_context)';
       ingestedTargetId = candidate.id;
     }
@@ -776,7 +889,7 @@ export async function getStage4EOperationalTelemetry(): Promise<Stage4ETelemetry
       flaggedForCorrection: flaggedTotal,
       deadLetter: deadLetters.length,
     },
-    recentDocuments: docs.slice(0, 25).map((d) => ({
+    recentDocuments: docs.slice(0, 40).map((d) => ({
       id: d.id,
       connectorCode: d.connectorCode,
       title: d.title,
@@ -787,7 +900,7 @@ export async function getStage4EOperationalTelemetry(): Promise<Stage4ETelemetry
       verifiedStatus: d.verifiedStatus,
       createdAtIso: d.createdAtIso,
     })),
-    reviewQueue: candidates.slice(0, 50).map((c) => ({
+    reviewQueue: candidates.slice(0, 140).map((c) => ({
       id: c.id,
       connectorId: c.connectorId,
       datasetClass: c.datasetClass,

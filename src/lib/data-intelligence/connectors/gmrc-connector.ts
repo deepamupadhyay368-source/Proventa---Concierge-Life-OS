@@ -149,7 +149,7 @@ export function parseGmrcOperationalStationsHtml(params: {
   documentSha256: string;
   maxRecords?: number;
 }): ParsedGmrcResult {
-  const maxRecords = params.maxRecords ?? 12;
+  const maxRecords = params.maxRecords ?? 80;
   const validatedRecords: ConnectorValidatedRecord<GmrcInfrastructureObservation>[] = [];
   const rejectedRecords: Array<{ rawSnippet: string; errors: string[] }> = [];
   const seenStationNames = new Set<string>();
@@ -159,10 +159,14 @@ export function parseGmrcOperationalStationsHtml(params: {
   const optRx = /<option\b[^>]*value=["'](\d+)["'][^>]*>([\s\S]*?)<\/option>/gi;
   let m: RegExpExecArray | null;
   while ((m = optRx.exec(params.html)) !== null) {
-    const stationName = stripHtmlTags(m[2]);
-    if (!stationName || /select|from|to/i.test(stationName)) continue;
+    const rawStationName = stripHtmlTags(m[2]);
+    if (!rawStationName || /select|from|to/i.test(rawStationName)) continue;
 
-    const normalizedKey = stationName.toLowerCase();
+    const isWorkInProgress = /\(\s*work\s+in\s+progress\s*\)/i.test(rawStationName);
+    const stationName = rawStationName.replace(/\(\s*work\s+in\s+progress\s*\)/gi, '').replace(/\s+/g, ' ').trim();
+    if (!stationName) continue;
+
+    const normalizedKey = `${stationName.toLowerCase()}|${isWorkInProgress ? 'wip' : 'op'}`;
     if (seenStationNames.has(normalizedKey)) {
       duplicatesCollapsed++;
       continue;
@@ -171,7 +175,8 @@ export function parseGmrcOperationalStationsHtml(params: {
     if (validatedRecords.length >= maxRecords) continue;
     parsedCount++;
 
-    const isPhase2Corridor = /(GNLU|GIFT|Koba|Infocity|Sector|Mahatma Mandir|Tapovan|Narmada|Koteshwar)/i.test(stationName);
+    const isPhase2Corridor = /(GNLU|GIFT|Koba|Infocity|Sector|Mahat?ma Mandir|Tapovan|Narmada|Koteshwar|PDEU|Raysan|Randesan|Dholakuva|Sachivalaya|Akshardham|Airport|Sardarnagar|Biotechnology)/i.test(stationName);
+    const derivedStatus: GmrcInfrastructureObservation['status'] = isWorkInProgress ? 'UNDER_CONSTRUCTION' : 'OPERATIONAL';
     const obs: GmrcInfrastructureObservation = {
       datasetClass: 'INFRASTRUCTURE_CONTEXT',
       authority: 'GMRC',
@@ -180,8 +185,8 @@ export function parseGmrcOperationalStationsHtml(params: {
         : 'Ahmedabad Metro Phase-I (East-West & North-South Corridors)',
       milestoneOrStationName: `${stationName} Metro Station`,
       city: isPhase2Corridor ? 'Gandhinagar / Ahmedabad' : 'Ahmedabad',
-      status: 'OPERATIONAL',
-      maySupportConfirmedConnectivityClaim: true,
+      status: derivedStatus,
+      maySupportConfirmedConnectivityClaim: derivedStatus === 'OPERATIONAL',
       effectiveOrMilestoneDateIso: null,
       publicationDateIso: null,
       sourceDocumentUrl: params.sourceDocumentUrl,
@@ -190,11 +195,11 @@ export function parseGmrcOperationalStationsHtml(params: {
 
     const check = gmrcInfrastructureObservationSchema.safeParse(obs);
     if (check.success) {
-      const dedupeKey = computeSha256(`GMRC|STATION|${normalizedKey}`).slice(0, 24);
+      const dedupeKey = computeSha256(`GMRC|STATION|${stationName.toLowerCase()}|${derivedStatus}`).slice(0, 24);
       validatedRecords.push({
-        externalReferenceId: `gmrc-station-${normalizedKey.replace(/[^a-z0-9]+/g, '-')}-${dedupeKey.slice(0, 6)}`,
+        externalReferenceId: `gmrc-station-${stationName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${dedupeKey.slice(0, 6)}`,
         dedupeKey,
-        displayTitle: `[GMRC OPERATIONAL] ${stationName} Metro Station`,
+        displayTitle: `[GMRC ${derivedStatus}] ${stationName} Metro Station`,
         localityOrRegion: stationName,
         districtOrState: obs.city,
         validationStatus: 'VALIDATED',
@@ -380,7 +385,7 @@ export async function runGmrcLiveConnector(options?: {
       html: rfRes.buffer.toString('utf8'),
       sourceDocumentUrl: rfRes.finalUrl,
       documentSha256: rfRes.sha256,
-      maxRecords: options?.maxStationRecords ?? 10,
+      maxRecords: options?.maxStationRecords ?? 80,
     });
     parsedCount += parsedStations.parsedCount;
     duplicatesCollapsed += parsedStations.duplicatesCollapsed;

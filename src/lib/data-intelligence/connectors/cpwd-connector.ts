@@ -60,10 +60,11 @@ export function discoverCpwdSchedulePdfs(publicationPageHtml: string, baseUrl = 
       scheduleYear = y < 100 ? 2000 + y : y;
     }
 
-    // Prioritize compact PAR / SupplementPAR schedules (under 10 MB, crisp civil/E&M rate tables)
+    // Prioritize compact PAR / SupplementPAR schedules and English DSR rate schedules over bulky DAR volumes
     const isSupplementPar = /SupplementPAR/i.test(rawHref);
     const isPar = /\bPAR\d/i.test(rawHref);
-    const priority = (isPar ? 300 : isSupplementPar ? 250 : 100) + (scheduleYear ?? 0);
+    const isDsr = /\bDSR\d/i.test(rawHref);
+    const priority = (isPar ? 400 : isSupplementPar ? 300 : isDsr ? 250 : 100) + (scheduleYear ?? 0);
 
     const fileBase = resolved.split('/').pop() || rawHref;
     discovered.push({
@@ -80,17 +81,44 @@ export function discoverCpwdSchedulePdfs(publicationPageHtml: string, baseUrl = 
 
 function inferCpwdCategory(description: string): string {
   const d = description.toLowerCase();
-  if (/(sub-?station|bus\s*bar|bus\s*trunk|bus\s*duct|rising\s*main|ups|generator|solar|electrical|cable|lighting)/.test(d)) {
-    return 'ELECTRICAL_AND_MEP_SERVICES';
+  if (/(pile|piling|diaphragm\s*wall|excavat|foundation|sub-?base|earthwork|sand\s*zone)/.test(d)) {
+    return 'FOUNDATIONS_AND_PILING';
   }
-  if (/(ac\s*plant|air-?conditioning|vrv|vrf|chilling|hvac|lift|elevator|fire)/.test(d)) {
-    return 'HVAC_AND_BUILDING_SERVICES';
+  if (/(cement|opc|ppc|portland|concrete|batch\s*mix|ready\s*mix|rmc|aggregate|bajri)/.test(d)) {
+    return 'CEMENT_AND_CONCRETE';
   }
-  if (/(rcc|framed|storey|plinth|foundation|brick|masonry|structural|building|residential|office)/.test(d)) {
-    return 'STRUCTURAL_AND_CIVIL_BUILDING';
+  if (/(tmt|reinforcement|rebar|tor\s*steel|fe\s*415|fe\s*500|fe\s*550|mild\s*steel|stainless\s*steel|structural\s*steel)/.test(d)) {
+    return 'REINFORCEMENT_STEEL';
   }
-  if (/(water\s*supply|sanitary|drainage|sewer|plumbing|solar\s*water)/.test(d)) {
-    return 'PLUMBING_AND_SANITARY';
+  if (/(bitumen|waterproof|membrane|joint\s*filler|sealing\s*compound|coal\s*tar|insulating\s*board)/.test(d)) {
+    return 'WATERPROOFING_AND_ENVELOPE';
+  }
+  if (/(roof|gi\s*sheet|corrugated|galvanised\s*steel\s*ceiling|asbestos|truss)/.test(d)) {
+    return 'ROOFING_SYSTEMS';
+  }
+  if (/(brick|aac|block|masonry|fly\s*ash\s*brick|stone\s*work|plaster|gypsum\s*plain)/.test(d)) {
+    return 'MASONRY_AND_BLOCKS';
+  }
+  if (/(marble|tile|floor|granite|kota|terrazo|ceramic|vitrified|primer|paint)/.test(d)) {
+    return 'FLOORING_AND_FINISHES';
+  }
+  if (/(door|window|frame|shutter|mortice|latch|lock|handle|glaz|aluminium)/.test(d)) {
+    return 'DOORS_AND_WINDOWS';
+  }
+  if (/(lift|elevator|escalator)/.test(d)) {
+    return 'LIFTS_AND_SPECIAL_EQUIPMENT';
+  }
+  if (/(ac\s*plant|air-?conditioning|vrv|vrf|chilling|hvac|fire)/.test(d)) {
+    return 'HVAC_AND_FIRE_SAFETY';
+  }
+  if (/(sub-?station|bus\s*bar|bus\s*trunk|bus\s*duct|rising\s*main|ups|generator|solar|electrical|cable|lighting|switch|fan)/.test(d)) {
+    return 'ELECTRICAL_INSTALLATIONS';
+  }
+  if (/(water\s*supply|sanitary|drainage|sewer|plumbing|cistern|wash\s*basin|s\.c\.i\.|pipe|toilet|solar\s*water)/.test(d)) {
+    return 'PLUMBING';
+  }
+  if (/(rcc|framed|storey|plinth|structural|building|residential|office)/.test(d)) {
+    return 'STRUCTURAL_SYSTEMS';
   }
   return 'GENERAL_CPWD_SCHEDULE';
 }
@@ -197,6 +225,28 @@ export function parseCpwdCostScheduleText(params: {
     }
   }
 
+  // Pattern 3: CPWD DSR concatenated Basic Material / Work Rate tables (e.g. `4001Stainless steel (Grade-304) kg350.004002...`)
+  if (candidates.length < maxRecords) {
+    const dsrFlat = params.text.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ');
+    const dsrRx =
+      /(?:^|(?<=\s)|(?<=\.\d\d))(\d{4})\s*([A-Za-z][A-Za-z0-9\s.,:;()\/\-&%]{6,155}?)\s*(sqm|cum|kg|kilogram|tonne|quintal|metre|each|litre)\s*(\d+(?:\.\d{2}))(?=\d{4}|\s|$)/gi;
+    let dm: RegExpExecArray | null;
+    while ((dm = dsrRx.exec(dsrFlat)) !== null && candidates.length < maxRecords * 2) {
+      const codeNum = Number(dm[1]);
+      // Skip labour wage rows (0100..0299) and raw plant-hire day/hour rows (0001..0080) so materials & civil items take priority
+      if (codeNum < 82 || (codeNum >= 84 && codeNum < 300)) continue;
+      const desc = dm[2].replace(/\s+/g, ' ').trim();
+      if (/score\d/i.test(desc) || desc.length < 6) continue;
+      candidates.push({
+        itemCode: dm[1],
+        description: desc,
+        unitRaw: dm[3],
+        rateRaw: dm[4],
+        rawSnippet: dm[0].slice(0, 180),
+      });
+    }
+  }
+
   for (const c of candidates) {
     if (validatedRecords.length >= maxRecords) break;
     parsedCount++;
@@ -272,8 +322,8 @@ export async function runCpwdLiveConnector(options?: {
   fetchImpl?: typeof fetch;
 }): Promise<ConnectorExecutionReport<CpwdCostItemObservation>> {
   const startedAtIso = new Date().toISOString();
-  const maxPdfDownloads = options?.maxPdfDownloads ?? 2;
-  const maxRecordsPerPdf = options?.maxRecordsPerPdf ?? 20;
+  const maxPdfDownloads = options?.maxPdfDownloads ?? 7;
+  const maxRecordsPerPdf = options?.maxRecordsPerPdf ?? 60;
   const discoveredUrls: string[] = [];
   const retrievedDocuments: ConnectorExtractedDocument[] = [];
   const deadLetters: ConnectorDeadLetterItem[] = [];
@@ -380,7 +430,7 @@ export async function runCpwdLiveConnector(options?: {
       title: candidate.editionHint,
     });
 
-    const extractedText = extractPdfTextDeterministic(pdfRes.buffer, 90_000);
+    const extractedText = extractPdfTextDeterministic(pdfRes.buffer, 260_000);
     const parsed = parseCpwdCostScheduleText({
       text: extractedText,
       scheduleEdition: candidate.editionHint,

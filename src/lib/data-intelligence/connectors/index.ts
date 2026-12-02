@@ -4,4 +4,6 @@ export * from './rbi-nhb-connector';
 export * from './auda-connector';
 export * from './gmrc-connector';
 export * from './gujrera-connector';
+export * from './garvi-connector';
+export * from './gujarat-infra-connector';
 export * from './live-extraction-runner';
