@@ -60,7 +60,7 @@ export function runIncomeCapitalisationEngine(params: {
   ) {
     return {
       method: 'INCOME_CAPITALISATION',
-      selectionStatus: !input ? 'INSUFFICIENT_EVIDENCE' : selectionStatus,
+      selectionStatus: selectionStatus === 'INAPPLICABLE' ? 'INAPPLICABLE' : 'INSUFFICIENT_EVIDENCE',
       selectionRationale,
       indicatedValuePaise: null,
       rangeMinPaise: null,
