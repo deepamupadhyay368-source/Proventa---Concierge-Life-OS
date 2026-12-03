@@ -2,6 +2,10 @@ import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
+import {
+  getMalwareScannerReadiness,
+  scanDocumentFailClosed,
+} from '@/lib/security/malware-scanner-adapter';
 
 const ALLOWED_MIME_TYPES = new Set([
   'application/pdf',
@@ -30,6 +34,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
     }
     const userId = session.user.id;
+
+    const readiness = getMalwareScannerReadiness();
+    if (!readiness.scannerOperational) {
+      return NextResponse.json(
+        {
+          error:
+            'Document uploads are disabled until external malware-scanning service is configured.',
+          code: 'UPLOADS_DISABLED_PENDING_EXTERNAL_AV',
+        },
+        { status: 503 }
+      );
+    }
 
     const formData = await req.formData();
     const passportId = String(formData.get('passportId') || '').trim();
@@ -69,8 +85,25 @@ export async function POST(req: NextRequest) {
     }
 
     const bytes = Buffer.from(await file.arrayBuffer());
-    const sha256Checksum = crypto.createHash('sha256').update(bytes).digest('hex');
     const safeName = sanitizeFilename(file.name);
+    const scanResult = await scanDocumentFailClosed({
+      fileName: safeName,
+      mimeType: file.type,
+      buffer: bytes,
+    });
+    if (scanResult.quarantined || scanResult.verdict !== 'CLEAN') {
+      const status =
+        scanResult.verdict === 'SCANNER_UNAVAILABLE_BLOCKED' ? 503 : 422;
+      return NextResponse.json(
+        {
+          error: scanResult.reason,
+          code: scanResult.verdict,
+          scanId: scanResult.scanId,
+        },
+        { status }
+      );
+    }
+    const sha256Checksum = scanResult.sha256;
     const storageKey = `private/property-os/${userId}/${passportId}/${Date.now()}-${crypto.randomBytes(4).toString('hex')}-${safeName}`;
 
     const doc = await db.propertyDocument.create({

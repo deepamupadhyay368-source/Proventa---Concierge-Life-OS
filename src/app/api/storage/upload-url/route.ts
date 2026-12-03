@@ -8,10 +8,22 @@ import {
   generateCustomerObjectKey,
   generatePresignedUploadUrl,
 } from '@/lib/storage';
+import { getMalwareScannerReadiness } from '@/lib/security/malware-scanner-adapter';
 
 export async function POST(req: NextRequest) {
   try {
     const user = await requireAuth();
+    const readiness = getMalwareScannerReadiness();
+    if (!readiness.scannerOperational) {
+      return NextResponse.json(
+        {
+          error:
+            'Direct file uploads are disabled until external malware-scanning service is configured.',
+          code: 'UPLOADS_DISABLED_PENDING_EXTERNAL_AV',
+        },
+        { status: 503 }
+      );
+    }
     const body = await req.json();
     const { filename, mimeType, sizeBytes, requestId, customerId: targetCustomerIdParam } = body;
 
