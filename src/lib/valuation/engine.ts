@@ -265,8 +265,9 @@ export async function calculateValuationForRequest(
 
   const matchedRegistered: MatchedComparableItem[] = [];
   const matchedListings: MatchedComparableItem[] = [];
+  const seenDeedIds = new Set<string>();
 
-  // Match and score registered transactions
+  // Match and score registered transactions (strictly excluding unvalidated heuristic coefficients)
   for (const cand of registeredCandidates) {
     const isSameProject = Boolean(request.projectId && cand.projectId === request.projectId);
     let matchScore = isSameProject ? 90 : 75;
@@ -276,34 +277,40 @@ export async function calculateValuationForRequest(
     if (bhkDiff === 0) matchScore += 5;
     else if (bhkDiff > 1) matchScore -= 15;
 
-    // Carpet Area difference
+    // Raw observable differences (for transparency only — unvalidated heuristics excluded from numerical rate)
     const areaDiffPct = ((cand.carpetAreaSqFt - subjectCarpet) / subjectCarpet) * 100;
-    const areaAdjPct = -0.08 * areaDiffPct; // -0.08% adjustment per 1% size variance
+    const areaAdjPct = 0; // Unvalidated -0.08%/1% area-scale heuristic excluded
 
-    // Floor difference
-    const subjectFloor = request.floor ?? 5;
-    const compFloor = cand.floor ?? 5;
-    const floorDiff = subjectFloor - compFloor;
-    const floorAdjPct = Math.min(Math.max(floorDiff * 0.35, -3.5), 3.5);
+    const floorDiff =
+      request.floor !== null && request.floor !== undefined && cand.floor !== null && cand.floor !== undefined
+        ? request.floor - cand.floor
+        : 0;
+    const floorAdjPct = 0; // Unvalidated +0.35%/floor heuristic excluded
 
-    // Age difference
-    const ageDiff = (request.propertyAgeYears ?? 4) - (cand.project?.completionYear ? (2026 - cand.project.completionYear) : 4);
-    const ageAdjPct = -0.5 * ageDiff;
+    const compAge = cand.project?.completionYear ? 2026 - cand.project.completionYear : null;
+    const ageDiff =
+      request.propertyAgeYears !== null && request.propertyAgeYears !== undefined && compAge !== null
+        ? request.propertyAgeYears - compAge
+        : 0;
+    const ageAdjPct = 0; // Unvalidated -0.50%/yr age depreciation heuristic excluded
 
-    // Net adjustments
-    const netAdjPct = Math.round((areaAdjPct + floorAdjPct + ageAdjPct) * 100) / 100;
+    const netAdjPct = 0;
     const baselineRate = cand.pricePerSqFtCarpet;
-    const adjustedRate = Math.round(baselineRate * (1 + netAdjPct / 100));
+    const adjustedRate = Math.round(baselineRate);
 
     // Weight based on recency and score
     const monthsAgo = Math.max(1, (new Date().getTime() - new Date(cand.registrationDate).getTime()) / (1000 * 60 * 60 * 24 * 30));
     const recencyDecay = Math.max(0.6, 1 - (monthsAgo / 36) * 0.4);
     const weight = Math.round((matchScore / 100) * recencyDecay * 100) / 100;
 
-    // Compatibility, freshness (<= 24 months), and provenance validation
+    // Compatibility, freshness (<= 24 months), duplicate deedId, and provenance validation
     let excluded = false;
     let exclusionReason: string | undefined;
-    if (cand.propertyType !== request.propertyType) {
+    const normDeedId = cand.deedId ? cand.deedId.trim().toUpperCase() : null;
+    if (normDeedId && seenDeedIds.has(normDeedId)) {
+      excluded = true;
+      exclusionReason = `Duplicate deed identifier (${cand.deedId}).`;
+    } else if (cand.propertyType !== request.propertyType) {
       excluded = true;
       exclusionReason = `Incompatible property type (${cand.propertyType} vs ${request.propertyType}).`;
     } else if (monthsAgo > 24) {
@@ -312,6 +319,9 @@ export async function calculateValuationForRequest(
     } else if (!cand.source?.name || !baselineRate || baselineRate <= 0) {
       excluded = true;
       exclusionReason = 'Missing verified source provenance or invalid carpet rate.';
+    }
+    if (normDeedId && !excluded) {
+      seenDeedIds.add(normDeedId);
     }
 
     matchedRegistered.push({
@@ -334,15 +344,15 @@ export async function calculateValuationForRequest(
       selectionRationale: excluded
         ? `Excluded from Sales Comparison: ${exclusionReason}`
         : isSameProject
-          ? `Registered deed from identical project (${cand.project?.name}) registered on ${cand.registrationDate.toISOString().split('T')[0]}.`
-          : `Registered deed from core micro-market within ${Math.abs(Math.round(areaDiffPct))}% carpet area tolerance.`,
+          ? `Registered deed from identical project (${cand.project?.name}) registered on ${cand.registrationDate.toISOString().split('T')[0]}; unvalidated floor/age heuristics excluded.`
+          : `Registered deed from core micro-market within ${Math.abs(Math.round(areaDiffPct))}% carpet area tolerance; unvalidated floor/age heuristics excluded.`,
       adjustments: {
         carpetAreaDiffPercent: Math.round(areaDiffPct * 10) / 10,
-        areaAdjustmentPercent: Math.round(areaAdjPct * 10) / 10,
+        areaAdjustmentPercent: areaAdjPct,
         floorDiff,
-        floorAdjustmentPercent: Math.round(floorAdjPct * 10) / 10,
+        floorAdjustmentPercent: floorAdjPct,
         ageDiffYears: ageDiff,
-        ageAdjustmentPercent: Math.round(ageAdjPct * 10) / 10,
+        ageAdjustmentPercent: ageAdjPct,
         conditionAdjustmentPercent: 0,
         askingHaircutPercent: 0,
         netAdjustmentPercent: netAdjPct,
@@ -353,25 +363,40 @@ export async function calculateValuationForRequest(
     });
   }
 
-  // Match and score asking listings (separately tracked)
+  // Statistical outlier exclusion when >= 3 non-excluded registered transactions exist (>50% from median)
+  const preOutlierEligible = matchedRegistered.filter((m) => !m.excluded);
+  if (preOutlierEligible.length >= 3) {
+    const sortedRates = [...preOutlierEligible].map((m) => m.baselineRateSqFt).sort((a, b) => a - b);
+    const midIdx = Math.floor(sortedRates.length / 2);
+    const medianRate =
+      sortedRates.length % 2 === 1
+        ? sortedRates[midIdx]
+        : (sortedRates[midIdx - 1] + sortedRates[midIdx]) / 2;
+    if (medianRate > 0) {
+      for (const comp of preOutlierEligible) {
+        const dev = Math.abs(comp.baselineRateSqFt - medianRate) / medianRate;
+        if (dev > 0.5) {
+          comp.excluded = true;
+          comp.exclusionReason = `Statistical outlier (${Math.round(dev * 100)}% deviation from median INR ${Math.round(medianRate)}/sq.ft).`;
+          comp.selectionRationale = `Excluded from Sales Comparison: ${comp.exclusionReason}`;
+        }
+      }
+    }
+  }
+
+  // Match and score asking listings (strictly supplementary — NEVER blended into Market Value or given arbitrary haircut)
   for (const list of listingCandidates) {
     const isSameProject = Boolean(request.projectId && list.projectId === request.projectId);
-    let matchScore = isSameProject ? 75 : 60;
+    const matchScore = isSameProject ? 75 : 60;
 
     const areaDiffPct = ((list.carpetAreaSqFt - subjectCarpet) / subjectCarpet) * 100;
-    const areaAdjPct = -0.08 * areaDiffPct;
+    const floorDiff =
+      request.floor !== null && request.floor !== undefined && list.floor !== null && list.floor !== undefined
+        ? request.floor - list.floor
+        : 0;
 
-    const subjectFloor = request.floor ?? 5;
-    const compFloor = list.floor ?? 5;
-    const floorDiff = subjectFloor - compFloor;
-    const floorAdjPct = Math.min(Math.max(floorDiff * 0.35, -3.5), 3.5);
-
-    // Advertised listings undergo a mandatory market negotiation haircut
-    const askingHaircutPct = -params.askingPriceNegotiationDiscountPercent;
-
-    const netAdjPct = Math.round((areaAdjPct + floorAdjPct + askingHaircutPct) * 100) / 100;
     const baselineRate = list.pricePerSqFtCarpet;
-    const adjustedRate = Math.round(baselineRate * (1 + netAdjPct / 100));
+    const adjustedRate = Math.round(baselineRate);
 
     matchedListings.push({
       id: list.id,
@@ -390,19 +415,19 @@ export async function calculateValuationForRequest(
       floor: list.floor ?? undefined,
       matchScore,
       matchTier: isSameProject ? 'PROJECT_IDENTICAL' : 'LOCALITY_CORE',
-      selectionRationale: `Active advertised asking listing on ${list.source.name}; adjusted with statutory -${params.askingPriceNegotiationDiscountPercent}% negotiation haircut.`,
+      selectionRationale: `Supplementary active asking listing on ${list.source.name}; kept separate from registered-transaction Market Value with 0% weight and no uncalibrated haircut.`,
       adjustments: {
         carpetAreaDiffPercent: Math.round(areaDiffPct * 10) / 10,
-        areaAdjustmentPercent: Math.round(areaAdjPct * 10) / 10,
+        areaAdjustmentPercent: 0,
         floorDiff,
-        floorAdjustmentPercent: Math.round(floorAdjPct * 10) / 10,
+        floorAdjustmentPercent: 0,
         ageDiffYears: 0,
         ageAdjustmentPercent: 0,
         conditionAdjustmentPercent: 0,
-        askingHaircutPercent: askingHaircutPct,
-        netAdjustmentPercent: netAdjPct,
+        askingHaircutPercent: 0,
+        netAdjustmentPercent: 0,
       },
-      weight: 0.35, // Listings receive lower weight than registered deeds
+      weight: 0, // Strictly supplementary: 0% weight in Market Value
       excluded: false,
     });
   }
@@ -429,12 +454,7 @@ export async function calculateValuationForRequest(
       totalWeights += comp.weight;
       ratesForDispersion.push(comp.adjustedRateSqFt);
     }
-    for (const comp of eligibleListings) {
-      const listWeight = comp.weight * 0.25;
-      totalWeightedRate += comp.adjustedRateSqFt * listWeight;
-      totalWeights += listWeight;
-      ratesForDispersion.push(comp.adjustedRateSqFt);
-    }
+    // Supplementary asking listings receive 0% weight in Market Value calculation
 
     finalRatePerSqFt = Math.round(totalWeightedRate / totalWeights);
     meanRate = ratesForDispersion.reduce((a, b) => a + b, 0) / ratesForDispersion.length;
@@ -949,10 +969,10 @@ export async function calculateValuationForRequest(
     askingPriceAssessment: askingAssessment,
     methodologyHighlights: {
       carpetAreaNormalisation: 'All valuation calculations normalise strictly on verified RERA Carpet Area. Built-up and super built-up loadings are excluded from base rate computation.',
-      floorAdjustmentRule: '+0.35% per floor upward adjustment applied to high-rise units, capped at ±3.5%.',
-      ageDepreciationRule: '-0.50% per year building age depreciation applied relative to micro-market average age baseline.',
-      askingPriceHaircutRule: '-6.50% empirical negotiation haircut applied to advertised listings to align asking rates with executed deed closures.',
-      statutoryJantriReference: 'Government Jantri Rate indexed from Gujarat Revenue Department Gazette notifications for the relevant survey number.',
+      floorAdjustmentRule: 'Unvalidated heuristic (+0.35%/floor) was excluded from automated numerical valuation because no empirical locality regression calibration is established.',
+      ageDepreciationRule: 'Unvalidated heuristic (-0.50%/year) was excluded from automated numerical valuation because no empirical locality depreciation curve is established.',
+      askingPriceHaircutRule: 'Uncalibrated asking-listing haircut (-6.50%) was excluded; asking listings are kept strictly separate as supplementary market context with 0% weight in Market Value.',
+      statutoryJantriReference: 'Government Jantri Rate indexed from Gujarat Revenue Department Gazette notifications for the relevant survey number (statutory floor only, not market value).',
     },
     disclaimers: [
       'This valuation report is an independent empirical statistical estimate based on registered deed instruments and observed verified market evidence.',

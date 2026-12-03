@@ -181,11 +181,12 @@ describe('PROVENTA PRICE — Valuation Engine & Paywall Security Test Suite', ()
 
     const result = await calculateValuationForRequest(paidRequest.id, { bypassPaymentCheck: false });
 
-    // Find any asking listing in evidence
+    // Find any asking listing in evidence (kept strictly supplementary with 0% haircut & 0% weight)
     const listingComp = result.comparableEvidence.askingListings[0];
     if (listingComp) {
-      expect(listingComp.adjustments.askingHaircutPercent).toBe(-6.5);
-      expect(listingComp.adjustedRateSqFt).toBeLessThan(listingComp.baselineRateSqFt);
+      expect(listingComp.adjustments.askingHaircutPercent).toBe(0);
+      expect(listingComp.weight).toBe(0);
+      expect(listingComp.adjustedRateSqFt).toBe(listingComp.baselineRateSqFt);
     }
   });
 });
