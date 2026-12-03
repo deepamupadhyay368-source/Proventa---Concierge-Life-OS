@@ -183,36 +183,67 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     const downloadFormat = req.nextUrl.searchParams.get('download') || req.nextUrl.searchParams.get('format');
     if (downloadFormat === 'pdf') {
       const payload = request.report.reportDataJson as unknown as ValuationEngineResult;
+      const reportStatus = payload?.reportStatus ?? (payload?.valuation?.estimatedMidpointLakhs ? 'COMPLETE' : 'INSUFFICIENT_EVIDENCE');
       const confidenceMap: Record<string, 'HIGH' | 'MODERATE' | 'LOW' | 'INSUFFICIENT_DATA'> = {
         HIGH: 'HIGH',
         MODERATE: 'MODERATE',
-        LIMITED: 'LOW',
+        LIMITED: reportStatus === 'INSUFFICIENT_EVIDENCE' ? 'INSUFFICIENT_DATA' : 'LOW',
       };
+      const hasRange =
+        payload?.valuation?.estimatedValueMinLakhs !== null &&
+        payload?.valuation?.estimatedValueMinLakhs !== undefined &&
+        payload?.valuation?.estimatedValueMaxLakhs !== null &&
+        payload?.valuation?.estimatedValueMaxLakhs !== undefined;
       const structured = buildRealEstateReport({
         reportType: 'PROPERTY_VALUATION',
-        subjectTitle: `${payload?.propertySummary?.bhk ?? request.bhk} BHK ${payload?.propertySummary?.propertyType ?? request.propertyType} — ${payload?.propertySummary?.localityName ?? request.locality?.name ?? 'Ahmedabad'}`,
+        subjectTitle: `${payload?.propertySummary?.bhk ?? request.bhk} BHK ${payload?.propertySummary?.propertyType ?? request.propertyType} — ${payload?.propertySummary?.localityName ?? request.locality?.name ?? 'Ahmedabad'} [${reportStatus}]`,
         geography: `${payload?.propertySummary?.localityName ?? request.locality?.name ?? 'Ahmedabad'}, ${request.city}, ${request.state}`,
         metrics: {
-          estimatedMidpointLakhs: payload?.valuation?.estimatedMidpointLakhs ?? 'N/A',
-          estimatedRangeLakhs: payload?.valuation
+          reportStatus,
+          estimatedMidpointLakhs:
+            payload?.valuation?.estimatedMidpointLakhs !== null && payload?.valuation?.estimatedMidpointLakhs !== undefined
+              ? `INR ${payload.valuation.estimatedMidpointLakhs} Lakhs`
+              : 'INSUFFICIENT_EVIDENCE — Not Defensible',
+          estimatedRangeLakhs: hasRange
             ? `INR ${payload.valuation.estimatedValueMinLakhs}L - ${payload.valuation.estimatedValueMaxLakhs}L`
-            : 'N/A',
-          estimatedPricePerSqFtCarpet: payload?.valuation?.estimatedPricePerSqFtCarpet ?? 'N/A',
-          jantriBenchmarkLakhs: payload?.valuation?.jantriBenchmarkLakhs ?? 'N/A',
+            : 'INSUFFICIENT_EVIDENCE — No Monetary Figure Invented',
+          estimatedPricePerSqFtCarpet:
+            payload?.valuation?.estimatedPricePerSqFtCarpet !== null && payload?.valuation?.estimatedPricePerSqFtCarpet !== undefined
+              ? `INR ${payload.valuation.estimatedPricePerSqFtCarpet}/sq.ft`
+              : 'N/A (Insufficient Evidence)',
+          jantriBenchmarkLakhs:
+            payload?.valuation?.jantriBenchmarkLakhs !== null && payload?.valuation?.jantriBenchmarkLakhs !== undefined
+              ? `INR ${payload.valuation.jantriBenchmarkLakhs} Lakhs`
+              : 'Not Indexed',
           grossRentalYieldPercent: payload?.valuation?.grossRentalYieldPercent ?? 'N/A',
           indicativeMonthlyRentRupees: payload?.valuation?.indicativeMonthlyRentRupees ?? 'N/A',
-          confidenceScore: payload?.valuation?.confidenceScore ?? 'N/A',
+          confidenceScore: payload?.valuation?.confidenceScore ?? 0,
           eligibleCompsCount: payload?.valuation?.eligibleCompsCount ?? 0,
           methodologyVersion: payload?.methodologyVersion ?? 'v1.0.0',
         },
-        methodology: payload?.methodologyHighlights?.carpetAreaNormalisation || 'Deterministic RERA carpet area normalization with hedonic adjustments.',
-        dataSources: ['PROVENTA Verified Registered Deeds', 'Gujarat Jantri Benchmark', 'Observed Market Listings'],
-        confidenceLevel: confidenceMap[String(payload?.valuation?.confidenceLevel || '')] ?? 'MODERATE',
+        methodology:
+          payload?.methodologyHighlights?.carpetAreaNormalisation ||
+          'Independent 5-methodology evaluation (Sales Comparison, Income Capitalisation, Cost Approach, Land Residual, DCF) with strict evidence gating.',
+        dataSources: ['PROVENTA Verified Registered Deeds', 'Gujarat Jantri Benchmark', 'Observed Market Listings', 'Verified Rental Observations'],
+        confidenceLevel:
+          reportStatus === 'INSUFFICIENT_EVIDENCE'
+            ? 'INSUFFICIENT_DATA'
+            : (confidenceMap[String(payload?.valuation?.confidenceLevel || '')] ?? 'MODERATE'),
         assumptions: [
+          ...(Array.isArray(payload?.methodEvaluations)
+            ? payload.methodEvaluations.map(
+                (m) =>
+                  `${m.label} [${m.status}]: ${m.indicatedMidpointLakhs !== null ? `INR ${m.indicatedMidpointLakhs}L` : 'Not Defensible'} — ${m.explanation}`
+              )
+            : []),
           payload?.methodologyHighlights?.floorAdjustmentRule || 'Standard floor adjustment',
           payload?.methodologyHighlights?.ageDepreciationRule || 'Standard age depreciation',
         ],
-        limitations: payload?.disclaimers || ['Not a statutory or bank-certified valuation.'],
+        limitations: [
+          ...(Array.isArray(payload?.missingEvidence) ? payload.missingEvidence.map((e) => `Missing Evidence: ${e}`) : []),
+          ...(Array.isArray(payload?.nextSteps) ? payload.nextSteps.map((s) => `Next Step: ${s}`) : []),
+          ...(payload?.disclaimers || ['Not a statutory or bank-certified valuation.']),
+        ],
       });
       const { pdfBuffer, sha256 } = renderIntelligenceReportPdf({
         ...structured,
@@ -332,6 +363,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         {
           success: true,
           freeAccess: true,
+          reportStatus: valuationResult.reportStatus,
           reportUrl: `/price/report/${request.id}`,
           pdfDownloadUrl: `/api/price/report/${request.id}?download=pdf`,
           reportReference: valuationResult.reportReference,

@@ -17,6 +17,8 @@ import {
   OwnershipCostSummary,
   ProjectIntelligenceData,
 } from './factors';
+import { runIncomeCapitalisationEngine } from '../valuation-intelligence/engines/income-capitalisation-engine';
+import { runCostApproachEngine } from '../valuation-intelligence/engines/cost-approach-engine';
 
 export interface ComparableAdjustmentLedger {
   carpetAreaDiffPercent: number;
@@ -54,10 +56,26 @@ export interface MatchedComparableItem {
   exclusionReason?: string;
 }
 
+export type PriceReportStatus = 'COMPLETE' | 'PARTIAL' | 'INSUFFICIENT_EVIDENCE' | 'FAILED';
+
+export interface MethodEvaluationSummary {
+  method: 'SALES_COMPARISON' | 'INCOME_CAPITALISATION' | 'COST_APPROACH' | 'LAND_RESIDUAL' | 'DCF';
+  label: string;
+  status: 'QUALIFIED' | 'INSUFFICIENT_EVIDENCE' | 'INAPPLICABLE';
+  requiredInputs: string[];
+  evidenceAvailable: string[];
+  evidenceMissing: string[];
+  indicatedMidpointLakhs: number | null;
+  confidence: 'HIGH' | 'MODERATE' | 'LIMITED' | 'INSUFFICIENT_EVIDENCE';
+  explanation: string;
+  limitations: string[];
+}
+
 export interface ValuationEngineResult {
   requestId: string;
   valuationId: string;
   reportReference: string;
+  reportStatus: PriceReportStatus;
   methodologyVersion: string;
   propertySummary: {
     address: string;
@@ -75,13 +93,13 @@ export interface ValuationEngineResult {
     parkingSpaces: number;
   };
   valuation: {
-    estimatedMidpointLakhs: number;
-    estimatedValueMinLakhs: number;
-    estimatedValueMaxLakhs: number;
-    estimatedPricePerSqFtCarpet: number;
-    jantriBenchmarkLakhs: number;
-    grossRentalYieldPercent: number;
-    indicativeMonthlyRentRupees: number;
+    estimatedMidpointLakhs: number | null;
+    estimatedValueMinLakhs: number | null;
+    estimatedValueMaxLakhs: number | null;
+    estimatedPricePerSqFtCarpet: number | null;
+    jantriBenchmarkLakhs: number | null;
+    grossRentalYieldPercent: number | null;
+    indicativeMonthlyRentRupees: number | null;
     confidenceScore: number;
     confidenceLevel: ValuationConfidenceLevel;
     confidenceRationale: string;
@@ -89,6 +107,9 @@ export interface ValuationEngineResult {
     dispersionCoefficientPercent: number;
     calculatedAt: Date;
   };
+  methodEvaluations: MethodEvaluationSummary[];
+  missingEvidence: string[];
+  nextSteps: string[];
   comparableEvidence: {
     registeredTransactions: MatchedComparableItem[];
     askingListings: MatchedComparableItem[];
@@ -181,12 +202,12 @@ export async function calculateValuationForRequest(
     maxFloorAdjustmentPerFloorPercent: 0.35,
     maxAgeDepreciationPerYearPercent: 0.75,
     askingPriceNegotiationDiscountPercent: 6.5,
-    minEligibleCompsForValuation: 3,
+    minEligibleCompsForValuation: 2,
   };
 
-  // Ensure minimum eligible comps is at least 3
-  if (!params.minEligibleCompsForValuation || params.minEligibleCompsForValuation < 3) {
-    params.minEligibleCompsForValuation = 3;
+  // Preserve minimum 2 verified comparable transactions for Sales Comparison (never lower to 1)
+  if (!params.minEligibleCompsForValuation || params.minEligibleCompsForValuation < 2) {
+    params.minEligibleCompsForValuation = 2;
   }
 
   const subjectCarpet = request.carpetAreaSqFt;
@@ -279,6 +300,20 @@ export async function calculateValuationForRequest(
     const recencyDecay = Math.max(0.6, 1 - (monthsAgo / 36) * 0.4);
     const weight = Math.round((matchScore / 100) * recencyDecay * 100) / 100;
 
+    // Compatibility, freshness (<= 24 months), and provenance validation
+    let excluded = false;
+    let exclusionReason: string | undefined;
+    if (cand.propertyType !== request.propertyType) {
+      excluded = true;
+      exclusionReason = `Incompatible property type (${cand.propertyType} vs ${request.propertyType}).`;
+    } else if (monthsAgo > 24) {
+      excluded = true;
+      exclusionReason = `Stale transaction (${Math.round(monthsAgo)} months old > 24-month freshness threshold).`;
+    } else if (!cand.source?.name || !baselineRate || baselineRate <= 0) {
+      excluded = true;
+      exclusionReason = 'Missing verified source provenance or invalid carpet rate.';
+    }
+
     matchedRegistered.push({
       id: cand.id,
       sourceType: 'REGISTERED_TRANSACTION',
@@ -296,9 +331,11 @@ export async function calculateValuationForRequest(
       floor: cand.floor ?? undefined,
       matchScore,
       matchTier: isSameProject ? 'PROJECT_IDENTICAL' : 'LOCALITY_CORE',
-      selectionRationale: isSameProject
-        ? `Registered deed from identical project (${cand.project?.name}) registered on ${cand.registrationDate.toISOString().split('T')[0]}.`
-        : `Registered deed from core micro-market within ${Math.abs(Math.round(areaDiffPct))}% carpet area tolerance.`,
+      selectionRationale: excluded
+        ? `Excluded from Sales Comparison: ${exclusionReason}`
+        : isSameProject
+          ? `Registered deed from identical project (${cand.project?.name}) registered on ${cand.registrationDate.toISOString().split('T')[0]}.`
+          : `Registered deed from core micro-market within ${Math.abs(Math.round(areaDiffPct))}% carpet area tolerance.`,
       adjustments: {
         carpetAreaDiffPercent: Math.round(areaDiffPct * 10) / 10,
         areaAdjustmentPercent: Math.round(areaAdjPct * 10) / 10,
@@ -311,7 +348,8 @@ export async function calculateValuationForRequest(
         netAdjustmentPercent: netAdjPct,
       },
       weight,
-      excluded: false,
+      excluded,
+      exclusionReason,
     });
   }
 
@@ -369,100 +407,359 @@ export async function calculateValuationForRequest(
     });
   }
 
-  // 6. Insufficient Evidence Check
+  // 6. Independent 5-Methodology Evaluation & Continuity (Phase 1A)
   const eligibleRegistered = matchedRegistered.filter((m) => !m.excluded);
-  if (eligibleRegistered.length < params.minEligibleCompsForValuation) {
-    // Transition request to MANUAL_REVIEW only if lock token still valid (Phase 6.8.5)
-    if (options.lockToken) {
-      const updateRes = await db.valuationRequest.updateMany({
-        where: { id: requestId, processingLockToken: options.lockToken },
-        data: {
-          status: 'MANUAL_REVIEW',
-          processingLockToken: null,
-          rejectionReason: `Insufficient verified registered deeds (${eligibleRegistered.length} found, minimum required: ${params.minEligibleCompsForValuation}). Case assigned to senior research analyst.`,
-        },
-      });
-      if (updateRes.count === 0) {
-        throw new Error(
-          `STALE_PROCESSING_LEASE: Failed to transition to MANUAL_REVIEW; lock token was revoked or expired for request: ${requestId}`
-        );
-      }
-    } else {
-      await db.valuationRequest.update({
-        where: { id: requestId },
-        data: {
-          status: 'MANUAL_REVIEW',
-          rejectionReason: `Insufficient verified registered deeds (${eligibleRegistered.length} found, minimum required: ${params.minEligibleCompsForValuation}). Case assigned to senior research analyst.`,
-        },
-      });
+  const eligibleListings = matchedListings.filter((m) => !m.excluded);
+  const salesQualified = eligibleRegistered.length >= params.minEligibleCompsForValuation;
+
+  let finalRatePerSqFt: number | null = null;
+  let dispersionCoeff = 0;
+  let spreadPercent = 0;
+  let meanRate = 0;
+  let totalWeights = 0;
+  let ratesForDispersion: number[] = [];
+  let midpointLakhs: number | null = null;
+  let minLakhs: number | null = null;
+  let maxLakhs: number | null = null;
+
+  if (salesQualified) {
+    let totalWeightedRate = 0;
+    for (const comp of eligibleRegistered) {
+      totalWeightedRate += comp.adjustedRateSqFt * comp.weight;
+      totalWeights += comp.weight;
+      ratesForDispersion.push(comp.adjustedRateSqFt);
+    }
+    for (const comp of eligibleListings) {
+      const listWeight = comp.weight * 0.25;
+      totalWeightedRate += comp.adjustedRateSqFt * listWeight;
+      totalWeights += listWeight;
+      ratesForDispersion.push(comp.adjustedRateSqFt);
     }
 
-    throw new Error(
-      `INSUFFICIENT_EVIDENCE: Only ${eligibleRegistered.length} verified comparable transactions found in ${request.locality.name} within carpet area limits. Minimum 2 required for defensible automated valuation.`
-    );
+    finalRatePerSqFt = Math.round(totalWeightedRate / totalWeights);
+    meanRate = ratesForDispersion.reduce((a, b) => a + b, 0) / ratesForDispersion.length;
+    const variance = ratesForDispersion.reduce((sum, r) => sum + Math.pow(r - meanRate, 2), 0) / ratesForDispersion.length;
+    const standardDev = Math.sqrt(variance);
+    dispersionCoeff = meanRate > 0 ? Math.round((standardDev / meanRate) * 1000) / 10 : 0;
+    spreadPercent = Math.min(Math.max(dispersionCoeff * 0.6, 4.0), 8.0);
+    midpointLakhs = Math.round(((finalRatePerSqFt * subjectCarpet) / 100000) * 10) / 10;
+    minLakhs = Math.round((midpointLakhs * (1 - spreadPercent / 100)) * 10) / 10;
+    maxLakhs = Math.round((midpointLakhs * (1 + spreadPercent / 100)) * 10) / 10;
   }
 
-  // 7. Weighted Unit Rate Calculation
-  // We prioritize registered deeds (80% aggregate weight) and asking listings (20% aggregate weight)
-  let totalWeightedRate = 0;
-  let totalWeights = 0;
-  const ratesForDispersion: number[] = [];
+  // Independent Methodology 2: Income Capitalisation (requires genuine RentalObservation + grossRentalYield)
+  const verifiedRentals =
+    typeof (db as any).rentalObservation?.findMany === 'function'
+      ? await db.rentalObservation.findMany({
+          where: {
+            localityId: request.localityId,
+            propertyType: request.propertyType,
+            verificationStatus: 'VERIFIED',
+          },
+          orderBy: { observationDate: 'desc' },
+          take: 10,
+        })
+      : [];
 
-  for (const comp of eligibleRegistered) {
-    totalWeightedRate += comp.adjustedRateSqFt * comp.weight;
-    totalWeights += comp.weight;
-    ratesForDispersion.push(comp.adjustedRateSqFt);
+  let incomeMethodEval: MethodEvaluationSummary;
+  let incomeMidpointLakhs: number | null = null;
+  let incomeMinLakhs: number | null = null;
+  let incomeMaxLakhs: number | null = null;
+  let incomeMonthlyRent: number | null = null;
+
+  if (verifiedRentals.length > 0 && request.locality.grossRentalYield && request.locality.grossRentalYield > 0) {
+    const rentRates = verifiedRentals
+      .filter((r) => r.carpetAreaSqFt > 0 && r.monthlyRentRupees > 0)
+      .map((r) => r.monthlyRentRupees / r.carpetAreaSqFt);
+    if (rentRates.length > 0) {
+      const avgRentPerSqFt = rentRates.reduce((a, b) => a + b, 0) / rentRates.length;
+      incomeMonthlyRent = Math.round(avgRentPerSqFt * subjectCarpet);
+      const incomeOut = runIncomeCapitalisationEngine({
+        input: {
+          areaSqFt: subjectCarpet,
+          monthlyMarketRentRupees: incomeMonthlyRent,
+          rentEvidenceSource: 'MARKET_RENTAL_COMPS',
+          vacancyRatePct: 5,
+          localCapRatePct: request.locality.grossRentalYield,
+          localCapRateEvidenceNote: `${request.locality.name} locality rental yield benchmark`,
+        },
+        selectionStatus: salesQualified ? 'SUPPORTING' : 'PRIMARY',
+        selectionRationale: 'Verified locality rental observations and capitalisation rate available.',
+      });
+      if (incomeOut.indicatedValuePaise !== null && incomeOut.indicatedValuePaise > BigInt(0)) {
+        incomeMidpointLakhs = Math.round((Number(incomeOut.indicatedValuePaise) / 100 / 100000) * 10) / 10;
+        incomeMinLakhs = incomeOut.rangeMinPaise !== null
+          ? Math.round((Number(incomeOut.rangeMinPaise) / 100 / 100000) * 10) / 10
+          : incomeMidpointLakhs;
+        incomeMaxLakhs = incomeOut.rangeMaxPaise !== null
+          ? Math.round((Number(incomeOut.rangeMaxPaise) / 100 / 100000) * 10) / 10
+          : incomeMidpointLakhs;
+      }
+    }
   }
 
-  // Incorporate listings with capped influence
-  for (const comp of matchedListings.filter((m) => !m.excluded)) {
-    const listWeight = comp.weight * 0.25;
-    totalWeightedRate += comp.adjustedRateSqFt * listWeight;
-    totalWeights += listWeight;
-    ratesForDispersion.push(comp.adjustedRateSqFt);
+  if (incomeMidpointLakhs !== null) {
+    incomeMethodEval = {
+      method: 'INCOME_CAPITALISATION',
+      label: 'Income Capitalisation Approach',
+      status: 'QUALIFIED',
+      requiredInputs: ['Verified locality rental observations', 'Local market capitalisation rate', 'Subject carpet area'],
+      evidenceAvailable: [`${verifiedRentals.length} verified rental observation(s) in ${request.locality.name}`, `Local cap rate: ${request.locality.grossRentalYield}%`],
+      evidenceMissing: [],
+      indicatedMidpointLakhs: incomeMidpointLakhs,
+      confidence: verifiedRentals.length >= 3 ? 'MODERATE' : 'LIMITED',
+      explanation: `NOI capitalised at ${request.locality.grossRentalYield}% based on ${verifiedRentals.length} verified rental observation(s) (est. rent INR ${incomeMonthlyRent?.toLocaleString('en-IN')}/mo).`,
+      limitations: ['Uses market rental comparables rather than an executed lease on the subject unit.'],
+    };
+  } else {
+    incomeMethodEval = {
+      method: 'INCOME_CAPITALISATION',
+      label: 'Income Capitalisation Approach',
+      status: 'INSUFFICIENT_EVIDENCE',
+      requiredInputs: ['Verified locality rental observations', 'Local market capitalisation rate'],
+      evidenceAvailable: request.locality.grossRentalYield ? [`Locality benchmark yield: ${request.locality.grossRentalYield}%`] : [],
+      evidenceMissing: [
+        ...(verifiedRentals.length === 0 ? [`No verified rental observations found in ${request.locality.name} for ${request.propertyType}`] : []),
+        ...(!request.locality.grossRentalYield ? ['No local capitalisation rate benchmark available'] : []),
+      ],
+      indicatedMidpointLakhs: null,
+      confidence: 'INSUFFICIENT_EVIDENCE',
+      explanation: `Income Capitalisation could not be evaluated due to missing verified rental evidence in ${request.locality.name}.`,
+      limitations: ['Actual contractual lease or verified market rental comparables are required.'],
+    };
   }
 
-  const finalRatePerSqFt = Math.round(totalWeightedRate / totalWeights);
+  // Independent Methodology 3: Cost Approach (requires independent land-value benchmark + built-up area for house/villa)
+  const verifiedJantri =
+    typeof (db as any).jantriBenchmark?.findFirst === 'function'
+      ? await db.jantriBenchmark.findFirst({
+          where: { localityId: request.localityId, verificationStatus: 'VERIFIED' },
+          orderBy: { effectiveDate: 'desc' },
+        })
+      : null;
 
-  // 8. Dispersion and Value Range Calculation
-  const meanRate = ratesForDispersion.reduce((a, b) => a + b, 0) / ratesForDispersion.length;
-  const variance = ratesForDispersion.reduce((sum, r) => sum + Math.pow(r - meanRate, 2), 0) / ratesForDispersion.length;
-  const standardDev = Math.sqrt(variance);
-  const dispersionCoeff = Math.round((standardDev / meanRate) * 1000) / 10; // CV %
+  let costMethodEval: MethodEvaluationSummary;
+  let costMidpointLakhs: number | null = null;
+  let costMinLakhs: number | null = null;
+  let costMaxLakhs: number | null = null;
 
-  // Value bounds: $\pm 4.5\%$ for tight dispersion, up to $\pm 7.5\%$ for wider dispersion
-  const spreadPercent = Math.min(Math.max(dispersionCoeff * 0.6, 4.0), 8.0);
-  const midpointLakhs = Math.round(((finalRatePerSqFt * subjectCarpet) / 100000) * 10) / 10;
-  const minLakhs = Math.round((midpointLakhs * (1 - spreadPercent / 100)) * 10) / 10;
-  const maxLakhs = Math.round((midpointLakhs * (1 + spreadPercent / 100)) * 10) / 10;
+  const isLandBearingAsset = request.propertyType === 'INDEPENDENT_HOUSE' || request.propertyType === 'VILLA';
+  if (
+    isLandBearingAsset &&
+    verifiedJantri?.residentialLandRateSqMeter &&
+    verifiedJantri.residentialLandRateSqMeter > 0 &&
+    request.builtUpAreaSqFt &&
+    request.builtUpAreaSqFt > 0
+  ) {
+    const landRateSqFt = verifiedJantri.residentialLandRateSqMeter / 10.7639104;
+    const costOut = runCostApproachEngine({
+      input: {
+        assetCategory: 'VILLA_INDEPENDENT_HOUSE',
+        city: request.locality.city,
+        landAreaSqFt: subjectCarpet,
+        landRatePerSqFtRupees: landRateSqFt,
+        landEvidenceSource: `Verified Gujarat Jantri Benchmark (${verifiedJantri.jantriEdition})`,
+        buildingBuiltUpAreaSqFt: request.builtUpAreaSqFt,
+        constructionGrade: 'STANDARD',
+        buildingAgeYears: request.propertyAgeYears ?? 5,
+      },
+      selectionStatus: salesQualified ? 'SUPPORTING' : 'PRIMARY',
+      selectionRationale: 'Verified land benchmark and built-up area supplied for standalone residential asset.',
+    });
+    if (costOut.indicatedValuePaise !== null && costOut.indicatedValuePaise > BigInt(0)) {
+      costMidpointLakhs = Math.round((Number(costOut.indicatedValuePaise) / 100 / 100000) * 10) / 10;
+      costMinLakhs = costOut.rangeMinPaise !== null
+        ? Math.round((Number(costOut.rangeMinPaise) / 100 / 100000) * 10) / 10
+        : costMidpointLakhs;
+      costMaxLakhs = costOut.rangeMaxPaise !== null
+        ? Math.round((Number(costOut.rangeMaxPaise) / 100 / 100000) * 10) / 10
+        : costMidpointLakhs;
+    }
+  }
 
-  // Jantri statutory benchmark
-  const jantriRate = request.locality.jantriRateSqFt || 3200;
-  const jantriLakhs = Math.round(((jantriRate * subjectCarpet) / 100000) * 10) / 10;
+  if (costMidpointLakhs !== null) {
+    costMethodEval = {
+      method: 'COST_APPROACH',
+      label: 'Cost Approach (Land + Depreciated Replacement Cost)',
+      status: 'QUALIFIED',
+      requiredInputs: ['Verified land rate benchmark', 'Built-up area', 'Building age & construction grade'],
+      evidenceAvailable: [`Verified Jantri benchmark (${verifiedJantri?.jantriEdition})`, `Built-up area: ${request.builtUpAreaSqFt} sq.ft`],
+      evidenceMissing: [],
+      indicatedMidpointLakhs: costMidpointLakhs,
+      confidence: 'LIMITED',
+      explanation: `Calculated from land value benchmark plus depreciated Gujarat SOR replacement cost.`,
+      limitations: ['Uses statutory Jantri land reference where private land sale deeds are unavailable.'],
+    };
+  } else {
+    costMethodEval = {
+      method: 'COST_APPROACH',
+      label: 'Cost Approach (Land + Depreciated Replacement Cost)',
+      status: isLandBearingAsset ? 'INSUFFICIENT_EVIDENCE' : 'INAPPLICABLE',
+      requiredInputs: ['Undivided land area & verified land rate', 'Built-up area', 'Construction specification'],
+      evidenceAvailable: request.builtUpAreaSqFt ? [`Built-up area: ${request.builtUpAreaSqFt} sq.ft`] : [],
+      evidenceMissing: isLandBearingAsset
+        ? ['Verified land rate benchmark and/or built-up area specification']
+        : ['Cost Approach is secondary/inapplicable for strata apartments without undivided land-share market rate'],
+      indicatedMidpointLakhs: null,
+      confidence: 'INSUFFICIENT_EVIDENCE',
+      explanation: isLandBearingAsset
+        ? 'Insufficient land-rate or built-up area evidence to run Cost Approach.'
+        : 'Strata apartment unit without separate undivided land-share valuation.',
+      limitations: ['Cannot estimate replacement value without verified land rate and built-up area.'],
+    };
+  }
 
-  // Rental estimates
-  const yieldPct = request.locality.grossRentalYield || 3.8;
-  const annualRentRupees = midpointLakhs * 100000 * (yieldPct / 100);
-  const monthlyRentRupees = Math.round(annualRentRupees / 12 / 500) * 500;
+  const salesMethodEval: MethodEvaluationSummary = salesQualified
+    ? {
+        method: 'SALES_COMPARISON',
+        label: 'Sales Comparison Approach',
+        status: 'QUALIFIED',
+        requiredInputs: [`Minimum ${params.minEligibleCompsForValuation} verified registered deeds in ${request.locality.name}`],
+        evidenceAvailable: [
+          `${eligibleRegistered.length} verified registered deed(s) within carpet area limits`,
+          ...(eligibleListings.length > 0 ? [`${eligibleListings.length} active market listing(s) tracked separately`] : []),
+        ],
+        evidenceMissing: [],
+        indicatedMidpointLakhs: midpointLakhs,
+        confidence: eligibleRegistered.length >= 3 && dispersionCoeff <= 14 ? 'HIGH' : 'MODERATE',
+        explanation: `Weighted comparable analysis across ${eligibleRegistered.length} verified registered deed(s) at INR ${finalRatePerSqFt?.toLocaleString('en-IN')}/sq.ft carpet.`,
+        limitations: matchedRegistered.filter((m) => m.excluded).map((m) => `Excluded ${m.deedOrListingId}: ${m.exclusionReason}`),
+      }
+    : {
+        method: 'SALES_COMPARISON',
+        label: 'Sales Comparison Approach',
+        status: 'INSUFFICIENT_EVIDENCE',
+        requiredInputs: [`Minimum ${params.minEligibleCompsForValuation} verified registered deeds in ${request.locality.name} within carpet area limits`],
+        evidenceAvailable: [
+          ...(eligibleRegistered.length > 0 ? [`${eligibleRegistered.length} eligible verified deed(s) (below minimum ${params.minEligibleCompsForValuation})`] : []),
+          ...(eligibleListings.length > 0 ? [`${eligibleListings.length} asking listing(s) (not registered transactions)`] : []),
+        ],
+        evidenceMissing: [
+          `Only ${eligibleRegistered.length} verified comparable transaction(s) found in ${request.locality.name} within carpet area limits (minimum ${params.minEligibleCompsForValuation} required).`,
+        ],
+        indicatedMidpointLakhs: null,
+        confidence: 'INSUFFICIENT_EVIDENCE',
+        explanation:
+          eligibleRegistered.length === 0
+            ? `Zero qualifying verified registered transactions were found in ${request.locality.name}. Asking listings, if any, are never converted into registered transaction prices.`
+            : `Only 1 qualifying verified registered transaction was found in ${request.locality.name}; minimum ${params.minEligibleCompsForValuation} required for defensible Sales Comparison.`,
+        limitations: [
+          `Minimum ${params.minEligibleCompsForValuation} verified registered comparables required; Sales Comparison abstained.`,
+          ...matchedRegistered.filter((m) => m.excluded).map((m) => `Excluded ${m.deedOrListingId}: ${m.exclusionReason}`),
+        ],
+      };
+
+  const landResidualMethodEval: MethodEvaluationSummary = {
+    method: 'LAND_RESIDUAL',
+    label: 'Land Residual / Development Approach',
+    status: 'INAPPLICABLE',
+    requiredInputs: ['Verified GDCR zoning & permissible FSI', 'Development cost budget & absorption schedule'],
+    evidenceAvailable: [],
+    evidenceMissing: ['Verified GDCR FSI/zoning parameters and development feasibility budget not supplied'],
+    indicatedMidpointLakhs: null,
+    confidence: 'INSUFFICIENT_EVIDENCE',
+    explanation: 'Land Residual approach applies to development land with verified zoning/FSI and construction budget.',
+    limitations: ['Cannot assume permissible FSI or development rights without verified GDCR inputs.'],
+  };
+
+  const dcfMethodEval: MethodEvaluationSummary = {
+    method: 'DCF',
+    label: 'Discounted Cash Flow (Investment Value)',
+    status: 'INSUFFICIENT_EVIDENCE',
+    requiredInputs: ['Multi-year rental cash-flow projection', 'Investor discount rate', 'Exit capitalisation rate'],
+    evidenceAvailable: [],
+    evidenceMissing: ['Investor-specific holding period, discount rate, and terminal cap-rate assumptions not supplied'],
+    indicatedMidpointLakhs: null,
+    confidence: 'INSUFFICIENT_EVIDENCE',
+    explanation: 'Discounted Cash Flow requires explicit multi-period cash-flow, discount rate, and exit cap assumptions.',
+    limitations: ['Investment Value is distinct from Market Value and requires explicit investor inputs.'],
+  };
+
+  const methodEvaluations: MethodEvaluationSummary[] = [
+    salesMethodEval,
+    incomeMethodEval,
+    costMethodEval,
+    landResidualMethodEval,
+    dcfMethodEval,
+  ];
+
+  // Determine overall reportStatus & defensible valuation figures (without inventing values!)
+  let reportStatus: PriceReportStatus = 'INSUFFICIENT_EVIDENCE';
+  if (salesQualified) {
+    reportStatus = 'COMPLETE';
+  } else if (incomeMethodEval.status === 'QUALIFIED' && incomeMidpointLakhs !== null) {
+    reportStatus = 'PARTIAL';
+    midpointLakhs = incomeMidpointLakhs;
+    minLakhs = incomeMinLakhs;
+    maxLakhs = incomeMaxLakhs;
+    finalRatePerSqFt = Math.round((incomeMidpointLakhs * 100000) / subjectCarpet);
+  } else if (costMethodEval.status === 'QUALIFIED' && costMidpointLakhs !== null) {
+    reportStatus = 'PARTIAL';
+    midpointLakhs = costMidpointLakhs;
+    minLakhs = costMinLakhs;
+    maxLakhs = costMaxLakhs;
+    finalRatePerSqFt = Math.round((costMidpointLakhs * 100000) / subjectCarpet);
+  } else {
+    reportStatus = 'INSUFFICIENT_EVIDENCE';
+  }
+
+  // Jantri statutory benchmark (only when genuinely verified, else null — never fabricate!)
+  const jantriRate = verifiedJantri?.residentialApartmentRateSqFt ?? request.locality.jantriRateSqFt ?? null;
+  const jantriLakhs = jantriRate && jantriRate > 0 ? Math.round(((jantriRate * subjectCarpet) / 100000) * 10) / 10 : null;
+
+  // Rental estimates (only when genuine rental or market valuation exists)
+  const yieldPct = request.locality.grossRentalYield ?? null;
+  const monthlyRentRupees =
+    incomeMonthlyRent !== null
+      ? incomeMonthlyRent
+      : midpointLakhs !== null && yieldPct !== null && yieldPct > 0
+        ? Math.round((midpointLakhs * 100000 * (yieldPct / 100)) / 12 / 500) * 500
+        : null;
 
   // 9. Confidence Assessment
-  let confidenceScore = 88;
-  let confidenceLevel: ValuationConfidenceLevel = 'HIGH';
-  let confidenceRationale = `High evidence density: ${eligibleRegistered.length} verified registered deeds indexed with low rate dispersion (${dispersionCoeff}% CV).`;
+  let confidenceScore = 0;
+  let confidenceLevel: ValuationConfidenceLevel = 'LIMITED';
+  let confidenceRationale = '';
 
-  if (dispersionCoeff > 14 || eligibleRegistered.length < 3) {
-    confidenceScore = 72;
-    confidenceLevel = 'MODERATE';
-    confidenceRationale = `Moderate evidence density: ${eligibleRegistered.length} registered deeds with moderate price spread (${dispersionCoeff}% CV).`;
-  } else if (dispersionCoeff > 22) {
-    confidenceScore = 58;
+  if (reportStatus === 'COMPLETE') {
+    confidenceScore = 88;
+    confidenceLevel = 'HIGH';
+    confidenceRationale = `High evidence density: ${eligibleRegistered.length} verified registered deeds indexed with low rate dispersion (${dispersionCoeff}% CV).`;
+    if (dispersionCoeff > 22) {
+      confidenceScore = 58;
+      confidenceLevel = 'LIMITED';
+      confidenceRationale = `Limited evidence consistency: High price variance (${dispersionCoeff}% CV) across comparable deeds.`;
+    } else if (dispersionCoeff > 14 || eligibleRegistered.length < 3) {
+      confidenceScore = 72;
+      confidenceLevel = 'MODERATE';
+      confidenceRationale = `Moderate evidence density: ${eligibleRegistered.length} registered deeds with moderate price spread (${dispersionCoeff}% CV).`;
+    }
+  } else if (reportStatus === 'PARTIAL') {
+    confidenceScore = 48;
     confidenceLevel = 'LIMITED';
-    confidenceRationale = `Limited evidence consistency: High price variance (${dispersionCoeff}% CV) across comparable deeds.`;
+    const qualifyingLabels = methodEvaluations.filter((m) => m.status === 'QUALIFIED').map((m) => m.label).join(', ');
+    confidenceRationale = `Partial Valuation Report: Sales Comparison lacked minimum ${params.minEligibleCompsForValuation} verified registered deeds (${eligibleRegistered.length} found), so indicative valuation relies on ${qualifyingLabels}.`;
+  } else {
+    confidenceScore = 0;
+    confidenceLevel = 'LIMITED';
+    confidenceRationale = `INSUFFICIENT_EVIDENCE: Only ${eligibleRegistered.length} verified comparable transaction(s) found in ${request.locality.name} within carpet area limits (minimum ${params.minEligibleCompsForValuation} required), and no alternative methodology had sufficient verified evidence. No monetary market value was invented.`;
   }
 
-  // 10. Asking Price Assessment (if provided)
+  const missingEvidence = Array.from(
+    new Set(methodEvaluations.flatMap((m) => m.evidenceMissing))
+  );
+  const nextSteps =
+    reportStatus === 'COMPLETE'
+      ? ['Verify title chain and Sub-Registrar Encumbrance Certificate via Risk Intelligence before commitment.']
+      : [
+          `Upload certified Index-II / registered sale deed comparables for ${request.locality.name} (${request.propertyType}, ~${subjectCarpet} sq.ft carpet).`,
+          'Provide executed lease agreement or verified rental comparables to enable Income Capitalisation.',
+          'Request analyst-assisted manual research review for localities with thin registered-deed coverage.',
+        ];
+
+  // 10. Asking Price Assessment (if provided and defensible market value exists)
   let askingAssessment: ValuationEngineResult['askingPriceAssessment'] | undefined;
-  if (request.askingPriceLakhs) {
+  if (request.askingPriceLakhs && midpointLakhs !== null && minLakhs !== null && maxLakhs !== null && midpointLakhs > 0) {
     const sellerPrice = request.askingPriceLakhs;
     const diffLakhs = Math.round((sellerPrice - midpointLakhs) * 10) / 10;
     const diffPct = Math.round(((sellerPrice - midpointLakhs) / midpointLakhs) * 1000) / 10;
@@ -542,7 +839,7 @@ export async function calculateValuationForRequest(
     propertyInput,
     contextInput,
     projectData,
-    midpointLakhs
+    midpointLakhs ?? 0
   );
 
   if (twelveFactors.riskGateTriggered) {
@@ -575,7 +872,7 @@ export async function calculateValuationForRequest(
 
   const layeredArchitecture = {
     layerA_marketBaseline: {
-      baselineRateSqFt: finalRatePerSqFt,
+      baselineRateSqFt: finalRatePerSqFt ?? 0,
       compsCount: eligibleRegistered.length,
       dispersionCoeff,
     },
@@ -607,6 +904,7 @@ export async function calculateValuationForRequest(
     requestId: request.id,
     valuationId: '', // Populated inside transaction
     reportReference,
+    reportStatus,
     methodologyVersion,
     propertySummary: {
       address: request.address,
@@ -634,12 +932,15 @@ export async function calculateValuationForRequest(
       confidenceScore,
       confidenceLevel,
       confidenceRationale,
-      eligibleCompsCount: eligibleRegistered.length + matchedListings.length,
+      eligibleCompsCount: eligibleRegistered.length + eligibleListings.length,
       dispersionCoefficientPercent: dispersionCoeff,
       calculatedAt: now,
     },
+    methodEvaluations,
+    missingEvidence,
+    nextSteps,
     comparableEvidence: {
-      registeredTransactions: eligibleRegistered,
+      registeredTransactions: matchedRegistered,
       askingListings: matchedListings,
     },
     twelveFactorResults: twelveFactors.factors,
@@ -706,21 +1007,27 @@ export async function calculateValuationForRequest(
     }
 
     // C. Persist Valuation Record within the same fenced transaction
+    const dbMinLakhs = minLakhs ?? 0;
+    const dbMaxLakhs = maxLakhs ?? 0;
+    const dbMidLakhs = midpointLakhs ?? 0;
+    const dbRateSqFt = finalRatePerSqFt ?? 0;
+
     const valuation = await tx.valuation.upsert({
       where: { requestId },
       update: {
         methodologyVersion,
-        estimatedValueMinLakhs: minLakhs,
-        estimatedValueMaxLakhs: maxLakhs,
-        estimatedMidpointLakhs: midpointLakhs,
-        pricePerSqFtCarpet: finalRatePerSqFt,
+        estimatedValueMinLakhs: dbMinLakhs,
+        estimatedValueMaxLakhs: dbMaxLakhs,
+        estimatedMidpointLakhs: dbMidLakhs,
+        pricePerSqFtCarpet: dbRateSqFt,
         jantriBenchmarkLakhs: jantriLakhs,
         confidenceScore,
         confidenceLevel,
         confidenceRationale,
-        eligibleCompsCount: eligibleRegistered.length + matchedListings.length,
+        eligibleCompsCount: eligibleRegistered.length + eligibleListings.length,
         calculatedAt: now,
         calculationDetailsJson: {
+          reportStatus,
           ratesForDispersion,
           dispersionCoeff,
           spreadPercent,
@@ -728,20 +1035,23 @@ export async function calculateValuationForRequest(
           weightsUsed: totalWeights,
           layeredArchitecture,
           twelveFactors: twelveFactors.factors,
+          methodEvaluations,
+          missingEvidence,
+          nextSteps,
         } as any,
       },
       create: {
         requestId,
         methodologyVersion,
-        estimatedValueMinLakhs: minLakhs,
-        estimatedValueMaxLakhs: maxLakhs,
-        estimatedMidpointLakhs: midpointLakhs,
-        pricePerSqFtCarpet: finalRatePerSqFt,
+        estimatedValueMinLakhs: dbMinLakhs,
+        estimatedValueMaxLakhs: dbMaxLakhs,
+        estimatedMidpointLakhs: dbMidLakhs,
+        pricePerSqFtCarpet: dbRateSqFt,
         jantriBenchmarkLakhs: jantriLakhs,
         confidenceScore,
         confidenceLevel,
         confidenceRationale,
-        eligibleCompsCount: eligibleRegistered.length + matchedListings.length,
+        eligibleCompsCount: eligibleRegistered.length + eligibleListings.length,
         calculationDetailsJson: {
           ratesForDispersion,
           dispersionCoeff,
