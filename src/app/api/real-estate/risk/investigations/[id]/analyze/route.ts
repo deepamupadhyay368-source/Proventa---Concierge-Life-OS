@@ -4,10 +4,18 @@ import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
 import { getClientIpFromHeaders } from '@/lib/real-estate-intelligence/rate-limit';
 import { runTitleAndLandEngine } from '@/lib/risk-intelligence/engines/title-engine';
-import { runLitigationEngine } from '@/lib/risk-intelligence/engines/litigation-engine';
+import {
+  runLitigationEngine,
+  type LitigationCaseInput,
+  type LitigationFindingNature,
+  type LitigationProceduralStatus,
+} from '@/lib/risk-intelligence/engines/litigation-engine';
 import { runReraComplianceEngine } from '@/lib/risk-intelligence/engines/rera-compliance-engine';
 import { runFinancialAnomalyEngine } from '@/lib/risk-intelligence/engines/financial-anomaly-engine';
-import { runPromoterIntegrityEngine } from '@/lib/risk-intelligence/engines/promoter-engine';
+import {
+  runPromoterIntegrityEngine,
+  type PromoterEntityNode,
+} from '@/lib/risk-intelligence/engines/promoter-engine';
 import { analyzeConstructionDeliveryRisk } from '@/lib/risk-intelligence/engines/construction-delivery-engine';
 import { analyzePlanningRegulatoryRisk } from '@/lib/risk-intelligence/engines/planning-regulatory-engine';
 import { computeUnifiedRiskScore } from '@/lib/risk-intelligence/scoring-engine';
@@ -305,12 +313,12 @@ export async function POST(
       courtOrTribunal: c.courtOrTribunal,
       parties: Array.isArray(c.partiesJson) ? (c.partiesJson as string[]) : [],
       filingDate: c.filingDate,
-      category: c.category as any,
-      proceduralStatus: c.proceduralStatus as any,
-      findingNature: c.findingNature as any,
+      category: c.category as LitigationCaseInput['category'],
+      proceduralStatus: c.proceduralStatus as LitigationProceduralStatus,
+      findingNature: c.findingNature as LitigationFindingNature,
       latestOrderSummary: c.latestOrderSummary,
       nextHearingDate: c.nextHearingDate,
-      entityMatchConfidence: c.entityMatchConfidence as any,
+      entityMatchConfidence: c.entityMatchConfidence as LitigationCaseInput['entityMatchConfidence'],
       entityMatchEvidence: c.entityMatchEvidence,
       sourceUrl: c.sourceUrl,
       riskDocumentId: c.riskDocumentId,
@@ -335,14 +343,14 @@ export async function POST(
     regulatoryPenaltiesCount: payload.promoterProfile?.regulatoryPenaltiesCount,
     entityGraph: inv.entityLinks.map((e) => ({
       id: e.id,
-      entityType: e.entityType as any,
+      entityType: e.entityType as PromoterEntityNode['entityType'],
       displayName: e.displayName,
       identifierType: e.identifierType,
       identifierValue: e.identifierValue,
       relationshipType: e.relationshipType,
       parentLinkId: e.parentLinkId,
       matchBasis: e.matchBasis,
-      matchConfidence: e.matchConfidence as any,
+      matchConfidence: e.matchConfidence as PromoterEntityNode['matchConfidence'],
     })),
   });
 
