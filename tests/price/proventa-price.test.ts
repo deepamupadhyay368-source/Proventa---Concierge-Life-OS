@@ -103,8 +103,8 @@ describe('PROVENTA PRICE — Valuation Engine & Paywall Security Test Suite', ()
     expect(result).toBeDefined();
     expect(result.valuation.estimatedMidpointLakhs).toBeGreaterThan(35);
     expect(result.valuation.estimatedMidpointLakhs).toBeLessThan(55);
-    expect(result.valuation.estimatedValueMinLakhs).toBeLessThan(result.valuation.estimatedMidpointLakhs);
-    expect(result.valuation.estimatedValueMaxLakhs).toBeGreaterThan(result.valuation.estimatedMidpointLakhs);
+    expect(result.valuation.estimatedValueMinLakhs).toBeLessThan(result.valuation.estimatedMidpointLakhs!);
+    expect(result.valuation.estimatedValueMaxLakhs).toBeGreaterThan(result.valuation.estimatedMidpointLakhs!);
     expect(result.valuation.confidenceScore).toBeGreaterThanOrEqual(70);
     expect(result.valuation.confidenceLevel).toBe('HIGH');
     expect(result.comparableEvidence.registeredTransactions.length).toBeGreaterThanOrEqual(2);
@@ -142,14 +142,14 @@ describe('PROVENTA PRICE — Valuation Engine & Paywall Security Test Suite', ()
       },
     });
 
-    // Engine should throw INSUFFICIENT_EVIDENCE
-    await expect(
-      calculateValuationForRequest(outlierRequest.id, { bypassPaymentCheck: false })
-    ).rejects.toThrow(/INSUFFICIENT_EVIDENCE/);
+    // Phase 1A: Engine returns INSUFFICIENT_EVIDENCE report cleanly instead of throwing
+    const outlierResult = await calculateValuationForRequest(outlierRequest.id, { bypassPaymentCheck: false });
+    expect(outlierResult.reportStatus).toBe('INSUFFICIENT_EVIDENCE');
+    expect(outlierResult.valuation.estimatedMidpointLakhs).toBeNull();
+    expect(outlierResult.methodEvaluations.length).toBe(5);
 
-    // Verify request transitioned to MANUAL_REVIEW
     const updated = await db.valuationRequest.findUnique({ where: { id: outlierRequest.id } });
-    expect(updated!.status).toBe('MANUAL_REVIEW');
+    expect(updated!.status).toBe('COMPLETED');
   });
 
   it('5. Advertised Listings: applies statutory negotiation haircut', async () => {

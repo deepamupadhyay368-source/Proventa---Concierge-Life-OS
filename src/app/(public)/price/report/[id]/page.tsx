@@ -248,9 +248,18 @@ export default function ValuationReportViewPage() {
                 Executive Valuation Summary
               </span>
               <span className="px-2.5 py-0.5 bg-[#173C32] text-white rounded-[3px] text-[10px] font-mono font-bold uppercase tracking-widest">
-                Confidence: {valuation.confidenceLevel} ({valuation.confidenceScore}/100)
+                Status: {reportResult.reportStatus || 'COMPLETE'} &bull; Confidence: {valuation.confidenceLevel} ({valuation.confidenceScore}/100)
               </span>
             </div>
+
+            {reportResult.reportStatus === 'INSUFFICIENT_EVIDENCE' && (
+              <div className="bg-amber-50 border border-amber-300 p-4 rounded-[3px] text-xs text-amber-950 space-y-2">
+                <p className="font-bold uppercase tracking-wider font-mono text-[11px]">
+                  Insufficient Evidence Report — No Defensible Market Value Invented
+                </p>
+                <p>{valuation.confidenceRationale}</p>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
@@ -258,10 +267,15 @@ export default function ValuationReportViewPage() {
                   Estimated Market Value Range
                 </span>
                 <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold mt-1 text-[#173C32]">
-                  ₹{valuation.estimatedValueMinLakhs}L — ₹{valuation.estimatedValueMaxLakhs}L
+                  {valuation.estimatedValueMinLakhs !== null && valuation.estimatedValueMaxLakhs !== null
+                    ? `₹${valuation.estimatedValueMinLakhs}L — ₹${valuation.estimatedValueMaxLakhs}L`
+                    : 'Insufficient Evidence'}
                 </div>
                 <span className="text-[11px] text-[#68736D] mt-1 block">
-                  Midpoint Estimate: <strong className="text-[#263238]">₹{valuation.estimatedMidpointLakhs} Lakhs</strong>
+                  Midpoint Estimate:{' '}
+                  <strong className="text-[#263238]">
+                    {valuation.estimatedMidpointLakhs !== null ? `₹${valuation.estimatedMidpointLakhs} Lakhs` : 'Not Defensible'}
+                  </strong>
                 </span>
               </div>
 
@@ -270,8 +284,14 @@ export default function ValuationReportViewPage() {
                   Derived Carpet Area Unit Rate
                 </span>
                 <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold mt-1 text-[#263238]">
-                  ₹{valuation.estimatedPricePerSqFtCarpet.toLocaleString('en-IN')}
-                  <span className="text-xs font-mono font-normal text-[#68736D]"> / sq.ft</span>
+                  {valuation.estimatedPricePerSqFtCarpet !== null ? (
+                    <>
+                      ₹{valuation.estimatedPricePerSqFtCarpet.toLocaleString('en-IN')}
+                      <span className="text-xs font-mono font-normal text-[#68736D]"> / sq.ft</span>
+                    </>
+                  ) : (
+                    'N/A'
+                  )}
                 </div>
                 <span className="text-[11px] text-[#68736D] mt-1 block">
                   Calculated on {propertySummary.carpetAreaSqFt} sq.ft usable carpet
@@ -283,7 +303,7 @@ export default function ValuationReportViewPage() {
                   Government Jantri Benchmark
                 </span>
                 <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold mt-1 text-[#263238]">
-                  ₹{valuation.jantriBenchmarkLakhs} Lakhs
+                  {valuation.jantriBenchmarkLakhs !== null ? `₹${valuation.jantriBenchmarkLakhs} Lakhs` : 'Not Indexed'}
                 </div>
                 <span className="text-[11px] text-[#68736D] mt-1 block">
                   Statutory minimum valuation guideline
