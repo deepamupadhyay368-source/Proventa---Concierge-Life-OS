@@ -235,32 +235,32 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
   if (generatedAuthKey) {
     return (
       <div className="space-y-6">
-        <div className="p-6 bg-[#252B38] border border-[#414957] text-center space-y-4 rounded-sm">
-          <div className="inline-flex p-3 bg-[#191B20] text-[#536B88] mx-auto border border-[#414957] rounded-sm">
-            <KeyRound className="h-6 w-6 text-[#536B88]" />
+        <div className="p-6 bg-[#F7F7F2] border border-[#DDE2DB] text-center space-y-4 rounded-[4px]">
+          <div className="inline-flex p-3 bg-[#FFFFFF] text-[#173C32] mx-auto border border-[#DDE2DB] rounded-[4px]">
+            <KeyRound className="h-6 w-6 text-[#B59A70]" />
           </div>
 
           <div className="space-y-1">
-            <h2 className="font-heading font-bold text-sm tracking-widest uppercase text-[#FFFFFF]">
+            <h2 className="font-sans font-bold text-sm tracking-widest uppercase text-[#263238]">
               YOUR 12-DIGIT PROVENTA PASS KEY
             </h2>
-            <p className="text-xs text-[#A8ADB7]">
+            <p className="text-xs text-[#68736D]">
               Your permanent 12-digit numeric Pass Key. You will enter this key alongside your registered email whenever you sign in.
             </p>
           </div>
 
-          <div className="p-3 bg-[#191B20] border border-[#414957] font-mono text-base tracking-widest break-all text-[#C66A42] select-all font-bold rounded-sm">
+          <div className="p-3 bg-[#FFFFFF] border border-[#DDE2DB] font-mono text-base tracking-widest break-all text-[#173C32] select-all font-bold rounded-[3px]">
             {generatedAuthKey}
           </div>
 
           <button
             type="button"
             onClick={handleCopyKey}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-[#414957] bg-[#303746] hover:bg-[#252B38] text-xs font-mono uppercase tracking-wider text-[#F1F2F4] transition-colors rounded-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] text-xs font-mono uppercase tracking-wider text-[#263238] transition-colors rounded-[3px]"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#4A7C59]" />
+                <Check className="h-3.5 w-3.5 text-[#28734D]" />
                 <span>Copied to Clipboard</span>
               </>
             ) : (
@@ -278,9 +278,9 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
               type="checkbox"
               checked={keyConfirmed}
               onChange={(e) => setKeyConfirmed(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#C66A42]"
+              className="mt-1 h-4 w-4 accent-[#173C32]"
             />
-            <span className="text-xs text-[#A8ADB7]">
+            <span className="text-xs text-[#68736D]">
               I have recorded my 12-digit PROVENTA Pass Key safely.
             </span>
           </label>
@@ -289,14 +289,14 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
             type="button"
             onClick={handleProceedToProventa}
             disabled={!keyConfirmed || entering}
-            className="w-full py-3.5 bg-[#C66A42] text-white hover:bg-[#B35A33] font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-sm shadow-sm"
+            className="w-full h-10 bg-[#173C32] text-white hover:bg-[#102B24] font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-[3px]"
           >
             {entering ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
                 <span>PROCEED TO BUSINESS ONBOARDING</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 text-[#B59A70]" />
               </>
             )}
           </button>
@@ -309,26 +309,26 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
     <div className="space-y-6">
       {/* Existing session notification with choice to continue or register new business */}
       {sessionStatus === 'authenticated' && session?.user?.email && (
-        <div className="p-3.5 bg-[#252B38] border border-[#536B88] rounded-sm flex items-center justify-between gap-3 text-xs">
+        <div className="p-3.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] flex items-center justify-between gap-3 text-xs">
           <div className="space-y-0.5">
-            <span className="font-mono text-[#A8ADB7] text-[10px] uppercase tracking-wider block">
+            <span className="font-mono text-[#68736D] text-[10px] uppercase tracking-wider block">
               Active Session Detected
             </span>
-            <span className="text-[#FFFFFF] font-semibold">
+            <span className="text-[#263238] font-semibold">
               Signed in as {session.user.email}
             </span>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href={callbackUrl || `/onboarding/business?role=${accountType}`}
-              className="px-2.5 py-1.5 bg-[#536B88] text-white hover:bg-[#435770] font-mono text-[10px] uppercase font-bold rounded-sm transition-colors"
+              className="px-2.5 py-1.5 bg-[#173C32] text-white hover:bg-[#102B24] font-mono text-[10px] uppercase font-semibold rounded-[3px] transition-colors"
             >
               Resume Onboarding
             </Link>
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: '/sign-up' })}
-              className="px-2.5 py-1.5 bg-[#191B20] text-[#A8ADB7] hover:text-white border border-[#414957] font-mono text-[10px] uppercase rounded-sm transition-colors flex items-center gap-1"
+              className="px-2.5 py-1.5 bg-[#FFFFFF] text-[#68736D] hover:text-[#263238] border border-[#DDE2DB] font-mono text-[10px] uppercase rounded-[3px] transition-colors flex items-center gap-1"
             >
               <LogOut className="w-3 h-3" />
               <span>Sign Out</span>
@@ -340,7 +340,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
       {error && (
         <div
           role="alert"
-          className="p-3.5 bg-[#252B38] border border-[#D9534F] text-xs text-[#D9534F] font-medium rounded-sm"
+          className="p-3.5 bg-[#B44343]/10 border border-[#B44343]/30 text-xs text-[#B44343] font-medium rounded-[3px]"
         >
           {error}
         </div>
@@ -348,30 +348,30 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
 
       {/* Account Type Selection */}
       <div className="space-y-2">
-        <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
+        <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
           1. Select Your Platform Role
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button
             type="button"
             onClick={() => setAccountType('BUYER')}
-            className={`p-3 text-left border rounded-sm transition-all ${
+            className={`p-3 text-left border rounded-[3px] transition-colors ${
               accountType === 'BUYER'
-                ? 'border-[#C66A42] bg-[#252B38] text-[#FFFFFF]'
-                : 'border-[#414957] bg-[#191B20] text-[#A8ADB7] hover:border-[#536B88]'
+                ? 'border-[#173C32] bg-[#EEF0EA] text-[#173C32]'
+                : 'border-[#DDE2DB] bg-[#FFFFFF] text-[#68736D] hover:border-[#B59A70]'
             }`}
           >
             <div className="flex items-center gap-2">
               <ShoppingCart
                 className={`w-4 h-4 ${
-                  accountType === 'BUYER' ? 'text-[#C66A42]' : 'text-[#A8ADB7]'
+                  accountType === 'BUYER' ? 'text-[#173C32]' : 'text-[#68736D]'
                 }`}
               />
-              <span className="font-heading text-xs uppercase font-bold text-[#FFFFFF]">
+              <span className="font-sans text-xs uppercase font-bold text-[#263238]">
                 Buyer
               </span>
             </div>
-            <p className="text-[10px] text-[#A8ADB7] mt-1 line-clamp-2">
+            <p className="text-[10px] text-[#68736D] mt-1 line-clamp-2">
               Contractor, builder, or enterprise buyer
             </p>
           </button>
@@ -379,25 +379,23 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
           <button
             type="button"
             onClick={() => setAccountType('SUPPLIER')}
-            className={`p-3 text-left border rounded-sm transition-all ${
+            className={`p-3 text-left border rounded-[3px] transition-colors ${
               accountType === 'SUPPLIER'
-                ? 'border-[#C66A42] bg-[#252B38] text-[#FFFFFF]'
-                : 'border-[#414957] bg-[#191B20] text-[#A8ADB7] hover:border-[#536B88]'
+                ? 'border-[#173C32] bg-[#EEF0EA] text-[#173C32]'
+                : 'border-[#DDE2DB] bg-[#FFFFFF] text-[#68736D] hover:border-[#B59A70]'
             }`}
           >
             <div className="flex items-center gap-2">
               <Truck
                 className={`w-4 h-4 ${
-                  accountType === 'SUPPLIER'
-                    ? 'text-[#C66A42]'
-                    : 'text-[#A8ADB7]'
+                  accountType === 'SUPPLIER' ? 'text-[#173C32]' : 'text-[#68736D]'
                 }`}
               />
-              <span className="font-heading text-xs uppercase font-bold text-[#FFFFFF]">
+              <span className="font-sans text-xs uppercase font-bold text-[#263238]">
                 Supplier
               </span>
             </div>
-            <p className="text-[10px] text-[#A8ADB7] mt-1 line-clamp-2">
+            <p className="text-[10px] text-[#68736D] mt-1 line-clamp-2">
               Stockist, distributor, or manufacturer
             </p>
           </button>
@@ -405,23 +403,23 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
           <button
             type="button"
             onClick={() => setAccountType('BOTH')}
-            className={`p-3 text-left border rounded-sm transition-all ${
+            className={`p-3 text-left border rounded-[3px] transition-colors ${
               accountType === 'BOTH'
-                ? 'border-[#C66A42] bg-[#252B38] text-[#FFFFFF]'
-                : 'border-[#414957] bg-[#191B20] text-[#A8ADB7] hover:border-[#536B88]'
+                ? 'border-[#173C32] bg-[#EEF0EA] text-[#173C32]'
+                : 'border-[#DDE2DB] bg-[#FFFFFF] text-[#68736D] hover:border-[#B59A70]'
             }`}
           >
             <div className="flex items-center gap-2">
               <Layers
                 className={`w-4 h-4 ${
-                  accountType === 'BOTH' ? 'text-[#C66A42]' : 'text-[#A8ADB7]'
+                  accountType === 'BOTH' ? 'text-[#173C32]' : 'text-[#68736D]'
                 }`}
               />
-              <span className="font-heading text-xs uppercase font-bold text-[#FFFFFF]">
+              <span className="font-sans text-xs uppercase font-bold text-[#263238]">
                 Both
               </span>
             </div>
-            <p className="text-[10px] text-[#A8ADB7] mt-1 line-clamp-2">
+            <p className="text-[10px] text-[#68736D] mt-1 line-clamp-2">
               Both procure and supply materials
             </p>
           </button>
@@ -434,10 +432,10 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
           type="button"
           onClick={handleGoogleSignUp}
           disabled={!!oauthLoading}
-          className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-[#414957] bg-[#252B38] hover:bg-[#191B20] text-xs font-heading font-bold uppercase tracking-wider text-[#FFFFFF] transition-all shadow-sm disabled:opacity-50 rounded-sm"
+          className="w-full h-10 flex items-center justify-center gap-3 px-4 border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] text-xs font-semibold uppercase tracking-wider text-[#263238] transition-colors disabled:opacity-50 rounded-[3px]"
         >
           {oauthLoading === 'google' ? (
-            <Loader2 className="h-4 w-4 animate-spin text-[#FFFFFF]" />
+            <Loader2 className="h-4 w-4 animate-spin text-[#173C32]" />
           ) : (
             <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -463,8 +461,8 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
       </div>
 
       <div className="relative flex items-center justify-center">
-        <div className="border-t border-[#414957] w-full" />
-        <span className="bg-[#303746] px-3 font-mono text-[10px] uppercase tracking-widest text-[#A8ADB7] absolute">
+        <div className="border-t border-[#DDE2DB] w-full" />
+        <span className="bg-[#FFFFFF] px-3 font-mono text-[10px] uppercase tracking-widest text-[#68736D] absolute">
           Or Register with Business Details
         </span>
       </div>
@@ -472,24 +470,24 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Full Name */}
         <div className="space-y-1">
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
-            Full Name <span className="text-[#C66A42]">*</span>
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
+            Full Name <span className="text-[#B44343]">*</span>
           </label>
           <input
             {...register('name')}
             name="name"
             type="text"
             placeholder="Pravin Patel"
-            className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm text-[#FFFFFF] placeholder-[#A8ADB7] transition-colors rounded-sm"
+            className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
           />
           {errors.name && (
-            <p className="text-xs text-[#D9534F]">{errors.name.message}</p>
+            <p className="text-xs text-[#B44343]">{errors.name.message}</p>
           )}
         </div>
 
         {/* Business Name */}
         <div className="space-y-1">
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
             Business / Enterprise Name
           </label>
           <input
@@ -497,33 +495,33 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
             name="businessName"
             type="text"
             placeholder="Patel Infrastructure & Civil Projects Ltd"
-            className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm text-[#FFFFFF] placeholder-[#A8ADB7] transition-colors rounded-sm"
+            className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
           />
           {errors.businessName && (
-            <p className="text-xs text-[#D9534F]">{errors.businessName.message}</p>
+            <p className="text-xs text-[#B44343]">{errors.businessName.message}</p>
           )}
         </div>
 
         {/* Business Email */}
         <div className="space-y-1">
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
-            Business Email Address <span className="text-[#C66A42]">*</span>
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
+            Business Email Address <span className="text-[#B44343]">*</span>
           </label>
           <input
             {...register('email')}
             name="email"
             type="email"
             placeholder="pravin@patelinfra.in"
-            className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm text-[#FFFFFF] placeholder-[#A8ADB7] transition-colors rounded-sm"
+            className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
           />
           {errors.email && (
-            <p className="text-xs text-[#D9534F]">{errors.email.message}</p>
+            <p className="text-xs text-[#B44343]">{errors.email.message}</p>
           )}
         </div>
 
         {/* Mobile Number */}
         <div className="space-y-1">
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
             Mobile Number (Optional)
           </label>
           <input
@@ -531,31 +529,31 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
             name="phone"
             type="tel"
             placeholder="+91 98765 43210"
-            className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm text-[#FFFFFF] placeholder-[#A8ADB7] transition-colors rounded-sm font-mono"
+            className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px] font-mono"
           />
           {errors.phone && (
-            <p className="text-xs text-[#D9534F]">{errors.phone.message}</p>
+            <p className="text-xs text-[#B44343]">{errors.phone.message}</p>
           )}
         </div>
 
         {/* Authentication Credential Mode */}
-        <div className="space-y-3 pt-2 border-t border-[#414957]/60">
+        <div className="space-y-3 pt-2 border-t border-[#DDE2DB]">
           <div className="flex items-center justify-between">
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
+            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
               12-Digit Pass Key Credential
             </label>
             <button
               type="button"
               onClick={() => setUseCustomKey(!useCustomKey)}
-              className="text-[10px] font-mono uppercase text-[#C66A42] hover:underline font-bold"
+              className="text-[10px] font-mono uppercase text-[#173C32] hover:underline font-semibold"
             >
               {useCustomKey ? 'Auto-Generate Key' : 'Enter Custom Key'}
             </button>
           </div>
 
           {!useCustomKey ? (
-            <div className="p-3 bg-[#191B20] border border-[#414957] rounded-sm text-xs text-[#A8ADB7] flex items-center gap-2.5">
-              <KeyRound className="w-4 h-4 text-[#536B88] shrink-0" />
+            <div className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] text-xs text-[#68736D] flex items-center gap-2.5">
+              <KeyRound className="w-4 h-4 text-[#B59A70] shrink-0" />
               <span>A secure 12-digit numeric Pass Key will be automatically created and presented upon registration.</span>
             </div>
           ) : (
@@ -568,7 +566,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
                   onChange={handleCustomKeyChange}
                   placeholder="1234-5678-9012"
                   maxLength={14}
-                  className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm font-mono tracking-widest text-[#FFFFFF] placeholder-[#A8ADB7] rounded-sm"
+                  className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm font-mono tracking-widest text-[#263238] placeholder-[#68736D]/70 rounded-[3px]"
                 />
               </div>
               <div>
@@ -579,7 +577,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
                   onChange={handleConfirmKeyChange}
                   placeholder="Confirm 12-Digit Key"
                   maxLength={14}
-                  className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm font-mono tracking-widest text-[#FFFFFF] placeholder-[#A8ADB7] rounded-sm"
+                  className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm font-mono tracking-widest text-[#263238] placeholder-[#68736D]/70 rounded-[3px]"
                 />
               </div>
             </div>
@@ -589,54 +587,54 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
         {/* Account Password */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <div className="space-y-1">
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
-              Password <span className="text-[#C66A42]">*</span>
+            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
+              Password <span className="text-[#B44343]">*</span>
             </label>
             <input
               {...register('password')}
               name="password"
               type="password"
               placeholder="••••••••••••"
-              className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm text-[#FFFFFF] placeholder-[#A8ADB7] transition-colors rounded-sm"
+              className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
             />
             {errors.password && (
-              <p className="text-xs text-[#D9534F]">{errors.password.message}</p>
+              <p className="text-xs text-[#B44343]">{errors.password.message}</p>
             )}
           </div>
 
           <div className="space-y-1">
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] font-bold">
-              Confirm Password <span className="text-[#C66A42]">*</span>
+            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
+              Confirm Password <span className="text-[#B44343]">*</span>
             </label>
             <input
               {...register('confirmPassword')}
               name="confirmPassword"
               type="password"
               placeholder="••••••••••••"
-              className="w-full px-3.5 py-2.5 bg-[#191B20] border border-[#414957] focus:border-[#536B88] focus:outline-none text-sm text-[#FFFFFF] placeholder-[#A8ADB7] transition-colors rounded-sm"
+              className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
             />
             {errors.confirmPassword && (
-              <p className="text-xs text-[#D9534F]">{errors.confirmPassword.message}</p>
+              <p className="text-xs text-[#B44343]">{errors.confirmPassword.message}</p>
             )}
           </div>
         </div>
 
         {/* Terms of Service & Privacy Policy Acceptance */}
         <div className="pt-2">
-          <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#A8ADB7]">
+          <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#68736D]">
             <input
               type="checkbox"
               checked={termsAccepted}
               onChange={(e) => setTermsAccepted(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#C66A42]"
+              className="mt-0.5 h-4 w-4 accent-[#173C32]"
             />
             <span>
               I accept the PROVENTA{' '}
-              <Link href="/terms" target="_blank" className="text-[#C66A42] hover:underline font-semibold">
+              <Link href="/terms" target="_blank" className="text-[#173C32] hover:underline font-semibold">
                 Terms of Service
               </Link>{' '}
               and{' '}
-              <Link href="/privacy" target="_blank" className="text-[#C66A42] hover:underline font-semibold">
+              <Link href="/privacy" target="_blank" className="text-[#173C32] hover:underline font-semibold">
                 Privacy Policy
               </Link>.
             </span>
@@ -646,7 +644,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 bg-[#C66A42] text-white hover:bg-[#B35A33] font-heading font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-sm shadow-sm"
+          className="w-full h-10 bg-[#173C32] text-white hover:bg-[#102B24] font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-[3px]"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />

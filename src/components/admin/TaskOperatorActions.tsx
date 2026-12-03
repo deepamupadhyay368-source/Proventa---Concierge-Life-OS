@@ -51,9 +51,9 @@ export function TaskOperatorActions({
         <button
           onClick={() => handleUpdate('NEEDS_HUMAN')}
           disabled={loading}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 hover:bg-purple-100 text-xs font-mono text-purple-700 font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#B59A70]/15 border border-[#B59A70]/35 hover:bg-[#EEF0EA] text-xs font-mono text-[#7A623E] font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
         >
-          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <AlertTriangle className="w-3.5 h-3.5 text-purple-600" />}
+          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <AlertTriangle className="w-3.5 h-3.5 text-[#7A623E]" />}
           <span>Escalate</span>
         </button>
       )}

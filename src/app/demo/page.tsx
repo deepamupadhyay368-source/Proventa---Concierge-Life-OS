@@ -208,7 +208,7 @@ export default function DemoLabPage() {
           <p className="text-neutral-500 leading-relaxed">Interactive notifications sent directly to client chat apps with 1-reply approval support.</p>
         </div>
         <div className="p-4 rounded-xl bg-white border border-neutral-200">
-          <Building className="h-5 w-5 text-purple-700 mb-2" />
+          <Building className="h-5 w-5 text-[#7A623E] mb-2" />
           <h4 className="font-semibold text-neutral-900 mb-1">Human Operator Desk</h4>
           <p className="text-neutral-500 leading-relaxed">Instant fallback queue for senior concierges to inject proposals and log offline reservations.</p>
         </div>

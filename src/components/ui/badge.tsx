@@ -3,19 +3,19 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors',
+  'inline-flex items-center rounded-[3px] border px-2.5 py-0.5 text-[11px] font-medium tracking-wide transition-colors',
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-[#1F2933] text-white',
-        brand: 'border-[#E1E5E8] bg-[#F7F8FA] text-[#1F2933]',
-        secondary: 'border-[#E1E5E8] bg-[#F1F3F5] text-[#303942]',
-        outline: 'border-[#E1E5E8] bg-white text-[#303942]',
-        silver: 'border-[#E1E5E8] bg-[#E5E9ED]/50 text-[#1F2933]',
-        success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-        warning: 'border-amber-200 bg-amber-50 text-amber-800',
-        destructive: 'border-red-200 bg-red-50 text-red-800',
-        info: 'border-sky-200 bg-sky-50 text-sky-800',
+        default: 'border-transparent bg-[#173C32] text-white',
+        brand: 'border-[#DDE2DB] bg-[#EEF0EA] text-[#173C32]',
+        secondary: 'border-[#DDE2DB] bg-[#EEF0EA] text-[#263238]',
+        outline: 'border-[#DDE2DB] bg-[#FFFFFF] text-[#263238]',
+        silver: 'border-[#DDE2DB] bg-[#F7F7F2] text-[#68736D]',
+        success: 'border-[#28734D]/25 bg-[#28734D]/10 text-[#28734D]',
+        warning: 'border-[#A66A20]/25 bg-[#A66A20]/10 text-[#A66A20]',
+        destructive: 'border-[#B44343]/25 bg-[#B44343]/10 text-[#B44343]',
+        info: 'border-[#B59A70]/35 bg-[#B59A70]/12 text-[#7A623E]',
       },
     },
     defaultVariants: { variant: 'default' },

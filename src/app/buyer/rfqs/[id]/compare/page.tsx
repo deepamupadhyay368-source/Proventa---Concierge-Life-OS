@@ -149,20 +149,20 @@ export default function QuotationComparisonPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] font-sans py-20 text-center space-y-3">
-        <Scale className="w-8 h-8 text-[#536B88] animate-spin mx-auto" />
-        <div className="font-mono text-xs text-[#A8ADB7]">Generating Side-by-Side Quotation Comparison Matrix...</div>
+      <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans py-20 text-center space-y-3">
+        <Scale className="w-8 h-8 text-[#173C32] animate-spin mx-auto" />
+        <div className="font-mono text-xs text-[#68736D]">Generating Side-by-Side Quotation Comparison Matrix...</div>
       </div>
     );
   }
 
   if (error || !rfq) {
     return (
-      <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] font-sans py-20 text-center space-y-4">
-        <AlertTriangle className="w-8 h-8 text-[#D9534F] mx-auto" />
-        <div className="text-lg font-bold text-[#FFFFFF]">Requirement Not Found</div>
-        <p className="text-xs text-[#A8ADB7]">{error || 'Invalid RFQ Reference'}</p>
-        <Link href="/buyer/dashboard" className="inline-block px-4 py-2 bg-[#303746] border border-[#414957] text-xs font-bold uppercase text-[#F1F2F4] rounded-sm">
+      <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans py-20 text-center space-y-4">
+        <AlertTriangle className="w-8 h-8 text-[#B44343] mx-auto" />
+        <div className="text-lg font-bold text-[#263238]">Requirement Not Found</div>
+        <p className="text-xs text-[#68736D]">{error || 'Invalid RFQ Reference'}</p>
+        <Link href="/buyer/dashboard" className="inline-block px-4 py-2 bg-[#FFFFFF] border border-[#DDE2DB] text-xs font-bold uppercase text-[#263238] rounded-sm">
           Return to Dashboard
         </Link>
       </div>
@@ -172,51 +172,51 @@ export default function QuotationComparisonPage() {
   const quotes = comparison?.quotations || [];
 
   return (
-    <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] font-sans py-10">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans py-10">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-mono text-[#A8ADB7]">
-          <Link href="/buyer/dashboard" className="hover:text-[#FFFFFF] flex items-center gap-1">
+        <div className="flex items-center gap-2 text-xs font-mono text-[#68736D]">
+          <Link href="/buyer/dashboard" className="hover:text-[#263238] flex items-center gap-1">
             <ChevronLeft className="w-3.5 h-3.5" />
             <span>Buyer Dashboard</span>
           </Link>
           <span>/</span>
           <span>RFQs</span>
           <span>/</span>
-          <span className="text-[#536B88] font-bold">{rfq.referenceCode}</span>
+          <span className="text-[#173C32] font-bold">{rfq.referenceCode}</span>
         </div>
 
         {/* RFQ Header Summary Card */}
-        <div className="bg-[#303746] border border-[#414957] p-6 lg:p-8 space-y-5 shadow-sm rounded-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#414957] pb-4">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 lg:p-8 space-y-5 shadow-sm rounded-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold text-[#FFFFFF] px-2 py-0.5 bg-[#191B20] border border-[#414957] rounded-sm">
+                <span className="font-mono text-xs font-bold text-[#263238] px-2 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] rounded-sm">
                   {rfq.referenceCode}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-[#252B38] text-[#F1F2F4] rounded-sm">
+                <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-[#F7F7F2] text-[#263238] rounded-sm">
                   {rfq.projectType}
                 </span>
-                <span className="font-mono text-[11px] text-[#A8ADB7]">
-                  Urgency: <strong className="text-[#FFFFFF]">{rfq.urgency}</strong>
+                <span className="font-mono text-[11px] text-[#68736D]">
+                  Urgency: <strong className="text-[#263238]">{rfq.urgency}</strong>
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#FFFFFF] font-heading">
+              <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#263238] font-heading">
                 {rfq.title}
               </h1>
             </div>
 
             <div className="text-right space-y-2">
               <div>
-                <div className="text-xs font-mono text-[#A8ADB7]">Required Delivery</div>
-                <div className="text-sm font-bold text-[#FFFFFF]">{rfq.requiredDeliveryDate}</div>
-                <div className="text-xs text-[#536B88] font-semibold">{rfq.delivery?.city}, Gujarat</div>
+                <div className="text-xs font-mono text-[#68736D]">Required Delivery</div>
+                <div className="text-sm font-bold text-[#263238]">{rfq.requiredDeliveryDate}</div>
+                <div className="text-xs text-[#173C32] font-semibold">{rfq.delivery?.city}, Gujarat</div>
               </div>
               {rfq.status !== 'PO_ISSUED' && rfq.status !== 'FULFILLED' && rfq.status !== 'CANCELLED' && (
                 <button
                   type="button"
                   onClick={() => setCancelModalOpen(true)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#252B38] hover:bg-[#D9534F]/20 border border-[#D9534F]/50 text-[11px] font-mono font-bold text-[#D9534F] rounded-sm transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F7F7F2] hover:bg-[#B44343]/20 border border-[#B44343]/50 text-[11px] font-mono font-bold text-[#B44343] rounded-sm transition-colors cursor-pointer"
                   title="Withdraw or cancel this RFQ"
                 >
                   <Ban className="w-3 h-3" />
@@ -228,15 +228,15 @@ export default function QuotationComparisonPage() {
 
           {/* Requested Items Summary */}
           <div className="space-y-2">
-            <div className="text-xs font-mono uppercase tracking-wider text-[#A8ADB7]">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#68736D]">
               Requested Material Items ({rfq.items.length})
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {rfq.items.map((it, idx) => (
-                <div key={idx} className="p-3 bg-[#252B38] border border-[#414957] text-xs space-y-1 rounded-sm">
-                  <div className="font-bold text-[#FFFFFF]">{it.materialName}</div>
-                  <div className="font-mono text-[#536B88]">Quantity: {it.quantity} {it.unit}</div>
-                  {it.brandPreference && <div className="text-[#A8ADB7]">Brand: {it.brandPreference}</div>}
+                <div key={idx} className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] text-xs space-y-1 rounded-sm">
+                  <div className="font-bold text-[#263238]">{it.materialName}</div>
+                  <div className="font-mono text-[#173C32]">Quantity: {it.quantity} {it.unit}</div>
+                  {it.brandPreference && <div className="text-[#68736D]">Brand: {it.brandPreference}</div>}
                 </div>
               ))}
             </div>
@@ -244,12 +244,12 @@ export default function QuotationComparisonPage() {
         </div>
 
         {rfq.status === 'CANCELLED' && (
-          <div className="p-4 bg-[#2D2224] border border-[#D9534F] text-[#F1F2F4] text-xs font-mono flex items-center justify-between rounded-sm">
+          <div className="p-4 bg-[#2D2224] border border-[#B44343] text-[#263238] text-xs font-mono flex items-center justify-between rounded-sm">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-[#D9534F]" />
+              <AlertTriangle className="w-4 h-4 text-[#B44343]" />
               <span><strong>REQUIREMENT WITHDRAWN:</strong> This RFQ was cancelled by the buyer and is closed for quotation acceptance.</span>
             </div>
-            <span className="font-bold text-[#D9534F] uppercase">Status: CANCELLED</span>
+            <span className="font-bold text-[#B44343] uppercase">Status: CANCELLED</span>
           </div>
         )}
 
@@ -257,24 +257,24 @@ export default function QuotationComparisonPage() {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#536B88] font-bold">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#173C32] font-bold">
                 <Scale className="w-3.5 h-3.5" />
                 <span>STEP 4 · COMPARE & SELECT</span>
               </div>
-              <h2 className="text-2xl font-black uppercase tracking-tight text-[#FFFFFF] font-heading">
+              <h2 className="text-2xl font-black uppercase tracking-tight text-[#263238] font-heading">
                 Side-by-Side Quotation Matrix ({quotes.length} Submitted)
               </h2>
             </div>
-            <div className="text-xs font-mono text-[#A8ADB7]">
+            <div className="text-xs font-mono text-[#68736D]">
               ✓ No auto-selection • Buyer explicit confirmation required
             </div>
           </div>
 
           {quotes.length === 0 ? (
-            <div className="bg-[#303746] border border-[#414957] p-12 text-center space-y-3 shadow-sm rounded-sm">
-              <Clock className="w-8 h-8 text-[#536B88] mx-auto animate-pulse" />
-              <div className="text-sm font-semibold text-[#FFFFFF]">Awaiting Quotations from Matching Suppliers</div>
-              <p className="text-xs text-[#A8ADB7] max-w-md mx-auto">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-12 text-center space-y-3 shadow-sm rounded-sm">
+              <Clock className="w-8 h-8 text-[#173C32] mx-auto animate-pulse" />
+              <div className="text-sm font-semibold text-[#263238]">Awaiting Quotations from Matching Suppliers</div>
+              <p className="text-xs text-[#68736D] max-w-md mx-auto">
                 Verified suppliers have been notified. Most stockists submit formal itemized proposals within 2-4 hours.
               </p>
             </div>
@@ -288,28 +288,28 @@ export default function QuotationComparisonPage() {
                 return (
                   <div
                     key={quote.id}
-                    className={`bg-[#303746] border p-6 space-y-5 flex flex-col justify-between transition-all shadow-sm rounded-sm ${
+                    className={`bg-[#FFFFFF] border p-6 space-y-5 flex flex-col justify-between transition-all shadow-sm rounded-sm ${
                       isLowest
-                        ? 'border-[#C66A42] ring-1 ring-[#C66A42]'
+                        ? 'border-[#173C32] ring-1 ring-[#173C32]'
                         : isAccepted
-                        ? 'border-[#536B88] bg-[#252B38]'
-                        : 'border-[#414957] hover:border-[#536B88]'
+                        ? 'border-[#173C32] bg-[#F7F7F2]'
+                        : 'border-[#DDE2DB] hover:border-[#173C32]'
                     }`}
                   >
                     <div className="space-y-4">
                       {/* Top Badges */}
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold text-[#FFFFFF] px-2 py-0.5 bg-[#191B20] border border-[#414957] rounded-sm">
+                        <span className="font-mono text-xs font-bold text-[#263238] px-2 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] rounded-sm">
                           {quote.referenceCode}
                         </span>
                         <div className="flex items-center gap-1.5">
                           {isLowest && (
-                            <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 bg-[#C66A42] text-[#FFFFFF] rounded-sm">
+                            <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 bg-[#173C32] text-[#FFFFFF] rounded-sm">
                               Lowest Landed Cost
                             </span>
                           )}
                           {isFastest && (
-                            <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 bg-[#536B88] text-[#FFFFFF] rounded-sm">
+                            <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 bg-[#173C32] text-[#FFFFFF] rounded-sm">
                               Fastest
                             </span>
                           )}
@@ -317,47 +317,47 @@ export default function QuotationComparisonPage() {
                       </div>
 
                       {/* Supplier Credibility Profile */}
-                      <div className="space-y-1.5 pb-4 border-b border-[#414957]">
-                        <h3 className="font-heading font-black text-lg text-[#FFFFFF]">
+                      <div className="space-y-1.5 pb-4 border-b border-[#DDE2DB]">
+                        <h3 className="font-heading font-black text-lg text-[#263238]">
                           {quote.supplierName}
                         </h3>
-                        <div className="flex items-center gap-2 text-xs text-[#A8ADB7]">
-                          <span className="flex items-center gap-1 text-[#C66A42] font-bold font-mono">
+                        <div className="flex items-center gap-2 text-xs text-[#68736D]">
+                          <span className="flex items-center gap-1 text-[#173C32] font-bold font-mono">
                             <Star className="w-3.5 h-3.5 fill-current" />
                             {quote.supplierRating}
                           </span>
                           <span>•</span>
                           <span className="font-mono">{quote.totalCompletedDeliveries} orders delivered</span>
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] font-mono text-[#536B88]">
+                        <div className="flex items-center gap-2 text-[11px] font-mono text-[#173C32]">
                           <ShieldCheck className="w-3.5 h-3.5" />
                           <span>GSTIN: {quote.supplierGstin} (Verified)</span>
                         </div>
                       </div>
 
                       {/* Pricing Breakdown */}
-                      <div className="space-y-2 bg-[#252B38] border border-[#414957] p-4 rounded-sm">
-                        <div className="flex justify-between text-xs text-[#A8ADB7]">
+                      <div className="space-y-2 bg-[#F7F7F2] border border-[#DDE2DB] p-4 rounded-sm">
+                        <div className="flex justify-between text-xs text-[#68736D]">
                           <span>Material Subtotal:</span>
-                          <span className="font-mono text-[#FFFFFF]">₹{quote.subtotal.toLocaleString('en-IN')}</span>
+                          <span className="font-mono text-[#263238]">₹{quote.subtotal.toLocaleString('en-IN')}</span>
                         </div>
-                        <div className="flex justify-between text-xs text-[#A8ADB7]">
+                        <div className="flex justify-between text-xs text-[#68736D]">
                           <span>GST Total:</span>
-                          <span className="font-mono text-[#FFFFFF]">₹{quote.totalGst.toLocaleString('en-IN')}</span>
+                          <span className="font-mono text-[#263238]">₹{quote.totalGst.toLocaleString('en-IN')}</span>
                         </div>
-                        <div className="flex justify-between text-xs text-[#A8ADB7]">
+                        <div className="flex justify-between text-xs text-[#68736D]">
                           <span>Delivery Freight:</span>
-                          <span className="font-mono text-[#FFFFFF]">₹{quote.deliveryCharges.toLocaleString('en-IN')}</span>
+                          <span className="font-mono text-[#263238]">₹{quote.deliveryCharges.toLocaleString('en-IN')}</span>
                         </div>
                         {quote.discountAmount > 0 && (
-                          <div className="flex justify-between text-xs text-[#4A7C59]">
+                          <div className="flex justify-between text-xs text-[#28734D]">
                             <span>Discount Applied:</span>
                             <span className="font-mono">-₹{quote.discountAmount.toLocaleString('en-IN')}</span>
                           </div>
                         )}
-                        <div className="pt-2 border-t border-[#414957] flex justify-between items-baseline">
-                          <span className="text-xs font-bold uppercase text-[#FFFFFF] font-mono">Total Landed Cost:</span>
-                          <span className="font-mono text-xl font-black text-[#C66A42]">
+                        <div className="pt-2 border-t border-[#DDE2DB] flex justify-between items-baseline">
+                          <span className="text-xs font-bold uppercase text-[#263238] font-mono">Total Landed Cost:</span>
+                          <span className="font-mono text-xl font-black text-[#173C32]">
                             ₹{quote.grandTotal.toLocaleString('en-IN')}
                           </span>
                         </div>
@@ -365,32 +365,32 @@ export default function QuotationComparisonPage() {
 
                       {/* Itemized Unit Rates */}
                       <div className="space-y-1.5">
-                        <div className="text-[11px] font-mono text-[#A8ADB7] uppercase">Item Unit Rates:</div>
+                        <div className="text-[11px] font-mono text-[#68736D] uppercase">Item Unit Rates:</div>
                         <div className="space-y-1 text-xs">
                           {quote.items.map((it: ItemizedQuotationBreakdown, idx: number) => (
-                            <div key={idx} className="flex justify-between text-[#F1F2F4] bg-[#252B38] px-2 py-1 font-mono text-[11px] border border-[#414957] rounded-sm">
+                            <div key={idx} className="flex justify-between text-[#263238] bg-[#F7F7F2] px-2 py-1 font-mono text-[11px] border border-[#DDE2DB] rounded-sm">
                               <span>{it.materialName}:</span>
-                              <span className="font-bold text-[#FFFFFF]">₹{it.unitPrice.toLocaleString('en-IN')} / {it.unit}</span>
+                              <span className="font-bold text-[#263238]">₹{it.unitPrice.toLocaleString('en-IN')} / {it.unit}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
                       {/* Commercial Terms */}
-                      <div className="text-xs space-y-1 text-[#A8ADB7] pt-2 border-t border-[#414957]">
-                        <div><strong className="text-[#FFFFFF]">Promised Delivery:</strong> {quote.promisedDeliveryDate}</div>
-                        <div><strong className="text-[#FFFFFF]">Payment Terms:</strong> {quote.paymentTerms}</div>
-                        <div><strong className="text-[#FFFFFF]">Quotation Validity:</strong> {quote.validityDays} Days</div>
+                      <div className="text-xs space-y-1 text-[#68736D] pt-2 border-t border-[#DDE2DB]">
+                        <div><strong className="text-[#263238]">Promised Delivery:</strong> {quote.promisedDeliveryDate}</div>
+                        <div><strong className="text-[#263238]">Payment Terms:</strong> {quote.paymentTerms}</div>
+                        <div><strong className="text-[#263238]">Quotation Validity:</strong> {quote.validityDays} Days</div>
                         {quote.supplierNotes && (
-                          <div className="pt-1 text-[#F1F2F4] italic">&ldquo;{quote.supplierNotes}&rdquo;</div>
+                          <div className="pt-1 text-[#263238] italic">&ldquo;{quote.supplierNotes}&rdquo;</div>
                         )}
                       </div>
                     </div>
 
                     {/* Action Button */}
-                    <div className="pt-4 border-t border-[#414957]">
+                    <div className="pt-4 border-t border-[#DDE2DB]">
                       {isAccepted ? (
-                        <div className="w-full py-3 bg-[#252B38] border border-[#4A7C59] text-[#4A7C59] font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 rounded-sm">
+                        <div className="w-full py-3 bg-[#F7F7F2] border border-[#28734D] text-[#28734D] font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 rounded-sm">
                           <CheckCircle2 className="w-4 h-4" />
                           <span>Quotation Selected & PO Issued</span>
                         </div>
@@ -398,7 +398,7 @@ export default function QuotationComparisonPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenSelectModal(quote)}
-                          className="w-full py-3 bg-[#536B88] hover:bg-[#435770] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm rounded-sm"
+                          className="w-full py-3 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm rounded-sm"
                         >
                           <span>Select This Quotation</span>
                           <ArrowRight className="w-4 h-4" />
@@ -414,24 +414,24 @@ export default function QuotationComparisonPage() {
 
         {/* Supplier Intelligence: Ranked Matching Suppliers Section */}
         {matchedSuppliers && matchedSuppliers.length > 0 && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 space-y-6 shadow-sm rounded-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#414957] pb-4">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 space-y-6 shadow-sm rounded-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DDE2DB] pb-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#536B88] font-bold uppercase tracking-wider mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C66A42]" />
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#173C32] font-bold uppercase tracking-wider mb-1">
+                  <Sparkles className="w-3.5 h-3.5 text-[#173C32]" />
                   <span>SUPPLIER INTELLIGENCE & LOCATION MATCHING</span>
                 </div>
-                <h3 className="font-heading font-black text-lg uppercase tracking-tight text-[#FFFFFF]">
+                <h3 className="font-heading font-black text-lg uppercase tracking-tight text-[#263238]">
                   Eligible & Verified Matching Suppliers ({matchedSuppliers.length})
                 </h3>
-                <p className="text-xs text-[#A8ADB7]">
+                <p className="text-xs text-[#68736D]">
                   Suppliers automatically ranked by material catalogue alignment, physical warehouse proximity, and verified fulfillment credentials.
                 </p>
               </div>
 
               <Link
                 href="/buyer/discovery"
-                className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#252B38] hover:bg-[#191B20] border border-[#536B88] text-xs font-mono uppercase text-[#FFFFFF] font-bold rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#F7F7F2] hover:bg-[#EEF0EA] border border-[#173C32] text-xs font-mono uppercase text-[#263238] font-bold rounded-sm transition-colors"
               >
                 <span>Browse All Suppliers &rarr;</span>
               </Link>
@@ -445,15 +445,15 @@ export default function QuotationComparisonPage() {
                 return (
                   <div
                     key={supp.id}
-                    className="bg-[#252B38] border border-[#414957] hover:border-[#536B88] p-5 rounded-sm flex flex-col justify-between space-y-4 transition-colors"
+                    className="bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#173C32] p-5 rounded-sm flex flex-col justify-between space-y-4 transition-colors"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold text-[#536B88] px-2 py-0.5 bg-[#191B20] border border-[#414957] rounded-sm">
+                        <span className="font-mono text-xs font-bold text-[#173C32] px-2 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] rounded-sm">
                           Match Score: {m.matchScore} / 100
                         </span>
                         {supp.verificationStatus === 'VERIFIED' && (
-                          <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 bg-emerald-950/80 text-emerald-400 border border-emerald-500/60 rounded-sm flex items-center gap-1">
+                          <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 bg-[#28734D]/10 text-[#28734D] border border-emerald-500/60 rounded-sm flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Verified</span>
                           </span>
@@ -461,9 +461,9 @@ export default function QuotationComparisonPage() {
                       </div>
 
                       <div>
-                        <h4 className="font-bold text-sm text-[#FFFFFF]">{supp.name}</h4>
-                        <div className="flex items-center gap-2 text-[11px] text-[#A8ADB7] font-mono mt-0.5">
-                          <MapPin className="w-3 h-3 text-[#C66A42] shrink-0" />
+                        <h4 className="font-bold text-sm text-[#263238]">{supp.name}</h4>
+                        <div className="flex items-center gap-2 text-[11px] text-[#68736D] font-mono mt-0.5">
+                          <MapPin className="w-3 h-3 text-[#173C32] shrink-0" />
                           <span>{supp.city}, {supp.state}</span>
                           <span>&bull;</span>
                           <span>{supp.classification || 'Distributor'}</span>
@@ -471,13 +471,13 @@ export default function QuotationComparisonPage() {
                       </div>
 
                       {/* Matching Reasons */}
-                      <div className="space-y-1.5 bg-[#191B20] p-3 rounded-sm border border-[#414957]/60">
-                        <div className="text-[10px] font-mono text-[#A8ADB7] uppercase font-bold">
+                      <div className="space-y-1.5 bg-[#EEF0EA] p-3 rounded-sm border border-[#DDE2DB]">
+                        <div className="text-[10px] font-mono text-[#68736D] uppercase font-bold">
                           Matching Criteria:
                         </div>
                         {m.matchingReasons && m.matchingReasons.map((reason: string, rIdx: number) => (
-                          <div key={rIdx} className="text-[11px] text-[#F1F2F4] flex items-start gap-1.5">
-                            <span className="text-[#4A7C59] mt-0.5">&bull;</span>
+                          <div key={rIdx} className="text-[11px] text-[#263238] flex items-start gap-1.5">
+                            <span className="text-[#28734D] mt-0.5">&bull;</span>
                             <span>{reason}</span>
                           </div>
                         ))}
@@ -485,25 +485,25 @@ export default function QuotationComparisonPage() {
 
                       {/* Matched Products */}
                       {m.matchedProducts && m.matchedProducts.length > 0 && (
-                        <div className="text-[11px] text-[#A8ADB7]">
-                          <span className="font-mono text-[#536B88] font-semibold">Matched SKU: </span>
-                          <span className="text-[#FFFFFF]">{m.matchedProducts[0].name}</span>
+                        <div className="text-[11px] text-[#68736D]">
+                          <span className="font-mono text-[#173C32] font-semibold">Matched SKU: </span>
+                          <span className="text-[#263238]">{m.matchedProducts[0].name}</span>
                         </div>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2 pt-3 border-t border-[#414957]">
+                    <div className="flex items-center gap-2 pt-3 border-t border-[#DDE2DB]">
                       <Link
                         href={`/suppliers/${supp.slug || supp.id}`}
                         target="_blank"
-                        className="flex-1 py-2 px-3 bg-[#191B20] hover:bg-[#303746] text-[#FFFFFF] text-xs font-mono uppercase text-center rounded-sm transition-colors flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2 px-3 bg-[#EEF0EA] hover:bg-[#FFFFFF] text-[#263238] text-xs font-mono uppercase text-center rounded-sm transition-colors flex items-center justify-center gap-1.5"
                       >
                         <span>Storefront</span>
-                        <ExternalLink className="w-3 h-3 text-[#A8ADB7]" />
+                        <ExternalLink className="w-3 h-3 text-[#68736D]" />
                       </Link>
 
                       {isInvited ? (
-                        <div className="py-2 px-3 bg-[#191B20] border border-[#4A7C59]/40 text-[#4A7C59] text-xs font-mono uppercase text-center rounded-sm flex items-center gap-1">
+                        <div className="py-2 px-3 bg-[#EEF0EA] border border-[#28734D]/40 text-[#28734D] text-xs font-mono uppercase text-center rounded-sm flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>Invited</span>
                         </div>
@@ -512,7 +512,7 @@ export default function QuotationComparisonPage() {
                           type="button"
                           disabled={invitingSupplierId === supp.id}
                           onClick={() => handleInviteSupplier(supp.id)}
-                          className="py-2 px-3 bg-[#536B88] hover:bg-[#637d9e] text-[#FFFFFF] text-xs font-mono uppercase font-bold rounded-sm transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                          className="py-2 px-3 bg-[#173C32] hover:bg-[#637d9e] text-[#FFFFFF] text-xs font-mono uppercase font-bold rounded-sm transition-colors flex items-center gap-1.5 disabled:opacity-50"
                         >
                           <Send className="w-3 h-3" />
                           <span>{invitingSupplierId === supp.id ? 'Sending...' : 'Invite'}</span>
@@ -529,43 +529,43 @@ export default function QuotationComparisonPage() {
 
         {/* RFQ Withdrawal / Cancellation Modal */}
         {cancelModalOpen && (
-          <div className="fixed inset-0 z-50 bg-[#191B20]/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[#303746] border border-[#414957] max-w-md w-full p-6 space-y-5 shadow-xl rounded-sm">
-              <div className="space-y-1 border-b border-[#414957] pb-3">
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D9534F] font-bold">
+          <div className="fixed inset-0 z-50 bg-[#EEF0EA]  flex items-center justify-center p-4">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-md w-full p-6 space-y-5 shadow-xl rounded-sm">
+              <div className="space-y-1 border-b border-[#DDE2DB] pb-3">
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#B44343] font-bold">
                   <Ban className="w-4 h-4" />
                   <span>WITHDRAW REQUIREMENT</span>
                 </div>
-                <h3 className="text-lg font-black uppercase text-[#FFFFFF] font-heading">
+                <h3 className="text-lg font-black uppercase text-[#263238] font-heading">
                   Cancel RFQ {rfq.referenceCode}?
                 </h3>
               </div>
 
-              <div className="space-y-3 text-xs text-[#F1F2F4]">
-                <p className="text-[#A8ADB7]">
+              <div className="space-y-3 text-xs text-[#263238]">
+                <p className="text-[#68736D]">
                   Cancelling this requirement will notify participating suppliers that this RFQ has been withdrawn and will disable quotation awarding.
                 </p>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-mono uppercase text-[#A8ADB7] font-bold">
+                  <label className="block text-[11px] font-mono uppercase text-[#68736D] font-bold">
                     Reason for Withdrawal:
                   </label>
                   <input
                     type="text"
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
-                    className="w-full bg-[#191B20] border border-[#414957] text-[#FFFFFF] px-3 py-2 text-xs focus:outline-none focus:border-[#536B88] rounded-sm"
+                    className="w-full bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] px-3 py-2 text-xs focus:outline-none focus:border-[#173C32] rounded-sm"
                     placeholder="e.g. Schedule postponed / Alternate supply"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#414957]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#DDE2DB]">
                 <button
                   type="button"
                   disabled={cancelling}
                   onClick={() => setCancelModalOpen(false)}
-                  className="px-4 py-2 bg-[#252B38] hover:bg-[#191B20] border border-[#414957] text-xs font-bold uppercase text-[#F1F2F4] rounded-sm"
+                  className="px-4 py-2 bg-[#F7F7F2] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-xs font-bold uppercase text-[#263238] rounded-sm"
                 >
                   Keep Open
                 </button>
@@ -573,7 +573,7 @@ export default function QuotationComparisonPage() {
                   type="button"
                   disabled={cancelling}
                   onClick={handleCancelRfq}
-                  className="px-5 py-2 bg-[#D9534F] hover:bg-[#C9302C] disabled:opacity-50 text-[#FFFFFF] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 rounded-sm"
+                  className="px-5 py-2 bg-[#B44343] hover:bg-[#C9302C] disabled:opacity-50 text-[#263238] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 rounded-sm"
                 >
                   <span>{cancelling ? 'Cancelling...' : 'Confirm Withdrawal'}</span>
                 </button>
@@ -584,42 +584,42 @@ export default function QuotationComparisonPage() {
 
         {/* Confirmation Modal (Explicit Buyer Confirmation) */}
         {modalOpen && selectedQuote && (
-          <div className="fixed inset-0 z-50 bg-[#191B20]/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[#303746] border border-[#414957] max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-xl rounded-sm">
-              <div className="space-y-2 border-b border-[#414957] pb-4">
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#536B88] font-bold">
+          <div className="fixed inset-0 z-50 bg-[#EEF0EA]  flex items-center justify-center p-4">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-xl rounded-sm">
+              <div className="space-y-2 border-b border-[#DDE2DB] pb-4">
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#173C32] font-bold">
                   <ShieldCheck className="w-4 h-4" />
                   <span>MANDATORY EXPLICIT CONFIRMATION</span>
                 </div>
-                <h3 className="text-xl font-black uppercase text-[#FFFFFF] font-heading">
+                <h3 className="text-xl font-black uppercase text-[#263238] font-heading">
                   Award Purchase Order to {selectedQuote.supplierName}?
                 </h3>
               </div>
 
-              <div className="space-y-3 text-xs text-[#F1F2F4]">
+              <div className="space-y-3 text-xs text-[#263238]">
                 <p>
-                  You are about to accept quotation <strong className="text-[#FFFFFF]">{selectedQuote.referenceCode}</strong> for a total landed cost of <strong className="text-[#C66A42] font-mono text-sm">₹{selectedQuote.grandTotal.toLocaleString('en-IN')}</strong>.
+                  You are about to accept quotation <strong className="text-[#263238]">{selectedQuote.referenceCode}</strong> for a total landed cost of <strong className="text-[#173C32] font-mono text-sm">₹{selectedQuote.grandTotal.toLocaleString('en-IN')}</strong>.
                 </p>
 
-                <div className="bg-[#252B38] p-4 border border-[#414957] space-y-1.5 font-mono text-[#A8ADB7] rounded-sm">
-                  <div className="text-[#FFFFFF] font-bold">Commercial Terms Summary:</div>
+                <div className="bg-[#F7F7F2] p-4 border border-[#DDE2DB] space-y-1.5 font-mono text-[#68736D] rounded-sm">
+                  <div className="text-[#263238] font-bold">Commercial Terms Summary:</div>
                   <div>• Supplier: {selectedQuote.supplierName} ({selectedQuote.supplierGstin})</div>
                   <div>• Promised Delivery Date: {selectedQuote.promisedDeliveryDate}</div>
                   <div>• Payment Terms: {selectedQuote.paymentTerms}</div>
                   <div>• Site: {rfq.delivery?.addressLine}, {rfq.delivery?.city}</div>
                 </div>
 
-                <p className="text-[#A8ADB7]">
+                <p className="text-[#68736D]">
                   Upon confirmation, an official Purchase Order will be generated. The supplier will receive notice to allocate stock and assign transport dispatch.
                 </p>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#414957]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#DDE2DB]">
                 <button
                   type="button"
                   disabled={awarding}
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 bg-[#252B38] hover:bg-[#191B20] border border-[#414957] text-xs font-bold uppercase text-[#F1F2F4] rounded-sm"
+                  className="px-4 py-2.5 bg-[#F7F7F2] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-xs font-bold uppercase text-[#263238] rounded-sm"
                 >
                   Cancel
                 </button>
@@ -627,7 +627,7 @@ export default function QuotationComparisonPage() {
                   type="button"
                   disabled={awarding}
                   onClick={handleConfirmAward}
-                  className="px-6 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] disabled:opacity-50 text-[#FFFFFF] font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-sm rounded-sm"
+                  className="px-6 py-2.5 bg-[#173C32] hover:bg-[#102B24] disabled:opacity-50 text-[#FFFFFF] font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-sm rounded-sm"
                 >
                   <span>{awarding ? 'Generating PO...' : 'Confirm & Issue Purchase Order'}</span>
                   <ArrowRight className="w-4 h-4" />

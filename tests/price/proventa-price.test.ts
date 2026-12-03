@@ -42,12 +42,12 @@ describe('PROVENTA PRICE — Valuation Engine & Paywall Security Test Suite', ()
     expect(config!.gstPercent).toBe(18);
   });
 
-  it('2. Paywall Invariant: blocks valuation calculation on unpaid request', async () => {
-    const unpaidRequest = await db.valuationRequest.create({
+  it('2. Free Access Policy: executes valuation calculation on unpaid request without payment', async () => {
+    const freeRequest = await db.valuationRequest.create({
       data: {
-        referenceNo: `PV-TEST-UNPAID-${Date.now()}`,
+        referenceNo: `PV-TEST-FREE-${Date.now()}`,
         userId: testUserId,
-        status: 'PENDING_PAYMENT',
+        status: 'SUBMITTED',
         propertyType: 'APARTMENT',
         localityId: southBopalId,
         projectId: aarohiProjectId,
@@ -58,10 +58,10 @@ describe('PROVENTA PRICE — Valuation Engine & Paywall Security Test Suite', ()
       },
     });
 
-    // Attempting to calculate valuation without payment MUST throw ACCESS_DENIED
-    await expect(
-      calculateValuationForRequest(unpaidRequest.id, { bypassPaymentCheck: false })
-    ).rejects.toThrow(/ACCESS_DENIED/);
+    const result = await calculateValuationForRequest(freeRequest.id, { bypassPaymentCheck: false });
+    expect(result).toBeDefined();
+    expect(result.valuation.estimatedMidpointLakhs).toBeGreaterThan(0);
+    expect(result.reportReference).toMatch(/^PVI-VAL-/);
   });
 
   it('3. Valuation Execution: computes accurate range & comps on paid request', async () => {

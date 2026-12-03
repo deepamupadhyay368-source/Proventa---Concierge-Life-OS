@@ -4,7 +4,7 @@ import { BuyerPortalNav } from '@/components/portal/BuyerPortalNav';
 
 export default function BuyerLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col font-sans">
       <PublicNav />
       <BuyerPortalNav />
       <main className="flex-1">{children}</main>

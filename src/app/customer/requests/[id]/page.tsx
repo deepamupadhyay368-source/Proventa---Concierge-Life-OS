@@ -104,7 +104,7 @@ export default function CustomerRequestDetailPage() {
     return (
       <div className="p-16 text-center space-y-4">
         <h2 className="text-xl font-bold text-stone-900">Request Not Found</h2>
-        <Link href="/customer/dashboard" className="text-xs text-[#53634A] underline">
+        <Link href="/customer/dashboard" className="text-xs text-[#173C32] underline">
           Return to Dashboard
         </Link>
       </div>
@@ -117,18 +117,18 @@ export default function CustomerRequestDetailPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-10 space-y-8">
       
       {/* Top Breadcrumb & Status */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
         <div>
-          <Link href="/customer/dashboard" className="text-xs text-[#53634A] font-semibold flex items-center gap-1 mb-2 hover:underline">
+          <Link href="/customer/dashboard" className="text-xs text-[#173C32] font-semibold flex items-center gap-1 mb-2 hover:underline">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
           </Link>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-mono text-sm font-bold text-stone-500">{request.requestCode}</span>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-[3px] bg-stone-100 text-stone-800 border border-stone-200">
               {request.status.replace(/_/g, ' ')}
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-[#171A17] mt-1">{request.serviceName}</h1>
+          <h1 className="text-2xl font-bold text-[#263238] mt-1">{request.serviceName}</h1>
         </div>
 
         <div className="text-right">
@@ -195,8 +195,8 @@ export default function CustomerRequestDetailPage() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         
         {/* Left: Issue & Work Summary */}
-        <div className="md:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#E3DFD5] shadow-xs space-y-5">
-          <h3 className="font-bold text-base text-[#171A17] pb-2 border-b border-stone-100">
+        <div className="md:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#DDE2DB] shadow-xs space-y-5">
+          <h3 className="font-bold text-base text-[#263238] pb-2 border-b border-stone-100">
             Reported Issue
           </h3>
           <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-200/60">
@@ -237,16 +237,16 @@ export default function CustomerRequestDetailPage() {
         {/* Right: Assigned Partner & Address */}
         <div className="md:col-span-5 space-y-6">
           {/* Technician Info */}
-          <div className="bg-white p-6 rounded-3xl border border-[#E3DFD5] shadow-xs space-y-4">
+          <div className="bg-white p-6 rounded-3xl border border-[#DDE2DB] shadow-xs space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-stone-400">Assigned Professional</span>
             {request.assignedTechnicianName ? (
               <div className="space-y-3">
                 <div>
-                  <h4 className="font-bold text-base text-[#171A17]">{request.assignedTechnicianName}</h4>
+                  <h4 className="font-bold text-base text-[#263238]">{request.assignedTechnicianName}</h4>
                   <p className="text-xs text-stone-500">Verified Local Technician Partner</p>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-mono text-stone-800 bg-stone-50 p-2.5 rounded-xl border border-stone-200">
-                  <Phone className="w-3.5 h-3.5 text-[#53634A]" />
+                  <Phone className="w-3.5 h-3.5 text-[#173C32]" />
                   <span>{request.assignedTechnicianPhone}</span>
                 </div>
                 <div className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1.5">
@@ -262,7 +262,7 @@ export default function CustomerRequestDetailPage() {
           </div>
 
           {/* Location */}
-          <div className="bg-white p-6 rounded-3xl border border-[#E3DFD5] shadow-xs space-y-2 text-xs">
+          <div className="bg-white p-6 rounded-3xl border border-[#DDE2DB] shadow-xs space-y-2 text-xs">
             <span className="font-bold uppercase tracking-wider text-stone-400">Service Location</span>
             <p className="text-stone-700 leading-relaxed font-medium">
               {request.address.fullAddress}
@@ -274,10 +274,10 @@ export default function CustomerRequestDetailPage() {
 
       {/* RATING & SIGN-OFF (When completed or closed) */}
       {(request.status === 'WORK_COMPLETED' || request.status === 'CLOSED') && (
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-4">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-stone-100">
             <div>
-              <h3 className="font-bold text-base text-[#171A17]">30-Day Workmanship Warranty Active</h3>
+              <h3 className="font-bold text-base text-[#263238]">30-Day Workmanship Warranty Active</h3>
               <p className="text-xs text-stone-500">This repair is covered against recurring defects until 30 days from sign-off.</p>
             </div>
             <CheckCircle2 className="w-6 h-6 text-emerald-600" />
@@ -317,12 +317,12 @@ export default function CustomerRequestDetailPage() {
                 placeholder="Optional feedback for Jignesh / Farooq..."
                 value={feedback}
                 onChange={e => setFeedback(e.target.value)}
-                className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50"
+                className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50"
               />
               <button
                 type="submit"
                 disabled={actionLoading}
-                className="bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs transition"
+                className="bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs transition"
               >
                 Submit Sign-off & Rating
               </button>

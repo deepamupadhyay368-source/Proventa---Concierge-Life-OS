@@ -52,19 +52,19 @@ export default function AdminProcurementControlPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] font-sans py-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#414957] pb-6 bg-[#303746] p-6 sm:p-8 border shadow-sm rounded-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#DDE2DB] bg-[#FFFFFF] p-6 sm:p-8 rounded-[4px]">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#536B88] font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#B59A70] font-semibold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#173C32]" />
               <span>ADMINISTRATIVE PROCUREMENT DESK</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#FFFFFF] font-heading">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#263238]">
               Platform Procurement Governance
             </h1>
-            <p className="text-xs text-[#A8ADB7]">
+            <p className="text-xs text-[#68736D]">
               Monitor Gujarat construction GMV, verify supplier GSTINs, and supervise delivery dispatches.
             </p>
           </div>
@@ -72,7 +72,7 @@ export default function AdminProcurementControlPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/rfq/new"
-              className="px-4 py-2 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider transition-colors shadow-sm rounded-sm"
+              className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider transition-colors rounded-[3px]"
             >
               Post Test RFQ
             </Link>
@@ -81,55 +81,55 @@ export default function AdminProcurementControlPage() {
 
         {/* Global KPI Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="bg-[#303746] border border-[#414957] p-5 space-y-2 shadow-sm rounded-sm">
-            <div className="text-xs font-mono text-[#A8ADB7] uppercase">PROCUREMENT GMV</div>
-            <div className="font-mono text-2xl font-black text-[#536B88]">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-2 rounded-[4px]">
+            <div className="text-xs font-mono text-[#68736D] uppercase">PROCUREMENT GMV</div>
+            <div className="font-mono tabular-nums text-2xl font-bold text-[#173C32]">
               ₹{metrics ? (metrics.totalProcurementGmv / 100000).toFixed(1) + ' Lakh' : '₹3.9 Cr'}
             </div>
-            <div className="text-[11px] text-[#A8ADB7]">Awarded purchase orders</div>
+            <div className="text-[11px] text-[#68736D]">Awarded purchase orders</div>
           </div>
 
-          <div className="bg-[#303746] border border-[#414957] p-5 space-y-2 shadow-sm rounded-sm">
-            <div className="text-xs font-mono text-[#A8ADB7] uppercase">ACTIVE RFQS</div>
-            <div className="font-mono text-2xl font-black text-[#FFFFFF]">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-2 rounded-[4px]">
+            <div className="text-xs font-mono text-[#68736D] uppercase">ACTIVE RFQS</div>
+            <div className="font-mono tabular-nums text-2xl font-bold text-[#263238]">
               {metrics?.activeRfqs || rfqs.length}
             </div>
-            <div className="text-[11px] text-[#A8ADB7]">Bidding in progress</div>
+            <div className="text-[11px] text-[#68736D]">Bidding in progress</div>
           </div>
 
-          <div className="bg-[#303746] border border-[#414957] p-5 space-y-2 shadow-sm rounded-sm">
-            <div className="text-xs font-mono text-[#A8ADB7] uppercase">TOTAL QUOTATIONS</div>
-            <div className="font-mono text-2xl font-black text-[#FFFFFF]">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-2 rounded-[4px]">
+            <div className="text-xs font-mono text-[#68736D] uppercase">TOTAL QUOTATIONS</div>
+            <div className="font-mono tabular-nums text-2xl font-bold text-[#263238]">
               {metrics?.totalQuotations || 14}
             </div>
-            <div className="text-[11px] text-[#A8ADB7]">Submitted by stockists</div>
+            <div className="text-[11px] text-[#68736D]">Submitted by stockists</div>
           </div>
 
-          <div className="bg-[#303746] border border-[#414957] p-5 space-y-2 shadow-sm rounded-sm">
-            <div className="text-xs font-mono text-[#A8ADB7] uppercase">IN-TRANSIT SHIPMENTS</div>
-            <div className="font-mono text-2xl font-black text-[#C66A42]">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-2 rounded-[4px]">
+            <div className="text-xs font-mono text-[#68736D] uppercase">IN-TRANSIT SHIPMENTS</div>
+            <div className="font-mono tabular-nums text-2xl font-bold text-[#B59A70]">
               {metrics?.activeDeliveries || orders.length}
             </div>
-            <div className="text-[11px] text-[#A8ADB7]">Tracked vehicles</div>
+            <div className="text-[11px] text-[#68736D]">Tracked vehicles</div>
           </div>
 
-          <div className="bg-[#303746] border border-[#414957] p-5 space-y-2 shadow-sm rounded-sm">
-            <div className="text-xs font-mono text-[#A8ADB7] uppercase">VERIFIED SUPPLIERS</div>
-            <div className="font-mono text-2xl font-black text-[#4A7C59]">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-2 rounded-[4px]">
+            <div className="text-xs font-mono text-[#68736D] uppercase">VERIFIED SUPPLIERS</div>
+            <div className="font-mono tabular-nums text-2xl font-bold text-[#28734D]">
               {suppliers.length}
             </div>
-            <div className="text-[11px] text-[#A8ADB7]">100% GST Validated</div>
+            <div className="text-[11px] text-[#68736D]">100% GST Validated</div>
           </div>
         </div>
 
         {/* Section: Verified Suppliers Directory & GST Status */}
-        <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 space-y-5 shadow-sm rounded-sm">
-          <div className="flex items-center justify-between border-b border-[#414957] pb-4">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 space-y-5 rounded-[4px]">
+          <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
             <div>
-              <h2 className="font-heading font-black text-lg uppercase tracking-tight text-[#FFFFFF]">
-                Verified Material Dealers & Stockists ({suppliers.length})
+              <h2 className="font-bold text-lg text-[#263238]">
+                Verified Material Dealers &amp; Stockists ({suppliers.length})
               </h2>
-              <p className="text-xs text-[#A8ADB7]">
+              <p className="text-xs text-[#68736D]">
                 Physical stockyards, verified GSTIN certificates, and primary categories in Gujarat.
               </p>
             </div>
@@ -138,45 +138,45 @@ export default function AdminProcurementControlPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead>
-                <tr className="border-b border-[#414957] font-mono uppercase text-[#A8ADB7] bg-[#191B20]">
+                <tr className="border-b border-[#DDE2DB] font-mono uppercase text-[#68736D] bg-[#EEF0EA]/70">
                   <th className="py-3 px-4">Supplier Firm</th>
-                  <th className="py-3 px-4">GSTIN & Verification</th>
+                  <th className="py-3 px-4">GSTIN &amp; Verification</th>
                   <th className="py-3 px-4">Stockyard Location</th>
-                  <th className="py-3 px-4">Categories & Brands</th>
+                  <th className="py-3 px-4">Categories &amp; Brands</th>
                   <th className="py-3 px-4">Deliveries</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#414957]">
+              <tbody className="divide-y divide-[#DDE2DB]">
                 {suppliers.map((s) => (
-                  <tr key={s.id} className="hover:bg-[#252B38] transition-colors">
+                  <tr key={s.id} className="hover:bg-[#F7F7F2] transition-colors">
                     <td className="py-3 px-4">
-                      <div className="font-bold text-[#FFFFFF] text-sm">{s.businessName}</div>
-                      <div className="text-[11px] text-[#A8ADB7] font-mono">{s.contactPerson} • {s.phone}</div>
+                      <div className="font-semibold text-[#263238] text-sm">{s.businessName}</div>
+                      <div className="text-[11px] text-[#68736D] font-mono">{s.contactPerson} • {s.phone}</div>
                     </td>
                     <td className="py-3 px-4 font-mono">
-                      <div className="text-[#F1F2F4] font-bold">{s.gstin}</div>
-                      <div className="text-[#4A7C59] text-[10px] flex items-center gap-1 font-bold">
+                      <div className="text-[#263238] font-semibold">{s.gstin}</div>
+                      <div className="text-[#28734D] text-[10px] flex items-center gap-1 font-semibold">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>{s.verificationBadge}</span>
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-[#F1F2F4]">
+                    <td className="py-3 px-4 text-[#263238]">
                       <div>{s.address}</div>
-                      <div className="text-[#A8ADB7] font-mono text-[10px]">{s.city}, Gujarat</div>
+                      <div className="text-[#68736D] font-mono text-[10px]">{s.city}, Gujarat</div>
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex flex-wrap gap-1">
                         {(s.primaryCategories || []).map((c: string) => (
-                          <span key={c} className="px-1.5 py-0.5 bg-[#191B20] border border-[#414957] font-mono text-[10px] text-[#536B88] rounded-sm">
+                          <span key={c} className="px-1.5 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] font-mono text-[10px] text-[#173C32] rounded-[2px]">
                             {c}
                           </span>
                         ))}
                       </div>
-                      <div className="text-[10px] text-[#A8ADB7] mt-1">{(s.brandsOffered || []).join(', ')}</div>
+                      <div className="text-[10px] text-[#68736D] mt-1">{(s.brandsOffered || []).join(', ')}</div>
                     </td>
-                    <td className="py-3 px-4 font-mono">
-                      <div className="font-bold text-[#FFFFFF]">{s.completedDeliveries} Orders</div>
-                      <div className="text-[#C66A42] text-[10px]">★ {s.rating}</div>
+                    <td className="py-3 px-4 font-mono tabular-nums">
+                      <div className="font-semibold text-[#263238]">{s.completedDeliveries} Orders</div>
+                      <div className="text-[#B59A70] text-[10px]">★ {s.rating}</div>
                     </td>
                   </tr>
                 ))}
@@ -186,11 +186,11 @@ export default function AdminProcurementControlPage() {
         </div>
 
         {/* Section: Live System RFQ Flow */}
-        <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 space-y-5 shadow-sm rounded-sm">
-          <div className="flex items-center justify-between border-b border-[#414957] pb-4">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 space-y-5 rounded-[4px]">
+          <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
             <div>
-              <h2 className="font-heading font-black text-lg uppercase tracking-tight text-[#FFFFFF]">
-                Recent Purchase Orders & System Deliveries ({orders.length})
+              <h2 className="font-bold text-lg text-[#263238]">
+                Recent Purchase Orders &amp; System Deliveries ({orders.length})
               </h2>
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function AdminProcurementControlPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead>
-                <tr className="border-b border-[#414957] font-mono uppercase text-[#A8ADB7] bg-[#191B20]">
+                <tr className="border-b border-[#DDE2DB] font-mono uppercase text-[#68736D] bg-[#EEF0EA]/70">
                   <th className="py-3 px-4">PO Reference</th>
                   <th className="py-3 px-4">Awarded Supplier</th>
                   <th className="py-3 px-4">Grand Total</th>
@@ -206,29 +206,29 @@ export default function AdminProcurementControlPage() {
                   <th className="py-3 px-4">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#414957]">
+              <tbody className="divide-y divide-[#DDE2DB]">
                 {orders.map((po) => (
-                  <tr key={po.id} className="hover:bg-[#252B38] transition-colors">
-                    <td className="py-3 px-4 font-mono font-bold text-[#536B88]">
+                  <tr key={po.id} className="hover:bg-[#F7F7F2] transition-colors">
+                    <td className="py-3 px-4 font-mono font-semibold text-[#173C32]">
                       {po.referenceCode}
                     </td>
-                    <td className="py-3 px-4 font-bold text-[#FFFFFF]">
+                    <td className="py-3 px-4 font-semibold text-[#263238]">
                       {po.supplierName}
                     </td>
-                    <td className="py-3 px-4 font-mono font-bold text-[#C66A42]">
+                    <td className="py-3 px-4 font-mono tabular-nums font-semibold text-[#263238]">
                       ₹{po.grandTotal.toLocaleString('en-IN')}
                     </td>
                     <td className="py-3 px-4 font-mono text-[11px]">
-                      <span className="px-2 py-0.5 bg-[#252B38] border border-[#414957] text-[#FFFFFF] rounded-sm">
+                      <span className="px-2 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] rounded-[2px]">
                         {po.deliveryStatus.replace(/_/g, ' ')}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       <Link
                         href={`/buyer/orders/${po.id}`}
-                        className="text-[#536B88] hover:text-[#FFFFFF] font-mono uppercase text-[11px] font-bold transition-colors"
+                        className="text-[#173C32] hover:underline font-mono uppercase text-[11px] font-semibold transition-colors"
                       >
-                        Inspect PO →
+                        Inspect PO &rarr;
                       </Link>
                     </td>
                   </tr>

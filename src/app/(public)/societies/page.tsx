@@ -27,10 +27,10 @@ export default function SocietiesPage() {
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#53634A] bg-[#53634A]/10 px-3 py-1 rounded-full border border-[#53634A]/20">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#173C32] bg-[#173C32]/10 px-3 py-1 rounded-[3px] border border-[#173C32]/20">
           Apartment & Community Programs
         </span>
-        <h1 className="text-4xl font-bold text-[#171A17]">PROVENTA Society Partnerships</h1>
+        <h1 className="text-4xl font-bold text-[#263238]">PROVENTA Society Partnerships</h1>
         <p className="text-stone-600 text-sm leading-relaxed">
           Comprehensive household care and infrastructure maintenance solutions tailored for Resident Welfare Associations (RWAs) and apartment committees across Ahmedabad.
         </p>
@@ -39,12 +39,12 @@ export default function SocietiesPage() {
       {/* Two Partnership Models */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         
-        <div className="bg-white rounded-3xl p-8 border border-[#E3DFD5] shadow-xs space-y-5">
-          <div className="w-12 h-12 rounded-2xl bg-[#53634A]/10 text-[#53634A] flex items-center justify-center">
+        <div className="bg-white rounded-3xl p-8 border border-[#DDE2DB] shadow-xs space-y-5">
+          <div className="w-12 h-12 rounded-2xl bg-[#173C32]/10 text-[#173C32] flex items-center justify-center">
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-[#171A17]">Bulk Community Contract</h3>
+            <h3 className="text-xl font-bold text-[#263238]">Bulk Community Contract</h3>
             <p className="text-xs text-stone-500 mt-1">RWA-funded society-wide maintenance package</p>
           </div>
           <p className="text-xs text-stone-600 leading-relaxed">
@@ -52,26 +52,26 @@ export default function SocietiesPage() {
           </p>
           <ul className="text-xs text-stone-700 space-y-2 pt-2 border-t border-stone-100">
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#53634A]" />
+              <CheckCircle2 className="w-4 h-4 text-[#173C32]" />
               <span>Dedicated on-premise technician station</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#53634A]" />
+              <CheckCircle2 className="w-4 h-4 text-[#173C32]" />
               <span>Up to 20% discount on standard membership fees</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#53634A]" />
+              <CheckCircle2 className="w-4 h-4 text-[#173C32]" />
               <span>Monthly audit of overhead pumps and generator panels</span>
             </li>
           </ul>
         </div>
 
-        <div className="bg-white rounded-3xl p-8 border border-[#E3DFD5] shadow-xs space-y-5">
+        <div className="bg-white rounded-3xl p-8 border border-[#DDE2DB] shadow-xs space-y-5">
           <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
             <Building className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-[#171A17]">Preferential Society Code</h3>
+            <h3 className="text-xl font-bold text-[#263238]">Preferential Society Code</h3>
             <p className="text-xs text-stone-500 mt-1">Individual resident opt-in program</p>
           </div>
           <p className="text-xs text-stone-600 leading-relaxed">
@@ -96,13 +96,13 @@ export default function SocietiesPage() {
       </div>
 
       {/* Active Partner Societies */}
-      <div className="bg-white rounded-3xl p-8 border border-[#E3DFD5] shadow-xs space-y-6">
+      <div className="bg-white rounded-3xl p-8 border border-[#DDE2DB] shadow-xs space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-stone-100">
           <div>
-            <h3 className="font-bold text-xl text-[#171A17]">Enrolled Ahmedabad Societies</h3>
+            <h3 className="font-bold text-xl text-[#263238]">Enrolled Ahmedabad Societies</h3>
             <p className="text-xs text-stone-500">Communities benefiting from managed household care</p>
           </div>
-          <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-[3px]">
             Active Deployments
           </span>
         </div>
@@ -111,14 +111,14 @@ export default function SocietiesPage() {
           {societies.map(soc => (
             <div key={soc.id} className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-base text-[#171A17]">{soc.societyName}</h4>
+                <h4 className="font-bold text-base text-[#263238]">{soc.societyName}</h4>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white text-stone-600 border border-stone-200">
                   {soc.totalFlatsOrUnits} Units
                 </span>
               </div>
               <div className="text-xs text-stone-600 space-y-1">
                 <div>Locality: <strong>{soc.locality}, Ahmedabad ({soc.pincode})</strong></div>
-                <div>Enrolled Residents: <strong className="text-[#53634A]">{soc.enrolledHouseholdsCount} Flats</strong></div>
+                <div>Enrolled Residents: <strong className="text-[#173C32]">{soc.enrolledHouseholdsCount} Flats</strong></div>
                 <div>Partnership Model: <strong>{soc.partnershipModel.replace('_', ' ')}</strong></div>
                 <div>Negotiated Discount: <strong className="text-emerald-700">{soc.negotiatedDiscountPercent}% off</strong></div>
               </div>
@@ -128,10 +128,10 @@ export default function SocietiesPage() {
       </div>
 
       {/* Enquiry Form */}
-      <div className="bg-[#F2F0E9] rounded-3xl p-8 sm:p-12 border border-[#E3DFD5]">
+      <div className="bg-[#F7F7F2] rounded-3xl p-8 sm:p-12 border border-[#DDE2DB]">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <h3 className="text-2xl font-bold text-[#171A17]">Register Your Society for a Pilot Program</h3>
+            <h3 className="text-2xl font-bold text-[#263238]">Register Your Society for a Pilot Program</h3>
             <p className="text-xs text-stone-600">
               Our community partnership manager will visit your society office for a presentation and free infrastructure inspection.
             </p>
@@ -148,7 +148,7 @@ export default function SocietiesPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E3DFD5] space-y-4 text-xs">
+            <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-2xl border border-[#DDE2DB] space-y-4 text-xs">
               <div>
                 <label className="block font-semibold text-stone-700 mb-1">Society Name *</label>
                 <input
@@ -157,7 +157,7 @@ export default function SocietiesPage() {
                   placeholder="e.g. Goyal Orchid Whitefield"
                   value={formData.societyName}
                   onChange={e => setFormData({ ...formData, societyName: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                  className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -169,7 +169,7 @@ export default function SocietiesPage() {
                     required
                     value={formData.locality}
                     onChange={e => setFormData({ ...formData, locality: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
                 <div>
@@ -180,7 +180,7 @@ export default function SocietiesPage() {
                     placeholder="e.g. 240"
                     value={formData.totalFlats}
                     onChange={e => setFormData({ ...formData, totalFlats: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
               </div>
@@ -194,7 +194,7 @@ export default function SocietiesPage() {
                     placeholder="e.g. Ramesh Patel"
                     value={formData.contactPerson}
                     onChange={e => setFormData({ ...formData, contactPerson: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
                 <div>
@@ -205,14 +205,14 @@ export default function SocietiesPage() {
                     placeholder="+91 98250 XXXXX"
                     value={formData.contactPhone}
                     onChange={e => setFormData({ ...formData, contactPhone: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 mt-4"
+                className="w-full bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 mt-4"
               >
                 <span>Request Society Partnership Proposal</span>
                 <ArrowRight className="w-4 h-4" />

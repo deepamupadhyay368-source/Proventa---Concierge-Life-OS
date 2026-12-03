@@ -43,9 +43,9 @@ export default function CustomerProfilePage() {
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="border-b border-[#E3DFD5] pb-6">
-        <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Member Settings</span>
-        <h1 className="text-3xl font-bold text-[#171A17] mt-1">Household Profile & Address</h1>
+      <div className="border-b border-[#DDE2DB] pb-6">
+        <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Member Settings</span>
+        <h1 className="text-3xl font-bold text-[#263238] mt-1">Household Profile & Address</h1>
         <p className="text-xs text-stone-500 mt-1">Manage your service address, gate entry instructions & contact details for technicians</p>
       </div>
 
@@ -56,12 +56,12 @@ export default function CustomerProfilePage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
         
         {/* Personal Details */}
         <div className="space-y-4">
-          <h2 className="text-lg font-bold text-[#171A17] flex items-center gap-2">
-            <User className="w-4 h-4 text-[#53634A]" /> Primary Account Contact
+          <h2 className="text-lg font-bold text-[#263238] flex items-center gap-2">
+            <User className="w-4 h-4 text-[#173C32]" /> Primary Account Contact
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -71,7 +71,7 @@ export default function CustomerProfilePage() {
                 type="text"
                 value={formData.fullName}
                 onChange={e => setFormData({ ...formData, fullName: e.target.value })}
-                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#53634A]"
+                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#173C32]"
               />
             </div>
 
@@ -81,7 +81,7 @@ export default function CustomerProfilePage() {
                 type="text"
                 value={formData.phoneNumber}
                 onChange={e => setFormData({ ...formData, phoneNumber: e.target.value })}
-                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#53634A]"
+                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#173C32]"
               />
             </div>
 
@@ -91,7 +91,7 @@ export default function CustomerProfilePage() {
                 type="email"
                 value={formData.email}
                 onChange={e => setFormData({ ...formData, email: e.target.value })}
-                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#53634A]"
+                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#173C32]"
               />
             </div>
           </div>
@@ -99,8 +99,8 @@ export default function CustomerProfilePage() {
 
         {/* Service Address */}
         <div className="space-y-4 pt-6 border-t border-stone-100">
-          <h2 className="text-lg font-bold text-[#171A17] flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#53634A]" /> Household Service Address
+          <h2 className="text-lg font-bold text-[#263238] flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-[#173C32]" /> Household Service Address
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -110,7 +110,7 @@ export default function CustomerProfilePage() {
                 type="text"
                 value={formData.flatOrHouseNumber}
                 onChange={e => setFormData({ ...formData, flatOrHouseNumber: e.target.value })}
-                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#53634A]"
+                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#173C32]"
               />
             </div>
 
@@ -120,7 +120,7 @@ export default function CustomerProfilePage() {
                 type="text"
                 value={formData.apartmentOrSociety}
                 onChange={e => setFormData({ ...formData, apartmentOrSociety: e.target.value })}
-                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#53634A]"
+                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#173C32]"
               />
             </div>
 
@@ -152,7 +152,7 @@ export default function CustomerProfilePage() {
                 rows={3}
                 value={formData.gateInstructions}
                 onChange={e => setFormData({ ...formData, gateInstructions: e.target.value })}
-                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#53634A]"
+                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#173C32]"
               />
               <span className="text-[11px] text-stone-400">
                 These notes appear on your dispatched technician's job sheet upon arrival.
@@ -168,14 +168,14 @@ export default function CustomerProfilePage() {
               type="checkbox"
               checked={formData.whatsappUpdates}
               onChange={e => setFormData({ ...formData, whatsappUpdates: e.target.checked })}
-              className="rounded text-[#53634A] focus:ring-[#53634A]"
+              className="rounded text-[#173C32] focus:ring-[#173C32]"
             />
             <span>Receive technician live dispatch alerts & arrival ETA on WhatsApp</span>
           </label>
 
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-6 py-2.5 rounded-xl shadow-xs transition"
+            className="inline-flex items-center justify-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-6 py-2.5 rounded-xl shadow-xs transition"
           >
             <Save className="w-4 h-4" />
             <span>Save Profile</span>

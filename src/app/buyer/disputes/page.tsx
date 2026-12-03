@@ -58,9 +58,9 @@ export default function BuyerDisputesPage() {
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="px-4 py-2 bg-[#172B3A] hover:bg-[#292F3D] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
+          className="px-4 py-2 bg-[#173C32] hover:bg-[#F7F7F2] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
         >
-          <Plus className="w-4 h-4 text-[#C9A45B]" />
+          <Plus className="w-4 h-4 text-[#B59A70]" />
           <span>{showForm ? 'Close Form' : 'Raise Dispute'}</span>
         </button>
       }
@@ -69,7 +69,7 @@ export default function BuyerDisputesPage() {
         <div
           className={`p-3.5 border text-xs flex items-center gap-2 rounded-xs ${
             feedback.type === 'success'
-              ? 'bg-[#0F6B50]/10 border-[#0F6B50] text-[#0F6B50]'
+              ? 'bg-[#173C32]/10 border-[#173C32] text-[#173C32]'
               : 'bg-red-50 border-red-300 text-red-800'
           }`}
         >
@@ -79,8 +79,8 @@ export default function BuyerDisputesPage() {
       )}
 
       {showForm && (
-        <form onSubmit={handleRaise} className="bg-white border border-[#D5DCE2] p-6 rounded-xs space-y-4 text-xs">
-          <h2 className="text-sm font-bold text-[#172B3A] border-b border-[#E9ECEF] pb-3">Raise Formal Procurement Dispute</h2>
+        <form onSubmit={handleRaise} className="bg-white border border-[#DDE2DB] p-6 rounded-xs space-y-4 text-xs">
+          <h2 className="text-sm font-bold text-[#173C32] border-b border-[#EEF0EA] pb-3">Raise Formal Procurement Dispute</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block font-semibold mb-1">Purchase Order ID *</label>
@@ -89,7 +89,7 @@ export default function BuyerDisputesPage() {
                 value={form.purchaseOrderId}
                 onChange={(e) => setForm({ ...form, purchaseOrderId: e.target.value })}
                 placeholder="e.g. PO-2026-XXXXXX"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -97,7 +97,7 @@ export default function BuyerDisputesPage() {
               <select
                 value={form.disputeType}
                 onChange={(e) => setForm({ ...form, disputeType: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs bg-white"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs bg-white"
               >
                 <option value="QUANTITY_SHORTAGE">Quantity Shortage</option>
                 <option value="QUALITY_MISMATCH">Quality / Spec Mismatch</option>
@@ -115,7 +115,7 @@ export default function BuyerDisputesPage() {
                 value={form.summary}
                 onChange={(e) => setForm({ ...form, summary: e.target.value })}
                 placeholder="Concise issue summary"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div className="md:col-span-2">
@@ -126,12 +126,12 @@ export default function BuyerDisputesPage() {
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="Provide weighbridge slip reference, challan number, or lab test details..."
-                className="w-full p-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full p-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
           </div>
           <div className="flex justify-end">
-            <button type="submit" className="px-5 py-2 bg-[#172B3A] text-white font-semibold rounded-xs">
+            <button type="submit" className="px-5 py-2 bg-[#173C32] text-white font-semibold rounded-xs">
               Log Dispute
             </button>
           </div>
@@ -139,31 +139,31 @@ export default function BuyerDisputesPage() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#D5DCE2] p-10 text-center text-xs text-[#4A5568]">
+        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
           Loading dispute records...
         </div>
       ) : disputes.length === 0 ? (
-        <div className="bg-white border border-[#D5DCE2] p-12 text-center space-y-2 rounded-xs">
+        <div className="bg-white border border-[#DDE2DB] p-12 text-center space-y-2 rounded-xs">
           <AlertTriangle className="w-8 h-8 text-[#9AA7B4] mx-auto" />
-          <div className="text-sm font-bold text-[#172B3A]">No open procurement disputes</div>
-          <p className="text-xs text-[#4A5568]">
+          <div className="text-sm font-bold text-[#173C32]">No open procurement disputes</div>
+          <p className="text-xs text-[#68736D]">
             All raised disputes maintain an append-only audit trail that cannot be silently altered.
           </p>
         </div>
       ) : (
         <div className="space-y-3">
           {disputes.map((d) => (
-            <div key={d.id} className="bg-white border border-[#D5DCE2] p-5 rounded-xs space-y-2 text-xs">
+            <div key={d.id} className="bg-white border border-[#DDE2DB] p-5 rounded-xs space-y-2 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <div className="font-mono font-bold text-[#172B3A]">
+                <div className="font-mono font-bold text-[#173C32]">
                   {d.disputeCode} &bull; PO {d.purchaseOrderId}
                 </div>
-                <span className="px-2 py-0.5 bg-[#E9ECEF] font-mono text-[10px] font-bold rounded-xs">
+                <span className="px-2 py-0.5 bg-[#EEF0EA] font-mono text-[10px] font-bold rounded-xs">
                   {d.status}
                 </span>
               </div>
               <div className="font-semibold text-[#292F3D]">{d.summary}</div>
-              <p className="text-[#4A5568]">{d.description}</p>
+              <p className="text-[#68736D]">{d.description}</p>
             </div>
           ))}
         </div>

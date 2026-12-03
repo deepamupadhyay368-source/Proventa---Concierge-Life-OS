@@ -5,15 +5,17 @@ import Link from 'next/link';
 import {
   FileText,
   Download,
-  Calendar,
-  ArrowUpRight,
-  ShieldCheck,
   Building2,
-  Clock,
-  Lock,
   PlusCircle,
-  RefreshCw,
+  ArrowUpRight,
 } from 'lucide-react';
+import {
+  ExecutiveBanner,
+  InstitutionalCard,
+  LoadingState,
+  EmptyState,
+  StatusBadge,
+} from '@/components/ui/institutional';
 
 interface ValuationItem {
   id: string;
@@ -27,6 +29,7 @@ interface ValuationItem {
   paymentStatus: string;
   createdAt: string;
   reportUrl: string;
+  pdfDownloadUrl?: string | null;
   estimatedMidpointLakhs?: number;
   estimatedRange?: string;
   confidenceScore?: number;
@@ -34,17 +37,38 @@ interface ValuationItem {
   downloadCount: number;
 }
 
+interface RealEstatePdfReport {
+  id: string;
+  reportReference: string;
+  reportType: string;
+  subjectTitle: string;
+  geography: string;
+  confidenceLevel: string;
+  pageCount: number;
+  sha256Checksum: string;
+  createdAt: string;
+  downloadUrl: string;
+}
+
 export default function SavedReportsPage() {
   const [valuations, setValuations] = useState<ValuationItem[]>([]);
+  const [pdfReports, setPdfReports] = useState<RealEstatePdfReport[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadValuations() {
       try {
-        const res = await fetch('/api/customer/valuations');
-        const json = await res.json();
+        const [vRes, rRes] = await Promise.all([
+          fetch('/api/customer/valuations'),
+          fetch('/api/real-estate/reports'),
+        ]);
+        const json = await vRes.json();
         if (json.success && json.items) {
           setValuations(json.items);
+        }
+        if (rRes.ok) {
+          const rJson = await rRes.json();
+          setPdfReports(rJson.reports || []);
         }
       } catch (err) {
         console.error('Failed to load valuations:', err);
@@ -57,104 +81,158 @@ export default function SavedReportsPage() {
 
   return (
     <div className="space-y-8 font-sans">
-      
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8EBEF] pb-4">
-        <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#29465F] font-bold">
-            PROVENTA PRICE &bull; Research & Valuation Vault
-          </span>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#202B38]">
-            Purchased Property Valuation Reports
-          </h1>
+      <ExecutiveBanner
+        eyebrow="PROVENTA PRICE · Research & Valuation Vault"
+        title="Property Valuation & Intelligence Reports"
+        description="Valuation reports, multi-method previews, and PDF dossiers are completely free for signed-in accounts without payment verification."
+        badges={<StatusBadge tone="accent">Free Download Active</StatusBadge>}
+        actions={
+          <Link
+            href="/price"
+            className="h-10 px-5 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-mono font-bold uppercase tracking-wider rounded-[3px] inline-flex items-center gap-2 transition-colors"
+          >
+            <PlusCircle className="h-3.5 w-3.5" />
+            <span>New Free Property Valuation</span>
+          </Link>
+        }
+      />
+
+      {/* Institutional PDF Reports */}
+      <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#173C32]">
+        <div className="px-5 py-4 border-b border-[#DDE2DB] bg-[#F7F7F2]/60 flex items-center justify-between">
+          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+            <FileText className="w-4 h-4 text-[#173C32]" />
+            <span>Generated Institutional PDF Reports ({pdfReports.length})</span>
+          </h2>
+          <StatusBadge tone="primary">SHA-256 Verified</StatusBadge>
         </div>
 
-        <Link
-          href="/price"
-          className="h-10 px-5 bg-[#29465F] text-white text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#29465F]/90 shadow-xs"
-        >
-          <PlusCircle className="h-3.5 w-3.5" />
-          <span>New Property Valuation</span>
-        </Link>
-      </div>
+        {loading ? (
+          <LoadingState label="Loading institutional PDF reports…" className="border-0 rounded-none" />
+        ) : pdfReports.length === 0 ? (
+          <EmptyState
+            title="No Generated PDF Dossiers Yet"
+            description="Generate an institutional valuation report from /price to create downloadable multi-page PDF records."
+            icon={<FileText className="w-5 h-5" />}
+            className="border-0 rounded-none"
+          />
+        ) : (
+          <div className="divide-y divide-[#DDE2DB]">
+            {pdfReports.map((r) => (
+              <div
+                key={r.id}
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F2]/70 transition-colors"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                    <span className="font-bold text-[#263238]">{r.reportReference}</span>
+                    <span className="text-[#DDE2DB]">&bull;</span>
+                    <span className="text-[#68736D]">{new Date(r.createdAt).toLocaleDateString('en-IN')}</span>
+                    <StatusBadge
+                      tone={
+                        r.confidenceLevel === 'INSUFFICIENT_DATA'
+                          ? 'warning'
+                          : r.confidenceLevel === 'LOW'
+                          ? 'warning'
+                          : 'success'
+                      }
+                    >
+                      {r.confidenceLevel}
+                    </StatusBadge>
+                  </div>
+                  <h3 className="font-editorial text-base font-bold text-[#263238]">{r.subjectTitle}</h3>
+                  <p className="text-xs text-[#68736D]">
+                    {r.geography} &bull; <span className="font-mono">{r.pageCount} page PDF</span>
+                  </p>
+                </div>
+                <a
+                  href={r.downloadUrl}
+                  className="h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 self-start sm:self-center transition-colors"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download PDF</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
+      </InstitutionalCard>
 
-      {/* Valuations Section */}
-      <div className="space-y-4">
-        <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202B38] flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-[#29465F]" />
-          <span>My Valuation Dossiers ({valuations.length})</span>
-        </h2>
+      {/* 12-Factor Valuation Dossiers */}
+      <InstitutionalCard className="overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#DDE2DB] bg-[#F7F7F2]/60 flex items-center justify-between">
+          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
+            <Building2 className="w-4 h-4 text-[#173C32]" />
+            <span>12-Factor Valuation Dossiers ({valuations.length})</span>
+          </h2>
+        </div>
 
         {loading ? (
-          <div className="p-8 text-center bg-white border border-[#E8EBEF] font-mono text-xs text-[#697586] flex items-center justify-center gap-2">
-            <RefreshCw className="w-4 h-4 animate-spin text-[#29465F]" />
-            <span>Loading Vault Records...</span>
-          </div>
+          <LoadingState label="Loading 12-factor dossiers…" className="border-0 rounded-none" />
         ) : valuations.length === 0 ? (
-          <div className="p-8 text-center bg-white border border-[#E8EBEF] space-y-3">
-            <Building2 className="w-8 h-8 text-[#C8C4BA] mx-auto" />
-            <h3 className="font-editorial text-base font-bold text-[#202B38]">No Active Property Valuations</h3>
-            <p className="text-xs text-[#697586] max-w-md mx-auto">
-              You haven&apos;t commissioned any property valuations yet. Submit property details to receive an evidence-backed market range based on registered deed instruments.
-            </p>
-            <Link
-              href="/price"
-              className="inline-block mt-2 h-9 px-4 bg-[#29465F] text-white font-mono text-xs uppercase tracking-wider font-bold hover:bg-[#29465F]/90"
-            >
-              Evaluate a Property Now (₹999)
-            </Link>
-          </div>
+          <EmptyState
+            title="No 12-Factor Valuation Dossiers Yet"
+            description="Generate free, evidence-backed 12-Factor property valuation reports across supported asset classes without payment."
+            icon={<Building2 className="w-5 h-5" />}
+            action={
+              <Link
+                href="/price"
+                className="inline-flex items-center h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[3px]"
+              >
+                Generate Free Valuation Report
+              </Link>
+            }
+            className="border-0 rounded-none"
+          />
         ) : (
-          <div className="bg-white border border-[#E8EBEF] divide-y divide-[#E2DFD8]">
+          <div className="divide-y divide-[#DDE2DB]">
             {valuations.map((v) => (
               <div
                 key={v.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F8FA]/40 transition-colors"
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F2]/60 transition-colors"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 font-mono text-[10px]">
-                    <span className="font-bold text-[#202B38]">{v.referenceNo}</span>
-                    <span className="text-[#C8C4BA]">&bull;</span>
-                    <span className="text-[#697586]">{new Date(v.createdAt).toLocaleDateString('en-IN')}</span>
-                    <span className="text-[#C8C4BA]">&bull;</span>
-                    <span
-                      className={`px-1.5 py-0.5 uppercase tracking-wider font-bold ${
-                        v.status === 'COMPLETED'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}
-                    >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                    <span className="font-bold text-[#263238]">{v.referenceNo}</span>
+                    <span className="text-[#DDE2DB]">&bull;</span>
+                    <span className="text-[#68736D]">{new Date(v.createdAt).toLocaleDateString('en-IN')}</span>
+                    <StatusBadge tone={v.status === 'COMPLETED' ? 'success' : 'warning'}>
                       {v.status}
-                    </span>
+                    </StatusBadge>
                   </div>
 
-                  <h3 className="font-editorial text-base font-bold text-[#202B38]">
+                  <h3 className="font-editorial text-base font-bold text-[#263238]">
                     {v.bhk} BHK {v.projectName ? `${v.projectName}, ` : ''}{v.locality} ({v.carpetAreaSqFt} Sq.Ft)
                   </h3>
 
-                  <p className="text-xs text-[#697586] font-sans truncate max-w-xl">
+                  <p className="text-xs text-[#68736D] font-sans truncate max-w-xl">
                     {v.address}
                   </p>
 
                   {v.estimatedRange && (
-                    <div className="flex items-center gap-3 pt-1 text-xs font-mono">
-                      <span className="text-[#29465F] font-bold">Valuation: {v.estimatedRange}</span>
-                      <span className="text-[#697586]">(Midpoint: ₹{v.estimatedMidpointLakhs}L)</span>
-                      <span className="text-[#697586]">Confidence: {v.confidenceLevel}</span>
+                    <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono">
+                      <span className="text-[#173C32] font-bold">Valuation: {v.estimatedRange}</span>
+                      <span className="text-[#68736D]">(Midpoint: ₹{v.estimatedMidpointLakhs}L)</span>
+                      <span className="text-[#68736D]">Confidence: {v.confidenceLevel}</span>
                     </div>
                   )}
                 </div>
 
-                <div className="flex items-center gap-3 self-start sm:self-center">
+                <div className="flex items-center gap-2 self-start sm:self-center">
+                  {v.pdfDownloadUrl && (
+                    <a
+                      href={v.pdfDownloadUrl}
+                      className="h-9 px-3 border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#263238] text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>PDF</span>
+                    </a>
+                  )}
                   <Link
                     href={v.reportUrl}
-                    className={`h-9 px-4 text-xs font-mono uppercase tracking-wider font-bold inline-flex items-center gap-1.5 ${
-                      v.status === 'COMPLETED'
-                        ? 'bg-[#29465F] text-white hover:bg-[#29465F]/90'
-                        : 'bg-[#29465F] text-white hover:bg-[#29465F]/90'
-                    }`}
+                    className="h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 transition-colors"
                   >
-                    <span>{v.status === 'COMPLETED' ? 'View Report' : 'Complete Purchase'}</span>
+                    <span>{v.status === 'COMPLETED' ? 'View Report' : 'Generate Report'}</span>
                     <ArrowUpRight className="h-3 w-3" />
                   </Link>
                 </div>
@@ -162,7 +240,7 @@ export default function SavedReportsPage() {
             ))}
           </div>
         )}
-      </div>
+      </InstitutionalCard>
 
     </div>
   );

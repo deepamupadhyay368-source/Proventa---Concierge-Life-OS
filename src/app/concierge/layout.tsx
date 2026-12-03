@@ -87,14 +87,14 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
       href: '/concierge/tasks',
       icon: Inbox,
       badge: queueMetrics.unassigned > 0 ? queueMetrics.unassigned : undefined,
-      badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+      badgeColor: 'bg-[#A66A20]/15 text-[#A66A20] border-[#A66A20]/30',
     },
     {
       name: 'My Active Tasks',
       href: '/concierge/tasks?filter=my_tasks',
       icon: Headphones,
       badge: queueMetrics.myTasks > 0 ? queueMetrics.myTasks : undefined,
-      badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+      badgeColor: 'bg-[#28734D]/15 text-[#28734D] border-[#28734D]/30',
     },
     { name: 'Private Clients', href: '/concierge/customers', icon: Users },
     ...(isSeniorOrManager
@@ -109,27 +109,27 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans selection:bg-amber-500/30 selection:text-amber-200">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col font-sans selection:bg-[#173C32] selection:text-white">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-neutral-900/90 backdrop-blur-md border-b border-neutral-800/80 px-4 lg:px-8 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#DDE2DB] px-4 lg:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4 lg:gap-8">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800"
+            className="lg:hidden p-2 text-[#68736D] hover:text-[#263238] rounded-[3px] hover:bg-[#EEF0EA]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
           <Link href="/concierge" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-neutral-950 font-bold text-base shadow-lg shadow-amber-500/20">
+            <div className="w-8 h-8 rounded-[3px] bg-[#173C32] flex items-center justify-center text-white font-bold text-sm">
               P
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-semibold tracking-wider text-sm text-neutral-100 group-hover:text-amber-300 transition-colors">
+                <span className="font-semibold tracking-[0.12em] text-sm text-[#173C32]">
                   PROVENTA
                 </span>
-                <span className="text-[10px] uppercase tracking-widest font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] uppercase tracking-widest font-mono bg-[#EEF0EA] text-[#68736D] border border-[#DDE2DB] px-1.5 py-0.5 rounded-[3px]">
                   Operations OS
                 </span>
               </div>
@@ -137,13 +137,10 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
           </Link>
 
           {/* Shift status badge */}
-          <div className="hidden md:flex items-center gap-2 bg-neutral-950/60 border border-neutral-800 px-3 py-1 rounded-full text-xs text-neutral-300">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="font-medium text-neutral-300">Live Shift (IST)</span>
-            <span className="text-neutral-500 font-mono text-[11px]">• 09:00 - 21:00</span>
+          <div className="hidden md:flex items-center gap-2 bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-1 rounded-[3px] text-xs text-[#263238]">
+            <span className="inline-flex rounded-[1px] h-2 w-2 bg-[#28734D]"></span>
+            <span className="font-medium text-[#263238]">Live Shift (IST)</span>
+            <span className="text-[#68736D] font-mono text-[11px]">• 09:00 - 21:00</span>
           </div>
         </div>
 
@@ -152,26 +149,26 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
           {queueMetrics.escalated > 0 && (
             <Link
               href="/concierge/tasks?filter=escalated"
-              className="flex items-center gap-1.5 bg-rose-950/40 text-rose-300 border border-rose-800/50 px-2.5 py-1 rounded-md text-xs hover:bg-rose-900/60 transition-colors animate-pulse"
+              className="flex items-center gap-1.5 bg-[#B44343]/10 text-[#B44343] border border-[#B44343]/30 px-2.5 py-1 rounded-[3px] text-xs hover:bg-[#B44343]/15 transition-colors"
               title="Escalated Tasks Needing Attention"
             >
-              <ShieldAlert className="h-3.5 w-3.5 text-rose-400" />
+              <ShieldAlert className="h-3.5 w-3.5 text-[#B44343]" />
               <span className="font-semibold">{queueMetrics.escalated} Escalated</span>
             </Link>
           )}
 
           {/* User badge */}
-          <div className="flex items-center gap-2 pl-2 border-l border-neutral-800">
+          <div className="flex items-center gap-2 pl-2 border-l border-[#DDE2DB]">
             <Link
               href="/concierge/profile"
-              className="flex items-center gap-2.5 p-1 rounded-md hover:bg-neutral-800 transition-colors"
+              className="flex items-center gap-2.5 p-1 rounded-[3px] hover:bg-[#EEF0EA] transition-colors"
             >
-              <div className="w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-xs font-semibold text-amber-300">
+              <div className="w-8 h-8 rounded-[3px] bg-[#173C32] text-white flex items-center justify-center text-xs font-semibold">
                 {displayName.charAt(0).toUpperCase()}
               </div>
               <div className="hidden md:block text-left text-xs">
-                <div className="font-medium text-neutral-200 leading-tight">{displayName}</div>
-                <div className="text-[10px] font-mono text-amber-400/80">{primaryRole.replace(/_/g, ' ')}</div>
+                <div className="font-medium text-[#263238] leading-tight">{displayName}</div>
+                <div className="text-[10px] font-mono text-[#68736D]">{primaryRole.replace(/_/g, ' ')}</div>
               </div>
             </Link>
 
@@ -182,7 +179,7 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                 } catch {}
                 window.location.href = '/concierge/sign-in';
               }}
-              className="p-1.5 text-neutral-400 hover:text-rose-400 hover:bg-neutral-800/80 rounded-md transition-colors cursor-pointer"
+              className="p-1.5 text-[#68736D] hover:text-[#B44343] hover:bg-[#EEF0EA] rounded-[3px] transition-colors cursor-pointer"
               title="Sign Out of Concierge Desk"
             >
               <LogOut className="h-4 w-4" />
@@ -194,10 +191,10 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
       {/* Main Shell: Sidebar + Content */}
       <div className="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex flex-col w-64 border-r border-neutral-800/70 p-4 space-y-6">
+        <aside className="hidden lg:flex flex-col w-64 bg-[#FFFFFF] border-r border-[#DDE2DB] p-4 space-y-6">
           <div className="space-y-1">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 px-3 pb-2">
-              Human Workspace
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#68736D] px-3 pb-2">
+              Operations Workspace
             </div>
             <nav className="space-y-1">
               {navigation.map((item) => {
@@ -207,20 +204,20 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-all ${
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-[3px] text-xs font-medium transition-colors ${
                       isActive
-                        ? 'bg-amber-500/10 text-amber-300 border border-amber-500/30 font-semibold'
-                        : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/60'
+                        ? 'bg-[#173C32] text-white font-semibold'
+                        : 'text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`h-4 w-4 ${isActive ? 'text-amber-400' : 'text-neutral-400'}`} />
+                      <Icon className={`h-4 w-4 ${isActive ? 'text-[#B59A70]' : 'text-[#68736D]'}`} />
                       <span>{item.name}</span>
                     </div>
                     {item.badge !== undefined && item.badge > 0 && (
                       <span
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
-                          item.badgeColor || 'bg-neutral-800 text-neutral-300 border-neutral-700'
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-[3px] border ${
+                          isActive ? 'bg-white/15 text-[#263238] border-white/25' : (item.badgeColor || 'bg-[#EEF0EA] text-[#263238] border-[#DDE2DB]')
                         }`}
                       >
                         {item.badge}
@@ -234,41 +231,41 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
 
           {/* Quick Filters / Shortcuts */}
           <div className="space-y-1">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 px-3 pb-2">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#68736D] px-3 pb-2">
               Execution Shortcuts
             </div>
             <div className="space-y-1 text-xs">
               <Link
                 href="/concierge/tasks?filter=ready_to_execute"
-                className="flex items-center justify-between px-3 py-2 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/60 rounded-md transition-colors"
+                className="flex items-center justify-between px-3 py-2 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] rounded-[3px] transition-colors"
               >
                 <span>Ready to Execute</span>
-                <span className="text-[10px] font-mono text-emerald-400">Approved</span>
+                <span className="text-[10px] font-mono text-[#28734D]">Approved</span>
               </Link>
               <Link
                 href="/concierge/tasks?filter=waiting_provider"
-                className="flex items-center justify-between px-3 py-2 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/60 rounded-md transition-colors"
+                className="flex items-center justify-between px-3 py-2 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] rounded-[3px] transition-colors"
               >
                 <span>Awaiting Provider</span>
-                <span className="text-[10px] font-mono text-cyan-400">Pending</span>
+                <span className="text-[10px] font-mono text-[#173C32]">Pending</span>
               </Link>
               <Link
                 href="/concierge/tasks?filter=waiting_customer"
-                className="flex items-center justify-between px-3 py-2 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/60 rounded-md transition-colors"
+                className="flex items-center justify-between px-3 py-2 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] rounded-[3px] transition-colors"
               >
                 <span>Needs Member Info</span>
-                <span className="text-[10px] font-mono text-amber-400">Action</span>
+                <span className="text-[10px] font-mono text-[#A66A20]">Action</span>
               </Link>
             </div>
           </div>
 
           {/* Zero-Fabrication Directive Card */}
-          <div className="mt-auto p-3.5 bg-neutral-900/60 border border-neutral-800 rounded-xl space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-              <ShieldCheck className="h-4 w-4 text-amber-400" />
+          <div className="mt-auto p-3.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#173C32]">
+              <ShieldCheck className="h-4 w-4 text-[#B59A70]" />
               <span>Zero-Fabrication Policy</span>
             </div>
-            <p className="text-[11px] text-neutral-400 leading-relaxed">
+            <p className="text-[11px] text-[#68736D] leading-relaxed">
               Every booking reference must be obtained directly from verified venue or service desks. Synthetic IDs are strictly prohibited.
             </p>
           </div>
@@ -276,7 +273,7 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
 
         {/* Mobile menu dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-neutral-900 border-b border-neutral-800 p-4 space-y-2">
+          <div className="lg:hidden bg-[#FFFFFF] border-b border-[#DDE2DB] p-4 space-y-2">
             {navigation.map((item) => {
               const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
               const Icon = item.icon;
@@ -285,8 +282,8 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm ${
-                    isActive ? 'bg-amber-500/10 text-amber-300 font-semibold' : 'text-neutral-300 hover:bg-neutral-800'
+                  className={`flex items-center justify-between px-3 py-2 rounded-[3px] text-sm ${
+                    isActive ? 'bg-[#173C32] text-white font-semibold' : 'text-[#263238] hover:bg-[#EEF0EA]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -294,7 +291,7 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                     <span>{item.name}</span>
                   </div>
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-neutral-800 text-neutral-300">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-[3px] bg-[#EEF0EA] text-[#263238]">
                       {item.badge}
                     </span>
                   )}

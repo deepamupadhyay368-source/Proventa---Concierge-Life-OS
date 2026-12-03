@@ -33,16 +33,16 @@ export default function AdminPartnersPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Operations • Network Governance</span>
-          <h1 className="text-3xl font-bold text-[#171A17] mt-1">Technician Partners & KYC</h1>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Operations • Network Governance</span>
+          <h1 className="text-3xl font-bold text-[#263238] mt-1">Technician Partners & KYC</h1>
           <p className="text-xs text-stone-500 mt-1">Vetted service professionals across Ahmedabad clusters with police verification & trade audits</p>
         </div>
 
         <Link
           href="/partner/register"
-          className="inline-flex items-center gap-2 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition self-start sm:self-auto"
+          className="inline-flex items-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition self-start sm:self-auto"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Onboard New Technician</span>
@@ -51,13 +51,13 @@ export default function AdminPartnersPage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Total Active Partners</span>
-          <div className="text-2xl font-bold text-[#171A17] mt-1">{technicians.length}</div>
+          <div className="text-2xl font-bold text-[#263238] mt-1">{technicians.length}</div>
           <span className="text-[11px] text-emerald-700">100% Background Cleared</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Available for Dispatch</span>
           <div className="text-2xl font-bold text-emerald-700 mt-1">
             {technicians.filter(t => t.isAvailableForDispatch).length}
@@ -65,7 +65,7 @@ export default function AdminPartnersPage() {
           <span className="text-[11px] text-stone-500">Live in Ahmedabad now</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Average Rating</span>
           <div className="text-2xl font-bold text-amber-600 mt-1 flex items-center gap-1">
             4.86 <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
@@ -73,9 +73,9 @@ export default function AdminPartnersPage() {
           <span className="text-[11px] text-stone-500">Across 320+ member reviews</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E3DFD5] shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-[#DDE2DB] shadow-xs">
           <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Bundled Visit Settlement</span>
-          <div className="text-2xl font-bold text-[#171A17] mt-1">₹280</div>
+          <div className="text-2xl font-bold text-[#263238] mt-1">₹280</div>
           <span className="text-[11px] text-stone-500">Fixed labour compensation</span>
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function AdminPartnersPage() {
             placeholder="Search by name, ID or locality..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="w-full text-xs pl-9 pr-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#53634A]"
+            className="w-full text-xs pl-9 pr-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#173C32]"
           />
         </div>
 
@@ -100,8 +100,8 @@ export default function AdminPartnersPage() {
               onClick={() => setSelectedTrade(trade)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 selectedTrade === trade
-                  ? 'bg-[#53634A] text-white'
-                  : 'bg-white text-stone-600 border border-[#E3DFD5] hover:bg-stone-50'
+                  ? 'bg-[#173C32] text-white'
+                  : 'bg-white text-stone-600 border border-[#DDE2DB] hover:bg-stone-50'
               }`}
             >
               {trade}
@@ -111,7 +111,7 @@ export default function AdminPartnersPage() {
       </div>
 
       {/* Partner Table */}
-      <div className="bg-white rounded-3xl p-6 border border-[#E3DFD5] shadow-xs space-y-4">
+      <div className="bg-white rounded-3xl p-6 border border-[#DDE2DB] shadow-xs space-y-4">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
@@ -132,7 +132,7 @@ export default function AdminPartnersPage() {
                     <div className="font-mono text-[11px] text-stone-400">{tech.id}</div>
                   </td>
                   <td className="py-4 px-4">
-                    <span className="inline-block bg-[#53634A]/10 text-[#53634A] font-semibold px-2 py-0.5 rounded text-[11px]">
+                    <span className="inline-block bg-[#173C32]/10 text-[#173C32] font-semibold px-2 py-0.5 rounded text-[11px]">
                       {tech.serviceCategories.join(', ')}
                     </span>
                   </td>
@@ -154,7 +154,7 @@ export default function AdminPartnersPage() {
                     </span>
                   </td>
                   <td className="py-4 px-4 text-right">
-                    <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                    <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px] ${
                       tech.isAvailableForDispatch
                         ? 'bg-emerald-100 text-emerald-800'
                         : 'bg-stone-100 text-stone-600'

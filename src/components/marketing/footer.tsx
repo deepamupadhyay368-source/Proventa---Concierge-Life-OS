@@ -50,40 +50,40 @@ const FOOTER_SECTIONS = [
 
 export function MarketingFooter() {
   return (
-    <footer className="bg-[#FFFFFF] text-[#243447] border-t border-[#E2E8EF] font-sans">
+    <footer className="bg-[#FFFFFF] text-[#263238] border-t border-[#DDE2DB] font-sans">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
           {/* Brand Column (2 cols) */}
           <div className="lg:col-span-2 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#315F91] text-[#FFFFFF] flex items-center justify-center font-mono font-bold text-sm rounded-xs">
+              <div className="w-8 h-8 bg-[#173C32] text-[#FFFFFF] flex items-center justify-center font-mono font-bold text-sm rounded-[3px]">
                 P
               </div>
               <div className="flex flex-col">
-                <span className="font-heading text-lg uppercase font-black text-[#243447] tracking-[0.16em] leading-none">
+                <span className="font-sans text-lg uppercase font-bold text-[#173C32] tracking-[0.14em] leading-none">
                   {BRAND_CONFIG.name}
                 </span>
-                <span className="text-[10px] font-mono tracking-wider text-[#6B7785] uppercase">
-                  Industrial Procurement
+                <span className="text-[10px] font-mono tracking-wider text-[#B59A70] uppercase font-semibold">
+                  Real Estate Intelligence
                 </span>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#6B7785] max-w-sm leading-relaxed">
-              Industrial procurement platform connecting builders, contractors, developers, and certified material suppliers through unified digital requirements, transparent quotations, and verifiable payment intelligence.
+            <p className="text-xs sm:text-sm text-[#68736D] max-w-sm leading-relaxed">
+              Know your property. Know its value. Connecting property owners, developers, buyers, and verified suppliers through evidence-based intelligence.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-[#6B7785]">
-              <span className="flex items-center gap-1.5 text-[#243447] font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#315F91]" /> GST &amp; BIS Verified
+            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-[#68736D]">
+              <span className="flex items-center gap-1.5 text-[#263238] font-medium">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#173C32]" /> GST &amp; BIS Verified
               </span>
-              <span className="text-[#AEBBC6]">•</span>
-              <span className="flex items-center gap-1.5 text-[#243447] font-medium">
-                <Truck className="w-3.5 h-3.5 text-[#315F91]" /> Tracked Logistics
+              <span className="text-[#DDE2DB]">•</span>
+              <span className="flex items-center gap-1.5 text-[#263238] font-medium">
+                <Truck className="w-3.5 h-3.5 text-[#173C32]" /> Tracked Logistics
               </span>
-              <span className="text-[#AEBBC6]">•</span>
-              <span className="flex items-center gap-1.5 text-[#243447] font-medium">
-                <Building2 className="w-3.5 h-3.5 text-[#315F91]" /> Gujarat &amp; PAN India
+              <span className="text-[#DDE2DB]">•</span>
+              <span className="flex items-center gap-1.5 text-[#263238] font-medium">
+                <Building2 className="w-3.5 h-3.5 text-[#173C32]" /> Gujarat &amp; PAN India
               </span>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function MarketingFooter() {
           {/* Links Columns (4 cols) */}
           {FOOTER_SECTIONS.map((section) => (
             <div key={section.title} className="space-y-4">
-              <h3 className="font-heading font-semibold text-xs uppercase tracking-wider text-[#243447]">
+              <h3 className="font-sans font-semibold text-xs uppercase tracking-wider text-[#173C32]">
                 {section.title}
               </h3>
               <ul className="space-y-2.5 text-xs">
@@ -99,7 +99,7 @@ export function MarketingFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-[#6B7785] hover:text-[#315F91] transition-colors inline-flex items-center gap-1"
+                      className="text-[#68736D] hover:text-[#173C32] transition-colors inline-flex items-center gap-1"
                     >
                       <span>{link.label}</span>
                     </Link>
@@ -111,14 +111,14 @@ export function MarketingFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-[#E2E8EF] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#6B7785]">
+        <div className="mt-16 pt-8 border-t border-[#DDE2DB] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#68736D]">
           <div>
-            © 2026 {BRAND_CONFIG.name} — Industrial Procurement Platform. Ahmedabad, Gujarat, India.
+            © {new Date().getFullYear()} {BRAND_CONFIG.name} — Real Estate Intelligence &amp; Procurement. Gujarat, India.
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-[#315F91] font-semibold">{BRAND_CONFIG.tagline}</span>
-            <span className="text-[#AEBBC6]">|</span>
-            <span className="text-[#6B7785]">ISO 9001:2015 Compliant Workflow</span>
+            <span className="text-[#173C32] font-semibold">Know your property. Know its value.</span>
+            <span className="text-[#DDE2DB]">|</span>
+            <span className="text-[#68736D]">Evidence-Governed Platform</span>
           </div>
         </div>
       </div>

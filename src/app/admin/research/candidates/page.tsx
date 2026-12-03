@@ -66,25 +66,25 @@ export default function AdminCandidatesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#C8C4BA] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#547568] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
             Service 1 & 4 • Project Discovery & Duplicate Detection
           </span>
-          <h1 className="font-editorial text-2xl font-bold text-[#202B3C]">
+          <h1 className="font-editorial text-2xl font-bold text-[#263238]">
             Discovered Project Candidate Queue
           </h1>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[#C8C4BA] gap-2 font-mono text-xs">
+      <div className="flex border-b border-[#DDE2DB] gap-2 font-mono text-xs">
         <button
           onClick={() => setActiveTab('PENDING_REVIEW')}
           className={`px-4 py-2 font-semibold uppercase tracking-wider border-b-2 transition-colors ${
             activeTab === 'PENDING_REVIEW'
-              ? 'border-[#202B3C] text-[#202B3C] bg-white'
-              : 'border-transparent text-[#69717B] hover:text-[#202B3C]'
+              ? 'border-[#173C32] text-[#263238] bg-white'
+              : 'border-transparent text-[#68736D] hover:text-[#263238]'
           }`}
         >
           Pending Review ({statusCounts['PENDING_REVIEW'] || 0})
@@ -93,8 +93,8 @@ export default function AdminCandidatesPage() {
           onClick={() => setActiveTab('MERGED_EXISTING')}
           className={`px-4 py-2 font-semibold uppercase tracking-wider border-b-2 transition-colors ${
             activeTab === 'MERGED_EXISTING'
-              ? 'border-[#202B3C] text-[#202B3C] bg-white'
-              : 'border-transparent text-[#69717B] hover:text-[#202B3C]'
+              ? 'border-[#173C32] text-[#263238] bg-white'
+              : 'border-transparent text-[#68736D] hover:text-[#263238]'
           }`}
         >
           Duplicates Filtered ({statusCounts['MERGED_EXISTING'] || 0})
@@ -103,8 +103,8 @@ export default function AdminCandidatesPage() {
           onClick={() => setActiveTab('APPROVED_NEW')}
           className={`px-4 py-2 font-semibold uppercase tracking-wider border-b-2 transition-colors ${
             activeTab === 'APPROVED_NEW'
-              ? 'border-[#202B3C] text-[#202B3C] bg-white'
-              : 'border-transparent text-[#69717B] hover:text-[#202B3C]'
+              ? 'border-[#173C32] text-[#263238] bg-white'
+              : 'border-transparent text-[#68736D] hover:text-[#263238]'
           }`}
         >
           Approved ({statusCounts['APPROVED_NEW'] || 0})
@@ -113,8 +113,8 @@ export default function AdminCandidatesPage() {
           onClick={() => setActiveTab('ALL')}
           className={`px-4 py-2 font-semibold uppercase tracking-wider border-b-2 transition-colors ${
             activeTab === 'ALL'
-              ? 'border-[#202B3C] text-[#202B3C] bg-white'
-              : 'border-transparent text-[#69717B] hover:text-[#202B3C]'
+              ? 'border-[#173C32] text-[#263238] bg-white'
+              : 'border-transparent text-[#68736D] hover:text-[#263238]'
           }`}
         >
           All Records
@@ -122,9 +122,9 @@ export default function AdminCandidatesPage() {
       </div>
 
       {/* Candidate List */}
-      <div className="bg-white border border-[#C8C4BA] overflow-x-auto shadow-xs">
+      <div className="bg-white border border-[#DDE2DB] overflow-x-auto shadow-xs">
         {loading ? (
-          <div className="py-12 text-center text-xs font-mono text-[#69717B]">
+          <div className="py-12 text-center text-xs font-mono text-[#68736D]">
             Querying discovery candidate records...
           </div>
         ) : error ? (
@@ -132,13 +132,13 @@ export default function AdminCandidatesPage() {
             {error}
           </div>
         ) : candidates.length === 0 ? (
-          <div className="p-8 text-center text-xs font-mono text-[#69717B]">
+          <div className="p-8 text-center text-xs font-mono text-[#68736D]">
             No candidate projects in this review state.
           </div>
         ) : (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#F5F3ED] border-b border-[#C8C4BA] text-[#202B3C] font-mono">
+              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] text-[#263238] font-mono">
                 <th className="p-3.5 font-bold uppercase tracking-wider">Candidate Name</th>
                 <th className="p-3.5 font-bold uppercase tracking-wider">Developer</th>
                 <th className="p-3.5 font-bold uppercase tracking-wider">Locality</th>
@@ -148,20 +148,20 @@ export default function AdminCandidatesPage() {
                 <th className="p-3.5 font-bold uppercase tracking-wider text-right">Review Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#C8C4BA]/50">
+            <tbody className="divide-y divide-[#DDE2DB]/50">
               {candidates.map((c) => (
-                <tr key={c.id} className="hover:bg-[#F5F3ED]/40 transition-colors">
-                  <td className="p-3.5 font-bold text-[#202B3C]">
+                <tr key={c.id} className="hover:bg-[#EEF0EA]/40 transition-colors">
+                  <td className="p-3.5 font-bold text-[#263238]">
                     <div className="flex flex-col">
                       <span>{c.rawProjectName}</span>
-                      <span className="text-[10px] text-[#69717B] font-mono">Ref: {c.externalReferenceId || 'DIRECT_FEED'}</span>
+                      <span className="text-[10px] text-[#68736D] font-mono">Ref: {c.externalReferenceId || 'DIRECT_FEED'}</span>
                     </div>
                   </td>
-                  <td className="p-3.5 text-[#69717B]">{c.rawDeveloperName || 'Unspecified'}</td>
-                  <td className="p-3.5 text-[#202B3C]">
+                  <td className="p-3.5 text-[#68736D]">{c.rawDeveloperName || 'Unspecified'}</td>
+                  <td className="p-3.5 text-[#263238]">
                     {c.rawLocalityName}, {c.rawDistrictName}
                   </td>
-                  <td className="p-3.5 font-mono text-[11px] text-[#202B3C] select-all font-semibold">
+                  <td className="p-3.5 font-mono text-[11px] text-[#263238] select-all font-semibold">
                     {c.rawReraNumber || 'Under Registration'}
                   </td>
                   <td className="p-3.5 text-[11px] font-mono">
@@ -171,7 +171,7 @@ export default function AdminCandidatesPage() {
                           <AlertCircle className="w-3 h-3 shrink-0" />
                           Matched: {c.matchedProject.name}
                         </span>
-                        <span className="text-[#69717B] text-[10px] block">
+                        <span className="text-[#68736D] text-[10px] block">
                           Confidence: {(c.matchConfidence * 100).toFixed(0)}%
                         </span>
                       </div>
@@ -222,7 +222,7 @@ export default function AdminCandidatesPage() {
                         </button>
                       </div>
                     ) : (
-                      <span className="text-[10px] text-[#69717B]">Reviewed</span>
+                      <span className="text-[10px] text-[#68736D]">Reviewed</span>
                     )}
                   </td>
                 </tr>

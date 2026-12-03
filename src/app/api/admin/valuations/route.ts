@@ -4,47 +4,91 @@ import { getSession } from '@/lib/auth/session';
 
 export const dynamic = 'force-dynamic';
 
+const ADMIN_ROLES = ['SUPER_ADMIN', 'FOUNDER', 'ADMIN', 'CONCIERGE'];
+
+async function requireAdminSession() {
+  const session = await getSession();
+  if (!session?.user?.id) {
+    return {
+      ok: false as const,
+      response: NextResponse.json({ success: false, error: 'Authentication required.' }, { status: 401 }),
+    };
+  }
+  const userRoles = (session.user.roles || []).map((r: string) => r.toUpperCase());
+  const isAdmin = userRoles.some((r: string) => ADMIN_ROLES.includes(r));
+  if (!isAdmin) {
+    return {
+      ok: false as const,
+      response: NextResponse.json({ success: false, error: 'Forbidden: Admin access required.' }, { status: 403 }),
+    };
+  }
+  return { ok: true as const, session };
+}
+
 export async function GET(req: NextRequest) {
   try {
-    const session = await getSession();
-    // Allow if admin or for local inspection
-    const userRoles = session?.user?.roles || [];
-    const isAdmin = userRoles.includes('SUPER_ADMIN') || userRoles.includes('ADMIN') || userRoles.includes('CONCIERGE');
+    const authCheck = await requireAdminSession();
+    if (!authCheck.ok) {
+      return authCheck.response;
+    }
 
-    const requests = await db.valuationRequest.findMany({
-      include: {
-        locality: true,
-        project: true,
-        payment: true,
-        valuation: true,
-        report: true,
-        user: {
-          select: {
-            id: true,
-            email: true,
-            name: true,
+    let requests: Array<Record<string, any>> = [];
+    let pricingConfigs: Array<Record<string, any>> = [];
+    let methodology: Record<string, any> | null = null;
+    let localitiesCount = 0;
+    let projectsCount = 0;
+    let transactionsCount = 0;
+
+    try {
+      requests = await db.valuationRequest.findMany({
+        include: {
+          locality: true,
+          project: true,
+          payment: true,
+          valuation: true,
+          report: true,
+          user: {
+            select: {
+              id: true,
+              email: true,
+              name: true,
+            },
           },
         },
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 50,
-    });
+        orderBy: { createdAt: 'desc' },
+        take: 50,
+      });
 
-    const pricingConfigs = await db.valuationPricingConfig.findMany({
-      orderBy: { createdAt: 'desc' },
-    });
+      pricingConfigs = await db.valuationPricingConfig.findMany({
+        orderBy: { createdAt: 'desc' },
+      });
 
-    const methodology = await db.valuationMethodologyVersion.findFirst({
-      where: { active: true },
-      orderBy: { createdAt: 'desc' },
-    });
+      methodology = await db.valuationMethodologyVersion.findFirst({
+        where: { active: true },
+        orderBy: { createdAt: 'desc' },
+      });
 
-    const localitiesCount = await db.locality.count();
-    const projectsCount = await db.project.count();
-    const transactionsCount = await db.propertyTransaction.count();
+      localitiesCount = await db.locality.count();
+      projectsCount = await db.project.count();
+      transactionsCount = await db.propertyTransaction.count();
+    } catch (dbErr: any) {
+      if (dbErr?.code !== 'P2021') {
+        throw dbErr;
+      }
+    }
+
+    let valuationCasesCount = 0;
+    let reportsCount = 0;
+    try {
+      valuationCasesCount = await db.valuationCase.count();
+      reportsCount = await db.realEstateReport.count();
+    } catch {
+      // ignore if tables absent
+    }
 
     return NextResponse.json({
       success: true,
+      freeAccessActive: true,
       requests,
       pricingConfigs,
       methodology,
@@ -55,6 +99,8 @@ export async function GET(req: NextRequest) {
         totalLocalities: localitiesCount,
         totalProjects: projectsCount,
         totalTransactions: transactionsCount,
+        totalValuationCases: valuationCasesCount,
+        totalGeneratedReports: reportsCount,
       },
     });
   } catch (error: any) {
@@ -65,6 +111,11 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const authCheck = await requireAdminSession();
+    if (!authCheck.ok) {
+      return authCheck.response;
+    }
+
     const body = await req.json();
     const { action, requestId, newPriceRupees, refundReason } = body;
 

@@ -105,9 +105,9 @@ export default function BuyerProjectsPage() {
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="px-4 py-2 bg-[#172B3A] hover:bg-[#292F3D] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
+          className="px-4 py-2 bg-[#173C32] hover:bg-[#F7F7F2] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
         >
-          <Plus className="w-4 h-4 text-[#C9A45B]" />
+          <Plus className="w-4 h-4 text-[#B59A70]" />
           <span>{showForm ? 'Close Form' : 'New Construction Project'}</span>
         </button>
       }
@@ -116,7 +116,7 @@ export default function BuyerProjectsPage() {
         <div
           className={`p-3.5 border text-xs flex items-center gap-2 rounded-xs ${
             feedback.type === 'success'
-              ? 'bg-[#0F6B50]/10 border-[#0F6B50] text-[#0F6B50]'
+              ? 'bg-[#173C32]/10 border-[#173C32] text-[#173C32]'
               : 'bg-red-50 border-red-300 text-red-800'
           }`}
         >
@@ -126,8 +126,8 @@ export default function BuyerProjectsPage() {
       )}
 
       {showForm && (
-        <form onSubmit={handleCreate} className="bg-white border border-[#D5DCE2] p-6 rounded-xs space-y-4">
-          <h2 className="text-sm font-bold text-[#172B3A] border-b border-[#E9ECEF] pb-3">
+        <form onSubmit={handleCreate} className="bg-white border border-[#DDE2DB] p-6 rounded-xs space-y-4">
+          <h2 className="text-sm font-bold text-[#173C32] border-b border-[#EEF0EA] pb-3">
             Create Organisation Construction Project
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -138,7 +138,7 @@ export default function BuyerProjectsPage() {
                 value={form.projectCode}
                 onChange={(e) => setForm({ ...form, projectCode: e.target.value })}
                 placeholder="e.g. AHM-SGH-01"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -148,7 +148,7 @@ export default function BuyerProjectsPage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. Horizon Commercial Tower"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -156,7 +156,7 @@ export default function BuyerProjectsPage() {
               <select
                 value={form.projectType}
                 onChange={(e) => setForm({ ...form, projectType: e.target.value })}
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs bg-white"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs bg-white"
               >
                 <option value="RESIDENTIAL_TOWER">Residential Tower</option>
                 <option value="COMMERCIAL">Commercial Complex</option>
@@ -171,7 +171,7 @@ export default function BuyerProjectsPage() {
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
                 placeholder="e.g. S.G. Highway, Ahmedabad"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div className="md:col-span-2">
@@ -181,7 +181,7 @@ export default function BuyerProjectsPage() {
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
                 placeholder="Full plot/FP number and approach road for heavy trailers"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -190,7 +190,7 @@ export default function BuyerProjectsPage() {
                 value={form.projectManagerName}
                 onChange={(e) => setForm({ ...form, projectManagerName: e.target.value })}
                 placeholder="e.g. Rajesh Patel"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -202,7 +202,7 @@ export default function BuyerProjectsPage() {
                 value={form.approvedBudgetRupees}
                 onChange={(e) => setForm({ ...form, approvedBudgetRupees: e.target.value })}
                 placeholder="e.g. 250000000"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
             <div>
@@ -214,7 +214,7 @@ export default function BuyerProjectsPage() {
                 value={form.materialBudgetRupees}
                 onChange={(e) => setForm({ ...form, materialBudgetRupees: e.target.value })}
                 placeholder="e.g. 110000000"
-                className="w-full h-9 px-3 border border-[#D5DCE2] rounded-xs"
+                className="w-full h-9 px-3 border border-[#DDE2DB] rounded-xs"
               />
             </div>
           </div>
@@ -222,14 +222,14 @@ export default function BuyerProjectsPage() {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 border border-[#D5DCE2] text-xs font-semibold rounded-xs"
+              className="px-4 py-2 border border-[#DDE2DB] text-xs font-semibold rounded-xs"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[#0F6B50] hover:bg-[#0C5842] text-white text-xs font-semibold rounded-xs disabled:opacity-50"
+              className="px-5 py-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold rounded-xs disabled:opacity-50"
             >
               {submitting ? 'Saving Project...' : 'Create Project'}
             </button>
@@ -238,49 +238,49 @@ export default function BuyerProjectsPage() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#D5DCE2] p-10 text-center text-xs text-[#4A5568]">
+        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
           Loading authorised construction projects...
         </div>
       ) : projects.length === 0 ? (
-        <div className="bg-white border border-[#D5DCE2] p-12 text-center space-y-3 rounded-xs">
+        <div className="bg-white border border-[#DDE2DB] p-12 text-center space-y-3 rounded-xs">
           <Building2 className="w-8 h-8 text-[#9AA7B4] mx-auto" />
-          <div className="text-sm font-bold text-[#172B3A]">No construction projects recorded yet</div>
-          <p className="text-xs text-[#4A5568] max-w-md mx-auto">
+          <div className="text-sm font-bold text-[#173C32]">No construction projects recorded yet</div>
+          <p className="text-xs text-[#68736D] max-w-md mx-auto">
             Create your first construction project to track material procurement budgets, link RFQs, and monitor realised savings per site.
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {projects.map((p) => (
-            <div key={p.id} className="bg-white border border-[#D5DCE2] p-5 rounded-xs space-y-4">
+            <div key={p.id} className="bg-white border border-[#DDE2DB] p-5 rounded-xs space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F6B50]">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#173C32]">
                     {p.projectCode} &bull; {p.projectType.replace(/_/g, ' ')}
                   </span>
-                  <h3 className="text-base font-bold text-[#172B3A] mt-0.5">{p.name}</h3>
-                  <div className="flex items-center gap-1 text-xs text-[#4A5568] mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#C9A45B]" />
+                  <h3 className="text-base font-bold text-[#173C32] mt-0.5">{p.name}</h3>
+                  <div className="flex items-center gap-1 text-xs text-[#68736D] mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#B59A70]" />
                     <span>{p.location}, {p.city}</span>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 bg-[#E9ECEF] text-[#172B3A] font-mono text-[10px] font-bold rounded-xs">
+                <span className="px-2 py-0.5 bg-[#EEF0EA] text-[#173C32] font-mono text-[10px] font-bold rounded-xs">
                   {p.status}
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#E9ECEF] text-xs font-mono">
-                <div className="bg-[#F3F5F7] p-2.5 rounded-xs">
-                  <span className="text-[10px] text-[#4A5568] block">MATERIAL BUDGET</span>
-                  <span className="font-bold text-[#172B3A] tabular-nums">{p.materialBudgetFormatted}</span>
+              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#EEF0EA] text-xs font-mono">
+                <div className="bg-[#F7F7F2] p-2.5 rounded-xs">
+                  <span className="text-[10px] text-[#68736D] block">MATERIAL BUDGET</span>
+                  <span className="font-bold text-[#173C32] tabular-nums">{p.materialBudgetFormatted}</span>
                 </div>
-                <div className="bg-[#F3F5F7] p-2.5 rounded-xs">
-                  <span className="text-[10px] text-[#4A5568] block">REALISED SAVINGS</span>
-                  <span className="font-bold text-[#0F6B50] tabular-nums">{p.realisedSavingsFormatted}</span>
+                <div className="bg-[#F7F7F2] p-2.5 rounded-xs">
+                  <span className="text-[10px] text-[#68736D] block">REALISED SAVINGS</span>
+                  <span className="font-bold text-[#173C32] tabular-nums">{p.realisedSavingsFormatted}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-[#4A5568] pt-1">
+              <div className="flex items-center justify-between text-[11px] text-[#68736D] pt-1">
                 <span>PM: {p.projectManagerName || 'Unassigned'}</span>
                 <span>{p.requirementsCount} linked requirements</span>
               </div>

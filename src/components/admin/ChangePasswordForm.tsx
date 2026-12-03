@@ -89,9 +89,9 @@ export function ChangePasswordForm() {
 
   if (success) {
     return (
-      <div className="bg-[#141210] border border-emerald-800/40 rounded-2xl p-8 space-y-6 shadow-xl">
+      <div className="bg-[#141210] border border-[#28734D]/25 rounded-2xl p-8 space-y-6 shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
+          <div className="w-10 h-10 rounded-xl bg-[#28734D]/10 border border-[#28734D]/25 flex items-center justify-center text-[#28734D]">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -104,7 +104,7 @@ export function ChangePasswordForm() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] text-xs text-[#303942] space-y-2 font-mono">
+        <div className="p-4 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#303942] space-y-2 font-mono">
           <p className="text-[#1F2933] font-medium">Security Confirmation:</p>
           <ul className="list-disc list-inside space-y-1 text-[#66717C]">
             <li>Your new private password has been safely hashed with bcrypt (12 rounds).</li>
@@ -123,7 +123,7 @@ export function ChangePasswordForm() {
           </button>
           <button
             onClick={() => setSuccess(false)}
-            className="px-4 py-2.5 rounded-xl bg-white border border-[#E1E5E8] hover:bg-[#F7F8FA] text-xs font-mono text-[#1F2933] transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-white border border-[#E1E5E8] hover:bg-[#F7F7F2] text-xs font-mono text-[#1F2933] transition-colors"
           >
             Done
           </button>
@@ -163,7 +163,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setCurrentPassword(e.target.value)}
             required
             placeholder="Enter your current account password..."
-            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
+            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
           />
           <button
             type="button"
@@ -188,7 +188,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setNewPassword(e.target.value)}
             required
             placeholder="Choose a strong new password..."
-            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
+            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
           />
           <button
             type="button"
@@ -213,7 +213,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
             placeholder="Re-enter your new password..."
-            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
+            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
           />
           <button
             type="button"
@@ -227,7 +227,7 @@ export function ChangePasswordForm() {
       </div>
 
       {/* Live Strength Checklist */}
-      <div className="p-4 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] space-y-2">
+      <div className="p-4 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] space-y-2">
         <span className="text-[10px] font-mono uppercase text-[#66717C] tracking-wider block">
           Password Complexity Requirements
         </span>

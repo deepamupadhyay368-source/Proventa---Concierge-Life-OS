@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
 import { verifyReportAccessToken } from '@/lib/valuation/report-token';
+import { calculateValuationForRequest, type ValuationEngineResult } from '@/lib/valuation/engine';
+import { buildRateLimitHeaders, checkRateLimitAsync } from '@/lib/real-estate-intelligence/rate-limit';
+import { buildRealEstateReport } from '@/lib/real-estate-intelligence/report-generator';
+import { renderIntelligenceReportPdf } from '@/lib/real-estate-intelligence/pdf-builder';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +24,102 @@ function jsonResponse(data: any, init?: { status?: number; headers?: HeadersInit
       ...(init?.headers || {}),
     },
   });
+}
+
+async function authorizeReportAccess(
+  req: NextRequest,
+  requestRecord: { id: string; userId: string },
+  existingSession?: Awaited<ReturnType<typeof getSession>>
+) {
+  const session = existingSession !== undefined ? existingSession : await getSession();
+  if (session?.user?.id) {
+    const roles = (session.user.roles || []).map((r: string) => r.toUpperCase());
+    const isOwner = session.user.id === requestRecord.userId;
+    const isAdmin = roles.some((r: string) => ['ADMIN', 'SUPER_ADMIN', 'FOUNDER', 'CONCIERGE'].includes(r));
+
+    if (isOwner) {
+      return { ok: true as const, userId: session.user.id, authorizationType: 'SESSION' as const };
+    }
+    if (isAdmin) {
+      return { ok: true as const, userId: session.user.id, authorizationType: 'ADMIN' as const };
+    }
+
+    return {
+      ok: false as const,
+      response: jsonResponse(
+        {
+          success: false,
+          error: 'UNAUTHORIZED: You do not have permission to view another customer’s private valuation report.',
+        },
+        { status: 403 }
+      ),
+    };
+  }
+
+  const token =
+    req.nextUrl.searchParams.get('token') ||
+    req.headers.get('x-report-access-token') ||
+    req.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
+
+  if (token) {
+    const tokenResult = verifyReportAccessToken(token, requestRecord.id);
+    if (tokenResult.valid && tokenResult.payload?.userId === requestRecord.userId) {
+      return {
+        ok: true as const,
+        userId: tokenResult.payload.userId,
+        authorizationType: 'SIGNED_TOKEN' as const,
+      };
+    }
+    if (tokenResult.error === 'TOKEN_EXPIRED') {
+      return {
+        ok: false as const,
+        response: jsonResponse(
+          {
+            success: false,
+            error: 'EXPIRED_TOKEN: The report access link has expired. Please sign in or request a renewed access link.',
+          },
+          { status: 401 }
+        ),
+      };
+    }
+    if (tokenResult.error === 'TOKEN_REQUEST_MISMATCH') {
+      return {
+        ok: false as const,
+        response: jsonResponse(
+          {
+            success: false,
+            error: 'INVALID_TOKEN: This access token is not authorized for this specific valuation dossier.',
+          },
+          { status: 401 }
+        ),
+      };
+    }
+    return {
+      ok: false as const,
+      response: jsonResponse(
+        {
+          success: false,
+          error: 'INVALID_TOKEN: Invalid, malformed, or tampered report access token.',
+        },
+        { status: 401 }
+      ),
+    };
+  }
+
+  return {
+    ok: false as const,
+    response: jsonResponse(
+      {
+        success: false,
+        error: 'AUTHENTICATION_REQUIRED: An active authenticated session or a valid signed email access token is required to view this valuation dossier.',
+      },
+      { status: 401 }
+    ),
+  };
+}
+
+function isRevoked(request: { payment?: { status?: string } | null; report?: { status?: string } | null }): boolean {
+  return request.payment?.status === 'REFUNDED' || request.report?.status === 'ARCHIVED';
 }
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -41,92 +141,17 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     });
 
     if (!request) {
-      // Prevent user enumeration and information leakage
       return jsonResponse({ success: false, error: 'Valuation report not found.' }, { status: 404 });
     }
 
     // 1. Strict Authentication & Authorization Guard (SEC-02)
-    // Never allow anonymous access based on report ID alone.
-    let isAuthorized = false;
-    let authorizationType: 'SESSION' | 'SIGNED_TOKEN' | 'ADMIN' = 'SESSION';
-
-    // A. Check Authenticated User Session
-    const session = await getSession();
-    if (session?.user?.id) {
-      const isOwner = session.user.id === request.userId;
-      const isAdmin = session.user.roles?.includes('SUPER_ADMIN') || session.user.roles?.includes('CONCIERGE');
-
-      if (isOwner) {
-        isAuthorized = true;
-        authorizationType = 'SESSION';
-      } else if (isAdmin) {
-        isAuthorized = true;
-        authorizationType = 'ADMIN';
-      } else {
-        // Authenticated user attempting to access another user's report (IDOR protection)
-        return jsonResponse(
-          {
-            success: false,
-            error: 'UNAUTHORIZED: You do not have permission to view another customer’s private valuation report.',
-          },
-          { status: 403 }
-        );
-      }
+    const authResult = await authorizeReportAccess(req, request);
+    if (!authResult.ok) {
+      return authResult.response;
     }
 
-    // B. Check Cryptographically Signed Email Access Token (for guest purchasers or direct email links)
-    if (!isAuthorized) {
-      const token =
-        req.nextUrl.searchParams.get('token') ||
-        req.headers.get('x-report-access-token') ||
-        req.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
-
-      if (token) {
-        const tokenResult = verifyReportAccessToken(token, request.id);
-        if (tokenResult.valid && tokenResult.payload?.userId === request.userId) {
-          isAuthorized = true;
-          authorizationType = 'SIGNED_TOKEN';
-        } else if (tokenResult.error === 'TOKEN_EXPIRED') {
-          return jsonResponse(
-            {
-              success: false,
-              error: 'EXPIRED_TOKEN: The report access link has expired. Please sign in or request a renewed access link.',
-            },
-            { status: 401 }
-          );
-        } else if (tokenResult.error === 'TOKEN_REQUEST_MISMATCH') {
-          return jsonResponse(
-            {
-              success: false,
-              error: 'INVALID_TOKEN: This access token is not authorized for this specific valuation dossier.',
-            },
-            { status: 401 }
-          );
-        } else {
-          return jsonResponse(
-            {
-              success: false,
-              error: 'INVALID_TOKEN: Invalid, malformed, or tampered report access token.',
-            },
-            { status: 401 }
-          );
-        }
-      }
-    }
-
-    // C. Rejection if neither session nor valid signed token is present
-    if (!isAuthorized) {
-      return jsonResponse(
-        {
-          success: false,
-          error: 'AUTHENTICATION_REQUIRED: An active authenticated session or a valid signed email access token is required to view this valuation dossier.',
-        },
-        { status: 401 }
-      );
-    }
-
-    // 2. Strict Paywall & Refund Revocation Enforcement (AUDIT-DEFECT-03)
-    if (request.payment?.status === 'REFUNDED' || request.report?.status === 'ARCHIVED') {
+    // 2. Preserve Historical Refund & Archive Revocation Guard (Free-Access Policy removes unpaid restriction)
+    if (isRevoked(request)) {
       return jsonResponse(
         {
           success: false,
@@ -136,22 +161,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       );
     }
 
-    const isPaid = request.payment?.status === 'CAPTURED';
-    if (!isPaid) {
-      return jsonResponse(
-        {
-          success: false,
-          error: 'ACCESS_RESTRICTED: Valuation report is inaccessible until payment has been successfully captured.',
-          redirectUrl: `/price/preview/${request.id}`,
-        },
-        { status: 403 }
-      );
-    }
-
     // 3. Report Generation Status Verification
     if (!request.report || request.report.status !== 'READY') {
       return jsonResponse(
-        { success: false, error: 'Report is currently processing. Please refresh in a moment.' },
+        {
+          success: false,
+          error: 'Valuation report has not been generated yet. Generate it from preview without payment.',
+          redirectUrl: `/price/preview/${request.id}`,
+        },
         { status: 202 }
       );
     }
@@ -162,18 +179,181 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       data: { downloadedCount: { increment: 1 } },
     });
 
+    // Optional PDF attachment download via the canonical /api/price/report/[id]?download=pdf endpoint
+    const downloadFormat = req.nextUrl.searchParams.get('download') || req.nextUrl.searchParams.get('format');
+    if (downloadFormat === 'pdf') {
+      const payload = request.report.reportDataJson as unknown as ValuationEngineResult;
+      const confidenceMap: Record<string, 'HIGH' | 'MODERATE' | 'LOW' | 'INSUFFICIENT_DATA'> = {
+        HIGH: 'HIGH',
+        MODERATE: 'MODERATE',
+        LIMITED: 'LOW',
+      };
+      const structured = buildRealEstateReport({
+        reportType: 'PROPERTY_VALUATION',
+        subjectTitle: `${payload?.propertySummary?.bhk ?? request.bhk} BHK ${payload?.propertySummary?.propertyType ?? request.propertyType} — ${payload?.propertySummary?.localityName ?? request.locality?.name ?? 'Ahmedabad'}`,
+        geography: `${payload?.propertySummary?.localityName ?? request.locality?.name ?? 'Ahmedabad'}, ${request.city}, ${request.state}`,
+        metrics: {
+          estimatedMidpointLakhs: payload?.valuation?.estimatedMidpointLakhs ?? 'N/A',
+          estimatedRangeLakhs: payload?.valuation
+            ? `INR ${payload.valuation.estimatedValueMinLakhs}L - ${payload.valuation.estimatedValueMaxLakhs}L`
+            : 'N/A',
+          estimatedPricePerSqFtCarpet: payload?.valuation?.estimatedPricePerSqFtCarpet ?? 'N/A',
+          jantriBenchmarkLakhs: payload?.valuation?.jantriBenchmarkLakhs ?? 'N/A',
+          grossRentalYieldPercent: payload?.valuation?.grossRentalYieldPercent ?? 'N/A',
+          indicativeMonthlyRentRupees: payload?.valuation?.indicativeMonthlyRentRupees ?? 'N/A',
+          confidenceScore: payload?.valuation?.confidenceScore ?? 'N/A',
+          eligibleCompsCount: payload?.valuation?.eligibleCompsCount ?? 0,
+          methodologyVersion: payload?.methodologyVersion ?? 'v1.0.0',
+        },
+        methodology: payload?.methodologyHighlights?.carpetAreaNormalisation || 'Deterministic RERA carpet area normalization with hedonic adjustments.',
+        dataSources: ['PROVENTA Verified Registered Deeds', 'Gujarat Jantri Benchmark', 'Observed Market Listings'],
+        confidenceLevel: confidenceMap[String(payload?.valuation?.confidenceLevel || '')] ?? 'MODERATE',
+        assumptions: [
+          payload?.methodologyHighlights?.floorAdjustmentRule || 'Standard floor adjustment',
+          payload?.methodologyHighlights?.ageDepreciationRule || 'Standard age depreciation',
+        ],
+        limitations: payload?.disclaimers || ['Not a statutory or bank-certified valuation.'],
+      });
+      const { pdfBuffer, sha256 } = renderIntelligenceReportPdf({
+        ...structured,
+        reportReference: request.report.reportReference,
+      });
+
+      return new NextResponse(new Uint8Array(pdfBuffer), {
+        status: 200,
+        headers: {
+          ...sensitiveCacheHeaders,
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': `attachment; filename="${request.report.reportReference}.pdf"`,
+          'Content-Length': String(pdfBuffer.length),
+          'X-Content-SHA256': sha256,
+        },
+      });
+    }
+
     return jsonResponse({
       success: true,
+      freeAccess: true,
       reportReference: request.report.reportReference,
       status: request.report.status,
       generatedAt: request.report.generatedAt,
       reportData: request.report.reportDataJson,
-      authorizationType,
+      authorizationType: authResult.authorizationType,
+      pdfDownloadUrl: `/api/price/report/${request.id}?download=pdf`,
     });
   } catch (error: any) {
     console.error('Error fetching report:', error);
     return jsonResponse(
       { success: false, error: 'Failed to retrieve valuation report.' },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * POST /api/price/report/[id]
+ * Canonical free-access report generation endpoint for an authenticated owner/admin's ValuationRequest.
+ * No payment required; preserves rate limits, ownership checks, and valuation mathematics.
+ */
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id: requestId } = await params;
+    if (!requestId) {
+      return jsonResponse({ success: false, error: 'Missing valuation request identifier.' }, { status: 400 });
+    }
+
+    const session = await getSession();
+    if (!session?.user?.id) {
+      return jsonResponse(
+        {
+          success: false,
+          code: 'AUTHENTICATION_REQUIRED',
+          error: 'AUTHENTICATION_REQUIRED: Please sign in to generate a valuation report.',
+        },
+        { status: 401 }
+      );
+    }
+
+    const rl = await checkRateLimitAsync(`price-report-generate:${session.user.id}`, 15, 60_000);
+    if (!rl.allowed) {
+      return jsonResponse(
+        { success: false, error: 'Rate limit exceeded for valuation report generation.' },
+        { status: 429, headers: buildRateLimitHeaders(rl) }
+      );
+    }
+
+    const request = await db.valuationRequest.findUnique({
+      where: { id: requestId },
+      include: {
+        payment: true,
+        report: true,
+      },
+    });
+
+    if (!request) {
+      return jsonResponse({ success: false, error: 'Valuation request not found.' }, { status: 404 });
+    }
+
+    const authResult = await authorizeReportAccess(req, request, session);
+    if (!authResult.ok) {
+      return authResult.response;
+    }
+
+    if (isRevoked(request)) {
+      return jsonResponse(
+        {
+          success: false,
+          error: 'ACCESS_REVOKED: This valuation dossier was previously refunded or archived.',
+        },
+        { status: 403 }
+      );
+    }
+
+    if (request.status === 'COMPLETED' && request.report?.status === 'READY') {
+      return jsonResponse(
+        {
+          success: true,
+          freeAccess: true,
+          alreadyProcessed: true,
+          reportUrl: `/price/report/${request.id}`,
+          pdfDownloadUrl: `/api/price/report/${request.id}?download=pdf`,
+          reportReference: request.report.reportReference,
+        },
+        { headers: buildRateLimitHeaders(rl) }
+      );
+    }
+
+    try {
+      const valuationResult = await calculateValuationForRequest(request.id, {
+        bypassPaymentCheck: true,
+      });
+
+      return jsonResponse(
+        {
+          success: true,
+          freeAccess: true,
+          reportUrl: `/price/report/${request.id}`,
+          pdfDownloadUrl: `/api/price/report/${request.id}?download=pdf`,
+          reportReference: valuationResult.reportReference,
+          estimatedMidpointLakhs: valuationResult.valuation.estimatedMidpointLakhs,
+          calculatedAt: valuationResult.valuation.calculatedAt,
+        },
+        { headers: buildRateLimitHeaders(rl) }
+      );
+    } catch (calcErr: any) {
+      const msg = calcErr?.message || 'Valuation generation failed.';
+      if (msg.includes('INSUFFICIENT_EVIDENCE') || msg.includes('VALUATION_RISK_GATE_BLOCKED') || msg.includes('UNSUPPORTED_ASSET_CLASS')) {
+        return jsonResponse({ success: false, error: msg }, { status: 422 });
+      }
+      if (msg.includes('ACCESS_REVOKED')) {
+        return jsonResponse({ success: false, error: msg }, { status: 403 });
+      }
+      throw calcErr;
+    }
+  } catch (error: any) {
+    console.error('Error generating free valuation report:', error);
+    return jsonResponse(
+      { success: false, error: error.message || 'Failed to generate valuation report.' },
       { status: 500 }
     );
   }

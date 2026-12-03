@@ -27,30 +27,30 @@ const FOOTER_LINKS = {
 
 export function HomeFooter() {
   return (
-    <footer className="border-t border-[#E5E3DB] bg-[#F2F0E9]">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 py-16">
+    <footer className="border-t border-[#DDE2DB] bg-[#FFFFFF]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4">
-              <span className="font-display text-2xl font-bold text-[#171A17]">PROVENTA</span>
-              <p className="text-xs font-medium uppercase tracking-widest text-[#53634A]">Home</p>
+              <span className="font-sans text-lg font-bold tracking-[0.14em] uppercase text-[#173C32]">PROVENTA</span>
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#68736D] mt-0.5">Real Estate Intelligence</p>
             </div>
-            <p className="text-sm text-[#6B7280] leading-relaxed max-w-xs">
-              Your Home. Always Taken Care Of.
+            <p className="text-xs text-[#68736D] leading-relaxed max-w-xs">
+              Know your property. Know its value.
             </p>
           </div>
 
           {/* Link columns */}
           {Object.entries(FOOTER_LINKS).map(([heading, links]) => (
             <div key={heading}>
-              <h4 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#53634A]">
+              <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#173C32]">
                 {heading}
               </h4>
               <ul className="flex flex-col gap-2">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-[#6B7280] hover:text-[#53634A] transition-colors">
+                    <Link href={link.href} className="text-xs text-[#68736D] hover:text-[#173C32] transition-colors">
                       {link.label}
                     </Link>
                   </li>
@@ -60,12 +60,12 @@ export function HomeFooter() {
           ))}
         </div>
 
-        <div className="mt-12 border-t border-[#E5E3DB] pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-[#9CA3AF]">
-            &copy; {new Date().getFullYear()} PROVENTA Technologies Pvt. Ltd. All rights reserved.
+        <div className="mt-12 border-t border-[#DDE2DB] pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-[#68736D]">
+            &copy; {new Date().getFullYear()} PROVENTA Real Estate Intelligence. All rights reserved.
           </p>
-          <p className="text-xs text-[#9CA3AF]">
-            Payments processed in sandbox mode. No real transactions occur.
+          <p className="text-xs text-[#68736D]">
+            Independent valuation &amp; market intelligence platform.
           </p>
         </div>
       </div>

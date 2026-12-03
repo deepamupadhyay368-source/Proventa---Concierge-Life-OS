@@ -238,7 +238,7 @@ export default async function AdminSystemHealthPage() {
                     </span>
                   </td>
                   <td className="py-2.5 px-3">
-                    <span className={`font-mono text-[11px] ${row.humanConcierge ? 'text-purple-400' : 'text-[#736f68]'}`}>
+                    <span className={`font-mono text-[11px] ${row.humanConcierge ? 'text-[#B59A70]' : 'text-[#736f68]'}`}>
                       {row.humanConcierge ? 'YES' : 'NO'}
                     </span>
                   </td>
@@ -253,7 +253,7 @@ export default async function AdminSystemHealthPage() {
                         row.productionStatus === 'PRODUCTION_LIVE'
                           ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/40'
                           : row.productionStatus === 'HUMAN_CONCIERGE'
-                          ? 'bg-purple-950/60 text-purple-400 border border-purple-800/40'
+                          ? 'bg-[#B59A70]/15 text-[#7A623E] border border-[#B59A70]/35'
                           : 'bg-[#1c1916] text-[#736f68] border border-[#2a241e]'
                       }`}
                     >

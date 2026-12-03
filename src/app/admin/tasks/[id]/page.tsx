@@ -92,27 +92,27 @@ export default async function AdminTaskDetailPage({
       <div>
         <Link
           href="/admin/tasks"
-          className="inline-flex items-center gap-1.5 text-xs text-[#66717C] hover:text-[#111820] transition-colors mb-3 font-mono"
+          className="inline-flex items-center gap-1.5 text-xs text-[#68736D] hover:text-[#111820] transition-colors mb-3 font-mono"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Task Engine Operations</span>
         </Link>
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#E1E5E8] pb-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#DDE2DB] pb-6">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-mono font-bold text-[#111820]">
                 #{task.publicId}
               </span>
-              <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-[#F1F3F5] text-[#1F2933] border border-[#E1E5E8] font-medium">
+              <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB] font-medium">
                 {task.category}
               </span>
               <span
-                className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full uppercase font-medium ${
+                className={`text-[10px] font-mono px-2.5 py-0.5 rounded-[3px] uppercase font-medium ${
                   isConfirmed
                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                     : isNeedsHuman
-                    ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                    ? 'bg-[#B59A70]/15 text-[#7A623E] border border-[#B59A70]/35'
                     : 'bg-amber-50 text-amber-800 border border-amber-200'
                 }`}
               >
@@ -122,7 +122,7 @@ export default async function AdminTaskDetailPage({
             <h1 className="text-2xl font-serif font-medium text-[#111820] mt-2">
               {task.intent}
             </h1>
-            <p className="text-xs text-[#66717C] font-mono mt-1">
+            <p className="text-xs text-[#68736D] font-mono mt-1">
               Created: {new Date(task.createdAt).toLocaleString()} · Client:{' '}
               {task.customer?.user?.name || task.customer?.user?.email}
             </p>
@@ -130,7 +130,7 @@ export default async function AdminTaskDetailPage({
 
           <div className="flex items-center gap-3">
             {task.externalTransactions && task.externalTransactions.length > 0 && (
-              <div className="px-3 py-1.5 rounded-xl bg-white border border-[#E1E5E8] text-xs font-mono text-emerald-700 font-medium flex items-center gap-1.5 shadow-xs">
+              <div className="px-3 py-1.5 rounded-xl bg-white border border-[#DDE2DB] text-xs font-mono text-emerald-700 font-medium flex items-center gap-1.5 shadow-xs">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>PNR: {task.externalTransactions[0]?.providerReference || 'Confirmed'}</span>
               </div>
@@ -141,68 +141,68 @@ export default async function AdminTaskDetailPage({
 
       {/* Task Summary Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
-          <div className="text-[10px] font-mono uppercase text-[#66717C]">Client</div>
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
+          <div className="text-[10px] font-mono uppercase text-[#68736D]">Client</div>
           <div className="text-sm font-medium text-[#111820] mt-1 truncate">
             {task.customer?.user?.name || 'Private VIP Member'}
           </div>
-          <div className="text-[11px] font-mono text-[#66717C] truncate">
+          <div className="text-[11px] font-mono text-[#68736D] truncate">
             {task.customer?.user?.email}
           </div>
         </div>
 
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
-          <div className="text-[10px] font-mono uppercase text-[#66717C]">Budget Cap</div>
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
+          <div className="text-[10px] font-mono uppercase text-[#68736D]">Budget Cap</div>
           <div className="text-sm font-medium text-[#111820] font-mono mt-1">
             {task.budgetAmount ? `₹${task.budgetAmount.toLocaleString('en-IN')}` : 'Flexible / Quoted'}
           </div>
-          <div className="text-[11px] text-[#66717C]">Authorized limit</div>
+          <div className="text-[11px] text-[#68736D]">Authorized limit</div>
         </div>
 
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
-          <div className="text-[10px] font-mono uppercase text-[#66717C]">DAG Pipeline Steps</div>
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
+          <div className="text-[10px] font-mono uppercase text-[#68736D]">DAG Pipeline Steps</div>
           <div className="text-sm font-medium text-[#111820] font-mono mt-1">
             {task.planSteps.length} Multi-Step Actions
           </div>
-          <div className="text-[11px] text-[#66717C]">Autonomous sequence</div>
+          <div className="text-[11px] text-[#68736D]">Autonomous sequence</div>
         </div>
 
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-4 shadow-xs">
-          <div className="text-[10px] font-mono uppercase text-[#66717C]">Escalation Trigger</div>
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-4 shadow-xs">
+          <div className="text-[10px] font-mono uppercase text-[#68736D]">Escalation Trigger</div>
           <div className="text-sm font-medium font-mono mt-1">
             {task.isEscalated ? (
-              <span className="text-purple-700 font-semibold">Human Operator Active</span>
+              <span className="text-[#7A623E] font-semibold">Human Operator Active</span>
             ) : (
               <span className="text-emerald-700 font-semibold">Autonomous Machine Loop</span>
             )}
           </div>
-          <div className="text-[11px] text-[#66717C]">Zero risk compliance</div>
+          <div className="text-[11px] text-[#68736D]">Zero risk compliance</div>
         </div>
       </div>
 
       {/* Aviation & Flight Execution Details (If Applicable) */}
       {isFlightTask && (
-        <div className="bg-white border border-[#E1E5E8] rounded-2xl p-6 shadow-xs space-y-5">
-          <div className="flex items-center justify-between border-b border-[#E1E5E8] pb-4">
+        <div className="bg-white border border-[#DDE2DB] rounded-2xl p-6 shadow-xs space-y-5">
+          <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
             <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-lg bg-[#F1F3F5] border border-[#E1E5E8] text-[#1F2933]">
+              <div className="p-1.5 rounded-lg bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238]">
                 <Plane className="w-4 h-4" />
               </div>
               <div>
                 <h2 className="text-sm font-semibold text-[#111820]">
                   Aviation & Flight Execution Details
                 </h2>
-                <p className="text-[11px] font-mono text-[#66717C]">
+                <p className="text-[11px] font-mono text-[#68736D]">
                   Provider: Amadeus GDS / Airline Partner Desk · Zero Fabrication Enforced
                 </p>
               </div>
             </div>
 
             <span
-              className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full uppercase font-medium ${
+              className={`text-[10px] font-mono px-2.5 py-0.5 rounded-[3px] uppercase font-medium ${
                 flightPnr
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : 'bg-purple-50 text-purple-700 border border-purple-200'
+                  : 'bg-[#B59A70]/15 text-[#7A623E] border border-[#B59A70]/35'
               }`}
             >
               {flightPnr ? 'Authentic PNR Issued' : 'Operator Booking Required'}
@@ -210,20 +210,20 @@ export default async function AdminTaskDetailPage({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-            <div className="p-3.5 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] space-y-1">
-              <span className="text-[#66717C] font-mono text-[10px] uppercase block">
+            <div className="p-3.5 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] space-y-1">
+              <span className="text-[#68736D] font-mono text-[10px] uppercase block">
                 Airline & Flight
               </span>
               <span className="text-sm font-semibold text-[#111820] block">
                 {flightCarrier} {flightNumber !== 'N/A' ? flightNumber : ''}
               </span>
-              <span className="text-[11px] font-mono text-[#1F2933] block">
+              <span className="text-[11px] font-mono text-[#263238] block">
                 {flightCabin} · {flightPassengers} Passenger{flightPassengers > 1 ? 's' : ''}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] space-y-1">
-              <span className="text-[#66717C] font-mono text-[10px] uppercase block">
+            <div className="p-3.5 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] space-y-1">
+              <span className="text-[#68736D] font-mono text-[10px] uppercase block">
                 Routing & Schedule
               </span>
               <span className="text-sm font-semibold text-[#111820] block">
@@ -234,8 +234,8 @@ export default async function AdminTaskDetailPage({
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] space-y-1">
-              <span className="text-[#66717C] font-mono text-[10px] uppercase block">
+            <div className="p-3.5 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] space-y-1">
+              <span className="text-[#68736D] font-mono text-[10px] uppercase block">
                 Fare & Settlement
               </span>
               <span className="text-sm font-semibold font-mono text-[#111820] block">
@@ -246,27 +246,27 @@ export default async function AdminTaskDetailPage({
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] space-y-1">
-              <span className="text-[#66717C] font-mono text-[10px] uppercase block">
+            <div className="p-3.5 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] space-y-1">
+              <span className="text-[#68736D] font-mono text-[10px] uppercase block">
                 Authentic Airline PNR
               </span>
               <span className="text-sm font-mono font-bold block text-emerald-700">
                 {flightPnr || 'Awaiting Desk Input'}
               </span>
-              <span className="text-[10px] text-[#66717C] block font-mono">
+              <span className="text-[10px] text-[#68736D] block font-mono">
                 {flightPnr ? 'Verified genuine' : 'Zero fake PNR policy'}
               </span>
             </div>
           </div>
 
           {flightInstructions && (
-            <div className="p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900 flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-[#B59A70]/15 border border-[#B59A70]/35 text-xs text-[#263238] flex items-start gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-[#B59A70] shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold text-purple-800 block text-[11px] uppercase tracking-wider">
+                <span className="font-semibold text-[#7A623E] block text-[11px] uppercase tracking-wider">
                   Senior Concierge Handoff Brief
                 </span>
-                <p className="text-[11px] text-purple-800/90 mt-0.5 leading-relaxed">
+                <p className="text-[11px] text-[#7A623E]/90 mt-0.5 leading-relaxed">
                   {flightInstructions}
                 </p>
               </div>
@@ -274,16 +274,16 @@ export default async function AdminTaskDetailPage({
           )}
 
           {!flightPnr && isNeedsHuman && (
-            <div className="flex items-center justify-between pt-2 border-t border-[#E1E5E8]">
-              <span className="text-xs text-[#66717C]">
+            <div className="flex items-center justify-between pt-2 border-t border-[#DDE2DB]">
+              <span className="text-xs text-[#68736D]">
                 Actionable ticket confirmation available on Concierge Desk
               </span>
               <Link
                 href="/admin/concierge"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1F2933] hover:bg-[#111820] text-white rounded-lg text-xs font-medium transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#173C32] hover:bg-[#102B24] text-white rounded-lg text-xs font-medium transition-colors shadow-xs"
               >
                 <span>Open in Concierge Ops Desk</span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#A7B0B8]" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#68736D]" />
               </Link>
             </div>
           )}
@@ -291,21 +291,21 @@ export default async function AdminTaskDetailPage({
       )}
 
       {/* Multi-Step DAG Pipeline Visualizer */}
-      <div className="bg-white border border-[#E1E5E8] rounded-2xl p-6 shadow-xs space-y-6">
-        <div className="flex items-center justify-between border-b border-[#E1E5E8] pb-4">
+      <div className="bg-white border border-[#DDE2DB] rounded-2xl p-6 shadow-xs space-y-6">
+        <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
           <div className="flex items-center gap-2">
-            <Bot className="w-4 h-4 text-[#1F2933]" />
+            <Bot className="w-4 h-4 text-[#263238]" />
             <h2 className="text-sm font-semibold text-[#111820]">
               Autonomous DAG Execution Pipeline
             </h2>
           </div>
-          <span className="text-xs font-mono text-[#66717C]">
+          <span className="text-xs font-mono text-[#68736D]">
             {task.planSteps.length} Step(s) Recorded
           </span>
         </div>
 
         {task.planSteps.length === 0 ? (
-          <div className="py-8 text-center text-xs text-[#66717C]">
+          <div className="py-8 text-center text-xs text-[#68736D]">
             Plan steps initialized dynamically at runtime.
           </div>
         ) : (
@@ -313,11 +313,11 @@ export default async function AdminTaskDetailPage({
             {task.planSteps.map((step: any) => (
               <div
                 key={step.id}
-                className="p-4 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] space-y-3"
+                className="p-4 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-6 h-6 rounded-full bg-white border border-[#E1E5E8] flex items-center justify-center font-mono text-xs font-bold text-[#1F2933]">
+                    <span className="w-6 h-6 rounded-full bg-white border border-[#DDE2DB] flex items-center justify-center font-mono text-xs font-bold text-[#263238]">
                       {step.stepNumber}
                     </span>
                     <span className="text-xs font-semibold text-[#111820]">
@@ -331,7 +331,7 @@ export default async function AdminTaskDetailPage({
                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : step.status === 'IN_PROGRESS'
                         ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                        : 'bg-[#F1F3F5] text-[#66717C] border border-[#E1E5E8]'
+                        : 'bg-[#EEF0EA] text-[#68736D] border border-[#DDE2DB]'
                     }`}
                   >
                     {step.status}
@@ -339,9 +339,9 @@ export default async function AdminTaskDetailPage({
                 </div>
 
                 {/* Tool and Action Details */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white p-3 rounded-lg border border-[#E1E5E8]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white p-3 rounded-lg border border-[#DDE2DB]">
                   <div>
-                    <span className="text-[#66717C] font-mono text-[10px] uppercase block">
+                    <span className="text-[#68736D] font-mono text-[10px] uppercase block">
                       Specialist Assigned
                     </span>
                     <span className="font-mono text-[#111820] text-[11px] font-medium">
@@ -349,7 +349,7 @@ export default async function AdminTaskDetailPage({
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#66717C] font-mono text-[10px] uppercase block">
+                    <span className="text-[#68736D] font-mono text-[10px] uppercase block">
                       Tool Invocation
                     </span>
                     <span className="font-mono text-[#111820] text-[11px] font-medium">
@@ -364,8 +364,8 @@ export default async function AdminTaskDetailPage({
       </div>
 
       {/* Raw Agent Telemetry Traces with Secret Masking */}
-      <div className="bg-white border border-[#E1E5E8] rounded-2xl p-6 shadow-xs space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E1E5E8] pb-4">
+      <div className="bg-white border border-[#DDE2DB] rounded-2xl p-6 shadow-xs space-y-4">
+        <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
           <div className="flex items-center gap-2">
             <Terminal className="w-4 h-4 text-emerald-600" />
             <h2 className="text-sm font-semibold text-[#111820]">
@@ -378,7 +378,7 @@ export default async function AdminTaskDetailPage({
         </div>
 
         {task.executionTraces.length === 0 ? (
-          <div className="py-8 text-center text-xs text-[#66717C]">
+          <div className="py-8 text-center text-xs text-[#68736D]">
             No raw execution trace anomalies captured.
           </div>
         ) : (
@@ -386,9 +386,9 @@ export default async function AdminTaskDetailPage({
             {task.executionTraces.map((trace: any) => (
               <div
                 key={trace.id}
-                className="p-4 rounded-xl bg-[#F7F8FA] border border-[#E1E5E8] space-y-2 font-mono text-xs"
+                className="p-4 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] space-y-2 font-mono text-xs"
               >
-                <div className="flex items-center justify-between text-[#66717C]">
+                <div className="flex items-center justify-between text-[#68736D]">
                   <span className="text-[#111820] font-bold">{trace.agentRole}</span>
                   <span className="text-[10px]">{new Date(trace.createdAt).toLocaleTimeString()}</span>
                 </div>
@@ -397,7 +397,7 @@ export default async function AdminTaskDetailPage({
                   {trace.latencyMs}ms
                 </div>
                 {trace.toolInput && (
-                  <pre className="p-2.5 rounded-lg bg-white border border-[#E1E5E8] text-[10px] text-[#66717C] overflow-x-auto">
+                  <pre className="p-2.5 rounded-lg bg-white border border-[#DDE2DB] text-[10px] text-[#68736D] overflow-x-auto">
                     {JSON.stringify(trace.toolInput, null, 2)}
                   </pre>
                 )}

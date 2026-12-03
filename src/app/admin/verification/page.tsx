@@ -86,26 +86,26 @@ export default function AdminVerificationDeskPage() {
   const rejectedCount = applications.filter((a) => a.verificationStatus === 'REJECTED').length;
 
   return (
-    <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] font-sans flex flex-col">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans flex flex-col">
       {/* Header Bar */}
-      <div className="border-b border-[#414957] bg-[#191B20] py-6 sm:py-8 px-6 lg:px-8">
+      <div className="border-b border-[#DDE2DB] bg-[#FFFFFF] py-6 sm:py-8 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 font-mono text-xs text-[#536B88] font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4 text-[#C66A42]" />
-              <span>PROVENTA COMPLIANCE & VERIFICATION DESK</span>
+            <div className="flex items-center gap-2 font-mono text-xs text-[#173C32] font-semibold uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4 text-[#B59A70]" />
+              <span>PROVENTA COMPLIANCE &amp; VERIFICATION DESK</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wider text-[#FFFFFF] mt-1 font-heading">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#263238] mt-1">
               Enterprise Business Verification Desk
             </h1>
-            <p className="text-xs sm:text-sm text-[#A8ADB7] mt-1">
+            <p className="text-xs sm:text-sm text-[#68736D] mt-1">
               Audit corporate identity records, validate MCA/GST registrations, inspect compliance documents, and issue badges.
             </p>
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/admin/procurement"
-              className="px-4 py-2 bg-[#252B38] hover:bg-[#303746] border border-[#414957] text-[#FFFFFF] text-xs font-mono uppercase rounded-sm transition-colors"
+              className="px-4 py-2 bg-[#EEF0EA] hover:bg-[#DDE2DB] border border-[#DDE2DB] text-[#263238] text-xs font-mono uppercase rounded-[3px] transition-colors"
             >
               Procurement Desk
             </Link>
@@ -116,46 +116,46 @@ export default function AdminVerificationDeskPage() {
       <main className="flex-1 max-w-7xl mx-auto w-full px-6 lg:px-8 py-8 space-y-6">
         {/* KPI Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div className="bg-[#303746] border border-[#414957] p-5 rounded-sm">
-            <span className="text-xs font-mono text-[#A8ADB7] uppercase font-bold">Total Applications</span>
-            <div className="text-2xl font-black text-[#FFFFFF] font-mono mt-1">{applications.length}</div>
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 rounded-[4px]">
+            <span className="text-xs font-mono text-[#68736D] uppercase font-semibold">Total Applications</span>
+            <div className="text-2xl font-bold text-[#263238] font-mono tabular-nums mt-1">{applications.length}</div>
           </div>
-          <div className="bg-[#303746] border border-amber-500/40 p-5 rounded-sm">
-            <span className="text-xs font-mono text-amber-400 uppercase font-bold">Pending Review</span>
-            <div className="text-2xl font-black text-amber-400 font-mono mt-1">{pendingCount}</div>
+          <div className="bg-[#FFFFFF] border border-[#A66A20]/30 p-5 rounded-[4px]">
+            <span className="text-xs font-mono text-[#A66A20] uppercase font-semibold">Pending Review</span>
+            <div className="text-2xl font-bold text-[#A66A20] font-mono tabular-nums mt-1">{pendingCount}</div>
           </div>
-          <div className="bg-[#303746] border border-emerald-500/40 p-5 rounded-sm">
-            <span className="text-xs font-mono text-emerald-400 uppercase font-bold">Verified Enterprises</span>
-            <div className="text-2xl font-black text-emerald-400 font-mono mt-1">{verifiedCount}</div>
+          <div className="bg-[#FFFFFF] border border-[#28734D]/30 p-5 rounded-[4px]">
+            <span className="text-xs font-mono text-[#28734D] uppercase font-semibold">Verified Enterprises</span>
+            <div className="text-2xl font-bold text-[#28734D] font-mono tabular-nums mt-1">{verifiedCount}</div>
           </div>
-          <div className="bg-[#303746] border border-red-500/40 p-5 rounded-sm">
-            <span className="text-xs font-mono text-red-400 uppercase font-bold">Rejected / Remediation</span>
-            <div className="text-2xl font-black text-red-400 font-mono mt-1">{rejectedCount}</div>
+          <div className="bg-[#FFFFFF] border border-[#B44343]/30 p-5 rounded-[4px]">
+            <span className="text-xs font-mono text-[#B44343] uppercase font-semibold">Rejected / Remediation</span>
+            <div className="text-2xl font-bold text-[#B44343] font-mono tabular-nums mt-1">{rejectedCount}</div>
           </div>
         </div>
 
         {feedbackMsg && (
-          <div className="p-4 bg-[#252B38] border border-[#C66A42] text-xs sm:text-sm text-[#F1F2F4] rounded-sm flex items-center justify-between">
+          <div className="p-4 bg-[#EEF0EA] border border-[#173C32]/30 text-xs sm:text-sm text-[#263238] rounded-[4px] flex items-center justify-between">
             <span>{feedbackMsg}</span>
-            <button type="button" onClick={() => setFeedbackMsg(null)} className="text-[#A8ADB7] hover:text-[#FFFFFF]">
+            <button type="button" onClick={() => setFeedbackMsg(null)} className="text-[#68736D] hover:text-[#263238]">
               <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* Filter Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-[#303746] border border-[#414957] p-4 rounded-sm">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-[#A8ADB7] uppercase px-1">Filter Status:</span>
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-[#FFFFFF] border border-[#DDE2DB] p-4 rounded-[4px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono text-[#68736D] uppercase px-1">Filter Status:</span>
             {['ALL', 'UNDER_REVIEW', 'SUBMITTED', 'VERIFIED', 'REJECTED'].map((f) => (
               <button
                 key={f}
                 type="button"
                 onClick={() => setStatusFilter(f)}
-                className={`px-3 py-1 text-xs font-mono uppercase rounded-sm border transition-colors ${
+                className={`px-3 py-1 text-xs font-mono uppercase rounded-[3px] border transition-colors ${
                   statusFilter === f
-                    ? 'bg-[#C66A42] border-[#C66A42] text-[#FFFFFF] font-bold'
-                    : 'bg-[#252B38] border-[#414957] text-[#A8ADB7] hover:text-[#FFFFFF]'
+                    ? 'bg-[#173C32] border-[#173C32] text-[#FFFFFF] font-semibold'
+                    : 'bg-[#F7F7F2] border-[#DDE2DB] text-[#68736D] hover:text-[#263238]'
                 }`}
               >
                 {f.replace('_', ' ')}
@@ -165,10 +165,10 @@ export default function AdminVerificationDeskPage() {
         </div>
 
         {/* Applications Table */}
-        <div className="bg-[#303746] border border-[#414957] rounded-sm overflow-hidden shadow-sm">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
-              <thead className="bg-[#191B20] text-[#A8ADB7] uppercase font-mono border-b border-[#414957] text-[11px]">
+              <thead className="bg-[#EEF0EA]/70 text-[#68736D] uppercase font-mono border-b border-[#DDE2DB] text-[11px]">
                 <tr>
                   <th className="py-3 px-4">Business / Legal Name</th>
                   <th className="py-3 px-4">Role</th>
@@ -179,49 +179,49 @@ export default function AdminVerificationDeskPage() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#414957]/60">
+              <tbody className="divide-y divide-[#DDE2DB]">
                 {loading ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-[#A8ADB7] font-mono">
+                    <td colSpan={7} className="py-8 text-center text-[#68736D] font-mono">
                       Loading verification queue...
                     </td>
                   </tr>
                 ) : applications.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-[#A8ADB7] font-mono">
+                    <td colSpan={7} className="py-8 text-center text-[#68736D] font-mono">
                       No business applications found matching filter.
                     </td>
                   </tr>
                 ) : (
                   applications.map((app) => (
-                    <tr key={app.id} className="hover:bg-[#252B38]/60 transition-colors">
+                    <tr key={app.id} className="hover:bg-[#F7F7F2] transition-colors">
                       <td className="py-3.5 px-4">
-                        <div className="font-bold text-[#FFFFFF] text-sm">{app.name}</div>
-                        <div className="text-[#A8ADB7] text-[11px] font-mono">{app.legalName || 'Legal Name Pending'}</div>
+                        <div className="font-semibold text-[#263238] text-sm">{app.name}</div>
+                        <div className="text-[#68736D] text-[11px] font-mono">{app.legalName || 'Legal Name Pending'}</div>
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#536B88]">
+                      <td className="py-3.5 px-4 font-mono font-semibold text-[#173C32]">
                         {app.platformRole}
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[11px]">
-                        <div>GST: <span className="text-[#FFFFFF]">{app.gstNumber || 'None'}</span></div>
-                        <div>PAN: <span className="text-[#FFFFFF]">{app.pan || 'None'}</span></div>
+                        <div>GST: <span className="text-[#263238]">{app.gstNumber || 'None'}</span></div>
+                        <div>PAN: <span className="text-[#263238]">{app.pan || 'None'}</span></div>
                       </td>
-                      <td className="py-3.5 px-4 text-[#A8ADB7]">
+                      <td className="py-3.5 px-4 text-[#68736D]">
                         {app.city}, {app.state}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-[#FFFFFF]">
+                      <td className="py-3.5 px-4 font-mono text-[#263238]">
                         {app.documents?.length || 0} attached
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-mono uppercase font-bold border ${
+                          className={`inline-block px-2 py-0.5 rounded-[3px] text-[10px] font-mono uppercase font-semibold border ${
                             app.verificationStatus === 'VERIFIED'
-                              ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
+                              ? 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/25'
                               : app.verificationStatus === 'UNDER_REVIEW' || app.verificationStatus === 'SUBMITTED'
-                              ? 'bg-amber-950 text-amber-400 border-amber-800'
+                              ? 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/25'
                               : app.verificationStatus === 'REJECTED'
-                              ? 'bg-red-950 text-red-400 border-red-800'
-                              : 'bg-slate-800 text-slate-300 border-slate-700'
+                              ? 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/25'
+                              : 'bg-[#EEF0EA] text-[#68736D] border-[#DDE2DB]'
                           }`}
                         >
                           {app.verificationStatus}
@@ -231,9 +231,9 @@ export default function AdminVerificationDeskPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedApp(app)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#252B38] hover:bg-[#191B20] border border-[#414957] hover:border-[#C66A42] text-xs font-mono uppercase text-[#FFFFFF] rounded-sm transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] hover:border-[#173C32] text-xs font-mono uppercase text-[#263238] rounded-[3px] transition-colors"
                         >
-                          <Eye className="w-3.5 h-3.5 text-[#C66A42]" />
+                          <Eye className="w-3.5 h-3.5 text-[#173C32]" />
                           <span>Audit</span>
                         </button>
                       </td>
@@ -247,75 +247,75 @@ export default function AdminVerificationDeskPage() {
 
         {/* Modal Audit Inspector */}
         {selectedApp && (
-          <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-            <div className="bg-[#303746] border border-[#414957] max-w-2xl w-full rounded-sm shadow-xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-[#414957] pb-4">
+          <div className="fixed inset-0 z-50 bg-[#263238]/40 flex items-center justify-center p-4">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-2xl w-full rounded-[4px] shadow-[0_8px_24px_rgba(38,50,56,0.14)] p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#536B88] font-bold">
+                  <span className="text-[10px] font-mono uppercase text-[#B59A70] font-semibold">
                     COMPLIANCE AUDIT DOSSIER
                   </span>
-                  <h3 className="text-xl font-bold uppercase tracking-wider text-[#FFFFFF] mt-0.5">
+                  <h3 className="text-xl font-bold text-[#263238] mt-0.5">
                     {selectedApp.name}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedApp(null)}
-                  className="text-[#A8ADB7] hover:text-[#FFFFFF] p-1"
+                  className="text-[#68736D] hover:text-[#263238] p-1"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Dossier details */}
-              <div className="grid grid-cols-2 gap-4 bg-[#252B38] p-4 rounded-sm border border-[#414957] text-xs font-sans">
+              <div className="grid grid-cols-2 gap-4 bg-[#F7F7F2] p-4 rounded-[4px] border border-[#DDE2DB] text-xs font-sans">
                 <div>
-                  <span className="font-mono uppercase text-[10px] text-[#A8ADB7] block">Legal Name:</span>
-                  <span className="font-bold text-[#FFFFFF]">{selectedApp.legalName || 'Not Set'}</span>
+                  <span className="font-mono uppercase text-[10px] text-[#68736D] block">Legal Name:</span>
+                  <span className="font-semibold text-[#263238]">{selectedApp.legalName || 'Not Set'}</span>
                 </div>
                 <div>
-                  <span className="font-mono uppercase text-[10px] text-[#A8ADB7] block">Entity Type:</span>
-                  <span className="font-bold text-[#FFFFFF]">{selectedApp.entityType || 'Not Set'}</span>
+                  <span className="font-mono uppercase text-[10px] text-[#68736D] block">Entity Type:</span>
+                  <span className="font-semibold text-[#263238]">{selectedApp.entityType || 'Not Set'}</span>
                 </div>
                 <div>
-                  <span className="font-mono uppercase text-[10px] text-[#A8ADB7] block">GSTIN:</span>
-                  <span className="font-mono font-bold text-[#C66A42]">{selectedApp.gstNumber || 'Not Set'}</span>
+                  <span className="font-mono uppercase text-[10px] text-[#68736D] block">GSTIN:</span>
+                  <span className="font-mono font-semibold text-[#173C32]">{selectedApp.gstNumber || 'Not Set'}</span>
                 </div>
                 <div>
-                  <span className="font-mono uppercase text-[10px] text-[#A8ADB7] block">PAN:</span>
-                  <span className="font-mono font-bold text-[#C66A42]">{selectedApp.pan || 'Not Set'}</span>
+                  <span className="font-mono uppercase text-[10px] text-[#68736D] block">PAN:</span>
+                  <span className="font-mono font-semibold text-[#173C32]">{selectedApp.pan || 'Not Set'}</span>
                 </div>
                 <div>
-                  <span className="font-mono uppercase text-[10px] text-[#A8ADB7] block">Registered Address:</span>
-                  <span className="text-[#F1F2F4]">{selectedApp.addressLine1}, {selectedApp.city}, {selectedApp.state} - {selectedApp.postalCode}</span>
+                  <span className="font-mono uppercase text-[10px] text-[#68736D] block">Registered Address:</span>
+                  <span className="text-[#263238]">{selectedApp.addressLine1}, {selectedApp.city}, {selectedApp.state} - {selectedApp.postalCode}</span>
                 </div>
                 <div>
-                  <span className="font-mono uppercase text-[10px] text-[#A8ADB7] block">Platform Role:</span>
-                  <span className="font-bold text-[#FFFFFF]">{selectedApp.platformRole}</span>
+                  <span className="font-mono uppercase text-[10px] text-[#68736D] block">Platform Role:</span>
+                  <span className="font-semibold text-[#263238]">{selectedApp.platformRole}</span>
                 </div>
               </div>
 
               {/* Documents attached */}
               <div>
-                <span className="text-xs font-mono uppercase text-[#A8ADB7] font-bold block mb-2">
+                <span className="text-xs font-mono uppercase text-[#68736D] font-semibold block mb-2">
                   Attached Verification Documents ({selectedApp.documents?.length || 0})
                 </span>
                 <div className="space-y-2">
                   {selectedApp.documents && selectedApp.documents.length > 0 ? (
                     selectedApp.documents.map((doc: any) => (
-                      <div key={doc.id} className="flex items-center justify-between p-3 bg-[#252B38] border border-[#414957] rounded-sm text-xs">
+                      <div key={doc.id} className="flex items-center justify-between p-3 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] text-xs">
                         <div className="flex items-center gap-2">
-                          <FileText className="w-4 h-4 text-[#536B88]" />
-                          <span className="font-bold text-[#FFFFFF]">{doc.fileName}</span>
-                          <span className="text-[10px] font-mono text-[#A8ADB7]">({doc.documentType})</span>
+                          <FileText className="w-4 h-4 text-[#173C32]" />
+                          <span className="font-semibold text-[#263238]">{doc.fileName}</span>
+                          <span className="text-[10px] font-mono text-[#68736D]">({doc.documentType})</span>
                         </div>
-                        <span className="text-[10px] font-mono uppercase bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-800">
+                        <span className="text-[10px] font-mono uppercase bg-[#28734D]/10 text-[#28734D] px-2 py-0.5 rounded-[3px] border border-[#28734D]/25">
                           Ready for Review
                         </span>
                       </div>
                     ))
                   ) : (
-                    <div className="p-3 bg-[#252B38] border border-[#414957] rounded-sm text-xs text-[#A8ADB7]">
+                    <div className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] text-xs text-[#68736D]">
                       No documents attached.
                     </div>
                   )}
@@ -323,9 +323,9 @@ export default function AdminVerificationDeskPage() {
               </div>
 
               {/* Action Form */}
-              <form onSubmit={handleReviewSubmit} className="space-y-4 pt-4 border-t border-[#414957]">
+              <form onSubmit={handleReviewSubmit} className="space-y-4 pt-4 border-t border-[#DDE2DB]">
                 <div>
-                  <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
+                  <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-semibold">
                     Compliance Decision *
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -338,10 +338,10 @@ export default function AdminVerificationDeskPage() {
                         key={opt.val}
                         type="button"
                         onClick={() => setReviewStatus(opt.val as any)}
-                        className={`p-2.5 rounded-sm border text-xs font-mono uppercase font-bold text-center transition-colors ${
+                        className={`p-2.5 rounded-[3px] border text-xs font-mono uppercase font-semibold text-center transition-colors ${
                           reviewStatus === opt.val
-                            ? 'bg-[#C66A42] border-[#C66A42] text-[#FFFFFF]'
-                            : 'bg-[#252B38] border-[#414957] text-[#A8ADB7]'
+                            ? 'bg-[#173C32] border-[#173C32] text-[#FFFFFF]'
+                            : 'bg-[#F7F7F2] border-[#DDE2DB] text-[#68736D]'
                         }`}
                       >
                         {opt.label}
@@ -351,8 +351,8 @@ export default function AdminVerificationDeskPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">
-                    Auditor Notes & Feedback *
+                  <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-semibold">
+                    Auditor Notes &amp; Feedback *
                   </label>
                   <textarea
                     rows={3}
@@ -360,7 +360,7 @@ export default function AdminVerificationDeskPage() {
                     placeholder="Enter compliance decision rationale, verified GST registration state, or specific missing items..."
                     value={reviewNotes}
                     onChange={(e) => setReviewNotes(e.target.value)}
-                    className="w-full bg-[#252B38] border border-[#414957] p-2.5 text-xs text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                    className="w-full bg-[#FFFFFF] border border-[#DDE2DB] p-2.5 text-xs text-[#263238] rounded-[3px] focus:outline-none focus:border-[#173C32]"
                   />
                 </div>
 
@@ -368,14 +368,14 @@ export default function AdminVerificationDeskPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedApp(null)}
-                    className="px-4 py-2 border border-[#414957] text-[#A8ADB7] hover:text-[#FFFFFF] text-xs font-mono uppercase rounded-sm"
+                    className="px-4 py-2 border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] text-xs font-mono uppercase rounded-[3px]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submittingReview}
-                    className="px-6 py-2 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs font-mono uppercase rounded-sm transition-colors shadow-sm disabled:opacity-50"
+                    className="px-6 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-semibold text-xs font-mono uppercase rounded-[3px] transition-colors disabled:opacity-50"
                   >
                     {submittingReview ? 'Submitting...' : 'Confirm Decision'}
                   </button>

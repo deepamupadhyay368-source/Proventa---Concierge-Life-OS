@@ -50,11 +50,11 @@ interface RegistryPropertyRecord {
 
 function VerificationBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    VERIFIED: 'border-[#287A55]/30 bg-[#F3F5F7] text-[#287A55]',
-    EXTERNALLY_SOURCED: 'border-sky-500/40 bg-sky-500/10 text-[#29465F]',
-    USER_SUBMITTED: 'border-amber-500/40 bg-amber-500/10 text-[#B17A30]',
-    UNVERIFIED: 'border-[#E8EBEF] bg-[#F3F5F7] text-[#202B38]',
-    REJECTED: 'border-rose-500/40 bg-rose-500/10 text-[#B94343]',
+    VERIFIED: 'border-[#28734D]/30 bg-[#EEF0EA] text-[#28734D]',
+    EXTERNALLY_SOURCED: 'border-sky-500/40 bg-sky-500/10 text-[#173C32]',
+    USER_SUBMITTED: 'border-amber-500/40 bg-amber-500/10 text-[#A66A20]',
+    UNVERIFIED: 'border-[#DDE2DB] bg-[#EEF0EA] text-[#263238]',
+    REJECTED: 'border-rose-500/40 bg-rose-500/10 text-[#B44343]',
   };
   return (
     <span
@@ -227,22 +227,22 @@ export default function PropertyIntelligencePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#202B38]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#263238]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-[#E8EBEF] pb-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#DDE2DB] pb-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#29465F]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#173C32]">
               MODULE 01 // LIVING PROPERTY REGISTRY
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#202B38]">
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#263238]">
               Property Intelligence &amp; Permanent Registry
             </h1>
-            <p className="mt-2 max-w-3xl text-sm text-[#697586]">
-              Every property carries a permanent <span className="font-mono text-[#287A55]">PV-PROP-...</span>{' '}
+            <p className="mt-2 max-w-3xl text-sm text-[#68736D]">
+              Every property carries a permanent <span className="font-mono text-[#28734D]">PV-PROP-...</span>{' '}
               identity structured across Land &rarr; Project &rarr; Building &rarr; Unit &rarr; Property with duplicate
               prevention and explicit verification provenance. Private owner passports are strictly isolated in{' '}
-              <Link href="/property-os" className="text-[#29465F] underline underline-offset-4 hover:text-[#287A55]">
+              <Link href="/property-os" className="text-[#173C32] underline underline-offset-4 hover:text-[#28734D]">
                 Property OS
               </Link>
               .
@@ -251,7 +251,7 @@ export default function PropertyIntelligencePage() {
           <button
             type="button"
             onClick={() => setShowSubmit((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-xs bg-[#29465F] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#20384C]"
+            className="inline-flex items-center gap-2 rounded-xs bg-[#173C32] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#102B24]"
           >
             <Plus className="h-4 w-4" />
             {showSubmit ? 'Close Submission Form' : 'Register Property'}
@@ -262,25 +262,25 @@ export default function PropertyIntelligencePage() {
         {showSubmit && (
           <form
             onSubmit={handleSubmitProperty}
-            className="mt-6 rounded-xs border border-[#E8EBEF] bg-[#FFFFFF] p-6"
+            className="mt-6 rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-6"
           >
-            <div className="flex items-center justify-between border-b border-[#E8EBEF] pb-4">
+            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
               <div>
-                <h2 className="text-base font-semibold text-[#202B38]">Submit Property to Living Registry</h2>
-                <p className="text-xs text-[#697586]">
+                <h2 className="text-base font-semibold text-[#263238]">Submit Property to Living Registry</h2>
+                <p className="text-xs text-[#68736D]">
                   Duplicate addresses and duplicate RERA+unit pairs are automatically rejected (HTTP 409). All user
-                  submissions enter as <span className="font-mono text-[#B17A30]">USER_SUBMITTED</span> and are never
+                  submissions enter as <span className="font-mono text-[#A66A20]">USER_SUBMITTED</span> and are never
                   auto-verified.
                 </p>
               </div>
-              <ShieldCheck className="h-5 w-5 text-[#29465F]" />
+              <ShieldCheck className="h-5 w-5 text-[#173C32]" />
             </div>
 
             {submitFeedback && (
               <div
                 className={`mt-4 rounded-xs border px-4 py-3 text-sm ${
                   submitFeedback.type === 'success'
-                    ? 'border-[#287A55]/30 bg-emerald-500/10 text-[#287A55]'
+                    ? 'border-[#28734D]/30 bg-emerald-500/10 text-[#28734D]'
                     : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
                 }`}
               >
@@ -290,21 +290,21 @@ export default function PropertyIntelligencePage() {
 
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Property Title *</label>
+                <label className="block text-xs font-medium text-[#263238]">Property Title *</label>
                 <input
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Sun Skyview Tower B - 904"
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Locality *</label>
+                <label className="block text-xs font-medium text-[#263238]">Locality *</label>
                 <select
                   value={form.locality}
                   onChange={(e) => setForm({ ...form, locality: e.target.value })}
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 >
                   {AHMEDABAD_GANDHINAGAR_LOCALITIES.map((l) => (
                     <option key={l.slug} value={l.name}>
@@ -314,11 +314,11 @@ export default function PropertyIntelligencePage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Property Type *</label>
+                <label className="block text-xs font-medium text-[#263238]">Property Type *</label>
                 <select
                   value={form.propertyType}
                   onChange={(e) => setForm({ ...form, propertyType: e.target.value })}
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 >
                   <option value="APARTMENT">Apartment</option>
                   <option value="VILLA">Villa</option>
@@ -330,78 +330,78 @@ export default function PropertyIntelligencePage() {
                 </select>
               </div>
               <div className="md:col-span-2">
-                <label className="block text-xs font-medium text-[#202B38]">Full Street Address *</label>
+                <label className="block text-xs font-medium text-[#263238]">Full Street Address *</label>
                 <input
                   required
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   placeholder="FP 42, TP Scheme 2, South Bopal Main Road, Ahmedabad 380058"
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Carpet Area (sq ft)</label>
+                <label className="block text-xs font-medium text-[#263238]">Carpet Area (sq ft)</label>
                 <input
                   type="number"
                   min={50}
                   value={form.carpetAreaSqFt}
                   onChange={(e) => setForm({ ...form, carpetAreaSqFt: e.target.value })}
                   placeholder="1450"
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Land / FP Parcel Code</label>
+                <label className="block text-xs font-medium text-[#263238]">Land / FP Parcel Code</label>
                 <input
                   value={form.landParcelCode}
                   onChange={(e) => setForm({ ...form, landParcelCode: e.target.value })}
                   placeholder="TP-02 / FP-42"
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Building / Tower</label>
+                <label className="block text-xs font-medium text-[#263238]">Building / Tower</label>
                 <input
                   value={form.buildingName}
                   onChange={(e) => setForm({ ...form, buildingName: e.target.value })}
                   placeholder="Tower B"
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Unit / Flat No.</label>
+                <label className="block text-xs font-medium text-[#263238]">Unit / Flat No.</label>
                 <input
                   value={form.unitNumber}
                   onChange={(e) => setForm({ ...form, unitNumber: e.target.value })}
                   placeholder="904"
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Gujarat RERA Number</label>
+                <label className="block text-xs font-medium text-[#263238]">Gujarat RERA Number</label>
                 <input
                   value={form.reraNumber}
                   onChange={(e) => setForm({ ...form, reraNumber: e.target.value })}
                   placeholder="PR/GJ/AHMEDABAD/..."
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Configuration</label>
+                <label className="block text-xs font-medium text-[#263238]">Configuration</label>
                 <input
                   value={form.configuration}
                   onChange={(e) => setForm({ ...form, configuration: e.target.value })}
                   placeholder="3 BHK / Grade-A Office"
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#202B38]">Source Provenance *</label>
+                <label className="block text-xs font-medium text-[#263238]">Source Provenance *</label>
                 <input
                   required
                   value={form.sourceProvenance}
                   onChange={(e) => setForm({ ...form, sourceProvenance: e.target.value })}
-                  className="mt-1 w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -410,14 +410,14 @@ export default function PropertyIntelligencePage() {
               <button
                 type="button"
                 onClick={() => setShowSubmit(false)}
-                className="rounded-xs border border-[#E8EBEF] px-4 py-2 text-sm text-[#202B38] hover:bg-[#F3F5F7]"
+                className="rounded-xs border border-[#DDE2DB] px-4 py-2 text-sm text-[#263238] hover:bg-[#EEF0EA]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-xs bg-[#29465F] px-5 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#20384C] disabled:opacity-50"
+                className="rounded-xs bg-[#173C32] px-5 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#102B24] disabled:opacity-50"
               >
                 {submitting ? 'Registering...' : 'Assign Permanent PV-PROP ID'}
               </button>
@@ -426,20 +426,20 @@ export default function PropertyIntelligencePage() {
         )}
 
         {/* Search & Filter Bar */}
-        <div className="mt-6 grid gap-3 rounded-xs border border-[#E8EBEF] bg-[#FFFFFF] p-4 md:grid-cols-5">
+        <div className="mt-6 grid gap-3 rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-4 md:grid-cols-5">
           <div className="relative md:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#929BA6]" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#68736D]" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search PV-PROP ID, address, RERA, building..."
-              className="w-full rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] py-2 pl-9 pr-3 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] py-2 pl-9 pr-3 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
             />
           </div>
           <select
             value={locality}
             onChange={(e) => setLocality(e.target.value)}
-            className="rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+            className="rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
           >
             <option value="">All 13 Corridors</option>
             {AHMEDABAD_GANDHINAGAR_LOCALITIES.map((l) => (
@@ -451,7 +451,7 @@ export default function PropertyIntelligencePage() {
           <select
             value={propertyType}
             onChange={(e) => setPropertyType(e.target.value)}
-            className="rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+            className="rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
           >
             <option value="">All Property Types</option>
             <option value="APARTMENT">Apartment</option>
@@ -463,7 +463,7 @@ export default function PropertyIntelligencePage() {
           <select
             value={verificationStatus}
             onChange={(e) => setVerificationStatus(e.target.value)}
-            className="rounded-xs border border-[#E8EBEF] bg-[#F7F8FA] px-3 py-2 text-sm text-[#202B38] focus:border-emerald-500 focus:outline-none"
+            className="rounded-xs border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 text-sm text-[#263238] focus:border-emerald-500 focus:outline-none"
           >
             <option value="">All Verification States</option>
             <option value="VERIFIED">VERIFIED</option>
@@ -475,9 +475,9 @@ export default function PropertyIntelligencePage() {
 
         {/* Results */}
         <div className="mt-6">
-          <div className="mb-3 flex items-center justify-between text-xs text-[#697586]">
+          <div className="mb-3 flex items-center justify-between text-xs text-[#68736D]">
             <span className="font-mono">
-              PUBLIC REGISTRY RECORDS: <strong className="text-[#202B38]">{totalCount}</strong>
+              PUBLIC REGISTRY RECORDS: <strong className="text-[#263238]">{totalCount}</strong>
             </span>
             <span>Private Property OS assets are never indexed here.</span>
           </div>
@@ -497,16 +497,16 @@ export default function PropertyIntelligencePage() {
           {loading ? (
             <div className="grid gap-4 md:grid-cols-2">
               {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-44 animate-pulse rounded-xs border border-[#E8EBEF] bg-[#F7F8FA]" />
+                <div key={n} className="h-44 animate-pulse rounded-xs border border-[#DDE2DB] bg-[#F7F7F2]" />
               ))}
             </div>
           ) : properties.length === 0 ? (
-            <div className="rounded-xs border border-dashed border-[#E8EBEF] bg-[#FFFFFF]/30 p-10 text-center">
+            <div className="rounded-xs border border-dashed border-[#DDE2DB] bg-[#FFFFFF]/30 p-10 text-center">
               <Building2 className="mx-auto h-10 w-10 text-slate-600" />
-              <h3 className="mt-3 text-base font-medium text-[#202B38]">No public registry records match this filter</h3>
-              <p className="mx-auto mt-1 max-w-md text-sm text-[#697586]">
+              <h3 className="mt-3 text-base font-medium text-[#263238]">No public registry records match this filter</h3>
+              <p className="mx-auto mt-1 max-w-md text-sm text-[#68736D]">
                 PROVENTA never fabricates placeholder property records. Register a property above to issue a permanent{' '}
-                <span className="font-mono text-[#287A55]">PV-PROP-...</span> identifier.
+                <span className="font-mono text-[#28734D]">PV-PROP-...</span> identifier.
               </p>
             </div>
           ) : (
@@ -514,18 +514,18 @@ export default function PropertyIntelligencePage() {
               {properties.map((prop) => (
                 <div
                   key={prop.id}
-                  className="rounded-xs border border-[#E8EBEF] bg-[#FFFFFF] p-5 transition hover:border-[#E8EBEF]"
+                  className="rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5 transition hover:border-[#DDE2DB]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono text-xs text-[#29465F]">{prop.proventaPropertyId}</span>
-                      <h3 className="mt-1 text-lg font-semibold text-[#202B38]">{prop.title}</h3>
+                      <span className="font-mono text-xs text-[#173C32]">{prop.proventaPropertyId}</span>
+                      <h3 className="mt-1 text-lg font-semibold text-[#263238]">{prop.title}</h3>
                     </div>
                     <VerificationBadge status={prop.verificationStatus} />
                   </div>
 
-                  <p className="mt-2 flex items-start gap-1.5 text-xs text-[#697586]">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#929BA6]" />
+                  <p className="mt-2 flex items-start gap-1.5 text-xs text-[#68736D]">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#68736D]" />
                     <span>
                       {prop.address} &middot; {prop.locality}, {prop.city}
                     </span>
@@ -533,46 +533,46 @@ export default function PropertyIntelligencePage() {
 
                   {/* 5-Level Hierarchy Breadcrumbs */}
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    <Layers className="h-3.5 w-3.5 text-[#929BA6]" />
+                    <Layers className="h-3.5 w-3.5 text-[#68736D]" />
                     {prop.hierarchy.map((node, i) => (
                       <span
                         key={`${prop.id}-h-${i}`}
-                        className="rounded bg-[#F7F8FA] px-2 py-0.5 font-mono text-[11px] text-[#202B38]"
+                        className="rounded bg-[#F7F7F2] px-2 py-0.5 font-mono text-[11px] text-[#263238]"
                       >
                         {node}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#E8EBEF] pt-3 text-xs">
+                  <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#DDE2DB] pt-3 text-xs">
                     <div>
-                      <span className="text-[#929BA6]">Type / Config</span>
-                      <p className="font-medium text-[#202B38]">
+                      <span className="text-[#68736D]">Type / Config</span>
+                      <p className="font-medium text-[#263238]">
                         {prop.propertyType} {prop.configuration ? `· ${prop.configuration}` : ''}
                       </p>
                     </div>
                     <div>
-                      <span className="text-[#929BA6]">Carpet Area</span>
-                      <p className="font-mono font-medium text-[#202B38]">
+                      <span className="text-[#68736D]">Carpet Area</span>
+                      <p className="font-mono font-medium text-[#263238]">
                         {prop.carpetAreaSqFt ? `${prop.carpetAreaSqFt.toLocaleString()} sq ft` : 'Not verified'}
                       </p>
                     </div>
                     <div>
-                      <span className="text-[#929BA6]">RERA Ref</span>
-                      <p className="truncate font-mono text-[#202B38]">{prop.reraNumber || 'Unverified'}</p>
+                      <span className="text-[#68736D]">RERA Ref</span>
+                      <p className="truncate font-mono text-[#263238]">{prop.reraNumber || 'Unverified'}</p>
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-[#E8EBEF]/80 pt-3 text-[11px] text-[#697586]">
+                  <div className="mt-3 flex items-center justify-between border-t border-[#DDE2DB]/80 pt-3 text-[11px] text-[#68736D]">
                     <span className="flex items-center gap-1">
-                      <FileCheck2 className="h-3.5 w-3.5 text-[#929BA6]" />
+                      <FileCheck2 className="h-3.5 w-3.5 text-[#68736D]" />
                       Source: {prop.sourceProvenance}
                     </span>
                     <span className="flex items-center gap-2 font-mono">
                       <button
                         type="button"
                         onClick={() => handleWatchProperty(prop)}
-                        className="rounded border border-[#287A55]/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-[#287A55] hover:bg-emerald-500/20"
+                        className="rounded border border-[#28734D]/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-[#28734D] hover:bg-emerald-500/20"
                       >
                         + Watch
                       </button>

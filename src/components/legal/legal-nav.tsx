@@ -17,14 +17,14 @@ export function LegalNav() {
           <Link
             key={doc.href}
             href={doc.href}
-            className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
+            className={`flex items-center justify-between px-3.5 py-2.5 rounded-[3px] text-xs font-medium transition-colors ${
               isActive
-                ? 'bg-[#1F2933] text-white shadow-xs'
-                : 'text-[#66717C] hover:text-[#1F2933] hover:bg-[#F1F3F5]'
+                ? 'bg-[#173C32] text-white'
+                : 'text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA]'
             }`}
           >
             <span>{doc.shortTitle}</span>
-            <span className={`text-[10px] font-mono ${isActive ? 'text-[#E5E9ED]' : 'text-[#A7B0B8]'}`}>
+            <span className={`text-[10px] font-mono tabular-nums ${isActive ? 'text-[#DDE2DB]' : 'text-[#68736D]'}`}>
               v{doc.version}
             </span>
           </Link>
@@ -46,23 +46,23 @@ export function LegalHeader({
   effectiveDate: string;
 }) {
   return (
-    <div className="border-b border-[#E1E5E8] pb-8 mb-10">
+    <div className="border-b border-[#DDE2DB] pb-8 mb-10">
       <Link
         href="/legal"
-        className="inline-flex items-center gap-2 text-xs font-semibold text-[#1F2933] hover:text-[#111820] mb-6 transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-[#173C32] hover:text-[#102B24] mb-6 transition-colors"
       >
-        <ArrowLeft className="w-3.5 h-3.5 text-[#A7B0B8]" /> Back to Legal &amp; Trust Hub
+        <ArrowLeft className="w-3.5 h-3.5 text-[#B59A70]" /> Back to Legal &amp; Trust Hub
       </Link>
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-[#F1F3F5] text-[#1F2933] border border-[#E1E5E8]">
+        <span className="px-2.5 py-0.5 rounded-[3px] text-[10px] font-semibold tracking-wider uppercase bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]">
           Version {version}
         </span>
-        <span className="text-xs text-[#66717C]">Effective: {effectiveDate}</span>
+        <span className="text-xs text-[#68736D]">Effective: {effectiveDate}</span>
       </div>
-      <h1 className="text-3xl sm:text-4xl font-semibold text-[#1F2933] tracking-tight">
+      <h1 className="text-3xl sm:text-4xl font-semibold text-[#263238] tracking-tight">
         {title}
       </h1>
-      <p className="mt-3 text-sm text-[#66717C] leading-relaxed max-w-2xl">
+      <p className="mt-3 text-sm text-[#68736D] leading-relaxed max-w-2xl">
         {subtitle}
       </p>
     </div>

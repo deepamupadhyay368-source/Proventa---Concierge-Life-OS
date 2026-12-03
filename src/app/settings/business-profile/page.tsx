@@ -118,10 +118,10 @@ export default function BusinessProfileSettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] flex items-center justify-center font-sans">
+      <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex items-center justify-center font-sans">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-2 border-[#C66A42] border-t-transparent animate-spin rounded-full" />
-          <span className="font-mono text-xs uppercase tracking-wider text-[#A8ADB7]">
+          <div className="w-10 h-10 border-2 border-[#173C32] border-t-transparent animate-spin rounded-full" />
+          <span className="font-mono text-xs uppercase tracking-wider text-[#68736D]">
             Loading Business Profile...
           </span>
         </div>
@@ -132,15 +132,15 @@ export default function BusinessProfileSettingsPage() {
   if (!business) {
     return (
       <div className="flex-1 flex items-center justify-center p-6">
-        <div className="bg-[#303746] border border-[#414957] p-8 max-w-md w-full text-center space-y-4 rounded-sm">
-          <Building2 className="w-12 h-12 text-[#C66A42] mx-auto" />
-          <h2 className="text-lg font-bold uppercase tracking-wider text-[#FFFFFF]">No Business Entity Found</h2>
-          <p className="text-xs text-[#A8ADB7]">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-8 max-w-md w-full text-center space-y-4 rounded-sm">
+          <Building2 className="w-12 h-12 text-[#173C32] mx-auto" />
+          <h2 className="text-lg font-bold uppercase tracking-wider text-[#263238]">No Business Entity Found</h2>
+          <p className="text-xs text-[#68736D]">
             You have not registered a certified business profile on PROVENTA yet.
           </p>
           <Link
             href="/onboarding/business"
-            className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm"
           >
             <span>Start Business Onboarding</span>
             <ArrowRight className="w-4 h-4" />
@@ -156,28 +156,28 @@ export default function BusinessProfileSettingsPage() {
   return (
     <div className="flex-1 flex flex-col">
       {/* Enterprise Header Bar */}
-      <div className="border-b border-[#414957] bg-[#191B20] py-6 sm:py-8 px-6 lg:px-8">
+      <div className="border-b border-[#DDE2DB] bg-[#EEF0EA] py-6 sm:py-8 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs text-[#536B88] font-bold uppercase tracking-wider">
+              <span className="font-mono text-xs text-[#173C32] font-bold uppercase tracking-wider">
                 PROVENTA CERTIFIED BUSINESS PROFILE
               </span>
               <span className="text-[#414957]">|</span>
-              <span className="font-mono text-xs text-[#A8ADB7]">ID: {business.id.substring(0, 12)}...</span>
+              <span className="font-mono text-xs text-[#68736D]">ID: {business.id.substring(0, 12)}...</span>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wider text-[#FFFFFF] font-heading">
+              <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wider text-[#263238] font-heading">
                 {business.name}
               </h1>
               {/* Verification badge */}
               {status === 'VERIFIED' ? (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950/80 border border-emerald-500/60 text-emerald-400 text-xs font-mono font-bold uppercase rounded-sm">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#28734D]/10 border border-emerald-500/60 text-[#28734D] text-xs font-mono font-bold uppercase rounded-sm">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>PROVENTA Verified</span>
                 </div>
               ) : status === 'UNDER_REVIEW' || status === 'SUBMITTED' ? (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-950/80 border border-amber-500/60 text-amber-400 text-xs font-mono font-bold uppercase rounded-sm">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#A66A20]/10 border border-amber-500/60 text-[#A66A20] text-xs font-mono font-bold uppercase rounded-sm">
                   <Clock className="w-3.5 h-3.5" />
                   <span>Verification Under Review</span>
                 </div>
@@ -189,39 +189,39 @@ export default function BusinessProfileSettingsPage() {
               ) : (
                 <Link
                   href="/onboarding/business"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#252B38] border border-[#C66A42] text-[#C66A42] hover:bg-[#C66A42] hover:text-[#FFFFFF] text-xs font-mono font-bold uppercase rounded-sm transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F7F2] border border-[#173C32] text-[#173C32] hover:bg-[#173C32] hover:text-[#FFFFFF] text-xs font-mono font-bold uppercase rounded-sm transition-colors"
                 >
                   <AlertCircle className="w-3.5 h-3.5" />
                   <span>Complete Onboarding</span>
                 </Link>
               )}
             </div>
-            <p className="text-xs sm:text-sm text-[#A8ADB7]">
-              Legal Name: <strong className="text-[#F1F2F4]">{business.legalName || business.name}</strong> &bull; GSTIN:{' '}
-              <span className="font-mono text-[#F1F2F4]">{business.gstNumber || 'Not configured'}</span> &bull; PAN:{' '}
-              <span className="font-mono text-[#F1F2F4]">{business.pan || 'Not configured'}</span>
+            <p className="text-xs sm:text-sm text-[#68736D]">
+              Legal Name: <strong className="text-[#263238]">{business.legalName || business.name}</strong> &bull; GSTIN:{' '}
+              <span className="font-mono text-[#263238]">{business.gstNumber || 'Not configured'}</span> &bull; PAN:{' '}
+              <span className="font-mono text-[#263238]">{business.pan || 'Not configured'}</span>
             </p>
           </div>
 
           {/* Quick Workspace Switcher Actions */}
           <div className="flex flex-wrap items-center gap-3">
             {role === 'BOTH' && (
-              <div className="bg-[#252B38] border border-[#414957] p-2 rounded-sm flex items-center gap-2">
-                <span className="text-[10px] font-mono text-[#A8ADB7] uppercase px-1">Workspace:</span>
+              <div className="bg-[#F7F7F2] border border-[#DDE2DB] p-2 rounded-sm flex items-center gap-2">
+                <span className="text-[10px] font-mono text-[#68736D] uppercase px-1">Workspace:</span>
                 <button
                   type="button"
                   onClick={() => handleWorkspaceSwitch('BUYER')}
-                  className="px-3 py-1.5 bg-[#191B20] hover:bg-[#303746] border border-[#414957] hover:border-[#536B88] text-xs font-mono uppercase text-[#FFFFFF] rounded-sm transition-colors flex items-center gap-1.5"
+                  className="px-3 py-1.5 bg-[#EEF0EA] hover:bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#173C32] text-xs font-mono uppercase text-[#263238] rounded-sm transition-colors flex items-center gap-1.5"
                 >
-                  <ShoppingCart className="w-3.5 h-3.5 text-[#C66A42]" />
+                  <ShoppingCart className="w-3.5 h-3.5 text-[#173C32]" />
                   <span>Buyer Desk</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleWorkspaceSwitch('SUPPLIER')}
-                  className="px-3 py-1.5 bg-[#191B20] hover:bg-[#303746] border border-[#414957] hover:border-[#536B88] text-xs font-mono uppercase text-[#FFFFFF] rounded-sm transition-colors flex items-center gap-1.5"
+                  className="px-3 py-1.5 bg-[#EEF0EA] hover:bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#173C32] text-xs font-mono uppercase text-[#263238] rounded-sm transition-colors flex items-center gap-1.5"
                 >
-                  <Truck className="w-3.5 h-3.5 text-[#536B88]" />
+                  <Truck className="w-3.5 h-3.5 text-[#173C32]" />
                   <span>Supplier Portal</span>
                 </button>
               </div>
@@ -229,7 +229,7 @@ export default function BusinessProfileSettingsPage() {
             {role === 'BUYER' && (
               <Link
                 href="/buyer/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm"
               >
                 <span>Open Buyer Desk</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -238,7 +238,7 @@ export default function BusinessProfileSettingsPage() {
             {role === 'SUPPLIER' && (
               <Link
                 href="/supplier/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#536B88] hover:bg-[#435770] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider rounded-sm transition-colors shadow-sm"
               >
                 <span>Open Supplier Portal</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -254,12 +254,12 @@ export default function BusinessProfileSettingsPage() {
           <div
             className={`mb-6 p-4 rounded-sm border text-xs sm:text-sm flex items-center gap-3 ${
               statusMsg.type === 'success'
-                ? 'bg-emerald-950/40 border-emerald-500/60 text-emerald-200'
+                ? 'bg-[#28734D]/10 border-emerald-500/60 text-emerald-200'
                 : 'bg-red-950/40 border-red-500/60 text-red-200'
             }`}
           >
             {statusMsg.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-[#28734D]" />
             ) : (
               <AlertCircle className="w-4 h-4 text-red-400" />
             )}
@@ -268,7 +268,7 @@ export default function BusinessProfileSettingsPage() {
         )}
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#414957] mb-8 overflow-x-auto gap-2">
+        <div className="flex border-b border-[#DDE2DB] mb-8 overflow-x-auto gap-2">
           {[
             { id: 'overview', label: 'Identity & Overview', icon: Building2 },
             { id: 'tax', label: 'Tax & Compliance', icon: FileText },
@@ -286,11 +286,11 @@ export default function BusinessProfileSettingsPage() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-wider font-bold border-b-2 font-mono whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'border-[#C66A42] text-[#FFFFFF] bg-[#303746]/50'
-                    : 'border-transparent text-[#A8ADB7] hover:text-[#FFFFFF]'
+                    ? 'border-[#173C32] text-[#263238] bg-[#FFFFFF]/50'
+                    : 'border-transparent text-[#68736D] hover:text-[#263238]'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-[#C66A42]' : 'text-[#536B88]'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#173C32]' : 'text-[#173C32]'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -299,17 +299,17 @@ export default function BusinessProfileSettingsPage() {
 
         {/* TAB 1: OVERVIEW & IDENTITY */}
         {activeTab === 'overview' && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-[#414957] pb-4">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4">
               <div>
-                <h2 className="text-base font-bold uppercase tracking-wider text-[#FFFFFF]">Business Identity Details</h2>
-                <p className="text-xs text-[#A8ADB7]">Update visible company branding, description, and registered address.</p>
+                <h2 className="text-base font-bold uppercase tracking-wider text-[#263238]">Business Identity Details</h2>
+                <p className="text-xs text-[#68736D]">Update visible company branding, description, and registered address.</p>
               </div>
               <button
                 type="button"
                 disabled={saving}
                 onClick={handleSaveOverview}
-                className="inline-flex items-center gap-2 px-5 py-2 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase font-mono rounded-sm transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase font-mono rounded-sm transition-colors shadow-sm disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{saving ? 'Saving...' : 'Save Changes'}</span>
@@ -318,63 +318,63 @@ export default function BusinessProfileSettingsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">Trade Name</label>
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">Trade Name</label>
                 <input
                   type="text"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">Company Tagline</label>
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">Company Tagline</label>
                 <input
                   type="text"
                   placeholder="e.g. Reliable Infrastructure Supplies Across Gujarat"
                   value={editTagline}
                   onChange={(e) => setEditTagline(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">Company Profile & Description</label>
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">Company Profile & Description</label>
                 <textarea
                   rows={4}
                   value={editDescription}
                   onChange={(e) => setEditDescription(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] p-3 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] p-3 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">Registered Office Address</label>
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">Registered Office Address</label>
                 <input
                   type="text"
                   value={editAddress}
                   onChange={(e) => setEditAddress(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">City</label>
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">City</label>
                 <input
                   type="text"
                   value={editCity}
                   onChange={(e) => setEditCity(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42]"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-[#A8ADB7] mb-1.5 font-bold">Postal Code</label>
+                <label className="block text-xs font-mono uppercase text-[#68736D] mb-1.5 font-bold">Postal Code</label>
                 <input
                   type="text"
                   value={editPostalCode}
                   onChange={(e) => setEditPostalCode(e.target.value)}
-                  className="w-full bg-[#252B38] border border-[#414957] px-3.5 py-2 text-sm text-[#F1F2F4] rounded-sm focus:outline-none focus:border-[#C66A42] font-mono"
+                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3.5 py-2 text-sm text-[#263238] rounded-sm focus:outline-none focus:border-[#173C32] font-mono"
                 />
               </div>
             </div>
@@ -383,42 +383,42 @@ export default function BusinessProfileSettingsPage() {
 
         {/* TAB 2: TAX & COMPLIANCE */}
         {activeTab === 'tax' && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-base font-bold uppercase tracking-wider text-[#FFFFFF]">Verified Tax & Corporate Identifiers</h2>
-              <p className="text-xs text-[#A8ADB7]">These credentials are bound to your verified legal entity and cannot be edited without compliance re-verification.</p>
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-base font-bold uppercase tracking-wider text-[#263238]">Verified Tax & Corporate Identifiers</h2>
+              <p className="text-xs text-[#68736D]">These credentials are bound to your verified legal entity and cannot be edited without compliance re-verification.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-[#252B38] p-4 rounded-sm border border-[#414957]">
-                <span className="block text-[11px] font-mono uppercase text-[#536B88] font-bold">Goods & Services Tax (GSTIN)</span>
-                <span className="block text-lg font-mono font-bold text-[#FFFFFF] mt-1">{business.gstNumber || 'Not Configured'}</span>
-                <span className="inline-block mt-2 text-[10px] font-mono uppercase bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-800">
+              <div className="bg-[#F7F7F2] p-4 rounded-sm border border-[#DDE2DB]">
+                <span className="block text-[11px] font-mono uppercase text-[#173C32] font-bold">Goods & Services Tax (GSTIN)</span>
+                <span className="block text-lg font-mono font-bold text-[#263238] mt-1">{business.gstNumber || 'Not Configured'}</span>
+                <span className="inline-block mt-2 text-[10px] font-mono uppercase bg-[#28734D]/10 text-[#28734D] px-2 py-0.5 rounded-sm border border-[#28734D]/25">
                   Verified Format
                 </span>
               </div>
 
-              <div className="bg-[#252B38] p-4 rounded-sm border border-[#414957]">
-                <span className="block text-[11px] font-mono uppercase text-[#536B88] font-bold">Permanent Account Number (PAN)</span>
-                <span className="block text-lg font-mono font-bold text-[#FFFFFF] mt-1">{business.pan || 'Not Configured'}</span>
-                <span className="inline-block mt-2 text-[10px] font-mono uppercase bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-800">
+              <div className="bg-[#F7F7F2] p-4 rounded-sm border border-[#DDE2DB]">
+                <span className="block text-[11px] font-mono uppercase text-[#173C32] font-bold">Permanent Account Number (PAN)</span>
+                <span className="block text-lg font-mono font-bold text-[#263238] mt-1">{business.pan || 'Not Configured'}</span>
+                <span className="inline-block mt-2 text-[10px] font-mono uppercase bg-[#28734D]/10 text-[#28734D] px-2 py-0.5 rounded-sm border border-[#28734D]/25">
                   Entity Verified
                 </span>
               </div>
 
               {business.cin && (
-                <div className="bg-[#252B38] p-4 rounded-sm border border-[#414957]">
-                  <span className="block text-[11px] font-mono uppercase text-[#536B88] font-bold">Corporate ID Number (CIN)</span>
-                  <span className="block text-base font-mono font-bold text-[#FFFFFF] mt-1">{business.cin}</span>
-                  <span className="text-xs text-[#A8ADB7] mt-1 block">Ministry of Corporate Affairs, India</span>
+                <div className="bg-[#F7F7F2] p-4 rounded-sm border border-[#DDE2DB]">
+                  <span className="block text-[11px] font-mono uppercase text-[#173C32] font-bold">Corporate ID Number (CIN)</span>
+                  <span className="block text-base font-mono font-bold text-[#263238] mt-1">{business.cin}</span>
+                  <span className="text-xs text-[#68736D] mt-1 block">Ministry of Corporate Affairs, India</span>
                 </div>
               )}
 
               {business.udyamNumber && (
-                <div className="bg-[#252B38] p-4 rounded-sm border border-[#414957]">
-                  <span className="block text-[11px] font-mono uppercase text-[#536B88] font-bold">Udyam Registration (MSME)</span>
-                  <span className="block text-base font-mono font-bold text-[#FFFFFF] mt-1">{business.udyamNumber}</span>
-                  <span className="text-xs text-[#A8ADB7] mt-1 block">Ministry of Micro, Small & Medium Enterprises</span>
+                <div className="bg-[#F7F7F2] p-4 rounded-sm border border-[#DDE2DB]">
+                  <span className="block text-[11px] font-mono uppercase text-[#173C32] font-bold">Udyam Registration (MSME)</span>
+                  <span className="block text-base font-mono font-bold text-[#263238] mt-1">{business.udyamNumber}</span>
+                  <span className="text-xs text-[#68736D] mt-1 block">Ministry of Micro, Small & Medium Enterprises</span>
                 </div>
               )}
             </div>
@@ -427,37 +427,37 @@ export default function BusinessProfileSettingsPage() {
 
         {/* TAB 3: AUTHORIZED CONTACTS */}
         {activeTab === 'contacts' && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-base font-bold uppercase tracking-wider text-[#FFFFFF]">Authorized Business Personnel</h2>
-              <p className="text-xs text-[#A8ADB7]">Authorized contacts empowered to issue RFQs, accept quotes, and sign delivery receipts.</p>
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-base font-bold uppercase tracking-wider text-[#263238]">Authorized Business Personnel</h2>
+              <p className="text-xs text-[#68736D]">Authorized contacts empowered to issue RFQs, accept quotes, and sign delivery receipts.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {Array.isArray(business.authorizedContacts) && business.authorizedContacts.length > 0 ? (
                 business.authorizedContacts.map((c: any, i: number) => (
-                  <div key={i} className="bg-[#252B38] p-4 rounded-sm border border-[#414957] space-y-2">
+                  <div key={i} className="bg-[#F7F7F2] p-4 rounded-sm border border-[#DDE2DB] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-[#FFFFFF]">{c.name}</span>
+                      <span className="font-bold text-sm text-[#263238]">{c.name}</span>
                       {c.isPrimary && (
-                        <span className="text-[10px] font-mono uppercase bg-[#C66A42]/20 text-[#C66A42] px-2 py-0.5 rounded-sm border border-[#C66A42]/40 font-bold">
+                        <span className="text-[10px] font-mono uppercase bg-[#173C32]/20 text-[#173C32] px-2 py-0.5 rounded-sm border border-[#173C32]/40 font-bold">
                           Primary
                         </span>
                       )}
                     </div>
-                    <div className="text-xs font-mono text-[#536B88] font-bold uppercase">{c.designation}</div>
-                    <div className="text-xs text-[#A8ADB7] flex items-center gap-2 pt-2 border-t border-[#414957]/50">
-                      <Mail className="w-3.5 h-3.5 text-[#536B88]" />
+                    <div className="text-xs font-mono text-[#173C32] font-bold uppercase">{c.designation}</div>
+                    <div className="text-xs text-[#68736D] flex items-center gap-2 pt-2 border-t border-[#DDE2DB]">
+                      <Mail className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>{c.email}</span>
                     </div>
-                    <div className="text-xs text-[#A8ADB7] flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-[#536B88]" />
+                    <div className="text-xs text-[#68736D] flex items-center gap-2">
+                      <Phone className="w-3.5 h-3.5 text-[#173C32]" />
                       <span>{c.phone}</span>
                     </div>
                   </div>
                 ))
               ) : (
-                <div className="p-4 bg-[#252B38] border border-[#414957] rounded-sm text-xs text-[#A8ADB7]">
+                <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] rounded-sm text-xs text-[#68736D]">
                   No additional contacts recorded. Primary account holder is designated contact.
                 </div>
               )}
@@ -467,34 +467,34 @@ export default function BusinessProfileSettingsPage() {
 
         {/* TAB 4: YARDS & SITES */}
         {activeTab === 'locations' && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-base font-bold uppercase tracking-wider text-[#FFFFFF]">Operational Yards & Delivery Points</h2>
-              <p className="text-xs text-[#A8ADB7]">Direct delivery locations, site engineer contacts, and stockyard warehouses.</p>
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-base font-bold uppercase tracking-wider text-[#263238]">Operational Yards & Delivery Points</h2>
+              <p className="text-xs text-[#68736D]">Direct delivery locations, site engineer contacts, and stockyard warehouses.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-[#252B38] p-5 rounded-sm border border-[#414957] space-y-2">
-                <span className="text-xs font-mono uppercase text-[#C66A42] font-bold">Registered Office</span>
-                <p className="text-sm font-bold text-[#FFFFFF]">{business.addressLine1 || 'Main Office'}</p>
-                <p className="text-xs text-[#A8ADB7]">
+              <div className="bg-[#F7F7F2] p-5 rounded-sm border border-[#DDE2DB] space-y-2">
+                <span className="text-xs font-mono uppercase text-[#173C32] font-bold">Registered Office</span>
+                <p className="text-sm font-bold text-[#263238]">{business.addressLine1 || 'Main Office'}</p>
+                <p className="text-xs text-[#68736D]">
                   {business.city}, {business.state} — {business.postalCode}
                 </p>
               </div>
 
               {business.buyerProfile?.projectLocations && (
-                <div className="bg-[#252B38] p-5 rounded-sm border border-[#414957] space-y-2">
-                  <span className="text-xs font-mono uppercase text-[#536B88] font-bold">Active Project Site</span>
-                  <p className="text-sm font-bold text-[#FFFFFF]">GIFT City Commercial Tower Phase 2</p>
-                  <p className="text-xs text-[#A8ADB7]">Block 12, GIFT SEZ, Gandhinagar, Gujarat</p>
+                <div className="bg-[#F7F7F2] p-5 rounded-sm border border-[#DDE2DB] space-y-2">
+                  <span className="text-xs font-mono uppercase text-[#173C32] font-bold">Active Project Site</span>
+                  <p className="text-sm font-bold text-[#263238]">GIFT City Commercial Tower Phase 2</p>
+                  <p className="text-xs text-[#68736D]">Block 12, GIFT SEZ, Gandhinagar, Gujarat</p>
                 </div>
               )}
 
               {business.supplierProfile?.warehouseLocations && (
-                <div className="bg-[#252B38] p-5 rounded-sm border border-[#414957] space-y-2">
-                  <span className="text-xs font-mono uppercase text-[#536B88] font-bold">Primary Yard / Warehouse</span>
-                  <p className="text-sm font-bold text-[#FFFFFF]">Changodar Industrial Stockyard</p>
-                  <p className="text-xs text-[#A8ADB7]">Survey 108, Sarkhej-Bavla Road, Changodar, Ahmedabad</p>
+                <div className="bg-[#F7F7F2] p-5 rounded-sm border border-[#DDE2DB] space-y-2">
+                  <span className="text-xs font-mono uppercase text-[#173C32] font-bold">Primary Yard / Warehouse</span>
+                  <p className="text-sm font-bold text-[#263238]">Changodar Industrial Stockyard</p>
+                  <p className="text-xs text-[#68736D]">Survey 108, Sarkhej-Bavla Road, Changodar, Ahmedabad</p>
                 </div>
               )}
             </div>
@@ -503,17 +503,17 @@ export default function BusinessProfileSettingsPage() {
 
         {/* TAB 5: ATTACHED DOCUMENTS */}
         {activeTab === 'documents' && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-base font-bold uppercase tracking-wider text-[#FFFFFF]">Attached Compliance Documents</h2>
-                <p className="text-xs text-[#A8ADB7]">Documents verified by PROVENTA compliance analysts.</p>
+                <h2 className="text-base font-bold uppercase tracking-wider text-[#263238]">Attached Compliance Documents</h2>
+                <p className="text-xs text-[#68736D]">Documents verified by PROVENTA compliance analysts.</p>
               </div>
               <Link
                 href="/onboarding/business"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#252B38] border border-[#414957] hover:border-[#536B88] text-xs font-mono uppercase text-[#FFFFFF] rounded-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#173C32] text-xs font-mono uppercase text-[#263238] rounded-sm transition-colors"
               >
-                <Upload className="w-3.5 h-3.5 text-[#C66A42]" />
+                <Upload className="w-3.5 h-3.5 text-[#173C32]" />
                 <span>Upload Additional Document</span>
               </Link>
             </div>
@@ -523,26 +523,26 @@ export default function BusinessProfileSettingsPage() {
                 business.documents.map((doc: any) => (
                   <div
                     key={doc.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#252B38] border border-[#414957] rounded-sm"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#F7F7F2] border border-[#DDE2DB] rounded-sm"
                   >
                     <div className="flex items-center gap-3">
-                      <FileText className="w-5 h-5 text-[#536B88]" />
+                      <FileText className="w-5 h-5 text-[#173C32]" />
                       <div>
-                        <span className="text-sm font-bold text-[#FFFFFF] block">{doc.fileName}</span>
-                        <span className="text-[11px] font-mono text-[#A8ADB7] uppercase">
+                        <span className="text-sm font-bold text-[#263238] block">{doc.fileName}</span>
+                        <span className="text-[11px] font-mono text-[#68736D] uppercase">
                           {doc.documentType} &bull; Uploaded {new Date(doc.createdAt).toLocaleDateString()}
                         </span>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono uppercase px-2 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-sm">
+                      <span className="text-xs font-mono uppercase px-2 py-0.5 bg-[#28734D]/10 text-[#28734D] border border-[#28734D]/25 rounded-sm">
                         {doc.status}
                       </span>
                     </div>
                   </div>
                 ))
               ) : (
-                <div className="p-4 bg-[#252B38] border border-[#414957] rounded-sm text-xs text-[#A8ADB7]">
+                <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] rounded-sm text-xs text-[#68736D]">
                   No verification documents attached yet.
                 </div>
               )}
@@ -552,27 +552,27 @@ export default function BusinessProfileSettingsPage() {
 
         {/* TAB 6: AUDIT TRAIL */}
         {activeTab === 'audit' && (
-          <div className="bg-[#303746] border border-[#414957] p-6 sm:p-8 rounded-sm space-y-6">
-            <div className="border-b border-[#414957] pb-4">
-              <h2 className="text-base font-bold uppercase tracking-wider text-[#FFFFFF]">Enterprise Audit Log</h2>
-              <p className="text-xs text-[#A8ADB7]">Tamper-evident record of all status changes, approvals, and profile updates.</p>
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-sm space-y-6">
+            <div className="border-b border-[#DDE2DB] pb-4">
+              <h2 className="text-base font-bold uppercase tracking-wider text-[#263238]">Enterprise Audit Log</h2>
+              <p className="text-xs text-[#68736D]">Tamper-evident record of all status changes, approvals, and profile updates.</p>
             </div>
 
             <div className="space-y-3">
               {Array.isArray(business.businessAuditLogs) && business.businessAuditLogs.length > 0 ? (
                 business.businessAuditLogs.map((log: any) => (
-                  <div key={log.id} className="p-3 bg-[#252B38] border border-[#414957] rounded-sm text-xs space-y-1">
+                  <div key={log.id} className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] rounded-sm text-xs space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[#536B88] font-bold uppercase">{log.action}</span>
-                      <span className="font-mono text-[11px] text-[#A8ADB7]">
+                      <span className="font-mono text-[#173C32] font-bold uppercase">{log.action}</span>
+                      <span className="font-mono text-[11px] text-[#68736D]">
                         {new Date(log.createdAt).toLocaleString()}
                       </span>
                     </div>
-                    <p className="text-[#F1F2F4]">{log.details}</p>
+                    <p className="text-[#263238]">{log.details}</p>
                   </div>
                 ))
               ) : (
-                <div className="p-4 bg-[#252B38] border border-[#414957] rounded-sm text-xs text-[#A8ADB7]">
+                <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] rounded-sm text-xs text-[#68736D]">
                   No audit logs recorded yet.
                 </div>
               )}

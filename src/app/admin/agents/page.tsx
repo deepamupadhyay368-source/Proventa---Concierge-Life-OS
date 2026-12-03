@@ -164,10 +164,10 @@ export default async function AdminAgentsPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-mono bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 font-bold">
+            <span className="px-3 py-1 rounded-[3px] text-xs font-mono bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 font-bold">
               PASSED: {evalSummary.passedCount} / {evalSummary.totalScenarios}
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#23201c] border border-[#38332c] text-[#c8b99d]">
+            <span className="px-3 py-1 rounded-[3px] text-xs font-mono bg-[#23201c] border border-[#38332c] text-[#c8b99d]">
               Score: {evalSummary.averageScores.overall}/100
             </span>
           </div>

@@ -37,51 +37,51 @@ export default function PartnerLayout({
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F2F0E9] text-[#171A17] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-[#F7F7F2] text-[#263238] font-sans antialiased">
       {/* Top Bar with Status & Lead Partner Info */}
-      <div className="bg-[#171A17] text-[#E3DFD5] text-xs py-2 px-4 sm:px-8 border-b border-[#323631]">
+      <div className="bg-[#FFFFFF] text-[#68736D] text-xs py-2 px-4 sm:px-8 border-b border-[#DDE2DB]">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold text-white">Technician Partner:</span>
-            <span>Jignesh Solanki</span>
-            <span className="text-stone-400">• Electrical Trade (4.88 ★ · 142 Jobs)</span>
-            <span className="text-stone-400">• South Bopal Cluster</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-semibold text-[#173C32]">Field Partner:</span>
+            <span className="text-[#263238] font-medium">Jignesh Solanki</span>
+            <span className="text-[#68736D]">• Electrical Trade (4.88 · 142 Jobs)</span>
+            <span className="text-[#68736D]">• South Bopal Cluster</span>
           </div>
 
           <div className="flex items-center gap-4 text-xs">
             <button
               onClick={() => setIsAvailable(!isAvailable)}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full font-bold transition ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-[3px] border font-semibold transition-colors ${
                 isAvailable 
-                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' 
-                  : 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
+                  ? 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/25' 
+                  : 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/25'
               }`}
             >
-              <span className={`w-2 h-2 rounded-full ${isAvailable ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+              <span className={`w-2 h-2 rounded-[1px] ${isAvailable ? 'bg-[#28734D]' : 'bg-[#A66A20]'}`}></span>
               <span>{isAvailable ? 'Available for Dispatch' : 'On Leave / Busy'}</span>
             </button>
-            <span className="hidden md:inline text-stone-400">Partner Desk: <strong className="text-white">+91 79 4900 8820</strong></span>
+            <span className="hidden md:inline text-[#68736D]">Partner Desk: <strong className="text-[#263238] font-mono tabular-nums">+91 79 4900 8820</strong></span>
           </div>
         </div>
       </div>
 
       {/* Main Header */}
-      <header className="bg-white border-b border-[#E3DFD5] sticky top-0 z-40 shadow-xs">
+      <header className="bg-[#FFFFFF] border-b border-[#DDE2DB] sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[#53634A] text-white flex items-center justify-center font-bold text-base">
+            <Link href="/" className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-[3px] bg-[#173C32] text-white flex items-center justify-center font-bold text-sm">
                 P
               </div>
               <div className="flex flex-col">
-                <span className="font-bold tracking-tight text-lg text-[#171A17] leading-tight">PROVENTA</span>
-                <span className="text-[10px] text-amber-700 uppercase tracking-wider font-bold">Partner Desk</span>
+                <span className="font-bold tracking-[0.14em] text-base text-[#173C32] leading-tight">PROVENTA</span>
+                <span className="text-[10px] text-[#B59A70] uppercase tracking-wider font-semibold">Partner Desk</span>
               </div>
             </Link>
 
             <Link 
               href="/"
-              className="hidden sm:inline-flex items-center gap-1 text-xs text-stone-500 hover:text-[#53634A] font-medium"
+              className="hidden sm:inline-flex items-center gap-1 text-xs text-[#68736D] hover:text-[#173C32] font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Website
             </Link>
@@ -90,22 +90,22 @@ export default function PartnerLayout({
           <div className="flex items-center gap-3">
             <Link
               href="/partner/register"
-              className="text-xs text-stone-600 hover:text-[#53634A] font-semibold hidden sm:inline"
+              className="text-xs text-[#68736D] hover:text-[#173C32] font-semibold hidden sm:inline"
             >
-              Register New Tech
+              Register New Partner
             </Link>
             <Link
               href="/partner/dashboard"
-              className="inline-flex items-center gap-1.5 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-xs transition"
+              className="inline-flex items-center gap-1.5 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-4 py-2 rounded-[3px] transition-colors"
             >
-              <Wrench className="w-4 h-4" />
-              <span>Today's Jobs</span>
+              <Wrench className="w-4 h-4 text-[#B59A70]" />
+              <span>Today&apos;s Jobs</span>
             </Link>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 border-t border-stone-100 overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 border-t border-[#DDE2DB] overflow-x-auto scrollbar-none">
           <nav className="flex space-x-1 min-w-max py-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -114,10 +114,10 @@ export default function PartnerLayout({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg transition ${
+                  className={`inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-[3px] transition-colors ${
                     isActive
-                      ? 'bg-[#53634A]/10 text-[#53634A] font-bold'
-                      : 'text-stone-600 hover:text-[#171A17] hover:bg-stone-50'
+                      ? 'bg-[#EEF0EA] text-[#173C32] font-semibold border border-[#DDE2DB]'
+                      : 'text-[#68736D] hover:text-[#263238] hover:bg-[#F7F7F2]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -135,14 +135,14 @@ export default function PartnerLayout({
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#E3DFD5] bg-white py-6 text-center text-xs text-stone-500">
+      <footer className="border-t border-[#DDE2DB] bg-[#FFFFFF] py-6 text-center text-xs text-[#68736D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© 2026 PROVENTA Technologies • Technician Partner Network (Ahmedabad)</p>
+          <p>© {new Date().getFullYear()} PROVENTA Real Estate Intelligence • Field Partner Network</p>
           <div className="flex items-center gap-4">
-            <Link href="/terms" className="hover:underline">Partner Terms</Link>
-            <Link href="/privacy" className="hover:underline">Privacy</Link>
-            <a href="tel:+917949008820" className="text-[#53634A] font-semibold flex items-center gap-1">
-              <PhoneCall className="w-3.5 h-3.5" /> Technician Helpline
+            <Link href="/terms" className="hover:text-[#173C32] hover:underline">Partner Terms</Link>
+            <Link href="/privacy" className="hover:text-[#173C32] hover:underline">Privacy</Link>
+            <a href="tel:+917949008820" className="text-[#173C32] font-semibold flex items-center gap-1">
+              <PhoneCall className="w-3.5 h-3.5" /> Partner Helpline
             </a>
           </div>
         </div>

@@ -225,39 +225,39 @@ export default function AdminDataResetPage() {
       </div>
 
       {/* Confirmation & Execution Section */}
-      <div className="bg-neutral-900 text-white rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-amber-400 text-sm font-bold">
+      <div className="bg-[#FFFFFF] border border-[#B44343]/40 text-[#263238] rounded-[4px] p-6 md:p-8 space-y-6 shadow-[0_1px_2px_rgba(38,50,56,0.04)]">
+        <div className="space-y-2 border-b border-[#DDE2DB] pb-4">
+          <div className="flex items-center gap-2 text-[#B44343] text-sm font-bold">
             <Lock className="h-4 w-4" />
             <span>Explicit Founder Authorization Gate</span>
           </div>
-          <p className="text-xs text-neutral-300 leading-relaxed">
+          <p className="text-xs text-[#68736D] leading-relaxed">
             To prevent accidental data loss, executing this operational data reset requires typing the exact phrase below.
           </p>
         </div>
 
         <form onSubmit={handleExecute} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono text-neutral-400 mb-1.5">
-              Type <span className="text-white font-bold select-all">RESET PRIVATE BETA DATA</span> to confirm:
+            <label className="block text-xs font-mono text-[#68736D] mb-1.5">
+              Type <span className="text-[#263238] font-bold select-all">RESET PRIVATE BETA DATA</span> to confirm:
             </label>
             <input
               type="text"
               value={confirmInput}
               onChange={(e) => setConfirmInput(e.target.value)}
               placeholder="RESET PRIVATE BETA DATA"
-              className="w-full px-4 py-2.5 bg-neutral-950 border border-neutral-700 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
+              className="w-full h-10 px-4 py-2 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs font-mono text-[#263238] focus:outline-none focus:border-[#B44343]"
             />
           </div>
 
-          <div className="flex items-center justify-between pt-2">
-            <span className="text-[11px] text-neutral-400">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <span className="text-[11px] text-[#68736D]">
               Audit log will record this action with actor ID and timestamp.
             </span>
             <button
               type="submit"
               disabled={executing || confirmInput !== 'RESET PRIVATE BETA DATA'}
-              className="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 disabled:bg-neutral-800 disabled:text-neutral-600 text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 bg-[#B44343] hover:bg-[#993636] disabled:bg-[#EEF0EA] disabled:text-[#68736D] text-white rounded-[3px] text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer"
             >
               {executing ? (
                 <>
@@ -267,7 +267,7 @@ export default function AdminDataResetPage() {
               ) : (
                 <>
                   <Trash2 className="h-4 w-4" />
-                  <span>Execute Production Operational Reset</span>
+                  <span>Execute Operational Reset</span>
                 </>
               )}
             </button>

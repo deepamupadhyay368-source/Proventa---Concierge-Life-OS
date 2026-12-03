@@ -40,48 +40,48 @@ export default function ForgotAuthKeyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#141312] flex flex-col justify-center items-center px-4 py-12 font-sans">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col justify-center items-center px-4 py-12 font-sans">
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#ede8df] text-[#6d5941] mb-1 shadow-xs">
-            <KeyRound className="h-6 w-6" />
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] bg-[#EEF0EA] border border-[#DDE2DB] text-[#173C32] mb-1">
+            <KeyRound className="h-5 w-5 text-[#B59A70]" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-[#141312]">
+          <h1 className="text-xl font-bold tracking-tight text-[#263238]">
             Recover Authentication Key
           </h1>
-          <p className="text-xs text-[#6e6b65] max-w-xs mx-auto">
-            "Your private key. Your Proventa identity."
+          <p className="text-xs text-[#68736D] max-w-xs mx-auto">
+            PROVENTA — Real Estate Intelligence Security Desk
           </p>
         </div>
 
         {error && (
-          <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-start gap-2">
+          <div className="p-3.5 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[4px] text-xs text-[#B44343] flex items-start gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
-        <div className="bg-white border border-[#ded7cc] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-6 sm:p-8 shadow-[0_1px_2px_rgba(38,50,56,0.04)] space-y-5">
           {!submitted ? (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <p className="text-xs text-[#6e6b65] leading-relaxed">
-                Enter the email address associated with your Proventa account. If verified, we will send an Authentication Key reset link.
+              <p className="text-xs text-[#68736D] leading-relaxed">
+                Enter the email address associated with your PROVENTA account. If verified, we will send an Authentication Key reset link.
               </p>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#141312] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#263238] mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8a8680]" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@domain.com"
-                    className="w-full pl-10 pr-3.5 py-3 bg-[#faf8f5] border border-[#ded7cc] rounded-xl text-xs text-[#141312] focus:outline-none focus:border-[#6d5941]"
+                    className="w-full h-10 pl-10 pr-3.5 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] focus:outline-none focus:border-[#173C32]"
                   />
                 </div>
               </div>
@@ -89,25 +89,25 @@ export default function ForgotAuthKeyPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 px-4 bg-[#1f1b16] hover:bg-[#332d26] text-[#faf8f5] rounded-xl text-xs font-semibold shadow-xs transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-10 px-4 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] rounded-[3px] text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
               >
-                {loading && <Loader2 className="h-4 w-4 animate-spin text-[#ddc8a9]" />}
-                <span>{loading ? 'Dispatched Request...' : 'Send Recovery Link'}</span>
+                {loading && <Loader2 className="h-4 w-4 animate-spin text-[#B59A70]" />}
+                <span>{loading ? 'Dispatching Request...' : 'Send Recovery Link'}</span>
               </button>
             </form>
           ) : (
             <div className="space-y-4 text-center py-2">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 mb-1">
+              <div className="inline-flex items-center justify-center w-10 h-10 rounded-[4px] bg-[#28734D]/10 text-[#28734D] mb-1">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h3 className="text-sm font-semibold text-[#141312]">Recovery Dispatched</h3>
-              <p className="text-xs text-[#6e6b65] leading-relaxed">
-                If an active Proventa account matches <strong>{email}</strong>, a secure recovery challenge has been sent.
+              <h3 className="text-sm font-semibold text-[#263238]">Recovery Dispatched</h3>
+              <p className="text-xs text-[#68736D] leading-relaxed">
+                If an active PROVENTA account matches <strong className="text-[#263238]">{email}</strong>, a secure recovery challenge has been sent.
               </p>
               <div className="pt-2">
                 <Link
-                  href="/sign-in"
-                  className="text-xs text-[#8a7053] font-semibold hover:underline"
+                  href="/login"
+                  className="text-xs text-[#173C32] font-semibold hover:underline"
                 >
                   Return to Sign In
                 </Link>
@@ -115,10 +115,10 @@ export default function ForgotAuthKeyPage() {
             </div>
           )}
 
-          <div className="pt-4 border-t border-[#ded7cc]/60 text-center">
+          <div className="pt-4 border-t border-[#DDE2DB] text-center">
             <Link
-              href="/sign-in"
-              className="inline-flex items-center gap-1 text-xs text-[#6e6b65] hover:text-[#141312]"
+              href="/login"
+              className="inline-flex items-center gap-1 text-xs text-[#68736D] hover:text-[#173C32]"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Sign In
             </Link>

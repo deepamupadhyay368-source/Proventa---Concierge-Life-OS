@@ -137,8 +137,8 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
 
   if (!isSupported) {
     return (
-      <div className={`inline-flex items-center text-[11px] text-[#66717C] ${className}`}>
-        <MicOff className="h-3.5 w-3.5 mr-1 text-[#A7B0B8]" />
+      <div className={`inline-flex items-center text-[11px] text-[#68736D] ${className}`}>
+        <MicOff className="h-3.5 w-3.5 mr-1 text-[#68736D]" />
         <span>Voice unavailable</span>
       </div>
     );
@@ -155,7 +155,7 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
           isListening
             ? 'bg-rose-600 text-white animate-pulse border border-rose-700 shadow-md'
-            : 'bg-[#F1F3F5] hover:bg-[#E1E5E8] text-[#1F2933] border border-[#E1E5E8]'
+            : 'bg-[#EEF0EA] hover:bg-[#DDE2DB] text-[#263238] border border-[#DDE2DB]'
         }`}
       >
         {isListening ? (
@@ -169,20 +169,20 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
           </>
         ) : (
           <>
-            <Mic className="h-3.5 w-3.5 text-[#66717C]" />
+            <Mic className="h-3.5 w-3.5 text-[#68736D]" />
             <span>Speak</span>
           </>
         )}
       </button>
 
       {/* Language Selector */}
-      <div className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#66717C] bg-white border border-[#E1E5E8] rounded-lg px-2 py-1">
-        <Globe className="h-3 w-3 text-[#A7B0B8]" />
+      <div className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#68736D] bg-white border border-[#DDE2DB] rounded-lg px-2 py-1">
+        <Globe className="h-3 w-3 text-[#68736D]" />
         <select
           value={selectedLanguage}
           onChange={(e) => setSelectedLanguage(e.target.value as any)}
           disabled={isListening}
-          className="bg-transparent text-[11px] font-medium text-[#1F2933] focus:outline-none cursor-pointer"
+          className="bg-transparent text-[11px] font-medium text-[#263238] focus:outline-none cursor-pointer"
         >
           <option value="en-IN">English (India)</option>
           <option value="hi-IN">Hindi (हिंदी)</option>
@@ -192,14 +192,14 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
 
       {/* Listening Live Floating Bar */}
       {isListening && (
-        <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 p-3 bg-white border border-[#1F2933]/30 rounded-xl shadow-xl z-50 animate-fade-in space-y-2">
+        <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 p-3 bg-white border border-[#263238]/30 rounded-xl shadow-xl z-50 animate-fade-in space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
               </span>
-              <span className="text-xs font-semibold text-[#1F2933]">Listening...</span>
+              <span className="text-xs font-semibold text-[#263238]">Listening...</span>
             </div>
             <button
               type="button"
@@ -209,7 +209,7 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
               Stop recording
             </button>
           </div>
-          <div className="p-2 bg-[#F7F8FA] rounded-lg text-xs font-mono text-[#1F2933] min-h-[36px] max-h-24 overflow-y-auto">
+          <div className="p-2 bg-[#F7F7F2] rounded-lg text-xs font-mono text-[#263238] min-h-[36px] max-h-24 overflow-y-auto">
             {liveTranscript || 'Speak your request clearly...'}
           </div>
         </div>
@@ -217,36 +217,36 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
 
       {/* Post-Speech Review & Editable Transcript Card (Section 13 UX) */}
       {reviewTranscript !== null && !isListening && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-[#E1E5E8] shadow-2xl max-w-lg w-full p-6 space-y-4 animate-fade-up">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E1E5E8]">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl border border-[#DDE2DB] shadow-2xl max-w-lg w-full p-6 space-y-4 animate-fade-up">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DDE2DB]">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#F1F3F5] flex items-center justify-center text-[#1F2933]">
+                <div className="w-8 h-8 rounded-full bg-[#EEF0EA] flex items-center justify-center text-[#263238]">
                   <Volume2 className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#1F2933]">I heard:</h3>
-                  <p className="text-[11px] text-[#66717C]">Review and edit your voice transcript before submitting.</p>
+                  <h3 className="text-sm font-semibold text-[#263238]">I heard:</h3>
+                  <p className="text-[11px] text-[#68736D]">Review and edit your voice transcript before submitting.</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleCancel}
-                className="p-1 rounded-lg hover:bg-[#F1F3F5] text-[#66717C] hover:text-[#1F2933] transition-colors"
+                className="p-1 rounded-lg hover:bg-[#EEF0EA] text-[#68736D] hover:text-[#263238] transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C] mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D] mb-1.5">
                 Editable Transcript
               </label>
               <textarea
                 rows={4}
                 value={reviewTranscript}
                 onChange={(e) => setReviewTranscript(e.target.value)}
-                className="w-full p-3.5 border border-[#E1E5E8] bg-[#F7F8FA] focus:bg-white focus:border-[#1F2933] rounded-xl text-xs text-[#1F2933] focus:outline-none placeholder:text-[#A7B0B8] resize-none transition-colors"
+                className="w-full p-3.5 border border-[#DDE2DB] bg-[#F7F7F2] focus:bg-white focus:border-[#173C32] rounded-xl text-xs text-[#263238] focus:outline-none placeholder:text-[#68736D] resize-none transition-colors"
                 placeholder="Transcribed request text..."
                 autoFocus
               />
@@ -256,7 +256,7 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
               <button
                 type="button"
                 onClick={handleRecordAgain}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 border border-[#E1E5E8] rounded-xl text-xs font-semibold text-[#66717C] hover:text-[#1F2933] hover:bg-[#F1F3F5] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 border border-[#DDE2DB] rounded-xl text-xs font-semibold text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Record Again</span>
@@ -266,7 +266,7 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="flex-1 sm:flex-initial px-3.5 py-2 text-xs font-semibold text-[#66717C] hover:text-[#1F2933] transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-initial px-3.5 py-2 text-xs font-semibold text-[#68736D] hover:text-[#263238] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -274,7 +274,7 @@ export function VoiceInput({ onTranscript, disabled = false, className = '' }: V
                   type="button"
                   onClick={handleUseRequest}
                   disabled={!reviewTranscript?.trim()}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#1F2933] hover:bg-[#111820] text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-all disabled:opacity-40 shadow-xs cursor-pointer"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-all disabled:opacity-40 shadow-xs cursor-pointer"
                 >
                   <Check className="h-3.5 w-3.5 text-emerald-400" />
                   <span>Use This Request</span>

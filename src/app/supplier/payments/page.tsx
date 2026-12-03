@@ -84,19 +84,19 @@ export default function SupplierPaymentsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#292F3D] text-[#F1F2F4] font-sans py-10">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans py-10">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
         {/* Header */}
-        <div className="border-b border-[#414957] pb-6 bg-[#303746] p-6 sm:p-8 border shadow-sm rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="border-b border-[#DDE2DB] pb-6 bg-[#FFFFFF] p-6 sm:p-8 border shadow-sm rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#536B88] uppercase tracking-wider font-bold">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#173C32] uppercase tracking-wider font-bold">
               <CreditCard className="w-3.5 h-3.5" />
               <span>SUPPLIER RECEIVABLES &bull; PAYMENT INTELLIGENCE</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#FFFFFF] font-heading">
+            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#263238] font-heading">
               Invoices &amp; Receivables Ledger
             </h1>
-            <p className="text-xs text-[#A8ADB7] font-mono">
+            <p className="text-xs text-[#68736D] font-mono">
               PAYMENT BEHAVIOUR. MADE VISIBLE. Issue commercial invoices, monitor payment terms, and confirm receipts.
             </p>
           </div>
@@ -104,7 +104,7 @@ export default function SupplierPaymentsPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setCreateInvoiceModal(true)}
-              className="px-5 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm rounded-sm"
+              className="px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm rounded-sm"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Issue New Invoice</span>
@@ -116,49 +116,49 @@ export default function SupplierPaymentsPage() {
         {loading ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-[#303746] border border-[#414957] h-24 rounded-sm animate-pulse" />
+              <div key={i} className="bg-[#FFFFFF] border border-[#DDE2DB] h-24 rounded-sm animate-pulse" />
             ))}
           </div>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-[#303746] border border-[#414957] p-5 rounded-sm space-y-2 shadow-sm">
-              <div className="text-xs font-mono text-[#A8ADB7] uppercase">Total Receivable</div>
-              <div className="text-2xl font-black font-mono text-[#FFFFFF]">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 rounded-sm space-y-2 shadow-sm">
+              <div className="text-xs font-mono text-[#68736D] uppercase">Total Receivable</div>
+              <div className="text-2xl font-black font-mono text-[#263238]">
                 {summary ? formatINR(summary.totalOutstandingAmount) : '₹0.00'}
               </div>
-              <div className="text-[11px] text-[#A8ADB7]">Pending buyer payments</div>
+              <div className="text-[11px] text-[#68736D]">Pending buyer payments</div>
             </div>
 
-            <div className="bg-[#303746] border border-red-500/30 p-5 rounded-sm space-y-2 shadow-sm">
+            <div className="bg-[#FFFFFF] border border-red-500/30 p-5 rounded-sm space-y-2 shadow-sm">
               <div className="text-xs font-mono text-red-400 uppercase">Overdue Receivables</div>
               <div className="text-2xl font-black font-mono text-red-400">
                 {summary ? formatINR(summary.overdueAmount) : '₹0.00'}
               </div>
-              <div className="text-[11px] text-[#A8ADB7]">
+              <div className="text-[11px] text-[#68736D]">
                 {summary?.overdueInvoicesCount || 0} invoices past contractual due date
               </div>
             </div>
 
-            <div className="bg-[#303746] border border-amber-500/30 p-5 rounded-sm space-y-2 shadow-sm">
-              <div className="text-xs font-mono text-amber-400 uppercase">Due in 7 Days</div>
-              <div className="text-2xl font-black font-mono text-amber-400">
+            <div className="bg-[#FFFFFF] border border-[#B59A70]/35 p-5 rounded-sm space-y-2 shadow-sm">
+              <div className="text-xs font-mono text-[#A66A20] uppercase">Due in 7 Days</div>
+              <div className="text-2xl font-black font-mono text-[#A66A20]">
                 {summary ? formatINR(summary.dueWithin7DaysAmount) : '₹0.00'}
               </div>
-              <div className="text-[11px] text-[#A8ADB7]">Contractual settlements expected</div>
+              <div className="text-[11px] text-[#68736D]">Contractual settlements expected</div>
             </div>
 
-            <div className="bg-[#303746] border border-[#414957] p-5 rounded-sm space-y-2 shadow-sm">
-              <div className="text-xs font-mono text-[#4A7C59] uppercase">Cleared Funds</div>
-              <div className="text-2xl font-black font-mono text-emerald-400">
+            <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 rounded-sm space-y-2 shadow-sm">
+              <div className="text-xs font-mono text-[#28734D] uppercase">Cleared Funds</div>
+              <div className="text-2xl font-black font-mono text-[#28734D]">
                 {summary ? formatINR(summary.totalPaidAmount) : '₹0.00'}
               </div>
-              <div className="text-[11px] text-[#A8ADB7]">Verified bank settlements</div>
+              <div className="text-[11px] text-[#68736D]">Verified bank settlements</div>
             </div>
           </div>
         )}
 
         {/* Filter Tabs */}
-        <div className="flex gap-2 border-b border-[#414957] pb-3">
+        <div className="flex gap-2 border-b border-[#DDE2DB] pb-3">
           {[
             { id: 'ALL', label: 'All Invoices', count: invoices.length },
             { id: 'OVERDUE', label: 'Overdue', count: invoices.filter((i) => i.countdown.isOverdue).length },
@@ -171,31 +171,31 @@ export default function SupplierPaymentsPage() {
               onClick={() => setActiveFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-colors flex items-center gap-1.5 ${
                 activeFilter === tab.id
-                  ? 'bg-[#536B88] text-[#FFFFFF] font-bold'
-                  : 'bg-[#303746] text-[#A8ADB7] hover:text-[#FFFFFF] border border-[#414957]'
+                  ? 'bg-[#173C32] text-[#FFFFFF] font-bold'
+                  : 'bg-[#FFFFFF] text-[#68736D] hover:text-[#263238] border border-[#DDE2DB]'
               }`}
             >
               <span>{tab.label}</span>
-              <span className="text-[10px] px-1.5 py-0.2 bg-[#191B20]/60 rounded-xs">{tab.count}</span>
+              <span className="text-[10px] px-1.5 py-0.2 bg-[#EEF0EA] rounded-xs">{tab.count}</span>
             </button>
           ))}
         </div>
 
         {/* Invoices List */}
         {loading ? (
-          <div className="py-16 text-center text-xs font-mono text-[#A8ADB7] bg-[#303746] border border-[#414957] rounded-sm">
+          <div className="py-16 text-center text-xs font-mono text-[#68736D] bg-[#FFFFFF] border border-[#DDE2DB] rounded-sm">
             Loading receivables ledger...
           </div>
         ) : filteredInvoices.length === 0 ? (
-          <div className="py-16 text-center space-y-4 bg-[#303746] border border-[#414957] p-8 rounded-sm">
+          <div className="py-16 text-center space-y-4 bg-[#FFFFFF] border border-[#DDE2DB] p-8 rounded-sm">
             <FileText className="w-10 h-10 text-[#414957] mx-auto" />
-            <h3 className="font-heading font-black text-lg uppercase text-[#FFFFFF]">No Invoices Found</h3>
-            <p className="text-xs text-[#A8ADB7] max-w-md mx-auto">
+            <h3 className="font-heading font-black text-lg uppercase text-[#263238]">No Invoices Found</h3>
+            <p className="text-xs text-[#68736D] max-w-md mx-auto">
               Issue commercial invoices linked to active Purchase Orders to begin automated contractual countdowns.
             </p>
             <button
               onClick={() => setCreateInvoiceModal(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors rounded-sm shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors rounded-sm shadow-sm"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Issue First Invoice</span>
@@ -206,11 +206,11 @@ export default function SupplierPaymentsPage() {
             {filteredInvoices.map((inv) => (
               <div
                 key={inv.id}
-                className="bg-[#303746] border border-[#414957] p-6 hover:border-[#536B88] transition-colors rounded-sm space-y-4"
+                className="bg-[#FFFFFF] border border-[#DDE2DB] p-6 hover:border-[#173C32] transition-colors rounded-sm space-y-4"
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#414957]/60 pb-3">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#DDE2DB] pb-3">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="font-mono text-xs font-bold text-[#FFFFFF] px-2 py-0.5 bg-[#191B20] border border-[#414957] rounded-sm">
+                    <span className="font-mono text-xs font-bold text-[#263238] px-2 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] rounded-sm">
                       {inv.invoiceNumber}
                     </span>
                     <span
@@ -218,23 +218,23 @@ export default function SupplierPaymentsPage() {
                         inv.countdown.isOverdue
                           ? 'border-red-500/40 bg-red-950/60 text-red-400'
                           : inv.countdown.urgencyLevel === 'SETTLED'
-                          ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-400'
-                          : 'border-[#536B88]/40 bg-[#191B20] text-[#536B88]'
+                          ? 'border-emerald-500/40 bg-[#28734D]/10 text-[#28734D]'
+                          : 'border-[#173C32]/40 bg-[#EEF0EA] text-[#173C32]'
                       }`}
                     >
                       {inv.countdown.displayStatus}
                     </span>
-                    <span className="text-xs text-[#A8ADB7]">
-                      Billed to: <strong className="text-[#FFFFFF]">{inv.buyerBusinessName}</strong>
+                    <span className="text-xs text-[#68736D]">
+                      Billed to: <strong className="text-[#263238]">{inv.buyerBusinessName}</strong>
                     </span>
                     {inv.purchaseOrderId && (
-                      <span className="text-[11px] font-mono text-[#536B88]">
+                      <span className="text-[11px] font-mono text-[#173C32]">
                         PO Ref: {inv.purchaseOrderId}
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-4 text-xs font-mono text-[#A8ADB7]">
+                  <div className="flex items-center gap-4 text-xs font-mono text-[#68736D]">
                     <span>Terms: {inv.paymentTerms.replace(/_/g, ' ')}</span>
                     <span>Due: {new Date(inv.contractualDueDate).toLocaleDateString('en-IN')}</span>
                   </div>
@@ -244,12 +244,12 @@ export default function SupplierPaymentsPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-4 font-mono text-xs">
                       <div>
-                        Receivable Amount: <strong className="text-[#FFFFFF]">{formatINR(inv.totalAmount)}</strong>
+                        Receivable Amount: <strong className="text-[#263238]">{formatINR(inv.totalAmount)}</strong>
                       </div>
-                      <div className="text-emerald-400">
+                      <div className="text-[#28734D]">
                         Received: <strong>{formatINR(inv.paidAmount)}</strong>
                       </div>
-                      <div className="text-[#C66A42]">
+                      <div className="text-[#173C32]">
                         Pending Balance: <strong>{formatINR(inv.outstandingAmount)}</strong>
                       </div>
                     </div>
@@ -259,7 +259,7 @@ export default function SupplierPaymentsPage() {
                     {inv.verificationStatus !== 'CONFIRMED_BY_COUNTERPARTY' && inv.paidAmount > 0 && (
                       <button
                         onClick={() => handleVerify(inv.id)}
-                        className="px-4 py-2 bg-[#4A7C59] hover:bg-[#3d6649] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors rounded-sm flex items-center gap-1.5 shadow-sm"
+                        className="px-4 py-2 bg-[#28734D] hover:bg-[#3d6649] text-[#263238] font-bold text-xs uppercase tracking-wider transition-colors rounded-sm flex items-center gap-1.5 shadow-sm"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Confirm Receipt</span>
@@ -368,14 +368,14 @@ function CreateInvoiceModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-[#191B20]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-[#303746] border border-[#414957] rounded-sm p-6 w-full max-w-lg space-y-5 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#414957] pb-3">
+    <div className="fixed inset-0 bg-[#EEF0EA]  z-50 flex items-center justify-center p-4">
+      <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-sm p-6 w-full max-w-lg space-y-5 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
           <div>
-            <h3 className="font-heading font-black text-lg text-[#FFFFFF] uppercase">Issue Commercial Invoice</h3>
-            <p className="text-xs text-[#A8ADB7]">Record tax invoice against customer purchase order</p>
+            <h3 className="font-heading font-black text-lg text-[#263238] uppercase">Issue Commercial Invoice</h3>
+            <p className="text-xs text-[#68736D]">Record tax invoice against customer purchase order</p>
           </div>
-          <button onClick={onClose} className="text-[#A8ADB7] hover:text-[#FFFFFF] text-xl leading-none">
+          <button onClick={onClose} className="text-[#68736D] hover:text-[#263238] text-xl leading-none">
             &times;
           </button>
         </div>
@@ -389,24 +389,24 @@ function CreateInvoiceModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#A8ADB7] uppercase">Invoice Number</label>
+              <label className="text-xs font-mono text-[#68736D] uppercase">Invoice Number</label>
               <input
                 type="text"
                 required
                 value={invoiceNumber}
                 onChange={(e) => setInvoiceNumber(e.target.value)}
-                className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm font-mono"
+                className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm font-mono"
                 placeholder="e.g. INV-2026-092"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#A8ADB7] uppercase">PO Reference (Optional)</label>
+              <label className="text-xs font-mono text-[#68736D] uppercase">PO Reference (Optional)</label>
               <input
                 type="text"
                 value={purchaseOrderId}
                 onChange={(e) => setPurchaseOrderId(e.target.value)}
-                className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm font-mono"
+                className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm font-mono"
                 placeholder="e.g. PO-74912"
               />
             </div>
@@ -414,23 +414,23 @@ function CreateInvoiceModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#A8ADB7] uppercase">Buyer Company</label>
+              <label className="text-xs font-mono text-[#68736D] uppercase">Buyer Company</label>
               <input
                 type="text"
                 required
                 value={buyerBusinessName}
                 onChange={(e) => setBuyerBusinessName(e.target.value)}
-                className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm"
+                className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm"
                 placeholder="e.g. Adani Infra EPC"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#A8ADB7] uppercase">Payment Terms</label>
+              <label className="text-xs font-mono text-[#68736D] uppercase">Payment Terms</label>
               <select
                 value={paymentTerms}
                 onChange={(e) => setPaymentTerms(e.target.value)}
-                className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm"
+                className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm"
               >
                 <option value="NET_7">NET 7 Days</option>
                 <option value="NET_15">NET 15 Days</option>
@@ -443,45 +443,45 @@ function CreateInvoiceModal({
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-mono text-[#A8ADB7] uppercase">Material Description</label>
+            <label className="text-xs font-mono text-[#68736D] uppercase">Material Description</label>
             <input
               type="text"
               required
               value={materialDescription}
               onChange={(e) => setMaterialDescription(e.target.value)}
-              className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm"
+              className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#A8ADB7] uppercase">Quantity</label>
+              <label className="text-xs font-mono text-[#68736D] uppercase">Quantity</label>
               <input
                 type="number"
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm font-mono"
+                className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm font-mono"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#A8ADB7] uppercase">Unit Rate (₹)</label>
+              <label className="text-xs font-mono text-[#68736D] uppercase">Unit Rate (₹)</label>
               <input
                 type="number"
                 required
                 value={unitRate}
                 onChange={(e) => setUnitRate(e.target.value)}
-                className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm font-mono"
+                className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm font-mono"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#A8ADB7] uppercase">GST (%)</label>
+              <label className="text-xs font-mono text-[#68736D] uppercase">GST (%)</label>
               <select
                 value={gstRate}
                 onChange={(e) => setGstRate(e.target.value)}
-                className="w-full bg-[#252B38] border border-[#414957] px-3 py-2 text-xs text-[#F1F2F4] focus:outline-none focus:border-[#536B88] rounded-sm"
+                className="w-full bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-[#173C32] rounded-sm"
               >
                 <option value="18">18% (Standard)</option>
                 <option value="12">12%</option>
@@ -495,14 +495,14 @@ function CreateInvoiceModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 text-xs font-bold uppercase tracking-wider border border-[#414957] text-[#A8ADB7] hover:text-[#F1F2F4] rounded-sm transition-colors"
+              className="flex-1 py-2.5 text-xs font-bold uppercase tracking-wider border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] rounded-sm transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 py-2.5 bg-[#C66A42] hover:bg-[#B35A33] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider rounded-sm transition-colors disabled:opacity-60"
+              className="flex-1 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider rounded-sm transition-colors disabled:opacity-60"
             >
               {submitting ? 'Issuing...' : 'Create Invoice'}
             </button>

@@ -55,10 +55,10 @@ function JoinContent() {
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-16 space-y-10">
       
       <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#53634A] bg-[#53634A]/10 px-3 py-1 rounded-full border border-[#53634A]/20">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#173C32] bg-[#173C32]/10 px-3 py-1 rounded-[3px] border border-[#173C32]/20">
           Member Onboarding
         </span>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#171A17]">Complete Your Household Membership</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#263238]">Complete Your Household Membership</h1>
         <p className="text-stone-600 text-sm">
           Join hundreds of Ahmedabad households enjoying seamless property care and verified technician access.
         </p>
@@ -76,8 +76,8 @@ function JoinContent() {
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Form */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-6">
-            <h3 className="font-bold text-lg text-[#171A17] pb-3 border-b border-stone-100">
+          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-6">
+            <h3 className="font-bold text-lg text-[#263238] pb-3 border-b border-stone-100">
               1. Household Details
             </h3>
 
@@ -90,7 +90,7 @@ function JoinContent() {
                   placeholder="e.g. Dr. Rajesh & Meera Patel"
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                  className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                 />
               </div>
 
@@ -103,7 +103,7 @@ function JoinContent() {
                     placeholder="+91 98250 11223"
                     value={formData.mobile}
                     onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
                 <div>
@@ -114,7 +114,7 @@ function JoinContent() {
                     placeholder="rajesh.patel@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
               </div>
@@ -128,7 +128,7 @@ function JoinContent() {
                     placeholder="e.g. B-702"
                     value={formData.flatNumber}
                     onChange={(e) => setFormData({ ...formData, flatNumber: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
                 <div>
@@ -139,7 +139,7 @@ function JoinContent() {
                     placeholder="e.g. Orchid Harmony"
                     value={formData.apartmentOrSociety}
                     onChange={(e) => setFormData({ ...formData, apartmentOrSociety: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
               </div>
@@ -157,7 +157,7 @@ function JoinContent() {
                         pincode: loc?.pincodes[0] || formData.pincode
                       });
                     }}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   >
                     {AHMEDABAD_LOCALITIES.map(l => (
                       <option key={l.id} value={l.name}>{l.name} ({l.zone})</option>
@@ -171,7 +171,7 @@ function JoinContent() {
                     required
                     value={formData.pincode}
                     onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#E3DFD5] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#53634A]"
+                    className="w-full text-sm rounded-xl border border-[#DDE2DB] px-3.5 py-2.5 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#173C32]"
                   />
                 </div>
               </div>
@@ -184,8 +184,8 @@ function JoinContent() {
           </div>
 
           {/* Right Summary */}
-          <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl border border-[#E3DFD5] shadow-xs space-y-6">
-            <h3 className="font-bold text-lg text-[#171A17] pb-3 border-b border-stone-100">
+          <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl border border-[#DDE2DB] shadow-xs space-y-6">
+            <h3 className="font-bold text-lg text-[#263238] pb-3 border-b border-stone-100">
               2. Plan Selection & Total
             </h3>
 
@@ -200,8 +200,8 @@ function JoinContent() {
                     onClick={() => setSelectedPlanTier(p.tier)}
                     className={`py-2 px-1 text-center rounded-xl text-xs font-semibold border transition ${
                       selectedPlanTier === p.tier
-                        ? 'bg-[#53634A] text-white border-[#53634A]'
-                        : 'bg-stone-50 text-stone-700 hover:bg-stone-100 border-[#E3DFD5]'
+                        ? 'bg-[#173C32] text-white border-[#173C32]'
+                        : 'bg-stone-50 text-stone-700 hover:bg-stone-100 border-[#DDE2DB]'
                     }`}
                   >
                     {p.name}
@@ -220,7 +220,7 @@ function JoinContent() {
                   className={`py-2 px-2 text-center rounded-xl font-semibold border transition ${
                     billingFrequency === 'MONTHLY'
                       ? 'bg-stone-900 text-white border-stone-900'
-                      : 'bg-stone-50 text-stone-700 hover:bg-stone-100 border-[#E3DFD5]'
+                      : 'bg-stone-50 text-stone-700 hover:bg-stone-100 border-[#DDE2DB]'
                   }`}
                 >
                   Monthly
@@ -231,7 +231,7 @@ function JoinContent() {
                   className={`py-2 px-2 text-center rounded-xl font-semibold border transition ${
                     billingFrequency === 'ANNUAL'
                       ? 'bg-stone-900 text-white border-stone-900'
-                      : 'bg-stone-50 text-stone-700 hover:bg-stone-100 border-[#E3DFD5]'
+                      : 'bg-stone-50 text-stone-700 hover:bg-stone-100 border-[#DDE2DB]'
                   }`}
                 >
                   Annual (Save 20%)
@@ -242,7 +242,7 @@ function JoinContent() {
             {/* Inclusions summary */}
             <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
               <div className="font-semibold text-stone-900">{activePlan.name} Membership Entitlement:</div>
-              <div className="text-[#53634A] font-bold">
+              <div className="text-[#173C32] font-bold">
                 {activePlan.includedVisitsPerBillingMonth} Included Visits per {billingFrequency === 'ANNUAL' ? 'month (total 24/yr)' : 'month'}
               </div>
               <div className="text-stone-500 text-[11px]">
@@ -260,7 +260,7 @@ function JoinContent() {
                 <span>Applicable GST (18%):</span>
                 <span>₹{gstAmount}</span>
               </div>
-              <div className="flex justify-between font-bold text-sm text-[#171A17] pt-2 border-t border-stone-200">
+              <div className="flex justify-between font-bold text-sm text-[#263238] pt-2 border-t border-stone-200">
                 <span>Total Amount:</span>
                 <span>₹{grandTotal}</span>
               </div>
@@ -269,7 +269,7 @@ function JoinContent() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#53634A] hover:bg-[#43523B] text-white font-semibold text-xs py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2"
+              className="w-full bg-[#173C32] hover:bg-[#102B24] text-white font-semibold text-xs py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2"
             >
               <span>{isSubmitting ? 'Activating Membership...' : 'Activate Membership & Proceed'}</span>
               <ArrowRight className="w-4 h-4" />

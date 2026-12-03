@@ -70,7 +70,7 @@ export default async function AdminObservabilityPage() {
         <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Safety Escalations</span>
-            <ShieldAlert className="h-4 w-4 text-purple-600" />
+            <ShieldAlert className="h-4 w-4 text-[#B59A70]" />
           </div>
           <p className="text-3xl font-bold text-neutral-900">{escalatedTasks}</p>
           <p className="text-xs text-neutral-400 mt-1">Human concierge triage triggers</p>

@@ -95,7 +95,7 @@ export default function AdminLegalDashboardPage() {
           <Link
             href="/legal"
             target="_blank"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-medium hover:bg-neutral-800 transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#173C32] text-white text-xs font-medium hover:bg-[#102B24] transition-colors shadow-xs"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Open Public Hub</span>

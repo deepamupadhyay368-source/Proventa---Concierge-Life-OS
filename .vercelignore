@@ -1,0 +1,26 @@
+# Never bundle local untracked .env files into Vercel deployments;
+# runtime secrets and environment-specific URLs must come from Vercel Env Vars.
+.env
+.env.local
+.env.*.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+
+# Local build artifacts, caches, keys & scratch directories
+node_modules
+.next
+.next_prod
+.vercel
+backups
+scratch
+playwright-report
+test-results
+coverage
+*.pem
+*.key
+*.cert
+*.crt

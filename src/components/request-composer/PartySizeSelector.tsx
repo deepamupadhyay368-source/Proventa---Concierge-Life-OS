@@ -34,33 +34,33 @@ export function PartySizeSelector({
   return (
     <div className={`space-y-2.5 ${className}`}>
       <div className="flex items-center justify-between">
-        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#66717C]">
+        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D]">
           {label}
         </label>
-        <span className="text-xs font-semibold text-[#1F2933]">
+        <span className="text-xs font-semibold text-[#263238]">
           {value} {value === 1 ? unit.replace(/s$/, '') : unit}
         </span>
       </div>
 
       <div className="flex items-center gap-3">
         {/* Stepper Controls */}
-        <div className="flex items-center border border-[#E1E5E8] bg-[#F7F8FA] rounded-xl p-1 shrink-0">
+        <div className="flex items-center border border-[#DDE2DB] bg-[#F7F7F2] rounded-xl p-1 shrink-0">
           <button
             type="button"
             onClick={handleDecrement}
             disabled={value <= min}
-            className="w-8 h-8 rounded-lg bg-white hover:bg-[#F1F3F5] text-[#1F2933] disabled:opacity-30 disabled:hover:bg-white flex items-center justify-center border border-[#E1E5E8] transition-colors cursor-pointer shadow-2xs"
+            className="w-8 h-8 rounded-lg bg-white hover:bg-[#EEF0EA] text-[#263238] disabled:opacity-30 disabled:hover:bg-white flex items-center justify-center border border-[#DDE2DB] transition-colors cursor-pointer shadow-2xs"
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
-          <span className="w-10 text-center font-mono text-sm font-semibold text-[#1F2933]">
+          <span className="w-10 text-center font-mono text-sm font-semibold text-[#263238]">
             {value}
           </span>
           <button
             type="button"
             onClick={handleIncrement}
             disabled={value >= max}
-            className="w-8 h-8 rounded-lg bg-white hover:bg-[#F1F3F5] text-[#1F2933] disabled:opacity-30 disabled:hover:bg-white flex items-center justify-center border border-[#E1E5E8] transition-colors cursor-pointer shadow-2xs"
+            className="w-8 h-8 rounded-lg bg-white hover:bg-[#EEF0EA] text-[#263238] disabled:opacity-30 disabled:hover:bg-white flex items-center justify-center border border-[#DDE2DB] transition-colors cursor-pointer shadow-2xs"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -75,8 +75,8 @@ export function PartySizeSelector({
               onClick={() => onChange(count)}
               className={`w-8 h-8 rounded-xl text-xs font-medium transition-all shrink-0 border cursor-pointer ${
                 value === count
-                  ? 'bg-[#1F2933] text-white border-[#1F2933] font-semibold shadow-2xs'
-                  : 'bg-[#F7F8FA] hover:bg-white text-[#1F2933] border-[#E1E5E8]'
+                  ? 'bg-[#173C32] text-white border-[#173C32] font-semibold shadow-2xs'
+                  : 'bg-[#F7F7F2] hover:bg-white text-[#263238] border-[#DDE2DB]'
               }`}
             >
               {count === 10 ? '10+' : count}

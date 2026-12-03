@@ -146,7 +146,7 @@ export default function SupplierDashboardPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/supplier/catalogue"
-              className="px-3.5 py-2 bg-[#315F91] hover:bg-[#264B74] text-xs font-mono uppercase tracking-wider text-[#FFFFFF] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
+              className="px-3.5 py-2 bg-[#315F91] hover:bg-[#264B74] text-xs font-mono uppercase tracking-wider text-[#263238] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
             >
               <Store className="w-3.5 h-3.5" />
               <span>Product Catalogue</span>
@@ -319,7 +319,7 @@ export default function SupplierDashboardPage() {
                   <div className="shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-[#E2E8EF]">
                     <Link
                       href={`/supplier/rfqs/${rfq.id}/quote`}
-                      className="px-5 py-2.5 bg-[#315F91] hover:bg-[#264B74] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs rounded-xs"
+                      className="px-5 py-2.5 bg-[#315F91] hover:bg-[#264B74] text-[#263238] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs rounded-xs"
                     >
                       <span>Submit Quotation</span>
                       <ArrowRight className="w-3.5 h-3.5" />

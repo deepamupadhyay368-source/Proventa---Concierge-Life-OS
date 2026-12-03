@@ -6,6 +6,14 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const session = await getSession();
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { success: false, code: 'AUTHENTICATION_REQUIRED', error: 'Authentication required to view valuation previews.' },
+        { status: 401 }
+      );
+    }
+
     const { id: requestId } = await params;
 
     const request = await db.valuationRequest.findUnique({
@@ -14,6 +22,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
         locality: true,
         project: true,
         payment: true,
+        report: true,
         user: {
           select: {
             id: true,
@@ -28,6 +37,16 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       return NextResponse.json(
         { success: false, error: 'Valuation request not found.' },
         { status: 404 }
+      );
+    }
+
+    const userRoles = (session.user.roles || []).map((r: string) => r.toUpperCase());
+    const isOwner = session.user.id === request.userId;
+    const isAdmin = userRoles.some((r: string) => ['ADMIN', 'SUPER_ADMIN', 'FOUNDER', 'CONCIERGE'].includes(r));
+    if (!isOwner && !isAdmin) {
+      return NextResponse.json(
+        { success: false, error: 'UNAUTHORIZED: You do not have permission to view another customer’s valuation preview.' },
+        { status: 403 }
       );
     }
 
@@ -55,14 +74,16 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       where: { reportType: 'RESIDENTIAL_STANDARD', active: true },
     });
 
-    // Check payment status
-    const isPaid = request.payment?.status === 'CAPTURED' || request.status === 'COMPLETED';
+    const isReportReady = request.status === 'COMPLETED' && request.report?.status === 'READY';
+    const isPaid = request.payment?.status === 'CAPTURED';
 
     return NextResponse.json({
       success: true,
       requestId: request.id,
       referenceNo: request.referenceNo,
       isPaid,
+      isReportReady,
+      freeAccess: true,
       status: request.status,
       propertySummary: {
         address: request.address,
@@ -101,17 +122,19 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       pricing: {
         reportType: 'RESIDENTIAL_STANDARD',
         name: pricingConfig?.name || 'PROVENTA PRICE — Comprehensive Valuation Report',
-        priceRupees: pricingConfig?.priceRupees || 999,
+        priceRupees: 0,
+        standardPriceRupees: pricingConfig?.priceRupees || 999,
         discountedPriceRupees: pricingConfig?.discountedPriceRupees || 1999,
         currency: pricingConfig?.currency || 'INR',
-        gstPercent: pricingConfig?.gstPercent || 18,
-        totalAmountPaise: (pricingConfig?.priceRupees || 999) * 100,
+        gstPercent: 0,
+        totalAmountPaise: 0,
+        isFree: true,
       },
       deliveryExpectations: {
         deliveryMethod: 'Instant Interactive Dossier + Downloadable Institutional PDF',
-        deliveryTime: 'Generated instantly on verified payment confirmation',
+        deliveryTime: 'Generated immediately with free report access (no payment required)',
         guarantee: 'Full evidence ledger with traceable deed IDs and adjustment matrix',
-        cancellationPolicy: 'If evidence is deemed insufficient (< 2 eligible comps), automated full refund or escalated priority manual review.',
+        cancellationPolicy: 'If verified comparable deeds are insufficient (< 2 eligible comps), your request transitions cleanly to manual analyst review.',
       },
     });
   } catch (error: any) {

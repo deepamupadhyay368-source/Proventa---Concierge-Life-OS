@@ -19,10 +19,10 @@ export default function ServiceAreasPage() {
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#53634A] bg-[#53634A]/10 px-3 py-1 rounded-full border border-[#53634A]/20">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#173C32] bg-[#173C32]/10 px-3 py-1 rounded-[3px] border border-[#173C32]/20">
           City Coverage
         </span>
-        <h1 className="text-4xl font-bold text-[#171A17]">Operational Service Areas in Ahmedabad</h1>
+        <h1 className="text-4xl font-bold text-[#263238]">Operational Service Areas in Ahmedabad</h1>
         <p className="text-stone-600 text-sm leading-relaxed">
           We maintain dedicated technician clusters across Ahmedabad's Western and North-Western residential corridors to guarantee under 90-minute arrival for emergency calls.
         </p>
@@ -35,7 +35,7 @@ export default function ServiceAreasPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search locality, zone, or pincode (e.g. 380058, Bopal)..."
-              className="w-full text-sm rounded-xl border border-[#E3DFD5] px-4 py-3 pl-10 focus:outline-none focus:ring-2 focus:ring-[#53634A] bg-white shadow-xs"
+              className="w-full text-sm rounded-xl border border-[#DDE2DB] px-4 py-3 pl-10 focus:outline-none focus:ring-2 focus:ring-[#173C32] bg-white shadow-xs"
             />
             <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
           </div>
@@ -45,19 +45,19 @@ export default function ServiceAreasPage() {
       {/* Localities Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredLocalities.map(loc => (
-          <div key={loc.id} className="bg-white rounded-2xl p-6 border border-[#E3DFD5] shadow-xs space-y-4 flex flex-col justify-between">
+          <div key={loc.id} className="bg-white rounded-2xl p-6 border border-[#DDE2DB] shadow-xs space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-600">
                   {loc.zone.replace('_', ' ')} ZONE
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-[3px] border border-emerald-200">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>Active Hub</span>
                 </span>
               </div>
 
-              <h3 className="font-bold text-xl text-[#171A17]">{loc.name}</h3>
+              <h3 className="font-bold text-xl text-[#263238]">{loc.name}</h3>
 
               <div className="space-y-1.5 text-xs text-stone-600 pt-1">
                 <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export default function ServiceAreasPage() {
             <div className="pt-4 border-t border-stone-100">
               <Link
                 href="/membership"
-                className="w-full text-center block bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold py-2.5 rounded-xl transition"
+                className="w-full text-center block bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold py-2.5 rounded-xl transition"
               >
                 Join in {loc.name}
               </Link>

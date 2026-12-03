@@ -37,32 +37,32 @@ export default function CustomerRequestsPage() {
   const getStatusBadge = (status: HomeServiceRequest['status']) => {
     switch (status) {
       case 'AWAITING_CUSTOMER_APPROVAL':
-        return <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full animate-pulse">Action Required: Approve Material</span>;
+        return <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] animate-pulse">Action Required: Approve Material</span>;
       case 'TECHNICIAN_ASSIGNED':
-        return <span className="bg-blue-100 text-blue-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Technician Assigned</span>;
+        return <span className="bg-blue-100 text-blue-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">Technician Assigned</span>;
       case 'WORK_STARTED':
-        return <span className="bg-indigo-100 text-indigo-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Work in Progress</span>;
+        return <span className="bg-[#EEF0EA] text-[#173C32] text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">Work in Progress</span>;
       case 'WORK_COMPLETED':
       case 'CLOSED':
-        return <span className="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Completed & Verified</span>;
+        return <span className="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">Completed & Verified</span>;
       default:
-        return <span className="bg-stone-100 text-stone-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">{status}</span>;
+        return <span className="bg-stone-100 text-stone-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-[3px]">{status}</span>;
     }
   };
 
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#53634A]">Member Service Logs</span>
-          <h1 className="text-3xl font-bold text-[#171A17] mt-1">Service Requests</h1>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Member Service Logs</span>
+          <h1 className="text-3xl font-bold text-[#263238] mt-1">Service Requests</h1>
           <p className="text-xs text-stone-500 mt-1">Real-time status tracking, arrival windows & technician records for your home</p>
         </div>
 
         <Link
           href="/customer/book"
-          className="inline-flex items-center gap-2 bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs transition self-start sm:self-auto"
+          className="inline-flex items-center gap-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs transition self-start sm:self-auto"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Book New Request</span>
@@ -85,8 +85,8 @@ export default function CustomerRequestsPage() {
               onClick={() => setFilter(tab)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
                 filter === tab
-                  ? 'bg-[#53634A] text-white shadow-xs'
-                  : 'bg-white text-stone-600 border border-[#E3DFD5] hover:bg-stone-50'
+                  ? 'bg-[#173C32] text-white shadow-xs'
+                  : 'bg-white text-stone-600 border border-[#DDE2DB] hover:bg-stone-50'
               }`}
             >
               {tab.replace('_', ' ')} ({count})
@@ -98,10 +98,10 @@ export default function CustomerRequestsPage() {
       {/* Requests List */}
       <div className="space-y-4">
         {filteredRequests.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-[#E3DFD5] space-y-3">
+          <div className="bg-white rounded-2xl p-12 text-center border border-[#DDE2DB] space-y-3">
             <Clock className="w-8 h-8 text-stone-400 mx-auto" />
             <p className="text-stone-600 text-sm">No service requests match the selected filter.</p>
-            <Link href="/customer/book" className="inline-block text-xs text-[#53634A] font-bold hover:underline">
+            <Link href="/customer/book" className="inline-block text-xs text-[#173C32] font-bold hover:underline">
               Create a service request →
             </Link>
           </div>
@@ -109,7 +109,7 @@ export default function CustomerRequestsPage() {
           filteredRequests.map(req => (
             <div
               key={req.id}
-              className="bg-white rounded-2xl border border-[#E3DFD5] hover:border-[#53634A]/50 p-6 transition shadow-xs space-y-4"
+              className="bg-white rounded-2xl border border-[#DDE2DB] hover:border-[#173C32]/50 p-6 transition shadow-xs space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
                 <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ export default function CustomerRequestsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-1 md:col-span-2">
-                  <h3 className="text-lg font-bold text-[#171A17]">{req.serviceName}</h3>
+                  <h3 className="text-lg font-bold text-[#263238]">{req.serviceName}</h3>
                   <p className="text-xs text-stone-600">{req.issueDescription}</p>
                 </div>
 
@@ -139,7 +139,7 @@ export default function CustomerRequestsPage() {
                   {req.assignedTechnicianName && (
                     <div className="flex items-center justify-between text-stone-600 pt-1 border-t border-stone-200">
                       <span>Technician:</span>
-                      <strong className="text-[#53634A]">{req.assignedTechnicianName}</strong>
+                      <strong className="text-[#173C32]">{req.assignedTechnicianName}</strong>
                     </div>
                   )}
                 </div>

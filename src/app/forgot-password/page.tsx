@@ -29,44 +29,44 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#202B38] flex items-center justify-center px-4 py-16 font-sans selection:bg-[#29465F] selection:text-white">
-      <div className="w-full max-w-md space-y-8">
+    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex items-center justify-center px-4 py-16 font-sans selection:bg-[#173C32] selection:text-white">
+      <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex flex-col items-center">
-            <span className="font-editorial text-3xl font-normal tracking-tight text-[#202B38]">PROVENTA</span>
-            <span className="text-[10px] font-mono tracking-widest text-[#29465F] uppercase font-bold">
+            <span className="font-sans text-2xl font-bold tracking-[0.16em] uppercase text-[#173C32]">PROVENTA</span>
+            <span className="text-[10px] font-mono tracking-[0.2em] text-[#B59A70] uppercase font-semibold">
               Real Estate Intelligence
             </span>
           </Link>
-          <p className="text-xs text-[#697586]">
-            Account Security & Recovery Desk
+          <p className="text-xs text-[#68736D]">
+            Account Security &amp; Recovery Desk
           </p>
         </div>
 
-        <div className="border border-[#E8EBEF] bg-white p-8 space-y-6">
-          <div className="border-b border-[#E8EBEF]/50 pb-4">
-            <h1 className="font-editorial text-2xl font-normal text-[#202B38]">
+        <div className="border border-[#DDE2DB] rounded-[4px] bg-[#FFFFFF] p-7 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(38,50,56,0.04)]">
+          <div className="border-b border-[#DDE2DB] pb-4">
+            <h1 className="font-sans text-xl font-semibold text-[#263238]">
               Password Recovery
             </h1>
-            <p className="text-xs text-[#697586] mt-1">
+            <p className="text-xs text-[#68736D] mt-1">
               Enter the email associated with your PROVENTA account.
             </p>
           </div>
 
           {submitted ? (
             <div className="space-y-4">
-              <div className="p-4 bg-emerald-50 border border-emerald-300 text-xs text-emerald-800 space-y-2">
-                <div className="flex items-center gap-2 font-bold">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <div className="p-4 bg-[#28734D]/10 border border-[#28734D]/25 rounded-[4px] text-xs text-[#263238] space-y-2">
+                <div className="flex items-center gap-2 font-semibold text-[#28734D]">
+                  <CheckCircle2 className="h-4 w-4 text-[#28734D]" />
                   <span>Recovery link dispatched</span>
                 </div>
-                <p>
-                  If an account exists for <strong className="font-mono">{email}</strong>, we have dispatched secure password reset instructions.
+                <p className="text-[#68736D]">
+                  If an account exists for <strong className="font-mono text-[#263238]">{email}</strong>, we have dispatched secure password reset instructions.
                 </p>
               </div>
               <Link
                 href="/login"
-                className="w-full py-2.5 px-4 bg-[#29465F] text-white text-xs font-semibold text-center block hover:bg-[#29465F]/90"
+                className="w-full py-2.5 px-4 bg-[#173C32] text-white text-xs font-semibold rounded-[3px] text-center block hover:bg-[#102B24]"
               >
                 Return to Sign In
               </Link>
@@ -74,24 +74,24 @@ export default function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="p-3 bg-red-50 border border-red-300 text-xs text-red-700">
+                <div className="p-3 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[3px] text-xs text-[#B44343]">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-[#202B38] mb-1">
+                <label className="block text-xs font-semibold text-[#263238] mb-1">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-2.5 h-4 w-4 text-[#697586]" />
+                  <Mail className="absolute left-3 top-2.5 h-4 w-4 text-[#68736D]" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@domain.com"
                     required
-                    className="w-full pl-9 pr-3 py-2 bg-white border border-[#E8EBEF] text-xs text-[#202B38] placeholder-[#69717B] focus:outline-hidden focus:border-[#202B3C]"
+                    className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
                   />
                 </div>
               </div>
@@ -99,7 +99,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 bg-[#29465F] text-white text-xs font-semibold hover:bg-[#29465F]/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-60 shadow-xs"
+                className="w-full h-10 px-4 bg-[#173C32] text-white text-xs font-semibold uppercase tracking-wider rounded-[3px] hover:bg-[#102B24] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -114,10 +114,10 @@ export default function ForgotPasswordPage() {
           )}
         </div>
 
-        <div className="border border-[#E8EBEF] bg-white p-4 text-xs text-[#202B38] flex items-center justify-between shadow-xs">
-          <span className="text-[#697586]">Remember your credentials?</span>
-          <Link href="/login" className="text-[#29465F] hover:underline font-bold">
-            Sign In →
+        <div className="border border-[#DDE2DB] rounded-[4px] bg-[#FFFFFF] p-4 text-xs text-[#263238] flex items-center justify-between">
+          <span className="text-[#68736D]">Remember your credentials?</span>
+          <Link href="/login" className="text-[#173C32] hover:underline font-semibold">
+            Sign In &rarr;
           </Link>
         </div>
       </div>

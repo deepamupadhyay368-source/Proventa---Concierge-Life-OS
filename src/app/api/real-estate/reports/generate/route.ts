@@ -13,7 +13,10 @@ import {
   type InvestmentAnalysisInput,
 } from '@/lib/real-estate-intelligence/investment-engine';
 import { computeOwnerPortfolioSummary } from '@/lib/real-estate-intelligence/property-os-service';
-import { checkMonthlyReportEntitlement } from '@/lib/real-estate-intelligence/entitlements';
+import {
+  buildRateLimitHeaders,
+  checkRateLimitAsync,
+} from '@/lib/real-estate-intelligence/rate-limit';
 
 const generateReportRequestSchema = z.object({
   reportType: z.enum([
@@ -70,15 +73,11 @@ export async function POST(req: NextRequest) {
     }
 
     const userId = session.user.id;
-    const userRoles = (session.user as { roles?: string[] }).roles ?? [];
-    const entitlement = await checkMonthlyReportEntitlement(userId, userRoles);
-    if (!entitlement.allowed) {
+    const rl = await checkRateLimitAsync(`re-report-gen:${userId}`, 30, 60_000);
+    if (!rl.allowed) {
       return NextResponse.json(
-        {
-          error: `Monthly PDF report limit reached (${entitlement.used}/${entitlement.limit} on ${entitlement.tier} plan).`,
-          entitlement,
-        },
-        { status: 403 }
+        { error: 'Rate limit exceeded for report generation.' },
+        { status: 429, headers: buildRateLimitHeaders(rl) }
       );
     }
 

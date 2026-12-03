@@ -55,7 +55,7 @@ export default async function AdminSecurityPage() {
                 <h1 className="text-2xl font-serif font-medium text-[#f5f3ef]">
                   Account Security &amp; Credentials
                 </h1>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full uppercase font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-[3px] uppercase font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
                   SUPER_ADMIN
                 </span>
               </div>

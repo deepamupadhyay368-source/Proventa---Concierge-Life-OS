@@ -63,10 +63,10 @@ export function HeroSection() {
         {/* Subtle architectural white translucent gradient: Ensures structure stays clearly visible while typography is 100% legible */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/35 sm:to-white/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/40" />
-        <div className="absolute inset-0 bg-[#315F91]/[0.02]" />
+        <div className="absolute inset-0 bg-[#173C32]/[0.02]" />
 
         {/* Fine Architectural Grid & Measurement Datum Lines */}
-        <div className="absolute inset-0 opacity-[0.07] pointer-events-none bg-[radial-gradient(#315F91_1px,transparent_1px)] [background-size:24px_24px]" />
+        <div className="absolute inset-0 opacity-[0.07] pointer-events-none bg-[radial-gradient(#173C32_1px,transparent_1px)] [background-size:24px_24px]" />
       </motion.div>
 
       {/* HERO CONTENT */}
@@ -77,12 +77,12 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/90 backdrop-blur-sm border border-[#E2E8EF] text-[#243447] text-xs font-mono uppercase tracking-widest shadow-xs"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/90  border border-[#DDE2DB] text-[#263238] text-xs font-mono uppercase tracking-widest shadow-xs"
           >
-            <span className="w-1.5 h-1.5 bg-[#315F91]" />
-            <span className="font-semibold text-[#315F91]">PROVENTA</span>
-            <span className="text-[#AEBBC6]">•</span>
-            <span className="text-[#6B7785] font-medium">INDUSTRIAL PROCUREMENT PLATFORM</span>
+            <span className="w-1.5 h-1.5 bg-[#173C32]" />
+            <span className="font-semibold text-[#173C32]">PROVENTA</span>
+            <span className="text-[#68736D]">•</span>
+            <span className="text-[#68736D] font-medium">INDUSTRIAL PROCUREMENT PLATFORM</span>
           </motion.div>
 
           {/* Main Headline */}
@@ -92,10 +92,10 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-5"
           >
-            <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#243447] tracking-tight leading-[1.05]">
+            <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#263238] tracking-tight leading-[1.05]">
               Where Industry Connects.
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-[#6B7785] max-w-2xl leading-relaxed font-normal">
+            <p className="text-base sm:text-lg lg:text-xl text-[#68736D] max-w-2xl leading-relaxed font-normal">
               Discover suppliers. Compare quotations. Manage procurement. One connected platform for industrial businesses.
             </p>
           </motion.div>
@@ -109,7 +109,7 @@ export function HeroSection() {
           >
             <Link
               href="/rfq/new"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#315F91] hover:bg-[#264B74] text-[#FFFFFF] font-semibold text-xs uppercase tracking-wider transition-all duration-150 shadow-xs group"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] font-semibold text-xs uppercase tracking-wider transition-all duration-150 shadow-xs group"
             >
               <span>Start Procuring</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -117,15 +117,15 @@ export function HeroSection() {
 
             <Link
               href="/supplier/register"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/95 hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] text-[#243447] font-semibold text-xs uppercase tracking-wider transition-all duration-150 shadow-xs"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/95 hover:bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#68736D] text-[#263238] font-semibold text-xs uppercase tracking-wider transition-all duration-150 shadow-xs"
             >
               <span>Become a Supplier</span>
-              <ChevronRight className="w-4 h-4 text-[#6B7785]" />
+              <ChevronRight className="w-4 h-4 text-[#68736D]" />
             </Link>
 
             <a
               href="#how-it-works"
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-transparent text-[#6B7785] hover:text-[#243447] font-semibold text-xs uppercase tracking-wider transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-transparent text-[#68736D] hover:text-[#263238] font-semibold text-xs uppercase tracking-wider transition-colors"
             >
               <span>How It Works</span>
             </a>
@@ -136,19 +136,19 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.35 }}
-            className="pt-8 border-t border-[#E2E8EF]/90 grid grid-cols-3 gap-6 text-xs text-[#6B7785]"
+            className="pt-8 border-t border-[#DDE2DB]/90 grid grid-cols-3 gap-6 text-xs text-[#68736D]"
           >
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#315F91] shrink-0" />
-              <span className="font-medium text-[#243447]">Verified Suppliers</span>
+              <ShieldCheck className="w-4 h-4 text-[#173C32] shrink-0" />
+              <span className="font-medium text-[#263238]">Verified Suppliers</span>
             </div>
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#315F91] shrink-0" />
-              <span className="font-medium text-[#243447]">Landed Cost Comparison</span>
+              <Layers className="w-4 h-4 text-[#173C32] shrink-0" />
+              <span className="font-medium text-[#263238]">Landed Cost Comparison</span>
             </div>
             <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#315F91] shrink-0" />
-              <span className="font-medium text-[#243447]">Audit-Ready Records</span>
+              <Building2 className="w-4 h-4 text-[#173C32] shrink-0" />
+              <span className="font-medium text-[#263238]">Audit-Ready Records</span>
             </div>
           </motion.div>
         </div>

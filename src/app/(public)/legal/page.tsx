@@ -34,7 +34,7 @@ export default function LegalHubPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header Banner */}
         <div className="border-b border-[#e8e2d8] pb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#f5ede0] text-[#8a7053] border border-[#e8e2d8] mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] text-xs font-semibold bg-[#f5ede0] text-[#8a7053] border border-[#e8e2d8] mb-4">
             <Shield className="w-3.5 h-3.5" />
             <span>Sovereign Trust &amp; Governance</span>
           </div>

@@ -86,14 +86,14 @@ export default function AdminDispatchPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 space-y-8">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3DFD5] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
         <div>
-          <Link href="/admin" className="text-xs text-[#53634A] font-semibold flex items-center gap-1 mb-2 hover:underline">
+          <Link href="/admin" className="text-xs text-[#173C32] font-semibold flex items-center gap-1 mb-2 hover:underline">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Operations Overview
           </Link>
           <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-bold text-[#171A17]">Live Technician Dispatch Queue</h1>
-            <span className="text-xs uppercase font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+            <h1 className="text-3xl font-bold text-[#263238]">Live Technician Dispatch Queue</h1>
+            <span className="text-xs uppercase font-semibold px-2.5 py-0.5 rounded-[3px] bg-amber-100 text-amber-800">
               {dispatchQueue.length} Pending
             </span>
           </div>
@@ -113,11 +113,11 @@ export default function AdminDispatchPage() {
       {loading ? (
         <div className="p-16 text-center text-sm text-stone-500">Loading dispatch queue...</div>
       ) : dispatchQueue.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-[#E3DFD5] shadow-xs space-y-3">
+        <div className="bg-white rounded-3xl p-12 text-center border border-[#DDE2DB] shadow-xs space-y-3">
           <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-bold text-[#171A17]">Dispatch Queue is Clear</h2>
+          <h2 className="text-xl font-bold text-[#263238]">Dispatch Queue is Clear</h2>
           <p className="text-xs text-stone-500 max-w-sm mx-auto">
             All customer requests have been assigned to verified technicians. New requests will appear here in real-time.
           </p>
@@ -125,7 +125,7 @@ export default function AdminDispatchPage() {
       ) : (
         <div className="space-y-8">
           {dispatchQueue.map(({ request, recommendations }) => (
-            <div key={request.id} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3DFD5] shadow-xs space-y-6">
+            <div key={request.id} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE2DB] shadow-xs space-y-6">
               
               {/* Request Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-100">
@@ -137,7 +137,7 @@ export default function AdminDispatchPage() {
                     </span>
                     <span className="text-xs text-stone-400">• Scheduled: {request.preferredDate} ({request.preferredTimeSlot})</span>
                   </div>
-                  <h3 className="font-bold text-lg text-[#171A17] mt-1">{request.serviceName}</h3>
+                  <h3 className="font-bold text-lg text-[#263238] mt-1">{request.serviceName}</h3>
                   <p className="text-xs text-stone-600 mt-0.5">
                     Customer: <strong className="text-stone-900">{request.customerName}</strong> • {request.address.locality}, Ahmedabad
                   </p>
@@ -146,7 +146,7 @@ export default function AdminDispatchPage() {
                 <button
                   onClick={() => handleAutoDispatch(request.id)}
                   disabled={actionLoading || recommendations.length === 0}
-                  className="bg-[#53634A] hover:bg-[#43523B] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0"
+                  className="bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                   <span>Auto-Dispatch Top Candidate</span>
@@ -176,8 +176,8 @@ export default function AdminDispatchPage() {
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-[#171A17]">{rec.technician.fullName}</span>
-                          <span className="font-mono text-xs font-extrabold text-[#53634A] bg-[#53634A]/10 px-2 py-0.5 rounded">
+                          <span className="font-bold text-sm text-[#263238]">{rec.technician.fullName}</span>
+                          <span className="font-mono text-xs font-extrabold text-[#173C32] bg-[#173C32]/10 px-2 py-0.5 rounded">
                             {rec.totalScore}/100
                           </span>
                         </div>
@@ -205,7 +205,7 @@ export default function AdminDispatchPage() {
                         <button
                           onClick={() => handleAssign(request.id, rec.technician.id)}
                           disabled={actionLoading || !rec.isAvailableNow}
-                          className="w-full bg-[#171A17] hover:bg-stone-800 disabled:opacity-40 text-white text-xs font-semibold py-2 rounded-xl transition"
+                          className="w-full bg-[#173C32] hover:bg-[#102B24] disabled:opacity-40 text-white text-xs font-semibold py-2 rounded-xl transition"
                         >
                           {rec.isAvailableNow ? 'Assign This Partner' : 'Busy on Active Job'}
                         </button>

@@ -28,6 +28,7 @@ const AUTH_NAV_LINKS = [
   { href: '/market-intelligence', label: 'Market' },
   { href: '/project-intelligence', label: 'Projects' },
   { href: '/investment-intelligence', label: 'Investment' },
+  { href: '/dashboard/risk-intelligence', label: 'Risk' },
 ];
 
 export function RealEstateTerminalNav({
@@ -72,34 +73,61 @@ export function RealEstateTerminalNav({
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E8EBEF] shadow-[0_4px_24px_-12px_rgba(32,43,56,0.12)]'
-          : 'bg-[#FFFFFF]/90 backdrop-blur-md border-b border-[#E8EBEF]/80'
-      } text-[#202B38]`}
+          ? 'bg-[#FFFFFF] border-b border-[#DDE2DB] shadow-sm'
+          : 'bg-[#FFFFFF] border-b border-[#DDE2DB]'
+      } text-[#263238]`}
     >
+      {/* Institutional Registry Utility Strip */}
+      <div className="bg-[#173C32] text-[#FFFFFF] border-b border-[#102B24]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-7 flex items-center justify-between text-[10px] font-mono tracking-[0.12em] uppercase">
+          <div className="flex items-center gap-2 truncate">
+            <span className="inline-block w-1.5 h-1.5 bg-[#B59A70] shrink-0" />
+            <span className="truncate">
+              PROVENTA Institutional Intelligence &middot; Know Your Property. Know Its Value.
+            </span>
+          </div>
+          <div className="hidden md:flex items-center gap-4 text-[#DDE2DB] shrink-0">
+            <span>Ahmedabad &amp; GIFT City</span>
+            <span className="text-[#B59A70]">|</span>
+            <Link href="/price" className="text-[#FFFFFF] hover:text-[#B59A70] transition-colors">
+              Free Valuation Active
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between gap-6">
-          {/* Left: PROVENTA Wordmark */}
-          <Link href="/" className="flex flex-col leading-none shrink-0 group">
-            <span className="text-base font-bold tracking-[0.2em] text-[#202B38] group-hover:text-[#29465F] transition-colors">
-              PROVENTA
-            </span>
-            <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-[#697586] mt-0.5">
-              Real Estate Intelligence
-            </span>
+          {/* Left: PROVENTA Architectural Mark & Wordmark */}
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <div className="w-8 h-8 bg-[#173C32] border border-[#102B24] rounded-[3px] flex flex-col items-center justify-center shrink-0">
+              <span className="text-[11px] font-bold tracking-tighter text-[#FFFFFF] leading-none">
+                PV
+              </span>
+              <span className="w-4 h-[2px] bg-[#B59A70] mt-0.5" />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="text-base font-bold tracking-[0.2em] text-[#263238] group-hover:text-[#173C32] transition-colors">
+                PROVENTA
+              </span>
+              <span className="text-[9px] font-mono font-medium uppercase tracking-[0.16em] text-[#68736D] mt-0.5">
+                Real Estate Intelligence
+              </span>
+            </div>
           </Link>
 
-          {/* Centre: Consistent Floating Navigation */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+          {/* Centre: Consistent Institutional Navigation */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Primary">
             {navLinks.map((item) => {
               const active = pathname === item.href || pathname?.startsWith(item.href + '/');
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-xs font-medium tracking-wide transition-colors py-1 ${
+                  className={`text-xs font-medium tracking-wide transition-colors py-1.5 border-b-2 ${
                     active
-                      ? 'text-[#29465F] border-b-2 border-[#29465F] font-semibold'
-                      : 'text-[#697586] hover:text-[#202B38]'
+                      ? 'text-[#173C32] border-[#173C32] font-semibold'
+                      : 'text-[#68736D] border-transparent hover:text-[#263238] hover:border-[#DDE2DB]'
                   }`}
                 >
                   {item.label}
@@ -112,24 +140,24 @@ export function RealEstateTerminalNav({
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {isHydrating ? (
               <div
-                className="h-9 w-44 bg-[#F3F5F7] border border-[#E8EBEF] rounded-xs animate-pulse"
+                className="h-9 w-44 bg-[#EEF0EA] border border-[#DDE2DB] rounded-[3px] animate-pulse"
                 aria-hidden="true"
               />
             ) : resolvedUser ? (
               <>
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#29465F] bg-[#F3F5F7] hover:bg-[#E8EBEF] border border-[#E8EBEF] rounded-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#173C32] bg-[#EEF0EA] hover:bg-[#DDE2DB] border border-[#DDE2DB] rounded-[3px] transition-colors"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5" />
                   <span>Dashboard</span>
                 </Link>
                 <Link
                   href="/dashboard/profile"
-                  className="inline-flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-[#202B38] hover:bg-[#F7F8FA] border border-[#E8EBEF] rounded-xs transition-colors max-w-[170px]"
+                  className="inline-flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-[#263238] hover:bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] transition-colors max-w-[170px]"
                   title={resolvedUser.email || displayName}
                 >
-                  <span className="h-5 w-5 bg-[#29465F] text-[#FFFFFF] flex items-center justify-center text-[10px] font-semibold shrink-0">
+                  <span className="h-5 w-5 bg-[#173C32] text-[#FFFFFF] flex items-center justify-center text-[10px] font-semibold shrink-0 rounded-[2px]">
                     {initials || 'PR'}
                   </span>
                   <span className="truncate">{displayName}</span>
@@ -137,7 +165,7 @@ export function RealEstateTerminalNav({
                 <button
                   type="button"
                   onClick={() => signOut({ callbackUrl: '/login' })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#697586] hover:text-[#202B38] hover:bg-[#F7F8FA] border border-[#E8EBEF] rounded-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#68736D] hover:text-[#263238] hover:bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] transition-colors"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span>Sign Out</span>
@@ -147,13 +175,13 @@ export function RealEstateTerminalNav({
               <>
                 <Link
                   href="/login"
-                  className="px-4 py-2 text-xs font-semibold text-[#202B38] hover:text-[#29465F] transition-colors"
+                  className="px-4 py-2 text-xs font-semibold text-[#263238] border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#F7F7F2] hover:border-[#173C32] rounded-[3px] transition-colors"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/signup"
-                  className="px-4 py-2 bg-[#29465F] hover:bg-[#20384C] text-[#FFFFFF] text-xs font-semibold rounded-xs transition-colors"
+                  className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-[3px] transition-colors"
                 >
                   Get Started
                 </Link>
@@ -165,7 +193,7 @@ export function RealEstateTerminalNav({
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-[#202B38] border border-[#E8EBEF] bg-[#FFFFFF] rounded-xs"
+            className="lg:hidden p-2 text-[#263238] border border-[#DDE2DB] bg-[#FFFFFF] rounded-[3px]"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -175,7 +203,7 @@ export function RealEstateTerminalNav({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#FFFFFF] border-t border-[#E8EBEF] px-4 py-4 space-y-1">
+        <div className="lg:hidden bg-[#FFFFFF] border-t border-[#DDE2DB] px-4 py-4 space-y-1">
           {navLinks.map((item) => {
             const active = pathname === item.href || pathname?.startsWith(item.href + '/');
             return (
@@ -183,8 +211,8 @@ export function RealEstateTerminalNav({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`block py-2.5 text-sm font-medium border-b border-[#F3F5F7] ${
-                  active ? 'text-[#29465F] font-semibold' : 'text-[#202B38] hover:text-[#29465F]'
+                className={`block py-2.5 text-sm font-medium border-b border-[#EEF0EA] ${
+                  active ? 'text-[#173C32] font-semibold' : 'text-[#263238] hover:text-[#173C32]'
                 }`}
               >
                 {item.label}
@@ -194,40 +222,40 @@ export function RealEstateTerminalNav({
           <Link
             href="/location-intelligence"
             onClick={() => setMobileOpen(false)}
-            className="block py-2.5 text-sm font-medium text-[#697586] hover:text-[#202B38] border-b border-[#F3F5F7]"
+            className="block py-2.5 text-sm font-medium text-[#68736D] hover:text-[#263238] border-b border-[#EEF0EA]"
           >
             Location Intelligence
           </Link>
           <Link
             href="/property-os"
             onClick={() => setMobileOpen(false)}
-            className="block py-2.5 text-sm font-medium text-[#697586] hover:text-[#202B38] border-b border-[#F3F5F7]"
+            className="block py-2.5 text-sm font-medium text-[#68736D] hover:text-[#263238] border-b border-[#EEF0EA]"
           >
             Property OS
           </Link>
           <div className="pt-4 flex flex-col gap-2">
             {isHydrating ? (
               <div
-                className="h-10 w-full bg-[#F3F5F7] border border-[#E8EBEF] rounded-xs animate-pulse"
+                className="h-10 w-full bg-[#EEF0EA] border border-[#DDE2DB] rounded-[3px] animate-pulse"
                 aria-hidden="true"
               />
             ) : resolvedUser ? (
               <>
-                <div className="flex items-center gap-3 p-3 bg-[#F7F8FA] border border-[#E8EBEF] mb-1">
-                  <span className="h-8 w-8 bg-[#29465F] text-[#FFFFFF] flex items-center justify-center text-xs font-semibold shrink-0">
+                <div className="flex items-center gap-3 p-3 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[3px] mb-1">
+                  <span className="h-8 w-8 bg-[#173C32] text-[#FFFFFF] flex items-center justify-center text-xs font-semibold shrink-0 rounded-[2px]">
                     {initials || 'PR'}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#202B38] truncate">{displayName}</p>
+                    <p className="text-xs font-semibold text-[#263238] truncate">{displayName}</p>
                     {resolvedUser.email && (
-                      <p className="text-[11px] text-[#697586] truncate">{resolvedUser.email}</p>
+                      <p className="text-[11px] text-[#68736D] truncate">{resolvedUser.email}</p>
                     )}
                   </div>
                 </div>
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full py-2.5 text-center bg-[#29465F] text-[#FFFFFF] text-xs font-semibold rounded-xs inline-flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 text-center bg-[#173C32] text-[#FFFFFF] text-xs font-semibold rounded-[3px] inline-flex items-center justify-center gap-1.5"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5" />
                   <span>Dashboard</span>
@@ -235,7 +263,7 @@ export function RealEstateTerminalNav({
                 <Link
                   href="/dashboard/profile"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full py-2.5 text-center border border-[#E8EBEF] text-[#202B38] text-xs font-semibold rounded-xs inline-flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 text-center border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px] inline-flex items-center justify-center gap-1.5"
                 >
                   <User className="h-3.5 w-3.5" />
                   <span>Profile Settings</span>
@@ -246,7 +274,7 @@ export function RealEstateTerminalNav({
                     setMobileOpen(false);
                     signOut({ callbackUrl: '/login' });
                   }}
-                  className="w-full py-2.5 text-center border border-[#E8EBEF] text-[#697586] hover:text-[#202B38] text-xs font-semibold rounded-xs inline-flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 text-center border border-[#DDE2DB] text-[#68736D] hover:text-[#263238] text-xs font-semibold rounded-[3px] inline-flex items-center justify-center gap-1.5"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span>Sign Out</span>
@@ -257,14 +285,14 @@ export function RealEstateTerminalNav({
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full py-2.5 text-center border border-[#E8EBEF] text-[#202B38] text-xs font-semibold rounded-xs"
+                  className="w-full py-2.5 text-center border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px]"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full py-2.5 text-center bg-[#29465F] text-[#FFFFFF] text-xs font-semibold rounded-xs"
+                  className="w-full py-2.5 text-center bg-[#173C32] text-[#FFFFFF] text-xs font-semibold rounded-[3px]"
                 >
                   Get Started
                 </Link>

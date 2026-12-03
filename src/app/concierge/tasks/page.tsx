@@ -21,7 +21,7 @@ import {
 
 export default function ConciergeOperationsQueuePage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-neutral-500 text-xs">Loading operations queue...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-[#68736D] text-xs">Loading operations queue...</div>}>
       <ConciergeOperationsQueueContent />
     </Suspense>
   );
@@ -115,13 +115,13 @@ function ConciergeOperationsQueueContent() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <h1 className="text-2xl font-bold tracking-tight text-[#263238] flex items-center gap-2.5">
             <span>Human Operations Queue</span>
-            <span className="text-xs font-mono font-normal bg-neutral-800 text-neutral-300 border border-neutral-700 px-2 py-0.5 rounded">
+            <span className="text-xs font-mono font-normal bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB] px-2 py-0.5 rounded">
               {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}
             </span>
           </h1>
-          <p className="text-xs text-neutral-400 mt-1">
+          <p className="text-xs text-[#68736D] mt-1">
             Real-time human concierge queue for reservations, bookings, and VIP offline execution
           </p>
         </div>
@@ -130,7 +130,7 @@ function ConciergeOperationsQueueContent() {
           <button
             onClick={() => fetchQueue()}
             disabled={loading}
-            className="flex items-center gap-1.5 text-xs font-medium text-neutral-300 hover:text-white bg-neutral-900 border border-neutral-800 px-3 py-2 rounded-lg hover:bg-neutral-800 transition-colors"
+            className="flex items-center gap-1.5 text-xs font-medium text-[#263238] hover:text-[#173C32] bg-[#FFFFFF] border border-[#DDE2DB] px-3 py-2 rounded-lg hover:bg-[#EEF0EA] transition-colors"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -139,7 +139,7 @@ function ConciergeOperationsQueueContent() {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-neutral-800">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-[#DDE2DB]">
         {tabFilters.map((tab) => {
           const isActive = currentFilter === tab.key;
           return (
@@ -148,8 +148,8 @@ function ConciergeOperationsQueueContent() {
               onClick={() => updateFilter('filter', tab.key)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                 isActive
-                  ? 'bg-amber-500/10 text-amber-300 border border-amber-500/30'
-                  : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
+                  ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
+                  : 'text-[#68736D] hover:text-[#263238] hover:bg-[#FFFFFF]'
               }`}
             >
               <span>{tab.label}</span>
@@ -157,10 +157,10 @@ function ConciergeOperationsQueueContent() {
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
                     tab.highlight
-                      ? 'bg-rose-500/20 text-rose-300 font-semibold'
+                      ? 'bg-rose-500/20 text-[#B44343] font-semibold'
                       : isActive
-                      ? 'bg-amber-500/20 text-amber-300'
-                      : 'bg-neutral-800 text-neutral-400'
+                      ? 'bg-[#B59A70]/15 text-[#A66A20]'
+                      : 'bg-[#EEF0EA] text-[#68736D]'
                   }`}
                 >
                   {tab.count}
@@ -172,16 +172,16 @@ function ConciergeOperationsQueueContent() {
       </div>
 
       {/* Search and Dropdown Filters */}
-      <div className="flex flex-col sm:flex-row items-center gap-3 bg-neutral-900/60 p-3 rounded-xl border border-neutral-800/80">
+      <div className="flex flex-col sm:flex-row items-center gap-3 bg-[#FFFFFF] p-3 rounded-xl border border-[#DDE2DB]">
         <div className="relative flex-1 w-full">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-neutral-500" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#68736D]" />
           <input
             type="text"
             placeholder="Search by member name, phone, task ID, or request..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchQueue()}
-            className="w-full bg-neutral-950 border border-neutral-800 rounded-lg pl-9 pr-3 py-2 text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-amber-500/50"
+            className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg pl-9 pr-3 py-2 text-xs text-[#263238] placeholder-neutral-500 focus:outline-none focus:border-amber-500/50"
           />
         </div>
 
@@ -189,7 +189,7 @@ function ConciergeOperationsQueueContent() {
           <select
             value={currentAssigned}
             onChange={(e) => updateFilter('assigned', e.target.value)}
-            className="bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-xs text-neutral-300 focus:outline-none focus:border-amber-500/50"
+            className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-amber-500/50"
           >
             <option value="all">Assignment: All</option>
             <option value="me">Assigned to Me</option>
@@ -199,7 +199,7 @@ function ConciergeOperationsQueueContent() {
           <select
             value={currentPriority}
             onChange={(e) => updateFilter('priority', e.target.value)}
-            className="bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-xs text-neutral-300 focus:outline-none focus:border-amber-500/50"
+            className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-amber-500/50"
           >
             <option value="">Priority: All</option>
             <option value="CRITICAL">Critical</option>
@@ -212,7 +212,7 @@ function ConciergeOperationsQueueContent() {
           <select
             value={currentCategory}
             onChange={(e) => updateFilter('category', e.target.value)}
-            className="bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-xs text-neutral-300 focus:outline-none focus:border-amber-500/50"
+            className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg px-3 py-2 text-xs text-[#263238] focus:outline-none focus:border-amber-500/50"
           >
             <option value="">Category: All</option>
             <option value="DINING">Fine Dining</option>
@@ -226,19 +226,19 @@ function ConciergeOperationsQueueContent() {
       </div>
 
       {/* Task Queue Table */}
-      <div className="bg-neutral-900/80 border border-neutral-800/80 rounded-2xl overflow-hidden shadow-lg">
+      <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl overflow-hidden shadow-lg">
         {loading ? (
-          <div className="p-16 text-center text-neutral-500 text-xs">Loading queue items...</div>
+          <div className="p-16 text-center text-[#68736D] text-xs">Loading queue items...</div>
         ) : tasks.length === 0 ? (
-          <div className="p-16 text-center text-neutral-400 space-y-2">
+          <div className="p-16 text-center text-[#68736D] space-y-2">
             <CheckCircle2 className="h-8 w-8 text-emerald-500 mx-auto" />
-            <div className="font-semibold text-sm text-neutral-200">No tasks match your filters</div>
-            <p className="text-xs text-neutral-500">Try changing or clearing filters to view all tasks.</p>
+            <div className="font-semibold text-sm text-[#263238]">No tasks match your filters</div>
+            <p className="text-xs text-[#68736D]">Try changing or clearing filters to view all tasks.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-neutral-950/70 text-neutral-400 font-mono uppercase text-[10px] tracking-wider border-b border-neutral-800">
+              <thead className="bg-[#F7F7F2] text-[#68736D] font-mono uppercase text-[10px] tracking-wider border-b border-[#DDE2DB]">
                 <tr>
                   <th className="py-3 px-4">Task ID & Member</th>
                   <th className="py-3 px-4">Category & Request</th>
@@ -248,7 +248,7 @@ function ConciergeOperationsQueueContent() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-800/60 text-neutral-300">
+              <tbody className="divide-y divide-[#DDE2DB] text-[#263238]">
                 {tasks.map((task: any) => {
                   const isUnassigned = !task.assignedOperator;
                   const isUrgent = task.priority === 'CRITICAL' || task.priority === 'URGENT';
@@ -257,27 +257,27 @@ function ConciergeOperationsQueueContent() {
                   return (
                     <tr
                       key={task.id}
-                      className={`hover:bg-neutral-800/40 transition-colors ${
-                        isEscalated ? 'bg-rose-950/10' : ''
+                      className={`hover:bg-[#EEF0EA] transition-colors ${
+                        isEscalated ? 'bg-[#B44343]/10' : ''
                       }`}
                     >
                       {/* ID & Member */}
                       <td className="py-3.5 px-4 font-mono">
-                        <div className="flex items-center gap-1.5 font-semibold text-neutral-100">
+                        <div className="flex items-center gap-1.5 font-semibold text-[#263238]">
                           {task.publicId}
                           {isEscalated && (
-                            <span className="text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/30 px-1 rounded font-mono">
+                            <span className="text-[10px] bg-rose-500/20 text-[#B44343] border border-rose-500/30 px-1 rounded font-mono">
                               ESC
                             </span>
                           )}
                         </div>
-                        <div className="text-neutral-400 font-sans text-[11px] mt-0.5">{task.customerName}</div>
+                        <div className="text-[#68736D] font-sans text-[11px] mt-0.5">{task.customerName}</div>
                       </td>
 
                       {/* Category & Request */}
                       <td className="py-3.5 px-4 max-w-sm">
-                        <div className="font-medium text-neutral-200">{task.category}</div>
-                        <div className="text-neutral-400 truncate text-[11px] mt-0.5">{task.originalRequest}</div>
+                        <div className="font-medium text-[#263238]">{task.category}</div>
+                        <div className="text-[#68736D] truncate text-[11px] mt-0.5">{task.originalRequest}</div>
                       </td>
 
                       {/* Priority & SLA */}
@@ -286,8 +286,8 @@ function ConciergeOperationsQueueContent() {
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-medium ${
                               isUrgent
-                                ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                                : 'bg-neutral-800 text-neutral-300 border border-neutral-700'
+                                ? 'bg-rose-500/20 text-[#B44343] border border-rose-500/30'
+                                : 'bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]'
                             }`}
                           >
                             {task.priority}
@@ -295,16 +295,16 @@ function ConciergeOperationsQueueContent() {
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                               task.slaStatus === 'OVERDUE'
-                                ? 'bg-rose-500/20 text-rose-400'
+                                ? 'bg-rose-500/20 text-[#B44343]'
                                 : task.slaStatus === 'URGENT'
-                                ? 'bg-amber-500/20 text-amber-400'
-                                : 'text-neutral-500'
+                                ? 'bg-[#B59A70]/15 text-[#A66A20]'
+                                : 'text-[#68736D]'
                             }`}
                           >
                             {task.slaStatus}
                           </span>
                         </div>
-                        <div className="text-[10px] font-mono text-neutral-500 mt-1">
+                        <div className="text-[10px] font-mono text-[#68736D] mt-1">
                           Wait: {task.waitingMinutes}m
                         </div>
                       </td>
@@ -314,14 +314,14 @@ function ConciergeOperationsQueueContent() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium ${
                             task.status === 'APPROVED'
-                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                              ? 'bg-emerald-500/20 text-[#28734D] border border-emerald-500/30'
                               : task.status === 'EXECUTING'
-                              ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                              ? 'bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]'
                               : task.status === 'NEEDS_INFORMATION'
-                              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                              ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
                               : task.status === 'COMPLETED'
-                              ? 'bg-neutral-800 text-neutral-400 border border-neutral-700'
-                              : 'bg-neutral-800 text-neutral-300 border border-neutral-700'
+                              ? 'bg-[#EEF0EA] text-[#68736D] border border-[#DDE2DB]'
+                              : 'bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]'
                           }`}
                         >
                           {task.status}
@@ -332,7 +332,7 @@ function ConciergeOperationsQueueContent() {
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <span
                           className={`text-[11px] ${
-                            isUnassigned ? 'text-amber-400/90 font-mono italic' : 'text-neutral-200'
+                            isUnassigned ? 'text-[#A66A20]/90 font-mono italic' : 'text-[#263238]'
                           }`}
                         >
                           {task.assignedOperator || 'Unassigned'}
@@ -353,10 +353,10 @@ function ConciergeOperationsQueueContent() {
                           )}
                           <Link
                             href={`/concierge/tasks/${task.id}`}
-                            className="px-3 py-1 text-[11px] font-medium text-neutral-200 hover:text-white bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-md transition-colors inline-flex items-center gap-1"
+                            className="px-3 py-1 text-[11px] font-medium text-[#263238] hover:text-[#173C32] bg-[#EEF0EA] hover:bg-[#DDE2DB] border border-[#DDE2DB] rounded-md transition-colors inline-flex items-center gap-1"
                           >
                             <span>Open</span>
-                            <ChevronRight className="h-3 w-3 text-neutral-400" />
+                            <ChevronRight className="h-3 w-3 text-[#68736D]" />
                           </Link>
                         </div>
                       </td>
