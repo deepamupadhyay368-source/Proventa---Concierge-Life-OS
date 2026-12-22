@@ -461,31 +461,33 @@ export default function ValuationReportViewPage() {
             </div>
           )}
 
-          {/* 4. 12-Factor Valuation Intelligence Framework Matrix */}
+          {/* 4. 12-Factor Property Valuation, Investment & Market Intelligence Matrix */}
           {twelveFactorResults && twelveFactorResults.length > 0 && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#173C32]" />
-                  <span>Section 4 &bull; 12-Factor Valuation Intelligence Framework Matrix</span>
+              <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1F2421] flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#142E24]" />
+                  <span>Section 4 &bull; 12-Factor Property Valuation, Investment &amp; Market Intelligence Matrix</span>
                 </h3>
-                <span className="text-[10px] font-mono text-[#173C32] font-bold">
-                  All 12 Institutional Factors Evaluated
+                <span className="text-[10px] font-mono text-[#8C6D46] font-bold uppercase tracking-wider">
+                  All 12 Core Factors Evaluated
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {twelveFactorResults.map((factor, idx) => (
+                {twelveFactorResults.map((factor, idx) => {
+                  const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+                  return (
                   <div
                     key={factor.factorId || idx}
-                    className="p-4 bg-white border border-[#DDE2DB] space-y-2.5 text-xs font-mono hover:border-[#173C32] transition-colors"
+                    className="p-5 bg-[#FAF8F3] border border-[#E2DDD3] space-y-2.5 text-xs font-mono hover:border-[#142E24] transition-colors"
                   >
-                    <div className="flex items-start justify-between gap-2 border-b border-[#DDE2DB] pb-2">
+                    <div className="flex items-start justify-between gap-2 border-b border-[#E2DDD3] pb-2.5">
                       <div className="space-y-0.5">
-                        <span className="text-[9px] uppercase tracking-wider text-[#68736D] block">
-                          Factor {String(idx + 1).padStart(2, '0')} &bull; {factor.valuationImpactType.replace('_', ' ')}
+                        <span className="text-[9px] uppercase tracking-[0.18em] text-[#8C6D46] block font-semibold">
+                          {romans[idx] || idx + 1} &middot; Factor {String(idx + 1).padStart(2, '0')} &bull; {factor.valuationImpactType.replace('_', ' ')}
                         </span>
-                        <h4 className="font-sans font-bold text-sm text-[#263238]">
+                        <h4 className="font-editorial text-base text-[#1F2421]">
                           {factor.factorName}
                         </h4>
                       </div>
@@ -540,19 +542,20 @@ export default function ValuationReportViewPage() {
                       </div>
                     )}
 
-                    <div className="pt-2 border-t border-[#DDE2DB] flex items-center justify-between text-[10px] text-[#68736D]">
+                    <div className="pt-2 border-t border-[#E2DDD3] flex items-center justify-between text-[10px] text-[#636B64]">
                       <span className="truncate max-w-[200px]" title={factor.sourceReferences.map((s) => s.sourceName).join(', ')}>
                         Src: {factor.sourceReferences.map((s) => s.sourceName).join(', ') || 'Statutory Benchmarks'}
                       </span>
                       <span>Verified: {factor.lastVerifiedAt}</span>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* 5. Statutory Acquisition Taxes & Ownership Cost Schedule (Factor 11) */}
+          {/* 5. Statutory Acquisition Taxes & Ownership Cost Schedule (Factor 10) */}
           {ownershipCostSummary && (
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-2">

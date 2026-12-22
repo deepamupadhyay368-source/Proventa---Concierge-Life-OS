@@ -195,36 +195,36 @@ export default function ProventaPricePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F6F4EE] text-[#1F2421] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Clean Institutional Mode Switcher */}
-        <div className="border-b border-[#DDE2DB] bg-[#FFFFFF] border rounded-[4px] px-5 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-6 overflow-x-auto">
+        {/* Architectural Real Estate Mode Switcher */}
+        <div className="border-b border-[#E2DDD3] bg-[#FFFFFF] border px-6 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-8 overflow-x-auto">
             <button
               type="button"
               onClick={() => setWorkspaceMode('MULTI_METHOD')}
-              className={`py-3 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+              className={`py-3.5 text-xs font-semibold tracking-wide whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'MULTI_METHOD'
-                  ? 'border-[#173C32] text-[#173C32]'
-                  : 'border-transparent text-[#68736D] hover:text-[#263238]'
+                  ? 'border-[#142E24] text-[#142E24]'
+                  : 'border-transparent text-[#636B64] hover:text-[#1F2421]'
               }`}
             >
-              Multi-Method Valuation Engine (11 Asset Classes &middot; 5 Engines)
+              12-Factor &amp; 5-Method Valuation Studio
             </button>
             <button
               type="button"
               onClick={() => setWorkspaceMode('RESIDENTIAL_12_FACTOR')}
-              className={`py-3 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+              className={`py-3.5 text-xs font-semibold tracking-wide whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'RESIDENTIAL_12_FACTOR'
-                  ? 'border-[#173C32] text-[#173C32]'
-                  : 'border-transparent text-[#68736D] hover:text-[#263238]'
+                  ? 'border-[#142E24] text-[#142E24]'
+                  : 'border-transparent text-[#636B64] hover:text-[#1F2421]'
               }`}
             >
-              12-Factor Residential Dossier (Step-by-Step Flow)
+              12-Factor Residential Dossier (Guided Appraisal)
             </button>
           </div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#B59A70] pb-2 sm:pb-0 font-semibold">
-            Free Access Policy Active
+          <span className="text-[10px] uppercase tracking-[0.18em] text-[#8C6D46] pb-2 sm:pb-0 font-semibold">
+            Complimentary Advisory Access
           </span>
         </div>
 

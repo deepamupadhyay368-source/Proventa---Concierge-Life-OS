@@ -6,12 +6,14 @@ import {
   evaluateLocationMicroMarket,
   evaluateExistingInfrastructure,
   evaluateUpcomingInfrastructure,
+  evaluateInfrastructureAndFutureDevelopment,
   evaluateRegisteredTransactions,
   evaluateMarketSupplyDemand,
   evaluateLegalStatutory,
   evaluateBuildingCondition,
   evaluateEnvironmentalRisks,
   evaluateFinancialOwnershipCosts,
+  evaluateRentalAndIncomePotential,
   evaluateEconomicMarketTrends,
   ValuationPropertyInput,
   ValuationContextInput,
@@ -225,20 +227,38 @@ describe('PROVENTA Phase 6: 12-Factor Residential Valuation Intelligence Framewo
       expect(result.costSummary).toBeDefined();
       expect(result.costSummary.statutoryCosts.stampDutyRupees).toBe(441000);
 
-      // Verify all factor IDs are present in sequence
+      // Verify all 12 canonical factor IDs are present in sequence
       const factorIds = result.factors.map((f) => f.factorId);
       expect(factorIds).toContain('FACTOR_01_PROPERTY_CHARACTERISTICS');
       expect(factorIds).toContain('FACTOR_02_PROJECT_DEVELOPER_QUALITY');
       expect(factorIds).toContain('FACTOR_03_LOCATION_MICRO_MARKET');
-      expect(factorIds).toContain('FACTOR_04_EXISTING_INFRASTRUCTURE');
-      expect(factorIds).toContain('FACTOR_05_UPCOMING_INFRASTRUCTURE');
+      expect(factorIds).toContain('FACTOR_04_INFRASTRUCTURE_FUTURE_DEVELOPMENT');
       expect(factorIds).toContain('FACTOR_06_REGISTERED_TRANSACTIONS');
       expect(factorIds).toContain('FACTOR_07_MARKET_SUPPLY_DEMAND');
       expect(factorIds).toContain('FACTOR_08_LEGAL_STATUTORY');
       expect(factorIds).toContain('FACTOR_09_BUILDING_CONDITION');
       expect(factorIds).toContain('FACTOR_10_ENVIRONMENTAL_RISKS');
       expect(factorIds).toContain('FACTOR_11_FINANCIAL_OWNERSHIP_COSTS');
+      expect(factorIds).toContain('FACTOR_11_RENTAL_INCOME_POTENTIAL');
       expect(factorIds).toContain('FACTOR_12_ECONOMIC_MARKET_TRENDS');
+    });
+
+    it('Factor 04 & Factor 11: evaluates combined infrastructure & rental income potential with abstention on missing rentals', () => {
+      const infra = evaluateInfrastructureAndFutureDevelopment(sampleContext);
+      expect(infra.factorId).toBe('FACTOR_04_INFRASTRUCTURE_FUTURE_DEVELOPMENT');
+      expect(infra.factorName).toBe('Infrastructure & Future Development');
+
+      const rentalVerified = evaluateRentalAndIncomePotential(sampleProperty, {
+        ...sampleContext,
+        grossRentalYieldPercent: 3.5,
+        indicativeMonthlyRentRupees: 26000,
+        verifiedRentalObservationsCount: 2,
+      });
+      expect(rentalVerified.factorId).toBe('FACTOR_11_RENTAL_INCOME_POTENTIAL');
+      expect(rentalVerified.assessmentStatus).toBe('VERIFIED');
+
+      const rentalMissing = evaluateRentalAndIncomePotential(sampleProperty, sampleContext);
+      expect(rentalMissing.assessmentStatus).toBe('INSUFFICIENT_DATA');
     });
 
     it('triggers master risk gate when quarantined project is evaluated', () => {

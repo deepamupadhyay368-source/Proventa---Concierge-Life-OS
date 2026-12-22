@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { LivingArchitecturalJourney } from '@/components/living/LivingArchitecturalJourney';
 import { CorporateMarketSnapshot } from '@/components/real-estate/CorporateMarketSnapshot';
+import { TwelveFactorMonograph } from '@/components/real-estate/TwelveFactorMonograph';
 import {
   ExecutiveBanner,
   InstitutionalCard,
@@ -21,24 +22,24 @@ import {
 
 const FEATURED_SYSTEMS = [
   {
-    code: '01',
-    tag: 'Free Valuation Access',
-    title: 'Multi-Method Valuation Engine',
+    code: 'I',
+    tag: '12-Factor Appraisal',
+    title: 'Property Valuation & Investment Studio',
     href: '/price',
     icon: Calculator,
     cta: 'Open Valuation Studio',
     description:
-      'Independent valuation across 11 asset categories using 5 institutional methodologies, Market/Rental/Investment outputs, GujRERA carpet standards, and Jantri calibration.',
+      'Combines all 12 core valuation factors—property specs, developer record, location, infrastructure, Sub-Registrar deeds, supply-demand, legal checks, depreciation, environmental risks, ownership costs, rental yield, and macro cycles—into one investment dossier.',
   },
   {
-    code: '02',
-    tag: '5-Engine Due Diligence',
-    title: 'Risk Intelligence & Title Screening',
+    code: 'II',
+    tag: 'Title & RERA Screening',
+    title: 'Risk Intelligence & Legal Due Diligence',
     href: '/dashboard/risk-intelligence',
     icon: ShieldCheck,
     cta: 'Open Risk Workbench',
     description:
-      'Structured title-chain indicators, litigation screening, GujRERA escrow disclosures, promoter financial health, and non-clearance analytical flags.',
+      'Structured title-chain indicators, litigation screening, GujRERA escrow disclosures, promoter financial track record, and clear statutory risk flags.',
   },
 ];
 
@@ -92,39 +93,42 @@ export default function RealEstateIntelligenceHomePage() {
       <LivingArchitecturalJourney />
 
       {/* INSTITUTIONAL THESIS & PLATFORM TELEMETRY BAND */}
-      <section className="bg-[#FFFFFF] border-t border-[#DDE2DB] py-14 lg:py-16">
+      <section className="bg-[#FFFFFF] border-t border-[#E2DDD3] py-14 lg:py-16">
         <PageContainer>
           <ExecutiveBanner
-            eyebrow="PROVENTA · INSTITUTIONAL STANDARD"
-            title="Know your property. Know its value."
-            description="Built for property owners, institutional buyers, and analysts who demand verifiable statutory records, strict carpet-area normalization, and zero conflict of interest."
-            badges={<StatusBadge tone="accent">Evidence Governed</StatusBadge>}
+            eyebrow="PROVENTA · REAL ESTATE VALUE INTELLIGENCE"
+            title="Know your property. Know its true value."
+            description="An architectural real-estate advisory and valuation platform uniting usable RERA carpet normalization, Sub-Registrar sale deeds, and all 12 core value factors."
+            badges={<StatusBadge tone="accent">12-Factor Method</StatusBadge>}
             actions={
               <>
                 <Link
                   href="/price"
-                  className="px-5 py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors inline-flex items-center gap-2"
+                  className="px-5 py-2.5 bg-[#FFFFFF] hover:bg-[#F1EDE4] text-[#142E24] text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors inline-flex items-center gap-2"
                 >
-                  <span>Start Free Valuation</span>
+                  <span>Value a Property</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/methodology"
-                  className="px-5 py-2.5 border border-white/30 hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors"
+                  className="px-5 py-2.5 border border-white/30 hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors"
                 >
-                  Read Methodology
+                  12-Factor Standard
                 </Link>
               </>
             }
             metrics={[
-              { label: 'Asset Categories', value: '11 Supported' },
-              { label: 'Valuation Engines', value: '5 Independent' },
-              { label: 'Gujarat Coverage', value: '13 Corridors' },
-              { label: 'Risk Screening', value: '5 Due Diligence' },
+              { label: 'Core Factors', value: '12 Analytical' },
+              { label: 'Valuation Methods', value: '5 Independent' },
+              { label: 'Asset Classes', value: '11 Supported' },
+              { label: 'Gujarat Corridors', value: '13 Indexed' },
             ]}
           />
         </PageContainer>
       </section>
+
+      {/* THE 12 CORE FACTORS OF PROVENTA REAL ESTATE VALUE INTELLIGENCE */}
+      <TwelveFactorMonograph />
 
       {/* LIVE API-BACKED GUJARAT MARKET BENCHMARKS & PROJECT LEDGER */}
       <CorporateMarketSnapshot />

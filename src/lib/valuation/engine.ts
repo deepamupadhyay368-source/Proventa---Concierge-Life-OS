@@ -830,6 +830,9 @@ export async function calculateValuationForRequest(
     projectName: request.project?.name,
     askingPriceLakhs: request.askingPriceLakhs,
     targetOfferLakhs: request.targetOfferLakhs,
+    grossRentalYieldPercent: yieldPct,
+    indicativeMonthlyRentRupees: monthlyRentRupees,
+    verifiedRentalObservationsCount: verifiedRentals.length,
     verifiedTransactions: eligibleRegistered.map((c) => ({
       id: c.id,
       deedId: c.deedOrListingId,

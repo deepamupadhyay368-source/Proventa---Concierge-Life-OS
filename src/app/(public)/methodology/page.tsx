@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Shield, CheckCircle, Database, FileSpreadsheet, Scale, AlertTriangle, ArrowRight, BookOpen } from 'lucide-react';
+import { TwelveFactorMonograph } from '@/components/real-estate/TwelveFactorMonograph';
 
 export default function MethodologyPage() {
   const pillars = [
@@ -83,14 +84,19 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      {/* The 6 Pillars */}
+      {/* The 12 Core Factors of Real Estate Value Intelligence */}
+      <section className="-mx-4 sm:-mx-6 lg:-mx-8">
+        <TwelveFactorMonograph compact showCta={false} />
+      </section>
+
+      {/* Core Analytical Foundations */}
       <section className="space-y-8">
-        <div className="border-b border-[#DDE2DB] pb-3">
-          <h2 className="font-display text-2xl font-bold text-[#263238]">
-            The Six Pillars of PROVENTA Valuation
+        <div className="border-b border-[#E2DDD3] pb-3">
+          <h2 className="font-display text-2xl font-bold text-[#1F2421]">
+            Six Foundational Underwriting Standards
           </h2>
-          <p className="text-xs text-[#68736D] mt-1">
-            An algorithmic hedonic model replacing guesswork with empirical property parameters.
+          <p className="text-xs text-[#5C645E] mt-1">
+            How our five valuation methodologies and twelve core factors work together without guesswork.
           </p>
         </div>
 
