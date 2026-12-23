@@ -371,15 +371,15 @@ export function LivingArchitecturalJourney() {
                   className="absolute inset-x-8 grid grid-cols-12 gap-8 items-center"
                 >
                   {/* Left Architectural Narrative Panel */}
-                  <div className="col-span-7 space-y-5">
+                  <div className={idx === 0 ? 'col-span-7 bg-[#FAF6EE]/95 backdrop-blur-sm border border-[#DDD5C5] border-l-4 border-l-[#9C7A4C] p-8 xl:p-10 space-y-5 shadow-xl' : 'col-span-7 space-y-5'}>
                     <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#FCFBF7] border border-[#DDD5C5] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1A2E25] shadow-sm">
                       <span className="text-[#9C7A4C] font-mono">{ch.num}</span>
-                      <span>{ch.code}</span>
+                      <span>{idx === 0 ? '12-FACTOR PROPERTY VALUE INTELLIGENCE' : ch.code}</span>
                     </div>
 
                     <h1
-                      className={`font-editorial text-4xl xl:text-[54px] font-normal tracking-tight leading-[1.06] ${
-                        isLightFrame ? 'text-[#1D1B18]' : 'text-[#FCFBF7]'
+                      className={`font-editorial text-4xl xl:text-[52px] font-normal tracking-tight leading-[1.06] ${
+                        idx === 0 || isLightFrame ? 'text-[#1D1B18]' : 'text-[#FCFBF7]'
                       }`}
                     >
                       {ch.headline}
@@ -387,7 +387,7 @@ export function LivingArchitecturalJourney() {
 
                     <p
                       className={`text-sm xl:text-base leading-relaxed max-w-xl ${
-                        isLightFrame ? 'text-[#4B5563]' : 'text-[#E5E9F0]'
+                        idx === 0 || isLightFrame ? 'text-[#5A564E]' : 'text-[#E5E9F0]'
                       }`}
                     >
                       {ch.body}
@@ -440,6 +440,37 @@ export function LivingArchitecturalJourney() {
 
                   {/* Right Contextual Intelligence Card (Live Data / Interactive Controls) */}
                   <div className="col-span-5">
+                    {idx === 0 && (
+                      <div className="bg-[#FAF6EE]/95 backdrop-blur-sm border border-[#DDD5C5] border-t-2 border-t-[#9C7A4C] p-6 space-y-4 shadow-xl">
+                        <div className="flex items-center justify-between border-b border-[#DDD5C5] pb-3">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9C7A4C]">
+                            12-Factor Appraisal Architecture
+                          </span>
+                          <span className="text-[10px] font-semibold text-[#1A2E25] bg-[#EBE4D7] px-2 py-0.5">
+                            Ahmedabad &amp; Gujarat
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2.5 text-xs">
+                          <div className="p-2.5 bg-[#FCFBF7] border border-[#DDD5C5]">
+                            <span className="text-[10px] uppercase tracking-wider text-[#615B52] block">I &ndash; IV</span>
+                            <span className="font-editorial text-sm text-[#1D1B18]">Characteristics, Developer, Location &amp; Infra</span>
+                          </div>
+                          <div className="p-2.5 bg-[#FCFBF7] border border-[#DDD5C5]">
+                            <span className="text-[10px] uppercase tracking-wider text-[#615B52] block">V &ndash; VIII</span>
+                            <span className="font-editorial text-sm text-[#1D1B18]">Sale Deeds, Supply-Demand, Legal &amp; Condition</span>
+                          </div>
+                          <div className="p-2.5 bg-[#FCFBF7] border border-[#DDD5C5]">
+                            <span className="text-[10px] uppercase tracking-wider text-[#615B52] block">IX &ndash; XII</span>
+                            <span className="font-editorial text-sm text-[#1D1B18]">Risks, Ownership Costs, Rental Yield &amp; Macro</span>
+                          </div>
+                          <div className="p-2.5 bg-[#1A2E25] text-[#FCFBF7] flex flex-col justify-center">
+                            <span className="text-[10px] uppercase tracking-wider text-[#C2A373] block">Output</span>
+                            <span className="font-editorial text-sm">Evidence-Backed Valuation Dossier</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {idx === 2 && (
                       <div className="bg-[#FCFBF7] border border-[#DDD5C5] p-5 space-y-3 text-xs shadow-lg">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9C7A4C]">
