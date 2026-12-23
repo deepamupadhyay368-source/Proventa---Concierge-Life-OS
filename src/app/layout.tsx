@@ -86,7 +86,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#F7F7F2',
+  themeColor: '#F5F1E8',
 };
 
 export default function RootLayout({
@@ -100,7 +100,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${sansFont.variable} ${displayFont.variable}`}
     >
-      <body className="min-h-screen bg-[#F7F7F2] text-[#263238] antialiased selection:bg-[#173C32] selection:text-white overflow-x-hidden">
+      <body className="min-h-screen bg-[#F5F1E8] text-[#1D1B18] antialiased selection:bg-[#1A2E25] selection:text-[#FCFBF7] overflow-x-hidden">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

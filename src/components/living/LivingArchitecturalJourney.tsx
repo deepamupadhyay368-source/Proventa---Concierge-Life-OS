@@ -378,7 +378,7 @@ export function LivingArchitecturalJourney() {
                     </div>
 
                     <h1
-                      className={`text-4xl xl:text-5xl font-bold tracking-tight leading-[1.06] ${
+                      className={`font-editorial text-4xl xl:text-[54px] font-normal tracking-tight leading-[1.06] ${
                         isLightFrame ? 'text-[#1D1B18]' : 'text-[#FCFBF7]'
                       }`}
                     >

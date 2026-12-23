@@ -18,17 +18,17 @@ const config: Config = {
       colors: {
         // PROVENTA REAL ESTATE INTELLIGENCE OFFICIAL PALETTE
         institutional: {
-        bg: '#F7F7F2',
-        primary: '#173C32',
-        text: '#263238',
-        secondary: '#68736D',
-        border: '#DDE2DB',
-        accent: '#B59A70',
-        surface: '#FFFFFF',
-        success: '#28734D',
+        bg: '#F5F1E8',
+        primary: '#1A2E25',
+        text: '#1D1B18',
+        secondary: '#615B52',
+        border: '#DDD5C5',
+        accent: '#9C7A4C',
+        surface: '#FCFBF7',
+        success: '#256347',
         warning: '#A66A20',
-        danger: '#B44343',
-        muted: '#EEF0EA',
+        danger: '#9E3B3B',
+        muted: '#EBE4D7',
       },
       proventa: {
           navy: '#202B3C',
