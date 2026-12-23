@@ -35,15 +35,15 @@ export default async function LoginPage({
         ) : undefined
       }
       footerAction={
-        <div className="border border-[#DDE2DB] rounded-[4px] bg-[#FFFFFF] p-4 text-xs text-[#263238] flex items-center justify-between">
-          <span className="text-[#68736D]">New to PROVENTA?</span>
+        <div className="border border-[#DDD5C5] rounded-[4px] bg-[#FFFFFF] p-4 text-xs text-[#1D1B18] flex items-center justify-between">
+          <span className="text-[#615B52]">New to PROVENTA?</span>
           <Link
             href={
               params.callbackUrl
                 ? `/signup?callbackUrl=${encodeURIComponent(params.callbackUrl)}`
                 : '/signup'
             }
-            className="text-[#173C32] hover:underline font-semibold"
+            className="text-[#1A2E25] hover:underline font-semibold"
           >
             Create Account &rarr;
           </Link>

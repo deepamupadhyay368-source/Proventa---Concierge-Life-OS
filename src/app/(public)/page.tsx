@@ -88,7 +88,7 @@ const PLATFORM_PILLARS = [
 
 export default function RealEstateIntelligenceHomePage() {
   return (
-    <div className="font-sans bg-[#F7F7F2] text-[#263238] overflow-x-clip">
+    <div className="font-sans bg-[#F5F1E8] text-[#1D1B18] overflow-x-clip">
       {/* PROVENTA LIVING INTERFACE — 7-CHAPTER SCROLL-CONTROLLED ARCHITECTURAL JOURNEY */}
       <LivingArchitecturalJourney />
 
@@ -134,7 +134,7 @@ export default function RealEstateIntelligenceHomePage() {
       <CorporateMarketSnapshot />
 
       {/* INSTITUTIONAL PLATFORM MODULES — ASYMMETRIC ARCHITECTURAL SUITE */}
-      <section className="bg-[#FFFFFF] border-t border-[#DDE2DB] py-16 lg:py-20">
+      <section className="bg-[#FFFFFF] border-t border-[#DDD5C5] py-16 lg:py-20">
         <PageContainer className="space-y-10">
           <SectionHeader
             eyebrow="PROVENTA Platform Architecture"
@@ -143,7 +143,7 @@ export default function RealEstateIntelligenceHomePage() {
             actions={
               <Link
                 href="/market-intelligence"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#173C32] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#1A2E25] hover:underline"
               >
                 <span>Inspect Full Terminal</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -157,28 +157,28 @@ export default function RealEstateIntelligenceHomePage() {
               const Icon = sys.icon;
               return (
                 <Link key={sys.href} href={sys.href} className="group block">
-                  <InstitutionalCard className="h-full p-6 sm:p-7 border-t-2 border-t-[#173C32] group-hover:border-[#173C32] transition-colors flex flex-col justify-between gap-6">
+                  <InstitutionalCard className="h-full p-6 sm:p-7 border-t-2 border-t-[#1A2E25] group-hover:border-[#1A2E25] transition-colors flex flex-col justify-between gap-6">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="font-mono text-xs font-bold text-[#B59A70]">
+                          <span className="font-mono text-xs font-bold text-[#9C7A4C]">
                             {sys.code}
                           </span>
-                          <span className="h-3 w-px bg-[#DDE2DB]" />
+                          <span className="h-3 w-px bg-[#DDD5C5]" />
                           <StatusBadge tone="primary">{sys.tag}</StatusBadge>
                         </div>
-                        <div className="h-9 w-9 rounded-[3px] bg-[#EEF0EA] text-[#173C32] flex items-center justify-center group-hover:bg-[#173C32] group-hover:text-white transition-colors">
+                        <div className="h-9 w-9 rounded-[3px] bg-[#EBE4D7] text-[#1A2E25] flex items-center justify-center group-hover:bg-[#1A2E25] group-hover:text-white transition-colors">
                           <Icon className="w-4 h-4" />
                         </div>
                       </div>
-                      <h3 className="font-editorial text-xl sm:text-2xl font-normal text-[#263238]">
+                      <h3 className="font-editorial text-xl sm:text-2xl font-normal text-[#1D1B18]">
                         {sys.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#68736D] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#615B52] leading-relaxed">
                         {sys.description}
                       </p>
                     </div>
-                    <div className="pt-4 border-t border-[#DDE2DB] flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#173C32]">
+                    <div className="pt-4 border-t border-[#DDD5C5] flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#1A2E25]">
                       <span>{sys.cta}</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </div>
@@ -196,23 +196,23 @@ export default function RealEstateIntelligenceHomePage() {
                 <Link key={pillar.href} href={pillar.href} className="group block">
                   <InstitutionalCard
                     muted
-                    className="h-full p-5 hover:bg-[#FFFFFF] hover:border-[#173C32] transition-colors flex flex-col justify-between gap-4"
+                    className="h-full p-5 hover:bg-[#FFFFFF] hover:border-[#1A2E25] transition-colors flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-bold text-[#B59A70]">
+                        <span className="font-mono text-[11px] font-bold text-[#9C7A4C]">
                           {pillar.code}
                         </span>
-                        <div className="h-8 w-8 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-[#173C32] flex items-center justify-center group-hover:bg-[#173C32] group-hover:text-[#FFFFFF] transition-colors">
+                        <div className="h-8 w-8 rounded-[3px] bg-[#FFFFFF] border border-[#DDD5C5] text-[#1A2E25] flex items-center justify-center group-hover:bg-[#1A2E25] group-hover:text-[#FFFFFF] transition-colors">
                           <Icon className="w-3.5 h-3.5" />
                         </div>
                       </div>
-                      <h3 className="text-sm font-bold text-[#263238]">{pillar.title}</h3>
-                      <p className="text-xs text-[#68736D] leading-relaxed">
+                      <h3 className="text-sm font-bold text-[#1D1B18]">{pillar.title}</h3>
+                      <p className="text-xs text-[#615B52] leading-relaxed">
                         {pillar.description}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#173C32]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#1A2E25]">
                       <span>Explore</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </span>
@@ -225,31 +225,31 @@ export default function RealEstateIntelligenceHomePage() {
       </section>
 
       {/* EXECUTIVE CTA BAND */}
-      <section className="bg-[#F7F7F2] border-t border-[#DDE2DB] py-14">
+      <section className="bg-[#F5F1E8] border-t border-[#DDD5C5] py-14">
         <PageContainer>
-          <InstitutionalCard className="p-7 sm:p-9 border-l-4 border-l-[#173C32] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <InstitutionalCard className="p-7 sm:p-9 border-l-4 border-l-[#1A2E25] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#173C32]">
-                <ShieldCheck className="w-4 h-4 text-[#B59A70]" />
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#1A2E25]">
+                <ShieldCheck className="w-4 h-4 text-[#9C7A4C]" />
                 <span>Evidence-Governed Real Estate Intelligence</span>
               </div>
-              <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#263238]">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#1D1B18]">
                 Enter Your PROVENTA Member Workspace
               </h2>
-              <p className="text-xs sm:text-sm text-[#68736D] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#615B52] leading-relaxed">
                 Generate free multi-method valuation dossiers, screen RERA &amp; title risk indicators, maintain watchlists, and inspect live Gujarat benchmarks.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/price"
-                className="px-6 py-3 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors"
+                className="px-6 py-3 bg-[#1A2E25] hover:bg-[#13221B] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors"
               >
                 Generate Free Valuation
               </Link>
               <Link
                 href="/dashboard"
-                className="px-6 py-3 border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#263238] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors"
+                className="px-6 py-3 border border-[#DDD5C5] bg-[#FFFFFF] hover:bg-[#EBE4D7] text-[#1D1B18] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors"
               >
                 Open Dashboard
               </Link>

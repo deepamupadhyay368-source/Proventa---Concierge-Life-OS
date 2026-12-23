@@ -4,84 +4,84 @@
 
 @layer base {
   :root {
-    /* PROVENTA — THEME A: MODERN INSTITUTIONAL REAL ESTATE INTELLIGENCE */
-    --bg-app: #F7F7F2;
-    --color-primary: #173C32;
-    --color-text: #263238;
-    --color-text-secondary: #68736D;
-    --color-border: #DDE2DB;
-    --color-accent: #B59A70;
-    --color-surface: #FFFFFF;
-    --color-success: #28734D;
+    /* PROVENTA — ATELIER TRAVERTINE & DEEP OLIVE REAL ESTATE THEME */
+    --bg-app: #F5F1E8;
+    --color-primary: #1A2E25;
+    --color-text: #1D1B18;
+    --color-text-secondary: #615B52;
+    --color-border: #DDD5C5;
+    --color-accent: #9C7A4C;
+    --color-surface: #FCFBF7;
+    --color-success: #256347;
     --color-warning: #A66A20;
-    --color-danger: #B44343;
-    --color-muted: #EEF0EA;
+    --color-danger: #9E3B3B;
+    --color-muted: #EBE4D7;
 
-    --background: 60 22% 96%;          /* #F7F7F2 */
-    --foreground: 200 19% 18%;        /* #263238 */
+    --background: 42 36% 94%;          /* #F5F1E8 */
+    --foreground: 36 9% 11%;           /* #1D1B18 */
 
-    --card: 0 0% 100%;                /* #FFFFFF */
-    --card-foreground: 200 19% 18%;   /* #263238 */
+    --card: 45 45% 98%;                /* #FCFBF7 */
+    --card-foreground: 36 9% 11%;      /* #1D1B18 */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 200 19% 18%;
+    --popover: 45 45% 98%;
+    --popover-foreground: 36 9% 11%;
 
-    /* Primary Forest Ink: #173C32 */
-    --primary: 164 45% 16%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary Architectural Olive-Espresso: #1A2E25 */
+    --primary: 153 28% 14%;
+    --primary-foreground: 45 45% 98%;
 
-    /* Muted Stone: #EEF0EA */
-    --secondary: 80 18% 93%;
-    --secondary-foreground: 200 19% 18%;
+    /* Muted Sand: #EBE4D7 */
+    --secondary: 39 33% 88%;
+    --secondary-foreground: 36 9% 11%;
 
-    /* Subtle Surface: #EEF0EA */
-    --muted: 80 18% 93%;
-    --muted-foreground: 147 5% 43%;   /* #68736D */
+    /* Subtle Surface: #EBE4D7 */
+    --muted: 39 33% 88%;
+    --muted-foreground: 36 9% 35%;     /* #615B52 */
 
-    /* Restrained Gold Accent: #B59A70 */
-    --accent: 37 32% 57%;
-    --accent-foreground: 0 0% 100%;
+    /* Burnished Champagne Brass: #9C7A4C */
+    --accent: 35 34% 45%;
+    --accent-foreground: 45 45% 98%;
 
-    --gold: 37 32% 57%;
+    --gold: 35 34% 45%;
 
-    /* Danger: #B44343 */
-    --destructive: 0 46% 48%;
-    --destructive-foreground: 0 0% 100%;
+    /* Danger: #9E3B3B */
+    --destructive: 0 46% 42%;
+    --destructive-foreground: 45 45% 98%;
 
-    /* Hairline Borders: #DDE2DB */
-    --border: 103 10% 87%;
-    --input: 103 10% 87%;
-    --ring: 164 45% 16%;
+    /* Limestone Hairline Borders: #DDD5C5 */
+    --border: 40 24% 82%;
+    --input: 40 24% 82%;
+    --ring: 153 28% 14%;
 
-    --radius: 4px;
+    --radius: 2px;
 
-    /* Institutional Typography */
+    /* Architectural Editorial Typography */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Georgia', 'Cambria', 'Times New Roman', Times, serif;
     --font-mono: 'JetBrains Mono', 'Geist Mono', 'SFMono-Regular', 'Roboto Mono', 'Menlo', monospace;
   }
 
-  /* Enforce light institutional appearance regardless of .dark class */
+  /* Enforce cohesive warm travertine light appearance regardless of .dark class */
   .dark {
-    --background: 60 22% 96%;
-    --foreground: 200 19% 18%;
-    --card: 0 0% 100%;
-    --card-foreground: 200 19% 18%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 200 19% 18%;
-    --primary: 164 45% 16%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 80 18% 93%;
-    --secondary-foreground: 200 19% 18%;
-    --muted: 80 18% 93%;
-    --muted-foreground: 147 5% 43%;
-    --accent: 37 32% 57%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 46% 48%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 103 10% 87%;
-    --input: 103 10% 87%;
-    --ring: 164 45% 16%;
+    --background: 42 36% 94%;
+    --foreground: 36 9% 11%;
+    --card: 45 45% 98%;
+    --card-foreground: 36 9% 11%;
+    --popover: 45 45% 98%;
+    --popover-foreground: 36 9% 11%;
+    --primary: 153 28% 14%;
+    --primary-foreground: 45 45% 98%;
+    --secondary: 39 33% 88%;
+    --secondary-foreground: 36 9% 11%;
+    --muted: 39 33% 88%;
+    --muted-foreground: 36 9% 35%;
+    --accent: 35 34% 45%;
+    --accent-foreground: 45 45% 98%;
+    --destructive: 0 46% 42%;
+    --destructive-foreground: 45 45% 98%;
+    --border: 40 24% 82%;
+    --input: 40 24% 82%;
+    --ring: 153 28% 14%;
   }
 }
 
@@ -92,25 +92,25 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #F7F7F2;
-    color: #263238;
+    background-color: #F5F1E8;
+    color: #1D1B18;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
   body {
-    background-color: #F7F7F2;
-    color: #263238;
+    background-color: #F5F1E8;
+    color: #1D1B18;
     font-family: var(--font-sans);
     min-height: 100vh;
-    letter-spacing: -0.011em;
+    letter-spacing: -0.008em;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: #173C32;
-    color: #FFFFFF;
+    background-color: #1A2E25;
+    color: #FCFBF7;
   }
 
   .tabular-nums {
@@ -134,19 +134,24 @@
 
 @layer utilities {
   .font-editorial {
-    font-family: var(--font-sans);
-    letter-spacing: -0.025em;
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
   }
 
   .editorial-rule {
     height: 1px;
-    background-color: #DDE2DB;
+    background-color: #DDD5C5;
     width: 100%;
   }
 
   .editorial-rule-subtle {
     height: 1px;
-    background-color: #EEF0EA;
+    background-color: #EBE4D7;
     width: 100%;
   }
 }

@@ -23,7 +23,7 @@ export default async function PublicLayout({ children }: { children: React.React
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F2] text-[#263238] selection:bg-[#173C32] selection:text-white selection:text-white font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-[#F5F1E8] text-[#1D1B18] selection:bg-[#1A2E25] selection:text-[#FCFBF7] font-sans antialiased">
       <RealEstateTerminalNav initialSession={initialSession} />
       <main className="flex-1">{children}</main>
       <RealEstateTerminalFooter />

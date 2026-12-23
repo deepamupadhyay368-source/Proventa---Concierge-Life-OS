@@ -46,15 +46,15 @@ export function SectionHeader({
     >
       <div className={cn('space-y-1.5', align === 'center' ? 'max-w-2xl' : 'max-w-3xl')}>
         {eyebrow && (
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B59A70]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9C7A4C]">
             {eyebrow}
           </p>
         )}
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263238]">
+        <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#1D1B18]">
           {title}
         </h2>
         {subtitle && (
-          <p className="text-sm sm:text-base text-[#68736D] leading-relaxed">{subtitle}</p>
+          <p className="text-sm sm:text-base text-[#615B52] leading-relaxed">{subtitle}</p>
         )}
       </div>
       {actions && <div className="shrink-0 flex flex-wrap items-center gap-2.5">{actions}</div>}
@@ -71,8 +71,8 @@ export function InstitutionalCard({
   return (
     <div
       className={cn(
-        'border border-[#DDE2DB] rounded-[4px] shadow-[0_1px_2px_rgba(38,50,56,0.04)]',
-        muted ? 'bg-[#EEF0EA]/60' : 'bg-[#FFFFFF]',
+        'border border-[#DDD5C5] rounded-[2px] shadow-[0_1px_3px_rgba(29,27,24,0.04)]',
+        muted ? 'bg-[#EBE4D7]/60' : 'bg-[#FCFBF7]',
         className,
       )}
       {...props}
@@ -90,7 +90,7 @@ export function InstitutionalCardHeader({
   className?: string;
 }) {
   return (
-    <div className={cn('px-5 py-4 border-b border-[#DDE2DB] flex items-center justify-between gap-4', className)}>
+    <div className={cn('px-5 py-4 border-b border-[#DDD5C5] flex items-center justify-between gap-4', className)}>
       {children}
     </div>
   );
@@ -114,7 +114,7 @@ export function InstitutionalCardFooter({
   className?: string;
 }) {
   return (
-    <div className={cn('px-5 py-3.5 border-t border-[#DDE2DB] bg-[#F7F7F2]/60 flex items-center justify-between gap-3', className)}>
+    <div className={cn('px-5 py-3.5 border-t border-[#DDD5C5] bg-[#F5F1E8]/60 flex items-center justify-between gap-3', className)}>
       {children}
     </div>
   );
@@ -123,9 +123,9 @@ export function InstitutionalCardFooter({
 export type StatusTone = 'neutral' | 'primary' | 'accent' | 'success' | 'warning' | 'danger';
 
 const STATUS_STYLES: Record<StatusTone, string> = {
-  neutral: 'bg-[#EEF0EA] text-[#263238] border-[#DDE2DB]',
-  primary: 'bg-[#173C32]/10 text-[#173C32] border-[#173C32]/25',
-  accent: 'bg-[#B59A70]/15 text-[#7A623E] border-[#B59A70]/35',
+  neutral: 'bg-[#EBE4D7] text-[#1D1B18] border-[#DDD5C5]',
+  primary: 'bg-[#1A2E25]/10 text-[#1A2E25] border-[#1A2E25]/25',
+  accent: 'bg-[#9C7A4C]/15 text-[#7A623E] border-[#9C7A4C]/35',
   success: 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/25',
   warning: 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/25',
   danger: 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/25',
@@ -164,7 +164,7 @@ export function RiskIndicator({
 }) {
   const normalized = (level || 'UNVERIFIED').toUpperCase();
   let tone: StatusTone = 'neutral';
-  let dotColor = 'bg-[#68736D]';
+  let dotColor = 'bg-[#615B52]';
 
   if (normalized === 'LOW' || normalized === 'VERIFIED' || normalized === 'PASS') {
     tone = 'success';
@@ -202,35 +202,35 @@ export function MetricDisplay({
 }) {
   const accentBorder =
     accent === 'forest'
-      ? 'border-t-2 border-t-[#173C32]'
+      ? 'border-t-2 border-t-[#1A2E25]'
       : accent === 'brass'
-      ? 'border-t-2 border-t-[#B59A70]'
+      ? 'border-t-2 border-t-[#9C7A4C]'
       : accent === 'success'
-      ? 'border-t-2 border-t-[#28734D]'
+      ? 'border-t-2 border-t-[#256347]'
       : accent === 'warning'
       ? 'border-t-2 border-t-[#A66A20]'
       : accent === 'danger'
-      ? 'border-t-2 border-t-[#B44343]'
+      ? 'border-t-2 border-t-[#9E3B3B]'
       : '';
 
   return (
     <div
       className={cn(
-        'bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-4 sm:p-5 flex flex-col justify-between gap-2.5 shadow-[0_1px_2px_rgba(38,50,56,0.03)]',
+        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[2px] p-4 sm:p-5 flex flex-col justify-between gap-2.5 shadow-[0_1px_2px_rgba(29,27,24,0.03)]',
         accentBorder,
         className,
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#68736D]">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#615B52]">
           {label}
         </span>
         {badge}
       </div>
-      <div className="font-mono tabular-nums text-lg sm:text-xl xl:text-[22px] font-bold text-[#263238] tracking-tight leading-snug break-words">
+      <div className="font-editorial tabular-nums text-xl sm:text-2xl font-normal text-[#1D1B18] tracking-tight leading-snug break-words">
         {value}
       </div>
-      {subtext && <p className="text-xs text-[#68736D] leading-snug">{subtext}</p>}
+      {subtext && <p className="text-xs text-[#615B52] leading-snug">{subtext}</p>}
     </div>
   );
 }
@@ -255,30 +255,30 @@ export function ExecutiveBanner({
   return (
     <div
       className={cn(
-        'bg-[#173C32] text-[#FFFFFF] border border-[#102B24] rounded-[4px] p-6 sm:p-8 relative overflow-hidden',
+        'bg-[#1A2E25] text-[#FCFBF7] border border-[#13221B] rounded-[2px] p-6 sm:p-8 relative overflow-hidden',
         className,
       )}
     >
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#B59A70]" aria-hidden="true" />
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#C2A373]" aria-hidden="true" />
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2.5">
             {eyebrow && (
-              <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-[#B59A70]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C2A373]">
                 {eyebrow}
               </span>
             )}
             {badges && (
-              <div className="flex flex-wrap items-center gap-2 [&>*]:bg-white/15 [&>*]:text-[#FFFFFF] [&>*]:border-white/25">
+              <div className="flex flex-wrap items-center gap-2 [&>*]:bg-white/10 [&>*]:text-[#FCFBF7] [&>*]:border-white/25">
                 {badges}
               </div>
             )}
           </div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#FFFFFF]">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#FCFBF7]">
             {title}
           </h1>
           {description && (
-            <p className="text-xs sm:text-sm text-[#DDE2DB] leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#CFC8BA] leading-relaxed max-w-2xl">
               {description}
             </p>
           )}
@@ -290,10 +290,10 @@ export function ExecutiveBanner({
         <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {metrics.map((m) => (
             <div key={m.label} className="space-y-0.5">
-              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#DDE2DB]/80">
+              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#DDD5C5]/80">
                 {m.label}
               </div>
-              <div className="text-base sm:text-lg font-mono font-semibold text-[#FFFFFF] tabular-nums">
+              <div className="text-base sm:text-lg font-mono font-semibold text-[#FCFBF7] tabular-nums">
                 {m.value}
               </div>
             </div>
@@ -316,7 +316,7 @@ export function UnderlineTabBar<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn('border-b border-[#DDE2DB] overflow-x-auto', className)}>
+    <div className={cn('border-b border-[#DDD5C5] overflow-x-auto', className)}>
       <div className="flex items-center gap-1 min-w-max">
         {tabs.map((tab) => {
           const active = tab.id === activeId;
@@ -328,8 +328,8 @@ export function UnderlineTabBar<T extends string>({
               className={cn(
                 'px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer inline-flex items-center gap-1.5',
                 active
-                  ? 'border-[#173C32] text-[#173C32]'
-                  : 'border-transparent text-[#68736D] hover:text-[#263238] hover:border-[#DDE2DB]',
+                  ? 'border-[#1A2E25] text-[#1A2E25]'
+                  : 'border-transparent text-[#615B52] hover:text-[#1D1B18] hover:border-[#DDD5C5]',
               )}
             >
               <span>{tab.label}</span>
@@ -337,7 +337,7 @@ export function UnderlineTabBar<T extends string>({
                 <span
                   className={cn(
                     'text-[10px] font-mono px-1.5 py-0.5 rounded-[2px]',
-                    active ? 'bg-[#173C32] text-white' : 'bg-[#EEF0EA] text-[#68736D]',
+                    active ? 'bg-[#1A2E25] text-white' : 'bg-[#EBE4D7] text-[#615B52]',
                   )}
                 >
                   {tab.count}
@@ -361,11 +361,11 @@ export function DataTable({
   return (
     <div
       className={cn(
-        'w-full overflow-x-auto bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px]',
+        'w-full overflow-x-auto bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px]',
         className,
       )}
     >
-      <table className="w-full text-left border-collapse text-sm text-[#263238]">
+      <table className="w-full text-left border-collapse text-sm text-[#1D1B18]">
         {children}
       </table>
     </div>
@@ -382,12 +382,12 @@ export function LoadingState({
   return (
     <div
       className={cn(
-        'bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-8 flex flex-col items-center justify-center gap-3 text-center',
+        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px] p-8 flex flex-col items-center justify-center gap-3 text-center',
         className,
       )}
     >
-      <div className="h-5 w-5 border-2 border-[#DDE2DB] border-t-[#173C32] rounded-full animate-spin" />
-      <p className="text-sm text-[#68736D] font-medium">{label}</p>
+      <div className="h-5 w-5 border-2 border-[#DDD5C5] border-t-[#1A2E25] rounded-full animate-spin" />
+      <p className="text-sm text-[#615B52] font-medium">{label}</p>
     </div>
   );
 }
@@ -408,18 +408,18 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-8 sm:p-10 flex flex-col items-center justify-center text-center gap-3',
+        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px] p-8 sm:p-10 flex flex-col items-center justify-center text-center gap-3',
         className,
       )}
     >
       {icon && (
-        <div className="h-10 w-10 rounded-[4px] bg-[#EEF0EA] border border-[#DDE2DB] flex items-center justify-center text-[#173C32]">
+        <div className="h-10 w-10 rounded-[4px] bg-[#EBE4D7] border border-[#DDD5C5] flex items-center justify-center text-[#1A2E25]">
           {icon}
         </div>
       )}
       <div className="space-y-1 max-w-md">
-        <h3 className="text-base font-semibold text-[#263238]">{title}</h3>
-        <p className="text-sm text-[#68736D] leading-relaxed">{description}</p>
+        <h3 className="text-base font-semibold text-[#1D1B18]">{title}</h3>
+        <p className="text-sm text-[#615B52] leading-relaxed">{description}</p>
       </div>
       {action && <div className="pt-2">{action}</div>}
     </div>
@@ -449,7 +449,7 @@ export function ErrorBanner({
         <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#B44343]">
           {title}
         </p>
-        <p className="text-sm text-[#263238]">{message}</p>
+        <p className="text-sm text-[#1D1B18]">{message}</p>
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -476,35 +476,35 @@ export function ModalDialog({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#263238]/40"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1B18]/40"
       role="dialog"
       aria-modal="true"
       aria-labelledby="institutional-modal-title"
     >
       <div
         className={cn(
-          'w-full bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] shadow-[0_8px_24px_rgba(38,50,56,0.14)] overflow-hidden flex flex-col max-h-[90vh]',
+          'w-full bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px] shadow-[0_8px_24px_rgba(38,50,56,0.14)] overflow-hidden flex flex-col max-h-[90vh]',
           maxWidth,
         )}
       >
-        <div className="px-5 py-4 border-b border-[#DDE2DB] flex items-start justify-between gap-4 bg-[#F7F7F2]/70">
+        <div className="px-5 py-4 border-b border-[#DDD5C5] flex items-start justify-between gap-4 bg-[#F5F1E8]/70">
           <div>
-            <h3 id="institutional-modal-title" className="text-base font-semibold text-[#263238]">
+            <h3 id="institutional-modal-title" className="text-base font-semibold text-[#1D1B18]">
               {title}
             </h3>
-            {subtitle && <p className="text-xs text-[#68736D] mt-0.5">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-[#615B52] mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-medium text-[#68736D] hover:text-[#263238] border border-[#DDE2DB] bg-[#FFFFFF] px-2.5 py-1 rounded-[3px]"
+            className="text-xs font-medium text-[#615B52] hover:text-[#1D1B18] border border-[#DDD5C5] bg-[#FCFBF7] px-2.5 py-1 rounded-[3px]"
           >
             Close
           </button>
         </div>
         <div className="p-5 overflow-y-auto flex-1">{children}</div>
         {footer && (
-          <div className="px-5 py-3.5 border-t border-[#DDE2DB] bg-[#F7F7F2]/70 flex items-center justify-end gap-2">
+          <div className="px-5 py-3.5 border-t border-[#DDD5C5] bg-[#F5F1E8]/70 flex items-center justify-end gap-2">
             {footer}
           </div>
         )}

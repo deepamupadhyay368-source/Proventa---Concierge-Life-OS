@@ -67,32 +67,32 @@ export function CorporateMarketSnapshot() {
   return (
     <>
       {/* SECTION 4 — PROJECT INTELLIGENCE */}
-      <section className="bg-[#FFFFFF] border-b border-[#DDE2DB] py-20">
+      <section className="bg-[#FCFBF7] border-b border-[#DDD5C5] py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B59A70]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9C7A4C]">
                 Project Intelligence
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#263238]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1B18]">
                 Verified Developments &amp; Regulatory Records
               </h2>
-              <p className="text-sm text-[#68736D] leading-relaxed">
+              <p className="text-sm text-[#615B52] leading-relaxed">
                 Inspect structured Gujarat RERA project dossiers, developer histories, carpet-area configurations, and side-by-side project comparisons sourced from official regulatory disclosures.
               </p>
               <div className="pt-2">
                 <Link
                   href="/project-intelligence"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-[#FFFFFF] text-xs font-semibold rounded-[3px] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A2E25] hover:bg-[#13221B] text-[#FCFBF7] text-xs font-semibold rounded-[3px] transition-colors"
                 >
                   <span>Explore Project Intelligence</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#B59A70]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#9C7A4C]" />
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative aspect-[16/9] w-full border border-[#DDE2DB] rounded-[4px] overflow-hidden bg-[#F7F7F2]">
+              <div className="relative aspect-[16/9] w-full border border-[#DDD5C5] rounded-[4px] overflow-hidden bg-[#F5F1E8]">
                 <Image
                   src="/images/proventa-corporate-projects.webp"
                   alt="Modern residential towers in natural daylight"
@@ -112,7 +112,7 @@ export function CorporateMarketSnapshot() {
                 <Link
                   key={project.id}
                   href={`/project-intelligence/${project.slug}`}
-                  className="bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#173C32] rounded-[4px] p-6 space-y-3 transition-colors flex flex-col justify-between shadow-[0_1px_2px_rgba(38,50,56,0.04)]"
+                  className="bg-[#FCFBF7] border border-[#DDD5C5] hover:border-[#1A2E25] rounded-[4px] p-6 space-y-3 transition-colors flex flex-col justify-between shadow-[0_1px_2px_rgba(38,50,56,0.04)]"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-[11px] text-[#28734D] font-medium">
@@ -120,30 +120,30 @@ export function CorporateMarketSnapshot() {
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Published RERA Record
                       </span>
-                      <span className="text-[#68736D] font-mono text-[10px]">
+                      <span className="text-[#615B52] font-mono text-[10px]">
                         {project.district || 'Gujarat'}
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-[#263238]">{project.name}</h3>
-                    <p className="text-xs text-[#68736D]">
+                    <h3 className="text-base font-bold text-[#1D1B18]">{project.name}</h3>
+                    <p className="text-xs text-[#615B52]">
                       {project.developer || 'Verified Developer'}
                       {project.locality?.name ? ` · ${project.locality.name}` : ''}
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-[#EEF0EA] flex items-center justify-between text-[11px] text-[#68736D]">
+                  <div className="pt-3 border-t border-[#EBE4D7] flex items-center justify-between text-[11px] text-[#615B52]">
                     <span className="font-mono truncate max-w-[70%]">
                       {project.reraNumber || 'Regulatory Filing'}
                     </span>
-                    <span className="text-[#173C32] font-semibold">Dossier &rarr;</span>
+                    <span className="text-[#1A2E25] font-semibold">Dossier &rarr;</span>
                   </div>
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[#F5F1E8] border border-[#DDD5C5] rounded-[4px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <Building2 className="w-5 h-5 text-[#173C32] shrink-0" />
-                <p className="text-xs text-[#68736D]">
+                <Building2 className="w-5 h-5 text-[#1A2E25] shrink-0" />
+                <p className="text-xs text-[#615B52]">
                   {loading
                     ? 'Loading published RERA project records…'
                     : 'Browse all verified Ahmedabad and Gandhinagar residential projects in the Project Intelligence registry.'}
@@ -151,7 +151,7 @@ export function CorporateMarketSnapshot() {
               </div>
               <Link
                 href="/project-intelligence"
-                className="text-xs font-semibold text-[#173C32] hover:underline shrink-0"
+                className="text-xs font-semibold text-[#1A2E25] hover:underline shrink-0"
               >
                 Open Directory &rarr;
               </Link>
@@ -161,7 +161,7 @@ export function CorporateMarketSnapshot() {
       </section>
 
       {/* SECTION 5 — MARKET INTELLIGENCE */}
-      <section className="bg-[#F7F7F2] border-t border-[#DDE2DB] py-16 lg:py-20">
+      <section className="bg-[#F5F1E8] border-t border-[#DDD5C5] py-16 lg:py-20">
         <PageContainer className="space-y-8">
           <SectionHeader
             eyebrow="Market Intelligence · Verified Feed"
@@ -170,17 +170,17 @@ export function CorporateMarketSnapshot() {
             actions={
               <Link
                 href="/market-intelligence"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FCFBF7] hover:bg-[#EBE4D7] border border-[#DDD5C5] text-[#1D1B18] text-xs font-semibold rounded-[3px] transition-colors"
               >
-                <TrendingUp className="w-3.5 h-3.5 text-[#173C32]" />
+                <TrendingUp className="w-3.5 h-3.5 text-[#1A2E25]" />
                 <span>Compare All 13 Corridors</span>
               </Link>
             }
           />
 
-          <DataTable className="border-t-2 border-t-[#173C32]">
+          <DataTable className="border-t-2 border-t-[#1A2E25]">
             <thead>
-              <tr className="border-b border-[#DDE2DB] bg-[#EEF0EA] text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#68736D]">
+              <tr className="border-b border-[#DDD5C5] bg-[#EBE4D7] text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#615B52]">
                 <th className="py-3.5 px-5">Locality / Corridor</th>
                 <th className="py-3.5 px-4">Median Rate</th>
                 <th className="py-3.5 px-4">Relative Index</th>
@@ -189,10 +189,10 @@ export function CorporateMarketSnapshot() {
                 <th className="py-3.5 px-5">Source Date &amp; Provenance</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB] text-xs">
+            <tbody className="divide-y divide-[#DDD5C5] text-xs">
               {topCorridors.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 px-5 text-center text-[#68736D]">
+                  <td colSpan={6} className="py-8 px-5 text-center text-[#615B52]">
                     {loading
                       ? 'Loading live market intelligence benchmarks…'
                       : 'Open Market Intelligence to inspect all 13 Ahmedabad and Gandhinagar corridors.'}
@@ -203,25 +203,25 @@ export function CorporateMarketSnapshot() {
                   const paise = Number(c.benchmark?.medianPriceSqFtPaise || 0);
                   const pct = c.benchmark.status === 'RELIABLE' && paise > 0 ? Math.max(12, Math.round((paise / maxPaise) * 100)) : 0;
                   return (
-                    <tr key={c.slug} className="hover:bg-[#F7F7F2]/80 transition-colors">
-                      <td className="py-3.5 px-5 font-semibold text-[#263238]">
-                        <Link href={`/market-intelligence?locality=${encodeURIComponent(c.name)}`} className="hover:text-[#173C32] inline-flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-[#173C32]" />
+                    <tr key={c.slug} className="hover:bg-[#F5F1E8]/80 transition-colors">
+                      <td className="py-3.5 px-5 font-semibold text-[#1D1B18]">
+                        <Link href={`/market-intelligence?locality=${encodeURIComponent(c.name)}`} className="hover:text-[#1A2E25] inline-flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#1A2E25]" />
                           <span>{c.name}</span>
-                          <span className="text-[10px] font-normal text-[#68736D]">({c.city})</span>
+                          <span className="text-[10px] font-normal text-[#615B52]">({c.city})</span>
                         </Link>
                       </td>
-                      <td className="py-3.5 px-4 font-mono tabular-nums font-semibold text-[#263238]">
+                      <td className="py-3.5 px-4 font-mono tabular-nums font-semibold text-[#1D1B18]">
                         {c.benchmark.status === 'RELIABLE' && c.benchmark.formattedMedianPriceSqFt
                           ? c.benchmark.formattedMedianPriceSqFt
                           : '—'}
                       </td>
                       <td className="py-3.5 px-4 w-40">
-                        <div className="h-2 w-full bg-[#EEF0EA] overflow-hidden rounded-[2px]">
-                          {pct > 0 && <div className="h-full bg-[#173C32]" style={{ width: `${pct}%` }} />}
+                        <div className="h-2 w-full bg-[#EBE4D7] overflow-hidden rounded-[2px]">
+                          {pct > 0 && <div className="h-full bg-[#1A2E25]" style={{ width: `${pct}%` }} />}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 font-mono tabular-nums text-[#263238]">
+                      <td className="py-3.5 px-4 font-mono tabular-nums text-[#1D1B18]">
                         {c.benchmark.averageRentalYieldPct !== null
                           ? `${c.benchmark.averageRentalYieldPct.toFixed(2)}%`
                           : '—'}
@@ -231,7 +231,7 @@ export function CorporateMarketSnapshot() {
                           {c.benchmark.status === 'RELIABLE' ? `RELIABLE · ${c.benchmark.observationCount}` : `INSUFFICIENT_DATA · ${c.benchmark.observationCount}`}
                         </StatusBadge>
                       </td>
-                      <td className="py-3.5 px-5 text-[#68736D]">
+                      <td className="py-3.5 px-5 text-[#615B52]">
                         {c.benchmark.latestReportingPeriod || 'Awaiting ≥3 verified records'}
                         {c.benchmark.sources?.length ? ` · ${c.benchmark.sources[0]}` : ''}
                       </td>
