@@ -4,54 +4,51 @@
 
 @layer base {
   :root {
-    /* PROVENTA — ATELIER TRAVERTINE & DEEP OLIVE REAL ESTATE THEME */
-    --bg-app: #F5F1E8;
-    --color-primary: #1A2E25;
-    --color-text: #1D1B18;
-    --color-text-secondary: #615B52;
-    --color-border: #DDD5C5;
-    --color-accent: #9C7A4C;
-    --color-surface: #FCFBF7;
-    --color-success: #256347;
-    --color-warning: #A66A20;
-    --color-danger: #9E3B3B;
-    --color-muted: #EBE4D7;
+    /* PROVENTA — CINEMATIC MIDNIGHT & CHAMPAGNE GOLD REAL ESTATE INTELLIGENCE */
+    --bg-app: #0A0E14;
+    --color-primary: #C8A96E;
+    --color-text: #F4EFE6;
+    --color-text-secondary: #A3A8B2;
+    --color-border: #1E2736;
+    --color-accent: #C8A96E;
+    --color-surface: #111722;
+    --color-success: #34D399;
+    --color-warning: #FBBF24;
+    --color-danger: #F87171;
+    --color-muted: #161E2B;
 
-    --background: 42 36% 94%;          /* #F5F1E8 */
-    --foreground: 36 9% 11%;           /* #1D1B18 */
+    --background: 216 33% 6%;          /* #0A0E14 */
+    --foreground: 39 41% 93%;          /* #F4EFE6 */
 
-    --card: 45 45% 98%;                /* #FCFBF7 */
-    --card-foreground: 36 9% 11%;      /* #1D1B18 */
+    --card: 219 33% 10%;               /* #111722 */
+    --card-foreground: 39 41% 93%;     /* #F4EFE6 */
 
-    --popover: 45 45% 98%;
-    --popover-foreground: 36 9% 11%;
+    --popover: 219 33% 10%;
+    --popover-foreground: 39 41% 93%;
 
-    /* Primary Architectural Olive-Espresso: #1A2E25 */
-    --primary: 153 28% 14%;
-    --primary-foreground: 45 45% 98%;
+    /* Champagne Gold Primary: #C8A96E */
+    --primary: 39 46% 61%;
+    --primary-foreground: 216 33% 6%;
 
-    /* Muted Sand: #EBE4D7 */
-    --secondary: 39 33% 88%;
-    --secondary-foreground: 36 9% 11%;
+    /* Deep Slate Muted: #161E2B */
+    --secondary: 217 32% 13%;
+    --secondary-foreground: 39 41% 93%;
 
-    /* Subtle Surface: #EBE4D7 */
-    --muted: 39 33% 88%;
-    --muted-foreground: 36 9% 35%;     /* #615B52 */
+    --muted: 217 32% 13%;
+    --muted-foreground: 220 9% 67%;    /* #A3A8B2 */
 
-    /* Burnished Champagne Brass: #9C7A4C */
-    --accent: 35 34% 45%;
-    --accent-foreground: 45 45% 98%;
+    /* Lustrous Champagne Gold: #C8A96E */
+    --accent: 39 46% 61%;
+    --accent-foreground: 216 33% 6%;
 
-    --gold: 35 34% 45%;
+    --gold: 39 46% 61%;
 
-    /* Danger: #9E3B3B */
-    --destructive: 0 46% 42%;
-    --destructive-foreground: 45 45% 98%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 39 41% 93%;
 
-    /* Limestone Hairline Borders: #DDD5C5 */
-    --border: 40 24% 82%;
-    --input: 40 24% 82%;
-    --ring: 153 28% 14%;
+    --border: 217 28% 17%;
+    --input: 217 28% 17%;
+    --ring: 39 46% 61%;
 
     --radius: 2px;
 
@@ -61,27 +58,26 @@
     --font-mono: 'JetBrains Mono', 'Geist Mono', 'SFMono-Regular', 'Roboto Mono', 'Menlo', monospace;
   }
 
-  /* Enforce cohesive warm travertine light appearance regardless of .dark class */
   .dark {
-    --background: 42 36% 94%;
-    --foreground: 36 9% 11%;
-    --card: 45 45% 98%;
-    --card-foreground: 36 9% 11%;
-    --popover: 45 45% 98%;
-    --popover-foreground: 36 9% 11%;
-    --primary: 153 28% 14%;
-    --primary-foreground: 45 45% 98%;
-    --secondary: 39 33% 88%;
-    --secondary-foreground: 36 9% 11%;
-    --muted: 39 33% 88%;
-    --muted-foreground: 36 9% 35%;
-    --accent: 35 34% 45%;
-    --accent-foreground: 45 45% 98%;
-    --destructive: 0 46% 42%;
-    --destructive-foreground: 45 45% 98%;
-    --border: 40 24% 82%;
-    --input: 40 24% 82%;
-    --ring: 153 28% 14%;
+    --background: 216 33% 6%;
+    --foreground: 39 41% 93%;
+    --card: 219 33% 10%;
+    --card-foreground: 39 41% 93%;
+    --popover: 219 33% 10%;
+    --popover-foreground: 39 41% 93%;
+    --primary: 39 46% 61%;
+    --primary-foreground: 216 33% 6%;
+    --secondary: 217 32% 13%;
+    --secondary-foreground: 39 41% 93%;
+    --muted: 217 32% 13%;
+    --muted-foreground: 220 9% 67%;
+    --accent: 39 46% 61%;
+    --accent-foreground: 216 33% 6%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 39 41% 93%;
+    --border: 217 28% 17%;
+    --input: 217 28% 17%;
+    --ring: 39 46% 61%;
   }
 }
 
@@ -92,16 +88,16 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #F5F1E8;
-    color: #1D1B18;
+    background-color: #0A0E14;
+    color: #F4EFE6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
   body {
-    background-color: #F5F1E8;
-    color: #1D1B18;
+    background-color: #0A0E14;
+    color: #F4EFE6;
     font-family: var(--font-sans);
     min-height: 100vh;
     letter-spacing: -0.008em;
@@ -109,8 +105,8 @@
   }
 
   ::selection {
-    background-color: #1A2E25;
-    color: #FCFBF7;
+    background-color: #C8A96E;
+    color: #0A0E14;
   }
 
   .tabular-nums {
