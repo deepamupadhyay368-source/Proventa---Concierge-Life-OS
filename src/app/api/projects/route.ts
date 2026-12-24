@@ -1,17 +1,52 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { db } from '@/lib/db';
+import {
+  buildRateLimitHeaders,
+  checkRateLimitAsync,
+  getClientIpFromHeaders,
+} from '@/lib/real-estate-intelligence/rate-limit';
+
+const paginationSchema = z.object({
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+  offset: z.coerce.number().int().min(0).max(5000).default(0),
+});
 
 export async function GET(req: NextRequest) {
   try {
+    const ip = getClientIpFromHeaders(req.headers);
+    const rl = await checkRateLimitAsync(`projects-get:${ip}`, 60, 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { success: false, error: 'Rate limit exceeded for Project Directory.' },
+        { status: 429, headers: buildRateLimitHeaders(rl) }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search')?.trim() || '';
     const district = searchParams.get('district')?.trim() || '';
     const locality = searchParams.get('locality')?.trim() || '';
     const bhk = searchParams.get('bhk')?.trim() || '';
     const possession = searchParams.get('possession')?.trim() || '';
-    const includeQuarantined = searchParams.get('includeQuarantined') === 'true';
 
-    const where: any = {};
+    const pageParsed = paginationSchema.safeParse({
+      limit: searchParams.get('limit') ?? undefined,
+      offset: searchParams.get('offset') ?? undefined,
+    });
+    if (!pageParsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Invalid pagination parameters.',
+          details: pageParsed.error.flatten().fieldErrors,
+        },
+        { status: 400, headers: buildRateLimitHeaders(rl) }
+      );
+    }
+    const { limit, offset } = pageParsed.data;
+
+    const where: Record<string, unknown> = {};
 
     // Publication Governance: Strictly enforce publication gates for public directory queries.
     // Exclude QUARANTINED, UNVERIFIED_DRAFT, and MERGED_ALIAS records.
@@ -72,6 +107,8 @@ export async function GET(req: NextRequest) {
         },
       },
       orderBy: [{ district: 'asc' }, { name: 'asc' }],
+      take: limit,
+      skip: offset,
     });
 
     // Extract available localities and districts for filter pills
@@ -80,15 +117,20 @@ export async function GET(req: NextRequest) {
       orderBy: { name: 'asc' },
     });
 
-    return NextResponse.json({
-      success: true,
-      total: projects.length,
-      data: projects,
-      filterMeta: {
-        districts: ['Ahmedabad', 'Gandhinagar'],
-        localities: allLocalities,
+    return NextResponse.json(
+      {
+        success: true,
+        total: projects.length,
+        limit,
+        offset,
+        data: projects,
+        filterMeta: {
+          districts: ['Ahmedabad', 'Gandhinagar'],
+          localities: allLocalities,
+        },
       },
-    });
+      { status: 200, headers: buildRateLimitHeaders(rl) }
+    );
   } catch (error: any) {
     console.error('Projects query error:', error);
     return NextResponse.json(

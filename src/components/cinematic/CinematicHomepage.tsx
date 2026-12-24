@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
@@ -27,6 +27,8 @@ interface CorridorBenchmark {
     status: 'RELIABLE' | 'INSUFFICIENT_DATA';
     formattedMedianPriceSqFt: string | null;
     medianPriceSqFtPaise: string | null;
+    minPriceSqFtPaise: string | null;
+    maxPriceSqFtPaise: string | null;
     averageRentalYieldPct: number | null;
     observationCount: number;
     latestReportingPeriod: string | null;
@@ -94,14 +96,15 @@ const TOWER_TIERS = [
 
 const CORRIDOR_NODES = [
   { slug: 'gift-city', label: 'GIFT City', x: 76, y: 18, infra: 'Operational IFSC · Metro Phase 2 Under Construction', zone: 'Gandhinagar' },
-  { slug: 'kudasan', label: 'Kudasan', x: 64, y: 26, infra: 'Koba Highway · Academic & Institutional Belt', zone: 'Gandhinagar' },
-  { slug: 'gota', label: 'Gota', x: 42, y: 36, infra: 'SG Highway Spine · Vaishnodevi Junction', zone: 'North-West Ahmedabad' },
-  { slug: 'science-city', label: 'Science City', x: 30, y: 48, infra: 'SP Ring Road · Science City Boulevard', zone: 'West Ahmedabad' },
-  { slug: 'thaltej', label: 'Thaltej', x: 46, y: 54, infra: 'GMRC Metro Phase 1 Operational · SG Highway', zone: 'West Ahmedabad' },
-  { slug: 'bodakdev', label: 'Bodakdev', x: 42, y: 66, infra: 'Prime Commercial & Luxury Residential Core', zone: 'West Ahmedabad' },
-  { slug: 'ambli', label: 'Ambli', x: 22, y: 70, infra: 'Low-Density Villa & Luxury Estate Corridor', zone: 'West Ahmedabad' },
-  { slug: 'south-bopal', label: 'South Bopal', x: 28, y: 82, infra: 'BRTS Janmarg · SP Ring Road Connectivity', zone: 'South-West Ahmedabad' },
-  { slug: 'shela', label: 'Shela', x: 16, y: 88, infra: 'AUDA TP Scheme 204 · Growth Corridor', zone: 'South-West Ahmedabad' },
+  { slug: 'gota', label: 'Gota', x: 44, y: 34, infra: 'SG Highway Spine · Vaishnodevi Junction', zone: 'North-West Ahmedabad' },
+  { slug: 'science-city', label: 'Science City', x: 30, y: 46, infra: 'SP Ring Road · Science City Boulevard', zone: 'West Ahmedabad' },
+  { slug: 'thaltej', label: 'Thaltej', x: 48, y: 52, infra: 'GMRC Metro Phase 1 Operational · SG Highway', zone: 'West Ahmedabad' },
+  { slug: 'bodakdev', label: 'Bodakdev', x: 44, y: 63, infra: 'Prime Commercial & Residential Core', zone: 'Prime West Ahmedabad' },
+  { slug: 'satellite', label: 'Satellite', x: 54, y: 71, infra: 'Established West Ahmedabad Residential Spine', zone: 'Prime West Ahmedabad' },
+  { slug: 'prahlad-nagar', label: 'Prahlad Nagar', x: 38, y: 74, infra: 'Corporate Commercial & SG Highway Corridor', zone: 'Commercial West Ahmedabad' },
+  { slug: 'bopal', label: 'Bopal', x: 24, y: 74, infra: 'Janmarg BRTS & SP Ring Road Corridor', zone: 'West Ahmedabad' },
+  { slug: 'south-bopal', label: 'South Bopal', x: 28, y: 83, infra: 'BRTS Janmarg · SP Ring Road Connectivity', zone: 'South-West Ahmedabad' },
+  { slug: 'shela', label: 'Shela', x: 16, y: 89, infra: 'AUDA TP Scheme 204 · Growth Corridor', zone: 'Emerging South-West' },
 ];
 
 const RISK_DIMENSIONS = [
@@ -120,35 +123,44 @@ export function CinematicHomepage() {
   const [corridors, setCorridors] = useState<CorridorBenchmark[]>([]);
   const [projects, setProjects] = useState<PublishedProject[]>([]);
   const [loadingData, setLoadingData] = useState(true);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   const [selectedTierId, setSelectedTierId] = useState<string>('sky');
   const [selectedCorridorSlug, setSelectedCorridorSlug] = useState<string>('shela');
   const [scenario, setScenario] = useState<'CONSERVATIVE' | 'BASE' | 'OPTIMISTIC'>('BASE');
   const [assumedAreaSqFt, setAssumedAreaSqFt] = useState<number>(1450);
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([
-      fetch('/api/real-estate/market?segment=RESIDENTIAL')
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-      fetch('/api/projects')
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-    ]).then(([marketJson, projectJson]) => {
-      if (!active) return;
-      if (Array.isArray(marketJson?.corridors)) {
-        setCorridors(marketJson.corridors);
+  const loadMarketAndProjects = useCallback(async () => {
+    setLoadingData(true);
+    setApiError(null);
+    try {
+      const [marketRes, projectRes] = await Promise.all([
+        fetch('/api/real-estate/market?segment=RESIDENTIAL'),
+        fetch('/api/projects?limit=50'),
+      ]);
+      if (!marketRes.ok) {
+        throw new Error(`Market Intelligence feed returned HTTP ${marketRes.status}`);
       }
-      if (Array.isArray(projectJson?.data)) {
-        setProjects(projectJson.data);
+      const marketJson = await marketRes.json();
+      setCorridors(Array.isArray(marketJson?.corridors) ? marketJson.corridors : []);
+
+      if (projectRes.ok) {
+        const projectJson = await projectRes.json();
+        setProjects(Array.isArray(projectJson?.data) ? projectJson.data : []);
       }
+    } catch (err) {
+      setApiError(
+        err instanceof Error ? err.message : 'Unable to load live market intelligence.'
+      );
+      setCorridors([]);
+    } finally {
       setLoadingData(false);
-    });
-    return () => {
-      active = false;
-    };
+    }
   }, []);
+
+  useEffect(() => {
+    loadMarketAndProjects();
+  }, [loadMarketAndProjects]);
 
   useEffect(() => {
     const prefersReduced =
@@ -193,16 +205,21 @@ export function CinematicHomepage() {
   }, []);
 
   const selectedTier = TOWER_TIERS.find((t) => t.id === selectedTierId) || TOWER_TIERS[1];
-  const activeCorridor =
-    corridors.find((c) => c.slug === selectedCorridorSlug) ||
-    corridors.find((c) => c.benchmark?.status === 'RELIABLE') ||
-    corridors[0] ||
-    null;
+  const activeCorridor = corridors.find((c) => c.slug === selectedCorridorSlug) ?? null;
 
   const activeNode =
-    CORRIDOR_NODES.find((n) => n.slug === selectedCorridorSlug) || CORRIDOR_NODES[CORRIDOR_NODES.length - 1];
+    CORRIDOR_NODES.find((n) => n.slug === selectedCorridorSlug) ?? {
+      slug: selectedCorridorSlug,
+      label: activeCorridor?.name || selectedCorridorSlug,
+      x: 50,
+      y: 50,
+      infra: 'Synchronized with live corridor registry',
+      zone: activeCorridor?.zone || 'Ahmedabad & Gandhinagar',
+    };
 
   const activeMedianPaise = Number(activeCorridor?.benchmark?.medianPriceSqFtPaise || 0);
+  const activeMinPaise = Number(activeCorridor?.benchmark?.minPriceSqFtPaise || 0);
+  const activeMaxPaise = Number(activeCorridor?.benchmark?.maxPriceSqFtPaise || 0);
   const activeRateSqFt = activeMedianPaise > 0 ? Math.round(activeMedianPaise / 100) : null;
   const isReliableCorridor = activeCorridor?.benchmark?.status === 'RELIABLE' && activeRateSqFt !== null;
 
@@ -210,8 +227,14 @@ export function CinematicHomepage() {
     isReliableCorridor && activeRateSqFt
       ? Math.round(((activeRateSqFt * assumedAreaSqFt) / 100000) * 10) / 10
       : null;
-  const estRangeMinLakhs = estMarketLakhs !== null ? Math.round(estMarketLakhs * 0.94 * 10) / 10 : null;
-  const estRangeMaxLakhs = estMarketLakhs !== null ? Math.round(estMarketLakhs * 1.06 * 10) / 10 : null;
+  const estRangeMinLakhs =
+    isReliableCorridor && activeMinPaise > 0
+      ? Math.round((((activeMinPaise / 100) * assumedAreaSqFt) / 100000) * 10) / 10
+      : null;
+  const estRangeMaxLakhs =
+    isReliableCorridor && activeMaxPaise > 0
+      ? Math.round((((activeMaxPaise / 100) * assumedAreaSqFt) / 100000) * 10) / 10
+      : null;
 
   const topCorridors = corridors.slice(0, 7);
   const maxPaise = Math.max(1, ...topCorridors.map((c) => Number(c.benchmark?.medianPriceSqFtPaise || 0)));
@@ -521,7 +544,7 @@ export function CinematicHomepage() {
 
                 <div className="p-5 bg-[#0A0E14] border border-[#1E2736] space-y-2">
                   <span className="text-[10px] uppercase tracking-[0.16em] text-[#A3A8B2] block">
-                    Indicative Valuation Range
+                    Observed Valuation Range ({activeNode.label})
                   </span>
                   <div className="font-editorial text-2xl text-[#F4EFE6] tabular-nums">
                     {estRangeMinLakhs !== null && estRangeMaxLakhs !== null
@@ -529,19 +552,23 @@ export function CinematicHomepage() {
                       : 'Abstaining'}
                   </div>
                   <p className="text-[11px] text-[#A3A8B2]">
-                    ±6% dispersion band around median
+                    {estRangeMinLakhs !== null && estRangeMaxLakhs !== null
+                      ? 'Derived from observed min–max benchmark rates'
+                      : 'Minimum 3 verified/sourced observations required'}
                   </p>
                 </div>
 
                 <div className="p-5 bg-[#0A0E14] border border-[#1E2736] space-y-2">
                   <span className="text-[10px] uppercase tracking-[0.16em] text-[#A3A8B2] block">
-                    Verified Rate / Sq.Ft.
+                    Median Rate / Sq.Ft.
                   </span>
                   <div className="font-editorial text-2xl text-[#C8A96E] tabular-nums">
-                    {activeCorridor?.benchmark?.formattedMedianPriceSqFt || 'No Verified Rate'}
+                    {isReliableCorridor && activeCorridor?.benchmark?.formattedMedianPriceSqFt
+                      ? activeCorridor.benchmark.formattedMedianPriceSqFt
+                      : 'No Reliable Benchmark'}
                   </div>
                   <p className="text-[11px] text-[#A3A8B2]">
-                    {activeCorridor?.benchmark?.observationCount ?? 0} Sub-Registrar observation(s)
+                    {activeCorridor?.benchmark?.observationCount ?? 0} Sourced market observation(s)
                   </p>
                 </div>
 
@@ -679,9 +706,29 @@ export function CinematicHomepage() {
           </div>
 
           <div className="bg-[#111722] border border-[#1E2736] p-6 sm:p-8 space-y-5">
-            {topCorridors.length === 0 ? (
+            {loadingData ? (
+              <p className="text-xs font-mono text-[#A3A8B2]">
+                Loading live market benchmark registry...
+              </p>
+            ) : apiError ? (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-[#0A0E14] border border-red-900/50">
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-red-300">
+                    Market Intelligence Feed Unavailable
+                  </p>
+                  <p className="text-[11px] text-[#A3A8B2]">{apiError}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={loadMarketAndProjects}
+                  className="px-4 py-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold uppercase tracking-wider shrink-0 cursor-pointer"
+                >
+                  Retry Market Feed
+                </button>
+              </div>
+            ) : topCorridors.length === 0 ? (
               <p className="text-xs text-[#A3A8B2]">
-                Connecting to live market benchmark registry...
+                No corridor benchmarks available for the selected segment.
               </p>
             ) : (
               <div className="space-y-4">
@@ -794,15 +841,15 @@ export function CinematicHomepage() {
               </div>
               <div className="p-5 bg-[#0A0E14] border border-[#1E2736] space-y-2">
                 <span className="text-[10px] uppercase tracking-wider text-[#A3A8B2] block">
-                  Statutory Transfer Taxes (Gujarat)
+                  Indicative Gujarat Statutory Costs
                 </span>
                 <div className="font-editorial text-3xl text-[#F4EFE6]">
                   {stampDutyLakhs !== null && registrationLakhs !== null
                     ? `₹${(stampDutyLakhs + registrationLakhs).toFixed(2)} Lakhs`
-                    : '5.90% of Value'}
+                    : '5.90% Standard Rate'}
                 </div>
                 <p className="text-xs text-[#A3A8B2]">
-                  4.90% stamp duty + 1.00% registration; presented separately from market value.
+                  Indicative residential assumption: 4.90% stamp duty (3.5% + 1.4% surcharge) + 1.00% registration (male/joint). Sole female buyers qualify for 1.00% registration waiver (4.90% total); assessed on higher of deed or Jantri value. Not buyer-specific legal advice.
                 </p>
               </div>
               <div className="p-5 bg-[#0A0E14] border border-[#1E2736] space-y-2">
