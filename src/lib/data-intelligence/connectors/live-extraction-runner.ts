@@ -32,6 +32,7 @@ import { runGmrcLiveConnector } from './gmrc-connector';
 import { runGujReraLiveConnector } from './gujrera-connector';
 import { runGarviStatutoryLiveConnector } from './garvi-connector';
 import { runGujaratInfraLiveConnector } from './gujarat-infra-connector';
+import { buildSourceDocumentRetrievalSignature } from '../canonical-foundation';
 
 export const STAGE4E_SOURCE_CODES = Object.values(STAGE4E_CONNECTORS).map((c) => c.sourceCode);
 
@@ -208,6 +209,26 @@ export async function executeAndPersistConnectorRun(params: {
     },
   });
 
+  // Stage 2B Dual-Write: normalized DataSource
+  const normalizedDataSource = await db.dataSource.upsert({
+    where: { code: params.connectorId },
+    create: {
+      code: params.connectorId,
+      name: def.displayName,
+      sourceType: 'RERA_FILING',
+      healthStatus,
+      lastCheckedAt: new Date(nowIso),
+      lastSuccessfulCollection: report.validatedRecords.length > 0 ? new Date(nowIso) : null,
+      collectionErrors: sourcePayload.blockerReason,
+    },
+    update: {
+      healthStatus,
+      lastCheckedAt: new Date(nowIso),
+      ...(report.validatedRecords.length > 0 ? { lastSuccessfulCollection: new Date(nowIso) } : {}),
+      collectionErrors: sourcePayload.blockerReason,
+    },
+  });
+
   // 2. Persist retrieved SourceDocument provenance (deduplicated by SHA-256)
   let persistedDocumentsCount = 0;
   for (const doc of report.retrievedDocuments) {
@@ -237,6 +258,29 @@ export async function executeAndPersistConnectorRun(params: {
         value: JSON.stringify(docRecord),
         type: 'json',
         updatedBy: params.triggeredByUserId,
+      },
+    });
+
+    // Stage 2B Dual-Write: normalized SourceDocument keyed by retrievalSignature
+    const retrievalSignature = buildSourceDocumentRetrievalSignature({
+      sourceId: normalizedDataSource.id,
+      fileUrl: doc.finalUrl,
+      checksumSha256: doc.sha256,
+    });
+    await db.sourceDocument.upsert({
+      where: { retrievalSignature },
+      update: { retrievedAt: new Date(doc.retrievedAtIso) },
+      create: {
+        sourceId: normalizedDataSource.id,
+        title: docRecord.title,
+        fileUrl: doc.finalUrl,
+        fileName: `${doc.sha256.slice(0, 16)}.bin`,
+        fileSize: docRecord.fileSize,
+        mimeType: doc.contentType,
+        checksumSha256: doc.sha256,
+        retrievedAt: new Date(doc.retrievedAtIso),
+        retrievalSignature,
+        legacySettingKey: docKey,
       },
     });
     persistedDocumentsCount++;
@@ -334,6 +378,22 @@ export async function executeAndPersistConnectorRun(params: {
         updatedBy: params.triggeredByUserId,
       },
     });
+
+    // Stage 2B Dual-Write: normalized ProjectCandidate
+    await db.projectCandidate.upsert({
+      where: { legacySettingKey: candKey },
+      update: {
+        rawDataJson: newCand as unknown as Prisma.InputJsonValue,
+      },
+      create: {
+        sourceId: normalizedDataSource.id,
+        externalReferenceId: candidateId,
+        rawProjectName: newCand.title,
+        rawDataJson: newCand as unknown as Prisma.InputJsonValue,
+        reviewStatus: 'PENDING_REVIEW',
+        legacySettingKey: candKey,
+      },
+    });
     queuedForHumanReviewCount++;
     persistedCandidateIds.push(candidateId);
   }
@@ -365,6 +425,24 @@ export async function executeAndPersistConnectorRun(params: {
       value: JSON.stringify(jobRecord),
       type: 'json',
       updatedBy: params.triggeredByUserId,
+    },
+  });
+
+  // Stage 2B Dual-Write: normalized CollectionJob
+  await db.collectionJob.upsert({
+    where: { legacySettingKey: `stage4e:job:${jobId}` },
+    update: {},
+    create: {
+      jobType: 'DOCUMENT_EXTRACTION',
+      sourceCode: def.sourceCode,
+      status: report.status,
+      totalItemsDiscovered: report.discoveredUrls.length,
+      totalItemsIngested: queuedForHumanReviewCount,
+      totalErrors: report.rejectedRecords.length + report.deadLetters.length,
+      logs: jobRecord as unknown as Prisma.InputJsonValue,
+      startedAt: new Date(report.startedAtIso),
+      completedAt: new Date(report.completedAtIso),
+      legacySettingKey: `stage4e:job:${jobId}`,
     },
   });
 

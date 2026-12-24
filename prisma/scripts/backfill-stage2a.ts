@@ -187,6 +187,20 @@ async function main() {
       parsed = JSON.parse(setting.value) as Record<string, unknown>;
     } catch {
       parsed = { rawValue: setting.value };
+      await prisma.evidenceAuditLog.upsert({
+        where: { legacySettingKey: `quarantine:${setting.key}` },
+        update: { migrationBatchId: MIGRATION_BATCH_ID },
+        create: {
+          entityType: 'SOURCE_DOCUMENT',
+          entityId: setting.key,
+          action: 'FLAG',
+          newStateJson: { rawValue: setting.value } as object,
+          changeSummary: `Quarantined unparseable legacy SystemSetting JSON for ${setting.key}`,
+          performedByUserId: 'system-stage2a-backfill',
+          legacySettingKey: `quarantine:${setting.key}`,
+          migrationBatchId: MIGRATION_BATCH_ID,
+        },
+      });
     }
 
     if (setting.key.startsWith('stage4e:doc:')) {

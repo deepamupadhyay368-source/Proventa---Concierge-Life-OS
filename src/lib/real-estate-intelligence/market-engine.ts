@@ -5,6 +5,16 @@
  */
 
 import { formatInrFromPaise } from '@/lib/construction-procurement/money';
+import { CANONICAL_CORRIDORS, CANONICAL_LOCALITIES } from '@/lib/data-intelligence/canonical-foundation';
+
+export function getCanonicalMarketEntityKind(
+  slug: string
+): 'LOCALITY' | 'INDUSTRIAL_BELT' | 'CITY_MACRO' | 'CORRIDOR' | null {
+  const norm = slug.trim().toLowerCase();
+  if (CANONICAL_CORRIDORS.some((c) => c.slug === norm)) return 'CORRIDOR';
+  const loc = CANONICAL_LOCALITIES.find((l) => l.slug === norm || l.aliases?.includes(norm));
+  return loc?.entityKind ?? null;
+}
 
 export const AHMEDABAD_GANDHINAGAR_LOCALITIES = [
   { slug: 'bopal', name: 'Bopal', zone: 'West Ahmedabad', city: 'Ahmedabad' },
