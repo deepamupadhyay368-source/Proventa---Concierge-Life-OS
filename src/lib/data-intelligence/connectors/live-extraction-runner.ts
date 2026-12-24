@@ -549,12 +549,24 @@ export async function applyHumanReviewDecision(params: {
   }
 
   const candKey = `stage4e:candidate:${params.candidateId}`;
-  const candSetting = await db.systemSetting.findUnique({ where: { key: candKey } });
-  if (!candSetting) {
+  const [normCand, candSetting] = await Promise.all([
+    db.projectCandidate.findUnique({ where: { legacySettingKey: candKey } }),
+    db.systemSetting.findUnique({ where: { key: candKey } }),
+  ]);
+
+  let candidate: Stage4ECandidateRecord | null = null;
+  if (normCand?.rawDataJson && typeof normCand.rawDataJson === 'object') {
+    const raw = normCand.rawDataJson as Partial<Stage4ECandidateRecord>;
+    if (raw.id && raw.connectorId) {
+      candidate = raw as Stage4ECandidateRecord;
+    }
+  }
+  if (!candidate && candSetting) {
+    candidate = JSON.parse(candSetting.value) as Stage4ECandidateRecord;
+  }
+  if (!candidate) {
     throw new Error(`Review candidate not found: ${params.candidateId}`);
   }
-
-  const candidate = JSON.parse(candSetting.value) as Stage4ECandidateRecord;
   const now = new Date();
   const nowIso = now.toISOString();
   const previousStatus = candidate.reviewStatus;
@@ -761,32 +773,98 @@ export async function applyHumanReviewDecision(params: {
     updatedAtIso: nowIso,
   };
 
-  await db.systemSetting.update({
-    where: { key: candKey },
-    data: {
-      value: JSON.stringify(updatedCandidate),
-      updatedBy: params.reviewerUserId,
-    },
-  });
-
-  // Update linked document verification status
-  let sourceDocumentUpdated = false;
   const docKey = `stage4e:doc:${candidate.documentSha256}`;
   const docSetting = await db.systemSetting.findUnique({ where: { key: docKey } });
-  if (docSetting) {
-    const doc = JSON.parse(docSetting.value) as Stage4EDocumentRecord;
-    doc.verifiedStatus =
-      params.action === 'APPROVE_AND_INGEST'
-        ? 'VERIFIED'
-        : params.action === 'FLAG_FOR_CORRECTION'
-          ? 'FLAGGED'
-          : 'PENDING_VERIFICATION';
-    await db.systemSetting.update({
-      where: { key: docKey },
-      data: { value: JSON.stringify(doc), updatedBy: params.reviewerUserId },
+  const targetDocStatus =
+    params.action === 'APPROVE_AND_INGEST'
+      ? 'VERIFIED'
+      : params.action === 'FLAG_FOR_CORRECTION'
+        ? 'FLAGGED'
+        : 'PENDING_VERIFICATION';
+  const normalizedReviewStatus =
+    params.action === 'APPROVE_AND_INGEST'
+      ? 'APPROVED_NEW'
+      : params.action === 'REJECT'
+        ? 'REJECTED'
+        : 'PENDING_REVIEW';
+  const evidenceAuditAction =
+    params.action === 'APPROVE_AND_INGEST'
+      ? 'VERIFY'
+      : params.action === 'REJECT'
+        ? 'REJECT'
+        : 'FLAG';
+
+  let sourceDocumentUpdated = false;
+
+  await db.$transaction(async (tx) => {
+    await tx.systemSetting.upsert({
+      where: { key: candKey },
+      update: {
+        value: JSON.stringify(updatedCandidate),
+        updatedBy: params.reviewerUserId,
+      },
+      create: {
+        key: candKey,
+        value: JSON.stringify(updatedCandidate),
+        type: 'json',
+        updatedBy: params.reviewerUserId,
+      },
     });
-    sourceDocumentUpdated = true;
-  }
+
+    if (normCand) {
+      await tx.projectCandidate.update({
+        where: { id: normCand.id },
+        data: {
+          reviewStatus: normalizedReviewStatus,
+          reviewerNotes: trimmedReason,
+          reviewedByUserId: params.reviewerUserId,
+          reviewedAt: now,
+          rawDataJson: updatedCandidate as unknown as Prisma.InputJsonValue,
+        },
+      });
+    }
+
+    if (docSetting) {
+      const doc = JSON.parse(docSetting.value) as Stage4EDocumentRecord;
+      doc.verifiedStatus = targetDocStatus;
+      await tx.systemSetting.update({
+        where: { key: docKey },
+        data: { value: JSON.stringify(doc), updatedBy: params.reviewerUserId },
+      });
+      sourceDocumentUpdated = true;
+    }
+
+    const updatedDocs = await tx.sourceDocument.updateMany({
+      where: {
+        OR: [
+          { legacySettingKey: docKey },
+          ...(candidate.documentSha256 ? [{ checksumSha256: candidate.documentSha256 }] : []),
+        ],
+      },
+      data: {
+        verifiedStatus: targetDocStatus,
+        verifiedByUserId: params.reviewerUserId,
+        verifiedAt: now,
+      },
+    });
+    if (updatedDocs.count > 0) {
+      sourceDocumentUpdated = true;
+    }
+
+    await tx.evidenceAuditLog.create({
+      data: {
+        entityType: 'PROJECT_CANDIDATE',
+        entityId: normCand?.id ?? candidate.id,
+        action: evidenceAuditAction,
+        previousStateJson: { reviewStatus: previousStatus } as Prisma.InputJsonValue,
+        newStateJson: { reviewStatus: newStatus, ingestedTargetTable, ingestedTargetId } as Prisma.InputJsonValue,
+        changeSummary: `[${candidate.connectorId}] ${previousStatus} -> ${newStatus}`,
+        reason: trimmedReason,
+        performedByUserId: params.reviewerUserId,
+        performedByEmail: params.reviewerEmail ?? null,
+      },
+    });
+  });
 
   // Immutable append-only audit log entry in val_audit_events
   const auditEntry = await db.valuationAuditEvent.create({
