@@ -47,6 +47,9 @@ describe('Stage 2B Canonical Ingestion & Market-Engine Alignment', () => {
     const mockDb = {
       propertyTransaction: { create: createTx, findUnique: vi.fn() },
       evidenceAuditLog: { create: createAudit },
+      $transaction: vi.fn().mockImplementation(async (fn) =>
+        fn({ propertyTransaction: { create: createTx }, evidenceAuditLog: { create: createAudit } })
+      ),
     } as unknown as Parameters<typeof ingestCanonicalTransaction>[0];
 
     const res = await ingestCanonicalTransaction(mockDb, {
@@ -79,6 +82,9 @@ describe('Stage 2B Canonical Ingestion & Market-Engine Alignment', () => {
     const mockDb = {
       propertyTransaction: { findUnique, create: createTx },
       evidenceAuditLog: { create: createAudit },
+      $transaction: vi.fn().mockImplementation(async (fn) =>
+        fn({ propertyTransaction: { create: createTx }, evidenceAuditLog: { create: createAudit } })
+      ),
     } as unknown as Parameters<typeof ingestCanonicalTransaction>[0];
 
     const res = await ingestCanonicalTransaction(mockDb, {

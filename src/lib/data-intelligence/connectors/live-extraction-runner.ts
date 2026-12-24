@@ -34,6 +34,19 @@ import { runGarviStatutoryLiveConnector } from './garvi-connector';
 import { runGujaratInfraLiveConnector } from './gujarat-infra-connector';
 import { buildSourceDocumentRetrievalSignature } from '../canonical-foundation';
 
+async function withDualWriteRetry<T>(operationName: string, fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (firstErr) {
+    try {
+      return await fn();
+    } catch (retryErr) {
+      const msg = retryErr instanceof Error ? retryErr.message : String(retryErr);
+      throw new Error(`DUAL_WRITE_PERSISTENCE_FAILED (${operationName}): ${msg}`, { cause: firstErr });
+    }
+  }
+}
+
 export const STAGE4E_SOURCE_CODES = Object.values(STAGE4E_CONNECTORS).map((c) => c.sourceCode);
 
 export type HumanReviewAction = 'APPROVE_AND_INGEST' | 'REJECT' | 'FLAG_FOR_CORRECTION';
@@ -195,39 +208,42 @@ export async function executeAndPersistConnectorRun(params: {
     deadLettersCount: report.deadLetters.length,
   };
 
-  await db.systemSetting.upsert({
-    where: { key: sourceKey },
-    create: {
-      key: sourceKey,
-      value: JSON.stringify(sourcePayload),
-      type: 'json',
-      updatedBy: params.triggeredByUserId,
-    },
-    update: {
-      value: JSON.stringify(sourcePayload),
-      updatedBy: params.triggeredByUserId,
-    },
-  });
+  const normalizedDataSource = await withDualWriteRetry(`source:${params.connectorId}`, () =>
+    db.$transaction(async (tx) => {
+      await tx.systemSetting.upsert({
+        where: { key: sourceKey },
+        create: {
+          key: sourceKey,
+          value: JSON.stringify(sourcePayload),
+          type: 'json',
+          updatedBy: params.triggeredByUserId,
+        },
+        update: {
+          value: JSON.stringify(sourcePayload),
+          updatedBy: params.triggeredByUserId,
+        },
+      });
 
-  // Stage 2B Dual-Write: normalized DataSource
-  const normalizedDataSource = await db.dataSource.upsert({
-    where: { code: params.connectorId },
-    create: {
-      code: params.connectorId,
-      name: def.displayName,
-      sourceType: 'RERA_FILING',
-      healthStatus,
-      lastCheckedAt: new Date(nowIso),
-      lastSuccessfulCollection: report.validatedRecords.length > 0 ? new Date(nowIso) : null,
-      collectionErrors: sourcePayload.blockerReason,
-    },
-    update: {
-      healthStatus,
-      lastCheckedAt: new Date(nowIso),
-      ...(report.validatedRecords.length > 0 ? { lastSuccessfulCollection: new Date(nowIso) } : {}),
-      collectionErrors: sourcePayload.blockerReason,
-    },
-  });
+      return tx.dataSource.upsert({
+        where: { code: params.connectorId },
+        create: {
+          code: params.connectorId,
+          name: def.displayName,
+          sourceType: 'RERA_FILING',
+          healthStatus,
+          lastCheckedAt: new Date(nowIso),
+          lastSuccessfulCollection: report.validatedRecords.length > 0 ? new Date(nowIso) : null,
+          collectionErrors: sourcePayload.blockerReason,
+        },
+        update: {
+          healthStatus,
+          lastCheckedAt: new Date(nowIso),
+          ...(report.validatedRecords.length > 0 ? { lastSuccessfulCollection: new Date(nowIso) } : {}),
+          collectionErrors: sourcePayload.blockerReason,
+        },
+      });
+    })
+  );
 
   // 2. Persist retrieved SourceDocument provenance (deduplicated by SHA-256)
   let persistedDocumentsCount = 0;
@@ -252,37 +268,43 @@ export async function executeAndPersistConnectorRun(params: {
       createdAtIso: nowIso,
     };
 
-    await db.systemSetting.create({
-      data: {
-        key: docKey,
-        value: JSON.stringify(docRecord),
-        type: 'json',
-        updatedBy: params.triggeredByUserId,
-      },
-    });
-
-    // Stage 2B Dual-Write: normalized SourceDocument keyed by retrievalSignature
     const retrievalSignature = buildSourceDocumentRetrievalSignature({
       sourceId: normalizedDataSource.id,
       fileUrl: doc.finalUrl,
       checksumSha256: doc.sha256,
     });
-    await db.sourceDocument.upsert({
-      where: { retrievalSignature },
-      update: { retrievedAt: new Date(doc.retrievedAtIso) },
-      create: {
-        sourceId: normalizedDataSource.id,
-        title: docRecord.title,
-        fileUrl: doc.finalUrl,
-        fileName: `${doc.sha256.slice(0, 16)}.bin`,
-        fileSize: docRecord.fileSize,
-        mimeType: doc.contentType,
-        checksumSha256: doc.sha256,
-        retrievedAt: new Date(doc.retrievedAtIso),
-        retrievalSignature,
-        legacySettingKey: docKey,
-      },
-    });
+
+    await withDualWriteRetry(`doc:${doc.sha256}`, () =>
+      db.$transaction(async (tx) => {
+        await tx.systemSetting.upsert({
+          where: { key: docKey },
+          update: {},
+          create: {
+            key: docKey,
+            value: JSON.stringify(docRecord),
+            type: 'json',
+            updatedBy: params.triggeredByUserId,
+          },
+        });
+
+        await tx.sourceDocument.upsert({
+          where: { retrievalSignature },
+          update: { retrievedAt: new Date(doc.retrievedAtIso) },
+          create: {
+            sourceId: normalizedDataSource.id,
+            title: docRecord.title,
+            fileUrl: doc.finalUrl,
+            fileName: `${doc.sha256.slice(0, 16)}.bin`,
+            fileSize: docRecord.fileSize,
+            mimeType: doc.contentType,
+            checksumSha256: doc.sha256,
+            retrievedAt: new Date(doc.retrievedAtIso),
+            retrievalSignature,
+            legacySettingKey: docKey,
+          },
+        });
+      })
+    );
     persistedDocumentsCount++;
   }
 
@@ -370,30 +392,38 @@ export async function executeAndPersistConnectorRun(params: {
       updatedAtIso: nowIso,
     };
 
-    await db.systemSetting.create({
-      data: {
-        key: candKey,
-        value: JSON.stringify(newCand),
-        type: 'json',
-        updatedBy: params.triggeredByUserId,
-      },
-    });
+    await withDualWriteRetry(`candidate:${candidateId}`, () =>
+      db.$transaction(async (tx) => {
+        await tx.systemSetting.upsert({
+          where: { key: candKey },
+          update: {
+            value: JSON.stringify(newCand),
+            updatedBy: params.triggeredByUserId,
+          },
+          create: {
+            key: candKey,
+            value: JSON.stringify(newCand),
+            type: 'json',
+            updatedBy: params.triggeredByUserId,
+          },
+        });
 
-    // Stage 2B Dual-Write: normalized ProjectCandidate
-    await db.projectCandidate.upsert({
-      where: { legacySettingKey: candKey },
-      update: {
-        rawDataJson: newCand as unknown as Prisma.InputJsonValue,
-      },
-      create: {
-        sourceId: normalizedDataSource.id,
-        externalReferenceId: candidateId,
-        rawProjectName: newCand.title,
-        rawDataJson: newCand as unknown as Prisma.InputJsonValue,
-        reviewStatus: 'PENDING_REVIEW',
-        legacySettingKey: candKey,
-      },
-    });
+        await tx.projectCandidate.upsert({
+          where: { legacySettingKey: candKey },
+          update: {
+            rawDataJson: newCand as unknown as Prisma.InputJsonValue,
+          },
+          create: {
+            sourceId: normalizedDataSource.id,
+            externalReferenceId: candidateId,
+            rawProjectName: newCand.title,
+            rawDataJson: newCand as unknown as Prisma.InputJsonValue,
+            reviewStatus: 'PENDING_REVIEW',
+            legacySettingKey: candKey,
+          },
+        });
+      })
+    );
     queuedForHumanReviewCount++;
     persistedCandidateIds.push(candidateId);
   }
@@ -419,32 +449,37 @@ export async function executeAndPersistConnectorRun(params: {
     completedAtIso: report.completedAtIso,
   };
 
-  await db.systemSetting.create({
-    data: {
-      key: `stage4e:job:${jobId}`,
-      value: JSON.stringify(jobRecord),
-      type: 'json',
-      updatedBy: params.triggeredByUserId,
-    },
-  });
+  await withDualWriteRetry(`job:${jobId}`, () =>
+    db.$transaction(async (tx) => {
+      await tx.systemSetting.upsert({
+        where: { key: `stage4e:job:${jobId}` },
+        update: {},
+        create: {
+          key: `stage4e:job:${jobId}`,
+          value: JSON.stringify(jobRecord),
+          type: 'json',
+          updatedBy: params.triggeredByUserId,
+        },
+      });
 
-  // Stage 2B Dual-Write: normalized CollectionJob
-  await db.collectionJob.upsert({
-    where: { legacySettingKey: `stage4e:job:${jobId}` },
-    update: {},
-    create: {
-      jobType: 'DOCUMENT_EXTRACTION',
-      sourceCode: def.sourceCode,
-      status: report.status,
-      totalItemsDiscovered: report.discoveredUrls.length,
-      totalItemsIngested: queuedForHumanReviewCount,
-      totalErrors: report.rejectedRecords.length + report.deadLetters.length,
-      logs: jobRecord as unknown as Prisma.InputJsonValue,
-      startedAt: new Date(report.startedAtIso),
-      completedAt: new Date(report.completedAtIso),
-      legacySettingKey: `stage4e:job:${jobId}`,
-    },
-  });
+      await tx.collectionJob.upsert({
+        where: { legacySettingKey: `stage4e:job:${jobId}` },
+        update: {},
+        create: {
+          jobType: 'DOCUMENT_EXTRACTION',
+          sourceCode: def.sourceCode,
+          status: report.status,
+          totalItemsDiscovered: report.discoveredUrls.length,
+          totalItemsIngested: queuedForHumanReviewCount,
+          totalErrors: report.rejectedRecords.length + report.deadLetters.length,
+          logs: jobRecord as unknown as Prisma.InputJsonValue,
+          startedAt: new Date(report.startedAtIso),
+          completedAt: new Date(report.completedAtIso),
+          legacySettingKey: `stage4e:job:${jobId}`,
+        },
+      });
+    })
+  );
 
   // 5. Immutable audit entry in val_audit_events
   await db.valuationAuditEvent.create({
@@ -856,14 +891,27 @@ export interface Stage4ETelemetrySnapshot {
     performedByUserId: string;
     createdAtIso: string;
   }>;
+  telemetrySourceMode?: 'NORMALIZED' | 'NORMALIZED_WITH_LEGACY_FALLBACK';
+  legacyFallbackCount?: number;
 }
 
 /**
  * Fetches 100% REAL database telemetry for the Stage 4E Research Lab dashboard.
- * Returns genuine 0 counts whenever no runs have occurred — NEVER fabricates numbers.
+ * Reads normalized tables first (DataSource, SourceDocument, ProjectCandidate, CollectionJob)
+ * with controlled, deduplicated fallback to legacy SystemSetting records.
  */
 export async function getStage4EOperationalTelemetry(): Promise<Stage4ETelemetrySnapshot> {
-  const [settingsRows, auditRows] = await Promise.all([
+  const [normSources, normDocs, normCandidates, normJobs, settingsRows, auditRows] = await Promise.all([
+    db.dataSource.findMany({ orderBy: { updatedAt: 'desc' } }),
+    db.sourceDocument.findMany({
+      include: { source: { select: { code: true } } },
+      orderBy: { createdAt: 'desc' },
+    }),
+    db.projectCandidate.findMany({
+      include: { source: { select: { code: true } } },
+      orderBy: { updatedAt: 'desc' },
+    }),
+    db.collectionJob.findMany({ orderBy: { createdAt: 'desc' } }),
     db.systemSetting.findMany({
       where: { key: { startsWith: 'stage4e:' } },
       orderBy: { updatedAt: 'desc' },
@@ -876,21 +924,135 @@ export async function getStage4EOperationalTelemetry(): Promise<Stage4ETelemetry
   ]);
 
   const sourcesById = new Map<Stage4EConnectorId, Stage4ESourceRecord>();
+  const seenDocKeys = new Set<string>();
   const docs: Stage4EDocumentRecord[] = [];
+  const seenCandKeys = new Set<string>();
   const candidates: Stage4ECandidateRecord[] = [];
+  const seenJobKeys = new Set<string>();
   const jobs: Stage4EJobRecord[] = [];
+  let legacyFallbackCount = 0;
 
+  // 1. Normalized DataSource records first
+  for (const ds of normSources) {
+    const connectorId = ds.code as Stage4EConnectorId;
+    const def = STAGE4E_CONNECTORS[connectorId];
+    if (!def) continue;
+    sourcesById.set(connectorId, {
+      connectorId,
+      sourceCode: def.sourceCode,
+      displayName: def.displayName,
+      datasetClass: def.datasetClass,
+      healthStatus: (ds.healthStatus as Stage4ESourceRecord['healthStatus']) || 'NOT_RUN_YET',
+      permissionStatus: ds.collectionErrors?.includes('BLOCKED') ? 'BLOCKED_ACCESS_CONTROL' : 'PERMITTED',
+      lastCheckedAtIso: (ds.lastCheckedAt ?? ds.updatedAt).toISOString(),
+      lastSuccessfulCollectionIso: ds.lastSuccessfulCollection?.toISOString() ?? null,
+      blockerReason: ds.collectionErrors ?? null,
+      deadLettersCount: 0,
+    });
+  }
+
+  // 2. Normalized SourceDocument records first
+  for (const nd of normDocs) {
+    const dedupeKey = nd.legacySettingKey ?? `doc:${nd.id}`;
+    seenDocKeys.add(dedupeKey);
+    const connectorId = (nd.source?.code as Stage4EConnectorId) ?? 'GUJRERA_PUBLIC';
+    const def = STAGE4E_CONNECTORS[connectorId];
+    docs.push({
+      id: nd.checksumSha256 ?? nd.id,
+      connectorId,
+      connectorCode: def?.sourceCode ?? nd.source?.code ?? 'UNKNOWN',
+      title: nd.title,
+      fileUrl: nd.fileUrl,
+      mimeType: nd.mimeType ?? 'application/octet-stream',
+      fileSize: nd.fileSize ?? '0 bytes',
+      byteLength: Number.parseInt(nd.fileSize ?? '0', 10) || 0,
+      checksumSha256: nd.checksumSha256 ?? '',
+      httpStatus: 200,
+      verifiedStatus:
+        nd.verifiedStatus === 'VERIFIED'
+          ? 'VERIFIED'
+          : nd.verifiedStatus === 'FLAGGED'
+            ? 'FLAGGED'
+            : 'PENDING_VERIFICATION',
+      retrievedAtIso: (nd.retrievedAt ?? nd.createdAt).toISOString(),
+      createdAtIso: nd.createdAt.toISOString(),
+    });
+  }
+
+  // 3. Normalized ProjectCandidate records first
+  for (const nc of normCandidates) {
+    const dedupeKey = nc.legacySettingKey ?? (nc.externalReferenceId ? `stage4e:candidate:${nc.externalReferenceId}` : nc.id);
+    seenCandKeys.add(dedupeKey);
+    const raw = (nc.rawDataJson && typeof nc.rawDataJson === 'object' ? nc.rawDataJson : {}) as Partial<Stage4ECandidateRecord>;
+    if (raw.id && raw.connectorId) {
+      candidates.push(raw as Stage4ECandidateRecord);
+    } else {
+      const connectorId = (nc.source?.code as Stage4EConnectorId) ?? 'GUJRERA_PUBLIC';
+      const def = STAGE4E_CONNECTORS[connectorId];
+      candidates.push({
+        id: nc.externalReferenceId ?? nc.id,
+        connectorId,
+        sourceCode: def?.sourceCode ?? nc.source?.code ?? 'UNKNOWN',
+        datasetClass: def?.datasetClass ?? 'PROJECT_DISCLOSURE',
+        title: nc.rawProjectName,
+        localityOrRegion: nc.rawLocalityName ?? null,
+        districtOrState: nc.rawDistrictName ?? null,
+        dedupeKey: nc.externalReferenceId ?? nc.id,
+        documentSha256: '',
+        sourceDocumentUrl: '',
+        retrievedAtIso: nc.createdAt.toISOString(),
+        reviewStatus: nc.reviewStatus === 'APPROVED_NEW' ? 'INGESTED' : nc.reviewStatus === 'REJECTED' ? 'REJECTED' : 'HUMAN_REVIEW',
+        reviewerNotes: nc.reviewerNotes ?? null,
+        reviewedByUserId: nc.reviewedByUserId ?? null,
+        reviewedAtIso: nc.reviewedAt?.toISOString() ?? null,
+        ingestedTargetTable: null,
+        ingestedTargetId: null,
+        observation: (nc.rawDataJson as AnyStage4EObservation) ?? ({} as AnyStage4EObservation),
+        versionHistory: [],
+        reviewHistory: [],
+        createdAtIso: nc.createdAt.toISOString(),
+        updatedAtIso: nc.updatedAt.toISOString(),
+      });
+    }
+  }
+
+  // 4. Normalized CollectionJob records first
+  for (const nj of normJobs) {
+    const dedupeKey = nj.legacySettingKey ?? `stage4e:job:${nj.id}`;
+    seenJobKeys.add(dedupeKey);
+    const logs = (nj.logs && typeof nj.logs === 'object' ? nj.logs : {}) as Partial<Stage4EJobRecord>;
+    if (logs.id && logs.connectorId && logs.funnelCounts) {
+      jobs.push(logs as Stage4EJobRecord);
+    }
+  }
+
+  // 5. Controlled legacy SystemSetting fallback (only for keys missing in normalized tables)
   for (const row of settingsRows) {
     try {
       const parsed = JSON.parse(row.value);
       if (row.key.startsWith('stage4e:source:')) {
-        sourcesById.set(parsed.connectorId, parsed);
+        if (!sourcesById.has(parsed.connectorId)) {
+          sourcesById.set(parsed.connectorId, parsed);
+          legacyFallbackCount += 1;
+        }
       } else if (row.key.startsWith('stage4e:doc:')) {
-        docs.push(parsed);
+        if (!seenDocKeys.has(row.key)) {
+          seenDocKeys.add(row.key);
+          docs.push(parsed);
+          legacyFallbackCount += 1;
+        }
       } else if (row.key.startsWith('stage4e:candidate:')) {
-        candidates.push(parsed);
+        if (!seenCandKeys.has(row.key)) {
+          seenCandKeys.add(row.key);
+          candidates.push(parsed);
+          legacyFallbackCount += 1;
+        }
       } else if (row.key.startsWith('stage4e:job:')) {
-        jobs.push(parsed);
+        if (!seenJobKeys.has(row.key)) {
+          seenJobKeys.add(row.key);
+          jobs.push(parsed);
+          legacyFallbackCount += 1;
+        }
       }
     } catch {
       // Skip malformed legacy rows safely
@@ -1012,5 +1174,7 @@ export async function getStage4EOperationalTelemetry(): Promise<Stage4ETelemetry
         createdAtIso: a.createdAt.toISOString(),
       };
     }),
+    telemetrySourceMode: legacyFallbackCount > 0 ? 'NORMALIZED_WITH_LEGACY_FALLBACK' : 'NORMALIZED',
+    legacyFallbackCount,
   };
 }

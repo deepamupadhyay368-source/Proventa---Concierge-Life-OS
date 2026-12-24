@@ -1,4 +1,5 @@
 import { db } from '@/lib/db';
+import { AVM_ELIGIBLE_TRANSACTION_WHERE } from '@/lib/data-intelligence/canonical-foundation';
 
 export interface EvidenceEligibilityResult {
   eligible: boolean;
@@ -29,9 +30,9 @@ export async function checkEvidenceEligibility(
   // 2. Query candidates from database
   const transactions = await db.propertyTransaction.findMany({
     where: {
+      ...AVM_ELIGIBLE_TRANSACTION_WHERE,
       localityId,
-      verificationStatus: 'VERIFIED',
-      duplicateOfId: null,
+      locality: { entityKind: { not: 'CITY_MACRO' } },
       flagReason: null,
       deedId: { not: null },
       carpetAreaSqFt: { gt: 0 },

@@ -78,6 +78,68 @@ export interface IngestTransactionInput {
   performedByUserId: string;
 }
 
+function isDeedIdentityUniqueViolation(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const prismaErr = err as { code?: string; meta?: { target?: unknown } };
+  if (prismaErr.code !== 'P2002') return false;
+  const target = prismaErr.meta?.target;
+  if (Array.isArray(target)) return target.includes('deedIdentityKey');
+  if (typeof target === 'string') return target.includes('deedIdentityKey');
+  return false;
+}
+
+async function createDuplicateWithAudit(
+  db: PrismaClient,
+  input: IngestTransactionInput,
+  identity: ReturnType<typeof buildDeedIdentityKey>,
+  canonicalId: string
+) {
+  return db.$transaction(async (tx) => {
+    const dup = await tx.propertyTransaction.create({
+      data: {
+        deedId: identity.normalizedDeedNumber,
+        sroCode: identity.sroCode,
+        deedNumber: identity.normalizedDeedNumber,
+        registrationYear: identity.registrationYear,
+        deedIdentityKey: null,
+        identityResolutionStatus: identity.resolutionStatus,
+        recordKind: input.recordKind ?? 'REGISTERED_DEED',
+        registrationDate: input.registrationDate,
+        localityId: input.localityId,
+        projectId: input.projectId ?? null,
+        propertyType: input.propertyType ?? 'APARTMENT',
+        bhk: input.bhk,
+        carpetAreaSqFt: input.carpetAreaSqFt,
+        builtUpAreaSqFt: input.builtUpAreaSqFt ?? null,
+        floor: input.floor ?? null,
+        totalFloors: input.totalFloors ?? null,
+        transactedPriceLakhs: input.transactedPriceLakhs,
+        totalPriceRupees: input.totalPriceRupees,
+        pricePerSqFtCarpet: input.pricePerSqFtCarpet,
+        derivedRateSqFt: input.pricePerSqFtCarpet,
+        subRegistrarOffice: input.sroNameOrCode ?? null,
+        sourceId: input.sourceId,
+        sourceDocumentId: input.sourceDocumentId ?? null,
+        duplicateOfId: canonicalId,
+        verificationStatus: 'DUPLICATE',
+      },
+    });
+
+    await tx.evidenceAuditLog.create({
+      data: {
+        entityType: 'TRANSACTION',
+        entityId: dup.id,
+        transactionId: dup.id,
+        action: 'FLAG',
+        changeSummary: `Marked duplicate of canonical transaction ${canonicalId} (${identity.deedIdentityKey})`,
+        performedByUserId: input.performedByUserId,
+      },
+    });
+
+    return dup;
+  });
+}
+
 export async function ingestCanonicalTransaction(
   db: PrismaClient,
   input: IngestTransactionInput
@@ -187,13 +249,20 @@ export async function ingestCanonicalTransaction(
     });
 
     if (existing) {
-      const dup = await db.propertyTransaction.create({
+      return createDuplicateWithAudit(db, input, identity, existing.id);
+    }
+  }
+
+  // Fresh canonical or NEEDS_HUMAN_REVIEW transaction (atomic with EvidenceAuditLog + P2002 race recovery)
+  try {
+    return await db.$transaction(async (tx) => {
+      const created = await tx.propertyTransaction.create({
         data: {
           deedId: identity.normalizedDeedNumber,
           sroCode: identity.sroCode,
           deedNumber: identity.normalizedDeedNumber,
           registrationYear: identity.registrationYear,
-          deedIdentityKey: null,
+          deedIdentityKey: identity.deedIdentityKey,
           identityResolutionStatus: identity.resolutionStatus,
           recordKind: input.recordKind ?? 'REGISTERED_DEED',
           registrationDate: input.registrationDate,
@@ -212,72 +281,39 @@ export async function ingestCanonicalTransaction(
           subRegistrarOffice: input.sroNameOrCode ?? null,
           sourceId: input.sourceId,
           sourceDocumentId: input.sourceDocumentId ?? null,
-          duplicateOfId: existing.id,
-          verificationStatus: 'DUPLICATE',
+          verificationStatus: 'PENDING_VERIFICATION',
+          remarks: identity.reason ? `Identity resolution: ${identity.reason}` : null,
         },
       });
 
-      await db.evidenceAuditLog.create({
+      await tx.evidenceAuditLog.create({
         data: {
           entityType: 'TRANSACTION',
-          entityId: dup.id,
-          transactionId: dup.id,
-          action: 'FLAG',
-          changeSummary: `Marked duplicate of canonical transaction ${existing.id} (${identity.deedIdentityKey})`,
+          entityId: created.id,
+          transactionId: created.id,
+          action: identity.resolutionStatus === 'RESOLVED' ? 'CREATE' : 'FLAG',
+          changeSummary:
+            identity.resolutionStatus === 'RESOLVED'
+              ? `Ingested transaction ${identity.deedIdentityKey}`
+              : `Queued unresolved identity for human review (${identity.reason})`,
           performedByUserId: input.performedByUserId,
         },
       });
 
-      return dup;
+      return created;
+    });
+  } catch (err) {
+    if (identity.deedIdentityKey && isDeedIdentityUniqueViolation(err)) {
+      const winner = await db.propertyTransaction.findUnique({
+        where: { deedIdentityKey: identity.deedIdentityKey },
+        select: { id: true },
+      });
+      if (winner) {
+        return createDuplicateWithAudit(db, input, identity, winner.id);
+      }
     }
+    throw err;
   }
-
-  // Fresh canonical or NEEDS_HUMAN_REVIEW transaction
-  const created = await db.propertyTransaction.create({
-    data: {
-      deedId: identity.normalizedDeedNumber,
-      sroCode: identity.sroCode,
-      deedNumber: identity.normalizedDeedNumber,
-      registrationYear: identity.registrationYear,
-      deedIdentityKey: identity.deedIdentityKey,
-      identityResolutionStatus: identity.resolutionStatus,
-      recordKind: input.recordKind ?? 'REGISTERED_DEED',
-      registrationDate: input.registrationDate,
-      localityId: input.localityId,
-      projectId: input.projectId ?? null,
-      propertyType: input.propertyType ?? 'APARTMENT',
-      bhk: input.bhk,
-      carpetAreaSqFt: input.carpetAreaSqFt,
-      builtUpAreaSqFt: input.builtUpAreaSqFt ?? null,
-      floor: input.floor ?? null,
-      totalFloors: input.totalFloors ?? null,
-      transactedPriceLakhs: input.transactedPriceLakhs,
-      totalPriceRupees: input.totalPriceRupees,
-      pricePerSqFtCarpet: input.pricePerSqFtCarpet,
-      derivedRateSqFt: input.pricePerSqFtCarpet,
-      subRegistrarOffice: input.sroNameOrCode ?? null,
-      sourceId: input.sourceId,
-      sourceDocumentId: input.sourceDocumentId ?? null,
-      verificationStatus: 'PENDING_VERIFICATION',
-      remarks: identity.reason ? `Identity resolution: ${identity.reason}` : null,
-    },
-  });
-
-  await db.evidenceAuditLog.create({
-    data: {
-      entityType: 'TRANSACTION',
-      entityId: created.id,
-      transactionId: created.id,
-      action: identity.resolutionStatus === 'RESOLVED' ? 'CREATE' : 'FLAG',
-      changeSummary:
-        identity.resolutionStatus === 'RESOLVED'
-          ? `Ingested transaction ${identity.deedIdentityKey}`
-          : `Queued unresolved identity for human review (${identity.reason})`,
-      performedByUserId: input.performedByUserId,
-    },
-  });
-
-  return created;
 }
 
 export interface IngestJantriInput {

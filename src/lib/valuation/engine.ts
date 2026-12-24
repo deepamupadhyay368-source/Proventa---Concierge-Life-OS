@@ -1,4 +1,5 @@
 import { db } from '../db';
+import { AVM_ELIGIBLE_TRANSACTION_WHERE } from '../data-intelligence/canonical-foundation';
 import {
   RealEstateType,
   PropertyCondition,
@@ -218,11 +219,11 @@ export async function calculateValuationForRequest(
   // Exclude test artifacts, duplicate transactions, and quarantined/unverified projects
   const registeredCandidates = await db.propertyTransaction.findMany({
     where: {
+      ...AVM_ELIGIBLE_TRANSACTION_WHERE,
       localityId: request.localityId,
+      locality: { entityKind: { not: 'CITY_MACRO' } },
       carpetAreaSqFt: { gte: minCarpet, lte: maxCarpet },
-      verificationStatus: 'VERIFIED',
       flagReason: null,
-      duplicateOfId: null,
       NOT: {
         deedId: { startsWith: 'DEED-ACTION-TEST' },
       },
