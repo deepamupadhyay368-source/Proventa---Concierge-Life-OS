@@ -796,7 +796,7 @@ export async function applyHumanReviewDecision(params: {
 
   let sourceDocumentUpdated = false;
 
-  await db.$transaction(async (tx) => {
+  const auditEntry = await db.$transaction(async (tx) => {
     await tx.systemSetting.upsert({
       where: { key: candKey },
       update: {
@@ -864,28 +864,28 @@ export async function applyHumanReviewDecision(params: {
         performedByEmail: params.reviewerEmail ?? null,
       },
     });
-  });
 
-  // Immutable append-only audit log entry in val_audit_events
-  const auditEntry = await db.valuationAuditEvent.create({
-    data: {
-      caseId: null,
-      actorUserId: params.reviewerUserId,
-      action: `STAGE4E_${params.action}`,
-      metadataJson: {
-        candidateId: candidate.id,
-        connectorId: candidate.connectorId,
-        previousStatus,
-        newStatus,
-        reason: trimmedReason,
-        sourceDocumentUrl: candidate.sourceDocumentUrl,
-        documentSha256: candidate.documentSha256,
-        ingestedTargetTable,
-        ingestedTargetId,
-        reviewHistoryCount: nextReviewHistory.length,
-        performedByEmail: params.reviewerEmail ?? null,
-      } as unknown as Prisma.InputJsonValue,
-    },
+    // Immutable append-only audit log entry in val_audit_events (atomic inside same $transaction)
+    return tx.valuationAuditEvent.create({
+      data: {
+        caseId: null,
+        actorUserId: params.reviewerUserId,
+        action: `STAGE4E_${params.action}`,
+        metadataJson: {
+          candidateId: candidate.id,
+          connectorId: candidate.connectorId,
+          previousStatus,
+          newStatus,
+          reason: trimmedReason,
+          sourceDocumentUrl: candidate.sourceDocumentUrl,
+          documentSha256: candidate.documentSha256,
+          ingestedTargetTable,
+          ingestedTargetId,
+          reviewHistoryCount: nextReviewHistory.length,
+          performedByEmail: params.reviewerEmail ?? null,
+        } as unknown as Prisma.InputJsonValue,
+      },
+    });
   });
 
   return {
