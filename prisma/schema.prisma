@@ -3203,6 +3203,41 @@ enum EvidenceEntityType {
   PROJECT
   LOCALITY
   DEVELOPER
+  SOURCE_DOCUMENT
+  PROJECT_CANDIDATE
+}
+
+enum LocalityEntityKind {
+  LOCALITY
+  INDUSTRIAL_BELT
+  CITY_MACRO
+}
+
+enum CorridorType {
+  ARTERIAL
+  RING_ROAD
+  TRANSIT
+  INDUSTRIAL
+}
+
+enum IdentityResolutionStatus {
+  RESOLVED
+  NEEDS_HUMAN_REVIEW
+  UNRESOLVED
+}
+
+enum TransactionRecordKind {
+  REGISTERED_DEED
+  ASKING_LISTING
+  RENTAL_OBSERVATION
+}
+
+enum JantriLandUseCategory {
+  RESIDENTIAL
+  COMMERCIAL
+  INDUSTRIAL
+  AGRICULTURAL
+  MIXED
 }
 
 enum EvidenceAuditAction {
@@ -3287,11 +3322,17 @@ model Locality {
   totalProjects        Int                        @default(0)
   description          String?
   parentLocalityId     String?
+  entityKind           LocalityEntityKind         @default(LOCALITY)
+  district             String?
+  taluka               String?
+  tpSchemeDefault      String?
   createdAt            DateTime                   @default(now())
   updatedAt            DateTime                   @updatedAt
 
   parentLocality       Locality?                  @relation("SubLocalities", fields: [parentLocalityId], references: [id])
   subLocalities        Locality[]                 @relation("SubLocalities")
+  corridorMemberships  LocalityCorridorMembership[]
+  aliases              LocalityAlias[]
   projects             Project[]
   properties           Property[]
   transactions         PropertyTransaction[]
@@ -3306,6 +3347,70 @@ model Locality {
   @@index([city, activeStatus])
   @@index([valuationReady])
   @@index([valuationEligibility])
+  @@index([entityKind])
+}
+
+model Corridor {
+  id           String                       @id @default(cuid())
+  slug         String                       @unique
+  name         String
+  corridorType CorridorType                 @default(ARTERIAL)
+  city         String                       @default("Ahmedabad")
+  state        String                       @default("Gujarat")
+  activeStatus Boolean                      @default(true)
+  description  String?
+  createdAt    DateTime                     @default(now())
+  updatedAt    DateTime                     @updatedAt
+
+  memberships  LocalityCorridorMembership[]
+
+  @@index([slug])
+  @@index([corridorType])
+}
+
+model LocalityCorridorMembership {
+  id                String   @id @default(cuid())
+  localityId        String
+  corridorId        String
+  isPrimaryCorridor Boolean  @default(false)
+  coverageWeight    Float?
+  createdAt         DateTime @default(now())
+
+  locality          Locality @relation(fields: [localityId], references: [id], onDelete: Cascade)
+  corridor          Corridor @relation(fields: [corridorId], references: [id], onDelete: Cascade)
+
+  @@unique([localityId, corridorId])
+  @@index([corridorId])
+}
+
+model LocalityAlias {
+  id           String   @id @default(cuid())
+  localityId   String
+  aliasSlug    String   @unique
+  aliasName    String
+  sourceSystem String?
+  createdAt    DateTime @default(now())
+
+  locality     Locality @relation(fields: [localityId], references: [id], onDelete: Cascade)
+
+  @@index([localityId])
+}
+
+model SroOffice {
+  id              String   @id @default(cuid())
+  sroCode         String   @unique
+  officeName      String
+  normalizedName  String
+  district        String
+  taluka          String?
+  state           String   @default("Gujarat")
+  activeStatus    Boolean  @default(true)
+  sourceReference String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([normalizedName])
+  @@index([district])
 }
 
 model Project {
@@ -3489,6 +3594,10 @@ model SourceDocument {
   fileSize           String?
   mimeType           String?
   checksumSha256     String?
+  retrievedAt        DateTime?
+  retrievalSignature String?                    @unique
+  legacySettingKey   String?                    @unique
+  migrationBatchId   String?
   sourceId           String
   localityId         String?
   projectId          String?
@@ -3512,53 +3621,66 @@ model SourceDocument {
   @@index([localityId])
   @@index([projectId])
   @@index([documentType])
+  @@index([checksumSha256])
 }
 
 model PropertyTransaction {
-  id                   String                     @id @default(cuid())
-  deedId               String?
-  registrationDate     DateTime
-  collectionDate       DateTime                   @default(now())
-  localityId           String
-  projectId            String?
-  propertyId           String?
-  propertyType         RealEstateType             @default(APARTMENT)
-  bhk                  Float
-  carpetAreaSqFt       Float
-  builtUpAreaSqFt      Float?
-  floor                Int?
-  totalFloors          Int?
-  transactedPriceLakhs Float
-  totalPriceRupees     Float                      @default(0)
-  pricePerSqFtCarpet   Float
-  derivedRateSqFt      Float                      @default(0)
-  areaUnit             String                     @default("SQ_FT")
-  sourceReference      String?
-  subRegistrarOffice   String?
-  jantriRateLakhs      Float?
-  sourceId             String
-  sourceDocumentId     String?
-  verificationStatus   EvidenceVerificationStatus @default(PENDING_VERIFICATION)
-  confidenceScore      Float                      @default(1.0)
-  reviewedByUserId     String?
-  reviewedAt           DateTime?
-  rejectionReason      String?
-  flagReason           String?
-  duplicateOfId        String?
-  remarks              String?
-  createdAt            DateTime                   @default(now())
-  updatedAt            DateTime                   @updatedAt
+  id                       String                     @id @default(cuid())
+  deedId                   String?
+  sroCode                  String?
+  deedNumber               String?
+  registrationYear         Int?
+  deedIdentityKey          String?                    @unique
+  identityResolutionStatus IdentityResolutionStatus   @default(NEEDS_HUMAN_REVIEW)
+  recordKind               TransactionRecordKind      @default(REGISTERED_DEED)
+  registrationDate         DateTime
+  collectionDate           DateTime                   @default(now())
+  localityId               String
+  projectId                String?
+  propertyId               String?
+  propertyType             RealEstateType             @default(APARTMENT)
+  bhk                      Float
+  carpetAreaSqFt           Float
+  builtUpAreaSqFt          Float?
+  floor                    Int?
+  totalFloors              Int?
+  transactedPriceLakhs     Float
+  totalPriceRupees         Float                      @default(0)
+  pricePerSqFtCarpet       Float
+  derivedRateSqFt          Float                      @default(0)
+  areaUnit                 String                     @default("SQ_FT")
+  sourceReference          String?
+  subRegistrarOffice       String?
+  jantriRateLakhs          Float?
+  sourceId                 String
+  sourceDocumentId         String?
+  verificationStatus       EvidenceVerificationStatus @default(PENDING_VERIFICATION)
+  confidenceScore          Float                      @default(1.0)
+  reviewedByUserId         String?
+  reviewedAt               DateTime?
+  rejectionReason          String?
+  flagReason               String?
+  duplicateOfId            String?
+  amendedFromId            String?
+  supersededById           String?
+  recordVersion            Int                        @default(1)
+  isLatestVersion          Boolean                    @default(true)
+  remarks                  String?
+  createdAt                DateTime                   @default(now())
+  updatedAt                DateTime                   @updatedAt
 
-  locality             Locality                   @relation(fields: [localityId], references: [id], onDelete: Cascade)
-  project              Project?                   @relation(fields: [projectId], references: [id], onDelete: SetNull)
-  property             Property?                  @relation(fields: [propertyId], references: [id], onDelete: SetNull)
-  source               DataSource                 @relation(fields: [sourceId], references: [id])
-  sourceDocument       SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
-  duplicateOf          PropertyTransaction?       @relation("TransactionDuplicates", fields: [duplicateOfId], references: [id], onDelete: SetNull)
-  duplicates           PropertyTransaction[]      @relation("TransactionDuplicates")
-  auditLogs            EvidenceAuditLog[]
-  evidenceMatches      ValuationEvidence[]
-  comparableMatches    ComparableMatch[]
+  locality                 Locality                   @relation(fields: [localityId], references: [id], onDelete: Cascade)
+  project                  Project?                   @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  property                 Property?                  @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  source                   DataSource                 @relation(fields: [sourceId], references: [id])
+  sourceDocument           SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
+  duplicateOf              PropertyTransaction?       @relation("TransactionDuplicates", fields: [duplicateOfId], references: [id], onDelete: SetNull)
+  duplicates               PropertyTransaction[]      @relation("TransactionDuplicates")
+  amendedFrom              PropertyTransaction?       @relation("TransactionRevisions", fields: [amendedFromId], references: [id], onDelete: SetNull)
+  amendments               PropertyTransaction[]      @relation("TransactionRevisions")
+  auditLogs                EvidenceAuditLog[]
+  evidenceMatches          ValuationEvidence[]
+  comparableMatches        ComparableMatch[]
 
   @@index([localityId])
   @@index([projectId])
@@ -3566,6 +3688,12 @@ model PropertyTransaction {
   @@index([carpetAreaSqFt])
   @@index([verificationStatus])
   @@index([duplicateOfId])
+  @@index([sroCode, registrationYear])
+  @@index([identityResolutionStatus])
+  @@index([recordKind])
+  @@index([isLatestVersion])
+  @@index([amendedFromId])
+  @@index([supersededById])
 }
 
 model PropertyListing {
@@ -3630,6 +3758,10 @@ model JantriBenchmark {
   surveyNumber                 String?
   subDistrict                  String?                    @default("Ahmedabad")
   villageName                  String?
+  zone                         String?
+  landUseCategory              JantriLandUseCategory      @default(RESIDENTIAL)
+  isStatutoryFloorOnly         Boolean                    @default(true)
+  rateUnit                     String                     @default("SQ_M")
   residentialLandRateSqMeter   Float?
   residentialApartmentRateSqFt Float
   commercialShopRateSqFt       Float?
@@ -3653,7 +3785,9 @@ model JantriBenchmark {
   auditLogs                    EvidenceAuditLog[]
 
   @@index([localityId, jantriEdition])
+  @@index([localityId, jantriEdition, effectiveDate])
   @@index([tpSchemeNo, finalPlotNo])
+  @@index([tpSchemeNo, surveyNumber, effectiveDate])
   @@index([verificationStatus])
 }
 
@@ -3669,6 +3803,8 @@ model EvidenceAuditLog {
   performedByUserId String
   performedByEmail  String?
   ipAddress         String?
+  legacySettingKey  String?              @unique
+  migrationBatchId  String?
   createdAt         DateTime             @default(now())
 
   transactionId     String?
@@ -3850,6 +3986,8 @@ model ProjectCandidate {
   reviewerNotes        String?
   reviewedByUserId     String?
   reviewedAt           DateTime?
+  legacySettingKey     String?   @unique
+  migrationBatchId     String?
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
 
@@ -3877,6 +4015,8 @@ model CollectionJob {
   errorMessage            String?
   startedAt               DateTime?
   completedAt             DateTime?
+  legacySettingKey        String?   @unique
+  migrationBatchId        String?
   createdAt               DateTime  @default(now())
 
   @@index([jobType])
