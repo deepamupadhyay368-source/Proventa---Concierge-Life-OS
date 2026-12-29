@@ -9,6 +9,10 @@ import {
 } from '@/lib/real-estate-intelligence/rate-limit';
 import { selectValuationMethodologies } from '@/lib/valuation-intelligence/methodology-selector';
 import {
+  isAskingComparable,
+  isEligibleVerifiedComparable,
+} from '@/lib/valuation-intelligence/comparable-mapper';
+import {
   runSalesComparisonEngine,
   type ComparablePropertyRecord,
 } from '@/lib/valuation-intelligence/engines/sales-comparison-engine';
@@ -238,23 +242,8 @@ export async function POST(
   const assetCategory = valCase.assetCategory as AssetCategory;
   const valuationPurpose = valCase.valuationPurpose as ValuationPurpose;
 
-  const isAsking = (c: (typeof d.comparables)[number]) =>
-    c.verificationStatus === 'ASKING_LISTING' || c.evidenceClassification === 'PUBLIC_MARKET_LISTING';
-  const isEligibleVerified = (c: (typeof d.comparables)[number]) => {
-    if (isAsking(c)) return false;
-    if (c.localityEntityKind === 'CITY_MACRO') return false;
-    if (c.duplicateOfId || c.supersededById) return false;
-    if (c.isLatestVersion === false) return false;
-    if (c.identityResolutionStatus === 'NEEDS_HUMAN_REVIEW' || c.identityResolutionStatus === 'UNRESOLVED') {
-      return false;
-    }
-    if (c.verificationStatus === 'VERIFIED_REGISTERED' && (!c.deedId || !c.deedId.trim())) {
-      return false;
-    }
-    return true;
-  };
-  const verifiedComps = d.comparables.filter(isEligibleVerified);
-  const listingComps = d.comparables.filter(isAsking);
+  const verifiedComps = d.comparables.filter((c) => isEligibleVerifiedComparable(c));
+  const listingComps = d.comparables.filter((c) => isAskingComparable(c));
 
   // 1. Automatic Methodology Selection (Part D)
   const selections = selectValuationMethodologies({

@@ -135,6 +135,52 @@ export function mapDbTransactionToComparable(tx: DbTransactionForComparable): Co
   };
 }
 
+export function isAskingComparable(
+  c: Pick<ComparablePropertyRecord, 'verificationStatus' | 'evidenceClassification'>
+): boolean {
+  return (
+    c.verificationStatus === 'ASKING_LISTING' ||
+    c.evidenceClassification === 'PUBLIC_MARKET_LISTING'
+  );
+}
+
+/**
+ * Shared fail-closed eligibility predicate for verified comparable transactions.
+ * Reused across API routes, Case Evaluation Engine, and integration tests so
+ * eligibility logic never diverges between call sites.
+ */
+export function isEligibleVerifiedComparable(
+  c: Pick<
+    ComparablePropertyRecord,
+    | 'deedId'
+    | 'verificationStatus'
+    | 'evidenceClassification'
+    | 'localityEntityKind'
+    | 'duplicateOfId'
+    | 'supersededById'
+    | 'isLatestVersion'
+    | 'identityResolutionStatus'
+  >
+): boolean {
+  if (isAskingComparable(c)) return false;
+  if (c.localityEntityKind === 'CITY_MACRO') return false;
+  if (c.duplicateOfId || c.supersededById) return false;
+  if (c.isLatestVersion === false) return false;
+  if (
+    c.identityResolutionStatus === 'NEEDS_HUMAN_REVIEW' ||
+    c.identityResolutionStatus === 'UNRESOLVED'
+  ) {
+    return false;
+  }
+  if (
+    c.verificationStatus === 'VERIFIED_REGISTERED' &&
+    (!c.deedId || !c.deedId.trim())
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export function mapDbListingToComparable(listing: DbListingForComparable): ComparablePropertyRecord {
   return {
     id: listing.id,
