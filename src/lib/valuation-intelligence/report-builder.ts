@@ -66,6 +66,15 @@ export function buildValuationIntelligencePdf(input: ValuationPdfReportInput): {
         ? `${outputs.twelveFactorSummary.valueDriverCompositeScore} / 100 (${outputs.twelveFactorSummary.assessedDriversCount}/${outputs.twelveFactorSummary.totalValueDriversCount} assessed; Legal Risk Separated)`
         : 'INSUFFICIENT_DATA (No assessed driver inputs; Legal Risk Separated)',
       'Evidence Confidence': `${conf} (${outputs.evidenceConfidence.compositeEvidenceScore}/100)`,
+      'Verified Registered Deeds Used': `${outputs.evidenceConfidence.verifiedTransactionsCount} deed(s) (eligible, resolved, non-duplicate)`,
+      'Asking Listings (Context Only)': (() => {
+        const sales = input.methodResults.find((m) => m.method === 'SALES_COMPARISON');
+        const listCount = Number(sales?.calculationTrace?.supplementaryListingCount ?? 0);
+        const askInr = sales?.calculationTrace?.indicativeAskingBenchmarkRupees;
+        return listCount > 0
+          ? `${listCount} listing(s) — NOT verified deeds${typeof askInr === 'number' ? ` (indicative asking: INR ${Math.round(askInr).toLocaleString('en-IN')})` : ''}`
+          : '0 listings';
+      })(),
       'Reconciliation Variance': outputs.reconciliation.interMethodVariancePct !== null ? `${outputs.reconciliation.interMethodVariancePct}%` : 'Single Approach',
     },
     assumptions: [

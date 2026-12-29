@@ -30,11 +30,15 @@ export interface AskingPriceCalibration {
   calibrationSource: string;
 }
 
+export const MIN_VERIFIED_COMPARABLES = 3;
+
 export interface ComparablePropertyRecord {
   id: string;
   label: string;
+  deedId?: string | null;
   assetCategory: AssetCategory;
   locality: string;
+  localityEntityKind?: 'LOCALITY' | 'INDUSTRIAL_BELT' | 'CITY_MACRO' | 'CORRIDOR' | null;
   distanceKm?: number | null;
   transactionDate: string; // ISO date
   transactionValueRupees: number;
@@ -50,6 +54,9 @@ export interface ComparablePropertyRecord {
   evidenceSource: string;
   evidenceClassification: EvidenceClassification;
   verificationStatus: 'VERIFIED_REGISTERED' | 'VERIFIED_PROFESSIONAL' | 'USER_DOCUMENT' | 'ASKING_LISTING';
+  identityResolutionStatus?: 'RESOLVED' | 'NEEDS_HUMAN_REVIEW' | 'UNRESOLVED' | null;
+  duplicateOfId?: string | null;
+  isLatestVersion?: boolean | null;
 }
 
 export interface SalesComparisonSubject {
@@ -74,6 +81,7 @@ export interface AdjustedComparableDetail {
   isAskingListing: boolean;
   askingCalibrationStatus: 'NOT_APPLICABLE' | 'EVIDENCE_CALIBRATED' | 'UNCALIBRATED_INDICATIVE_ONLY';
   includedInVerifiedCalculation: boolean;
+  exclusionReason?: string | null;
   originalRatePerSqFtRupees: number;
   adjustmentsPct: {
     areaScalePct: number;
@@ -138,7 +146,6 @@ export function runSalesComparisonEngine(params: {
 
   if (
     selectionStatus === 'INAPPLICABLE' ||
-    selectionStatus === 'INSUFFICIENT_EVIDENCE' ||
     comparables.length === 0 ||
     subject.areaSqFt <= 0
   ) {
@@ -154,7 +161,13 @@ export function runSalesComparisonEngine(params: {
       evidenceScore: 0,
       assumptions: [],
       limitations: ['Insufficient comparable transaction evidence to produce a reliable Sales Comparison indication.'],
-      calculationTrace: { comparableCount: 0 },
+      calculationTrace: {
+        comparableCount: 0,
+        verifiedTransactionCount: 0,
+        excludedVerifiedCount: 0,
+        supplementaryListingCount: 0,
+        minimumVerifiedRequired: MIN_VERIFIED_COMPARABLES,
+      },
       adjustedComparables: [],
       indicativeAskingBenchmarkPaise: null,
       askingAdjustmentBasis: 'NO_LISTINGS_USED',
@@ -186,8 +199,8 @@ export function runSalesComparisonEngine(params: {
   }
 
   const hasValidCal = isValidCalibration(askingCalibration, subject);
-  const verifiedMatchingCount = matchingAreaComps.filter((c) => c.verificationStatus !== 'ASKING_LISTING').length;
-  const listingMatchingCount = matchingAreaComps.length - verifiedMatchingCount;
+  const seenVerifiedIds = new Set<string>();
+  const seenDeedIds = new Set<string>();
 
   const scored = matchingAreaComps.map((comp) => {
     const originalRate = comp.transactionValueRupees / comp.areaSqFt;
@@ -235,21 +248,47 @@ export function runSalesComparisonEngine(params: {
       (QUALITY_RANK[comp.constructionQuality ?? 'STANDARD'] ?? 1);
     const qualityPct = Number((qualityDiff * 4).toFixed(2));
 
-    const isAskingListing = comp.verificationStatus === 'ASKING_LISTING';
+    const isAskingListing =
+      comp.verificationStatus === 'ASKING_LISTING' ||
+      comp.evidenceClassification === 'PUBLIC_MARKET_LISTING';
     let askingNegotiationAdjustmentPct = 0;
     let askingCalibrationStatus: AdjustedComparableDetail['askingCalibrationStatus'] = 'NOT_APPLICABLE';
-    let includedInVerifiedCalculation = true;
+    let includedInVerifiedCalculation = false;
+    let exclusionReason: string | null = null;
 
     if (isAskingListing) {
+      // CORE INTEGRITY RULE: Asking prices NEVER enter the verified registered-deed calculation.
+      // Even with a calibrated negotiation study, listings remain strictly separate asking-market context.
+      includedInVerifiedCalculation = false;
       if (hasValidCal) {
         askingNegotiationAdjustmentPct = Number(askingCalibration!.calibratedNegotiationSpreadPct.toFixed(2));
         askingCalibrationStatus = 'EVIDENCE_CALIBRATED';
-        includedInVerifiedCalculation = true;
+        exclusionReason = 'Asking listing kept strictly separate from verified registered-deed calculation (calibration applied to separate indicative benchmark only).';
       } else {
-        // NO arbitrary fixed haircut! Keep strictly separated from verified registered consideration.
         askingNegotiationAdjustmentPct = 0;
         askingCalibrationStatus = 'UNCALIBRATED_INDICATIVE_ONLY';
-        includedInVerifiedCalculation = verifiedMatchingCount === 0;
+        exclusionReason = 'Asking listing kept strictly separate from verified registered-deed calculation (0% weight; no arbitrary haircut applied).';
+      }
+    } else {
+      const normId = comp.id.trim().toUpperCase();
+      const normDeedId = comp.deedId ? comp.deedId.trim().toUpperCase() : null;
+      if (comp.localityEntityKind === 'CITY_MACRO') {
+        exclusionReason = 'CITY_MACRO entity excluded from neighborhood verified comparable pool.';
+      } else if (comp.duplicateOfId) {
+        exclusionReason = `Duplicate record (duplicateOfId=${comp.duplicateOfId}) excluded.`;
+      } else if (comp.isLatestVersion === false) {
+        exclusionReason = 'Superseded revision (isLatestVersion=false) excluded.';
+      } else if (
+        comp.identityResolutionStatus === 'NEEDS_HUMAN_REVIEW' ||
+        comp.identityResolutionStatus === 'UNRESOLVED'
+      ) {
+        exclusionReason = `Unresolved deed identity (${comp.identityResolutionStatus}) excluded.`;
+      } else if (seenVerifiedIds.has(normId) || (normDeedId && seenDeedIds.has(normDeedId))) {
+        exclusionReason = `Duplicate comparable identifier (${normDeedId ?? comp.id}) excluded.`;
+      } else {
+        seenVerifiedIds.add(normId);
+        if (normDeedId) seenDeedIds.add(normDeedId);
+        includedInVerifiedCalculation = true;
       }
     }
 
@@ -271,6 +310,7 @@ export function runSalesComparisonEngine(params: {
         isAskingListing,
         askingCalibrationStatus,
         includedInVerifiedCalculation,
+        exclusionReason,
         originalRatePerSqFtRupees: Number(originalRate.toFixed(2)),
         adjustmentsPct: {
           areaScalePct,
@@ -290,6 +330,7 @@ export function runSalesComparisonEngine(params: {
 
   // Compute separate indicative asking benchmark whenever asking listings are present
   const listingItems = scored.filter((s) => s.detail.isAskingListing);
+  const listingMatchingCount = listingItems.length;
   const indicativeAskingBenchmarkPaise =
     listingItems.length > 0
       ? rupeesToPaise(
@@ -298,8 +339,74 @@ export function runSalesComparisonEngine(params: {
         )
       : null;
 
-  // Primary valuation pool: strictly excludes uncalibrated asking listings whenever verified transactions exist!
+  // Verified registered-deed pool ONLY (asking listings & excluded records NEVER enter!)
   const activePool = scored.filter((s) => s.detail.includedInVerifiedCalculation);
+  const eligibleVerifiedCount = activePool.length;
+  const excludedVerifiedCount = scored.filter((s) => !s.detail.isAskingListing && !s.detail.includedInVerifiedCalculation).length;
+
+  const askingAdjustmentBasis: 'EVIDENCE_CALIBRATED' | 'UNCALIBRATED_SEPARATED_INDICATIVE' | 'NO_LISTINGS_USED' =
+    listingMatchingCount === 0
+      ? 'NO_LISTINGS_USED'
+      : hasValidCal
+        ? 'EVIDENCE_CALIBRATED'
+        : 'UNCALIBRATED_SEPARATED_INDICATIVE';
+
+  const assumptions: string[] = [
+    `Strict area-definition matching enforced (${subject.areaDefinition}).`,
+    'Correlated age and condition adjustments combined with a 40% dampening guard and +/-12% cap to prevent double counting.',
+    'Asking listings are strictly separated as indicative asking-market context (0% weight in verified registered-deed calculations).',
+  ];
+  const limitations: string[] = scored
+    .filter((s) => !s.detail.isAskingListing && s.detail.exclusionReason)
+    .map((s) => `Excluded ${s.detail.label}: ${s.detail.exclusionReason}`);
+
+  if (listingMatchingCount > 0 && hasValidCal) {
+    assumptions.push(
+      `Asking-listing negotiation spread (${askingCalibration!.calibratedNegotiationSpreadPct}%) from evidence-calibrated study (${askingCalibration!.calibrationSource}, n=${askingCalibration!.sampleSize}, dated ${askingCalibration!.calibrationDate}) was applied ONLY to the separate indicative asking benchmark, never to the verified registered-deed pool.`
+    );
+  } else if (listingMatchingCount > 0) {
+    assumptions.push(
+      'Asking listings were kept strictly separate as an unadjusted indicative asking benchmark with 0% weight in the verified transaction calculation (no arbitrary haircut invented).'
+    );
+  }
+
+  // Enforce unified Stage A minimum threshold: 3 eligible verified registered transactions
+  if (eligibleVerifiedCount < MIN_VERIFIED_COMPARABLES) {
+    limitations.push(
+      `INSUFFICIENT_EVIDENCE: Only ${eligibleVerifiedCount} eligible verified registered transaction(s) found (minimum ${MIN_VERIFIED_COMPARABLES} required). Asking listings (${listingMatchingCount}) never substitute for registered transaction evidence.`
+    );
+    return {
+      method: 'SALES_COMPARISON',
+      selectionStatus: 'INSUFFICIENT_EVIDENCE',
+      selectionRationale:
+        eligibleVerifiedCount === 0
+          ? `Zero eligible verified registered transactions available (minimum ${MIN_VERIFIED_COMPARABLES} required). Asking listings, if any, are reported solely as separate indicative asking-market context.`
+          : `Only ${eligibleVerifiedCount} eligible verified registered transaction(s) available (minimum ${MIN_VERIFIED_COMPARABLES} required); Sales Comparison abstained.`,
+      indicatedValuePaise: null,
+      rangeMinPaise: null,
+      rangeMaxPaise: null,
+      unitRatePaise: null,
+      unitRateBasis: `INR per sq.ft (${subject.areaDefinition})`,
+      evidenceScore: 0,
+      assumptions,
+      limitations,
+      calculationTrace: {
+        totalComparablesEvaluated: scored.length,
+        verifiedTransactionCount: eligibleVerifiedCount,
+        excludedVerifiedCount,
+        supplementaryListingCount: listingMatchingCount,
+        minimumVerifiedRequired: MIN_VERIFIED_COMPARABLES,
+        askingAdjustmentBasis,
+        appliedCalibration: hasValidCal ? askingCalibration : null,
+        indicativeAskingBenchmarkRupees:
+          indicativeAskingBenchmarkPaise !== null ? Number(indicativeAskingBenchmarkPaise) / 100 : null,
+      },
+      adjustedComparables: scored.map((s) => s.detail).sort((a, b) => b.relevanceScore - a.relevanceScore),
+      indicativeAskingBenchmarkPaise,
+      askingAdjustmentBasis,
+    };
+  }
+
   const totalRawWeight = activePool.reduce((sum, s) => sum + s.rawWeight, 0);
   let weightedRateRupees = 0;
   for (const s of activePool) {
@@ -312,7 +419,7 @@ export function runSalesComparisonEngine(params: {
   const meanRate = rates.reduce((a, b) => a + b, 0) / Math.max(1, rates.length);
   const variance = rates.reduce((acc, r) => acc + Math.pow(r - meanRate, 2), 0) / Math.max(1, rates.length);
   const cv = meanRate > 0 ? Math.sqrt(variance) / meanRate : 0.08;
-  const halfBandPct = Math.max(0.04, Math.min(0.15, cv + (verifiedMatchingCount === 0 ? 0.05 : 0)));
+  const halfBandPct = Math.max(0.04, Math.min(0.15, cv));
 
   const indicatedRupees = weightedRateRupees * subject.areaSqFt;
   const indicatedValuePaise = rupeesToPaise(indicatedRupees);
@@ -321,43 +428,10 @@ export function runSalesComparisonEngine(params: {
   const unitRatePaise = rupeesToPaise(weightedRateRupees);
 
   const avgRelevance = activePool.reduce((a, s) => a + s.detail.relevanceScore, 0) / Math.max(1, activePool.length);
+  // Minimum 3 deeds scales at 0.90; >= 4 eligible verified deeds unlocks full 1.00 evidence multiplier
   const evidenceScore = Number(
-    Math.min(
-      100,
-      avgRelevance * (verifiedMatchingCount >= 3 ? 1.0 : verifiedMatchingCount >= 1 ? 0.85 : hasValidCal ? 0.6 : 0.45)
-    ).toFixed(1)
+    Math.min(100, avgRelevance * (eligibleVerifiedCount >= 4 ? 1.0 : 0.9)).toFixed(1)
   );
-
-  const askingAdjustmentBasis: 'EVIDENCE_CALIBRATED' | 'UNCALIBRATED_SEPARATED_INDICATIVE' | 'NO_LISTINGS_USED' =
-    listingMatchingCount === 0
-      ? 'NO_LISTINGS_USED'
-      : hasValidCal
-        ? 'EVIDENCE_CALIBRATED'
-        : 'UNCALIBRATED_SEPARATED_INDICATIVE';
-
-  const assumptions: string[] = [
-    `Strict area-definition matching enforced (${subject.areaDefinition}).`,
-    'Correlated age and condition adjustments combined with a 40% dampening guard and +/-12% cap to prevent double counting.',
-  ];
-  const limitations: string[] = [];
-
-  if (listingMatchingCount > 0 && hasValidCal) {
-    assumptions.push(
-      `Asking-listing negotiation adjustment of ${askingCalibration!.calibratedNegotiationSpreadPct}% applied from evidence-calibrated study (${askingCalibration!.calibrationSource}, n=${askingCalibration!.sampleSize}, dated ${askingCalibration!.calibrationDate}) for ${subject.assetCategory} in ${subject.locality}.`
-    );
-  } else if (listingMatchingCount > 0 && verifiedMatchingCount > 0) {
-    assumptions.push(
-      'No locality/asset-class negotiation calibration study was supplied; uncalibrated asking listings were kept strictly separate as an indicative asking benchmark and assigned 0% weight in the verified transaction calculation (no arbitrary haircut invented).'
-    );
-  } else if (listingMatchingCount > 0 && verifiedMatchingCount === 0) {
-    limitations.push(
-      'INDICATIVE ASKING BENCHMARK ONLY: Zero verified registered transactions and zero negotiation calibration evidence were available. Asking prices are reported as unadjusted indicative asking levels with reduced confidence and do NOT represent completed registered consideration.'
-    );
-  }
-
-  if (verifiedMatchingCount > 0 && verifiedMatchingCount < 3) {
-    limitations.push(`Only ${verifiedMatchingCount} verified registered comparable(s) matched; at least 3 verified comparables are recommended.`);
-  }
 
   return {
     method: 'SALES_COMPARISON',
@@ -373,8 +447,10 @@ export function runSalesComparisonEngine(params: {
     limitations,
     calculationTrace: {
       totalComparablesEvaluated: scored.length,
-      verifiedTransactionCount: verifiedMatchingCount,
+      verifiedTransactionCount: eligibleVerifiedCount,
+      excludedVerifiedCount,
       supplementaryListingCount: listingMatchingCount,
+      minimumVerifiedRequired: MIN_VERIFIED_COMPARABLES,
       askingAdjustmentBasis,
       appliedCalibration: hasValidCal ? askingCalibration : null,
       indicativeAskingBenchmarkRupees:

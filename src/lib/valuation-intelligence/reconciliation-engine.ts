@@ -178,8 +178,12 @@ export function reconcileValuation(params: {
   }
 
   // Evidence Confidence Label (Part K)
-  const verifiedTxCount = params.adjustedComparables.filter((c) => !c.isAskingListing).length;
-  const usableCompsCount = params.adjustedComparables.length;
+  // Asking listings and excluded (duplicate/unresolved/superseded/CITY_MACRO) records NEVER count as verified comparables
+  const verifiedTxCount = params.adjustedComparables.filter(
+    (c) => !c.isAskingListing && c.includedInVerifiedCalculation
+  ).length;
+  const askingContextCount = params.adjustedComparables.filter((c) => c.isAskingListing).length;
+  const usableCompsCount = verifiedTxCount;
   const avgEvidenceScore =
     weights.length > 0
       ? Number((weights.reduce((s, w) => s + w.evidenceScore, 0) / weights.length).toFixed(1))
@@ -188,7 +192,7 @@ export function reconcileValuation(params: {
   let confidenceLabel: ConfidenceLabel = 'INSUFFICIENT_EVIDENCE';
   if (weights.length === 0) {
     confidenceLabel = 'INSUFFICIENT_EVIDENCE';
-  } else if (avgEvidenceScore >= 78 && (verifiedTxCount >= 2 || weights.length >= 2) && (interMethodVariancePct ?? 0) <= 20) {
+  } else if (avgEvidenceScore >= 78 && (verifiedTxCount >= 4 || weights.length >= 2) && (interMethodVariancePct ?? 0) <= 20) {
     confidenceLabel = 'HIGH';
   } else if (avgEvidenceScore >= 58) {
     confidenceLabel = 'MEDIUM';
@@ -228,6 +232,9 @@ export function reconcileValuation(params: {
 
   const allLimitations = [
     ...params.methodResults.flatMap((m) => m.limitations),
+    ...(askingContextCount > 0
+      ? [`${askingContextCount} asking listing(s) reported separately as indicative asking-market context (excluded from verified comparable count and calculations).`]
+      : []),
     'Confidence label reflects evidence completeness and consistency — NOT a statistical probability.',
     'No data is not equivalent to zero risk; no adverse record found is not proof of clear title.',
   ];
