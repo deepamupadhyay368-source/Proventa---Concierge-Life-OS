@@ -94,9 +94,10 @@ describe('Stage 2A Canonical Data Foundation', () => {
     expect(validChain).toEqual({ valid: true, depth: 3 });
   });
 
-  it('enforces latest-version, non-duplicate, resolved registered-deed filter for AVM', () => {
+  it('enforces latest-version, non-superseded, non-duplicate, resolved registered-deed filter for AVM', () => {
     expect(AVM_ELIGIBLE_TRANSACTION_WHERE).toEqual({
       isLatestVersion: true,
+      supersededById: null,
       duplicateOfId: null,
       deedIdentityKey: { not: null },
       identityResolutionStatus: 'RESOLVED',

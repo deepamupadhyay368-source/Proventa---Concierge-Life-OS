@@ -71,7 +71,12 @@ async function main() {
       { cwd: repoRoot, env: { ...process.env, DATABASE_URL: targetUrl, DIRECT_URL: targetUrl }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
     );
 
-    console.log('[3/5] Applying non-Prisma Stage 2D index and verifying Stage B migration idempotency...');
+    console.log('[3/5] Applying non-Prisma partial/custom indexes and verifying Stage B migration idempotency...');
+    // From 20261128001000_phase86_hardening_and_reports (partial UNIQUE index not expressible in Prisma schema)
+    await prisma.$executeRawUnsafe(
+      'CREATE UNIQUE INDEX IF NOT EXISTS "registry_properties_active_normalizedAddressKey_uq" ON "registry_properties"("normalizedAddressKey") WHERE "deletedAt" IS NULL'
+    );
+    // From 20261225_stage2d_distributed_rate_limit (custom coverage query index)
     await prisma.$executeRawUnsafe(
       'CREATE INDEX IF NOT EXISTS "idx_property_tx_avm_eligibility" ON "PropertyTransaction" ("localityId", "verificationStatus", "identityResolutionStatus", "isLatestVersion")'
     );
