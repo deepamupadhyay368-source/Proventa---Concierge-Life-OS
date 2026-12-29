@@ -80,7 +80,33 @@ export async function resolveUserRealEstatePlan(
     return REAL_ESTATE_PLAN_LIMITS.FREE;
   }
 
-  if (!sub) return REAL_ESTATE_PLAN_LIMITS.FREE;
+  if (!sub) {
+    // Also honor active CustomerProfile memberships created via /api/membership/verify
+    try {
+      const profile = await db.customerProfile.findUnique({
+        where: { userId },
+        select: { membershipPlan: true, membershipStatus: true, membershipRenewsAt: true },
+      });
+      const notExpired =
+        !profile?.membershipRenewsAt || profile.membershipRenewsAt.getTime() > Date.now();
+      if (profile?.membershipStatus === 'ACTIVE' && notExpired && profile.membershipPlan) {
+        const planUpper = profile.membershipPlan.toUpperCase();
+        if (planUpper.includes('ENTERPRISE')) return REAL_ESTATE_PLAN_LIMITS.ENTERPRISE;
+        if (planUpper.includes('PREMIUM') || planUpper.includes('PROFESSIONAL')) {
+          return REAL_ESTATE_PLAN_LIMITS.PROFESSIONAL;
+        }
+        if (planUpper.includes('FAMILY') || planUpper.includes('INVESTOR')) {
+          return REAL_ESTATE_PLAN_LIMITS.INVESTOR;
+        }
+        if (planUpper.includes('ESSENTIAL') || planUpper.includes('PERSONAL')) {
+          return REAL_ESTATE_PLAN_LIMITS.PERSONAL;
+        }
+      }
+    } catch {
+      // Fail closed to FREE tier limits if CustomerProfile is unavailable
+    }
+    return REAL_ESTATE_PLAN_LIMITS.FREE;
+  }
 
   const nameUpper = (sub.plan?.name || sub.planId || '').toUpperCase();
   if (nameUpper.includes('ENTERPRISE')) return REAL_ESTATE_PLAN_LIMITS.ENTERPRISE;

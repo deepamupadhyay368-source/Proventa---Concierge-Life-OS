@@ -166,6 +166,21 @@ const evaluateSchema = z.object({
     .nullable(),
   jantriValueRupees: z.number().positive().optional().nullable(),
   infrastructureStage: z.enum(['OPERATIONAL', 'APPROVED', 'UNDER_CONSTRUCTION', 'PROPOSED']).optional(),
+  twelveFactorInputs: z
+    .object({
+      locationQualityScore: z.number().min(0).max(100).optional(),
+      comparableEvidenceScore: z.number().min(0).max(100).optional(),
+      infrastructureAccessScore: z.number().min(0).max(100).optional(),
+      neighbourhoodDevScore: z.number().min(0).max(100).optional(),
+      propertyCharacteristicsScore: z.number().min(0).max(100).optional(),
+      constructionQualityScore: z.number().min(0).max(100).optional(),
+      ageDepreciationScore: z.number().min(0).max(100).optional(),
+      rentalPotentialScore: z.number().min(0).max(100).optional(),
+      supplyDemandScore: z.number().min(0).max(100).optional(),
+      liquidityMarketabilityScore: z.number().min(0).max(100).optional(),
+      marketConditionsScore: z.number().min(0).max(100).optional(),
+    })
+    .optional(),
   riskIndicators: z
     .array(
       z.object({
@@ -370,11 +385,22 @@ export async function POST(
     }
   }
 
-  // 4. Extended 12-Factor Analysis (Part H)
+  // 4. Extended 12-Factor Analysis (Part H) — omitted factors stay INSUFFICIENT_DATA (null)
+  const tfIn = d.twelveFactorInputs ?? {};
   const twelveFactor = runExtendedTwelveFactorAnalysis({
     assetCategory,
-    comparableEvidenceScore: salesOut.evidenceScore,
+    locationQualityScore: tfIn.locationQualityScore,
+    comparableEvidenceScore: tfIn.comparableEvidenceScore ?? salesOut.evidenceScore,
     infrastructureStage: d.infrastructureStage ?? 'OPERATIONAL',
+    infrastructureAccessScore: tfIn.infrastructureAccessScore,
+    neighbourhoodDevScore: tfIn.neighbourhoodDevScore,
+    propertyCharacteristicsScore: tfIn.propertyCharacteristicsScore,
+    constructionQualityScore: tfIn.constructionQualityScore,
+    ageDepreciationScore: tfIn.ageDepreciationScore,
+    rentalPotentialScore: tfIn.rentalPotentialScore,
+    supplyDemandScore: tfIn.supplyDemandScore,
+    liquidityMarketabilityScore: tfIn.liquidityMarketabilityScore,
+    marketConditionsScore: tfIn.marketConditionsScore,
     legalRegulatoryStatus: mergedRiskIndicators.some((r) => r.severity === 'CRITICAL' || r.severity === 'HIGH')
       ? 'ISSUES_FLAGGED'
       : 'PENDING_VERIFICATION',

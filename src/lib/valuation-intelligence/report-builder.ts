@@ -85,11 +85,30 @@ export function buildValuationIntelligencePdf(input: ValuationPdfReportInput): {
       ...outputs.reconciliation.weights.map(
         (w) => `Reconciliation Weight — ${w.method}: ${w.weightPct}% (${w.rationale})`
       ),
+      ...(outputs.twelveFactorSummary.factors.length > 0
+        ? outputs.twelveFactorSummary.factors.map((f) =>
+            f.status === 'SEPARATED_RISK_GATE'
+              ? `Factor ${f.factorNumber} (${f.factorName}) [SEPARATED_RISK_GATE]: ${f.rationale}`
+              : `Factor ${f.factorNumber} (${f.factorName}) [${f.status}]: ${f.score !== null ? `${f.score}/100` : 'N/A'} — ${f.rationale}`
+          )
+        : []),
+      ...(outputs.marketValueOutput.jantriDisclaimer
+        ? [`Gujarat Jantri Note: ${outputs.marketValueOutput.jantriDisclaimer}`]
+        : []),
     ],
     limitations: [
       ...(outputs.reconciliation.singleApproachNote ? [outputs.reconciliation.singleApproachNote] : []),
       ...(outputs.reconciliation.varianceWarning ? [outputs.reconciliation.varianceWarning] : []),
       outputs.riskAdjustedOutput.qualitativeAssessmentSummary,
+      ...outputs.riskAdjustedOutput.identifiedRiskIndicators
+        .slice(0, 6)
+        .map(
+          (r) =>
+            `Risk [${r.severity} / ${r.category}]: ${r.title}${r.evidenceReference ? ` (Ref: ${r.evidenceReference})` : ''}`
+        ),
+      ...outputs.riskAdjustedOutput.requiredProfessionalVerification
+        .slice(0, 4)
+        .map((v) => `Professional Review Required: ${v}`),
       ...outputs.evidenceConfidence.missingInformation.map((m) => `Missing Evidence: ${m}`),
       ...outputs.evidenceConfidence.limitations.slice(0, 6),
     ],

@@ -17,7 +17,11 @@ const compareProjectsSchema = z.object({
 
 async function runProjectComparison(slugs: string[]) {
   const projects = await db.project.findMany({
-    where: { slug: { in: slugs } },
+    where: {
+      slug: { in: slugs },
+      isPubliclyVisible: true,
+      publicationStatus: { notIn: ['REJECTED_PENDING_REVIEW', 'MERGED_ALIAS'] },
+    },
     select: {
       slug: true,
       name: true,
@@ -30,6 +34,9 @@ async function runProjectComparison(slugs: string[]) {
       carpetAreaRangeMin: true,
       carpetAreaRangeMax: true,
       verificationBadge: true,
+      publicationStatus: true,
+      totalUnits: true,
+      openSpaceRatioPercent: true,
       locality: {
         select: { name: true },
       },
@@ -65,13 +72,19 @@ async function runProjectComparison(slugs: string[]) {
       slug: p.slug,
       name: p.name,
       developerName: p.developer || 'Unverified Developer',
-      locality: p.locality?.name || p.district || 'Ahmedabad',
+      locality: p.locality?.name || p.district || 'UNSPECIFIED',
       reraNumber: p.reraNumber,
       constructionStatus: p.possessionStatus || 'UNSPECIFIED',
       pricePerSqFtRupees,
       amenitiesCount: 0,
       estimatedRentalYieldPct: null,
-      verificationStatus: p.verificationBadge === 'OFFICIALLY_VERIFIED' ? 'VERIFIED' : p.verificationBadge,
+      verificationStatus:
+        p.verificationBadge === 'OFFICIALLY_VERIFIED' ? 'VERIFIED' : p.verificationBadge,
+      ...(p.publicationStatus ? { publicationStatus: p.publicationStatus } : {}),
+      ...(typeof p.totalUnits === 'number' ? { totalUnits: p.totalUnits } : {}),
+      ...(typeof p.openSpaceRatioPercent === 'number'
+        ? { openSpaceRatioPercent: p.openSpaceRatioPercent }
+        : {}),
     };
   });
 

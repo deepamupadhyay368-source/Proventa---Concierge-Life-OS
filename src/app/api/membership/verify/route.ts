@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Locate and Validate Payment Record
+    // 3. Locate and Validate Payment Record (require persisted order & verify ownership + idempotency)
     const payment = await db.payment.findFirst({
       where: {
         OR: [
@@ -59,27 +59,72 @@ export async function POST(req: NextRequest) {
           { providerRef: paymentId },
         ],
       },
+      include: {
+        customer: { select: { userId: true } },
+      },
     });
 
-    // Validate expected currency and amount if payment record exists
-    if (payment) {
-      if (payment.currency !== 'INR') {
-        return NextResponse.json(
-          { error: `Invalid payment currency. Expected INR, got ${payment.currency}` },
-          { status: 400 }
-        );
-      }
-      if (payment.amount !== canonicalPlan.pricePaise) {
-        return NextResponse.json(
-          { error: `Payment amount mismatch. Expected ${canonicalPlan.pricePaise} paise, got ${payment.amount} paise` },
-          { status: 400 }
-        );
-      }
+    if (!payment) {
+      return NextResponse.json(
+        { error: 'Payment order not found. Please initiate checkout again.' },
+        { status: 404 }
+      );
     }
 
-    // 4. Update Payment Record to CAPTURED
-    if (payment) {
-      await db.payment.update({
+    if (payment.customer?.userId && payment.customer.userId !== sessionUser.id) {
+      return NextResponse.json(
+        { error: 'Forbidden: payment order does not belong to the authenticated user.' },
+        { status: 403 }
+      );
+    }
+
+    // Validate expected currency and amount
+    if (payment.currency !== 'INR') {
+      return NextResponse.json(
+        { error: `Invalid payment currency. Expected INR, got ${payment.currency}` },
+        { status: 400 }
+      );
+    }
+    if (payment.amount !== canonicalPlan.pricePaise) {
+      return NextResponse.json(
+        { error: `Payment amount mismatch. Expected ${canonicalPlan.pricePaise} paise, got ${payment.amount} paise` },
+        { status: 400 }
+      );
+    }
+
+    // Idempotency guard: already-captured payment returns existing active state without double-extending cycle
+    if (payment.status === 'CAPTURED') {
+      const existingProfile = await db.customerProfile.findUnique({
+        where: { userId: sessionUser.id },
+        select: {
+          membershipPlan: true,
+          membershipStatus: true,
+          membershipStartedAt: true,
+          membershipRenewsAt: true,
+        },
+      });
+      return NextResponse.json({
+        success: true,
+        verified: true,
+        alreadyVerified: true,
+        membership: {
+          plan: existingProfile?.membershipPlan ?? canonicalPlan.name,
+          status: existingProfile?.membershipStatus ?? 'ACTIVE',
+          price: canonicalPlan.formattedPrice,
+          priceInr: canonicalPlan.priceInr,
+          startedAt: existingProfile?.membershipStartedAt?.toISOString() ?? null,
+          renewsAt: existingProfile?.membershipRenewsAt?.toISOString() ?? null,
+        },
+        message: 'Payment was already verified and membership is active.',
+      });
+    }
+
+    // 4. Atomically update Payment Record to CAPTURED and activate Membership
+    const now = new Date();
+    const renewsAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30-day monthly cycle
+
+    const updatedProfile = await db.$transaction(async (tx) => {
+      await tx.payment.update({
         where: { id: payment.id },
         data: {
           status: 'CAPTURED',
@@ -87,29 +132,25 @@ export async function POST(req: NextRequest) {
           method: 'RAZORPAY_CHECKOUT',
         },
       });
-    }
 
-    // 5. Activate Membership on Customer Profile
-    const now = new Date();
-    const renewsAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30-day monthly cycle
-
-    const updatedProfile = await db.customerProfile.upsert({
-      where: { userId: sessionUser.id },
-      update: {
-        membershipPlan: canonicalPlan.name,
-        membershipStatus: 'ACTIVE',
-        membershipStartedAt: now,
-        membershipRenewsAt: renewsAt,
-      },
-      create: {
-        userId: sessionUser.id,
-        city: 'Ahmedabad',
-        preferredComm: 'IN_APP',
-        membershipPlan: canonicalPlan.name,
-        membershipStatus: 'ACTIVE',
-        membershipStartedAt: now,
-        membershipRenewsAt: renewsAt,
-      },
+      return tx.customerProfile.upsert({
+        where: { userId: sessionUser.id },
+        update: {
+          membershipPlan: canonicalPlan.name,
+          membershipStatus: 'ACTIVE',
+          membershipStartedAt: now,
+          membershipRenewsAt: renewsAt,
+        },
+        create: {
+          userId: sessionUser.id,
+          city: 'Ahmedabad',
+          preferredComm: 'IN_APP',
+          membershipPlan: canonicalPlan.name,
+          membershipStatus: 'ACTIVE',
+          membershipStartedAt: now,
+          membershipRenewsAt: renewsAt,
+        },
+      });
     });
 
     // 6. Security Audit Trail

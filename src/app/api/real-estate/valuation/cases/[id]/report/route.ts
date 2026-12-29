@@ -138,7 +138,12 @@ export async function POST(
       identifiedRiskIndicators: (rawRisk.identifiedRiskIndicators as FullValuationOutputs['riskAdjustedOutput']['identifiedRiskIndicators']) ?? [],
       criticalUnresolvedIssues: (rawRisk.criticalUnresolvedIssues as FullValuationOutputs['riskAdjustedOutput']['criticalUnresolvedIssues']) ?? [],
       quantifiedFinancialExposurePaise: parsePaise(rawRisk.quantifiedFinancialExposurePaise),
-      quantifiedExposureBreakdown: [],
+      quantifiedExposureBreakdown: Array.isArray(rawRisk.quantifiedExposureBreakdown)
+        ? (rawRisk.quantifiedExposureBreakdown as FullValuationOutputs['riskAdjustedOutput']['quantifiedExposureBreakdown']).map((item) => ({
+            ...item,
+            amountPaise: parsePaise(item?.amountPaise) ?? BigInt(0),
+          }))
+        : [],
       riskAdjustedIndicativeScenarioPaise: parsePaise(rawRisk.riskAdjustedIndicativeScenarioPaise),
       qualitativeAssessmentSummary: String(rawRisk.qualitativeAssessmentSummary ?? ''),
       arbitraryDeductionApplied: false,
@@ -146,7 +151,9 @@ export async function POST(
       requiredProfessionalVerification: (rawRisk.requiredProfessionalVerification as string[]) ?? [],
     },
     twelveFactorSummary: {
-      factors: [],
+      factors: Array.isArray(rawTwelve.factors)
+        ? (rawTwelve.factors as FullValuationOutputs['twelveFactorSummary']['factors'])
+        : [],
       valueDriverCompositeScore:
         typeof rawTwelve.valueDriverCompositeScore === 'number'
           ? rawTwelve.valueDriverCompositeScore

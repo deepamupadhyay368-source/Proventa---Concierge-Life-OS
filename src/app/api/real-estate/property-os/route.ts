@@ -190,36 +190,60 @@ export async function GET() {
       return NextResponse.json({ error: 'Authentication required to access Property OS.' }, { status: 401 });
     }
 
-    const passports = await db.propertyPassport.findMany({
-      where: {
-        ownerUserId: session.user.id,
-        deletedAt: null,
-      },
-      include: {
-        expenses: { orderBy: { expenseDate: 'desc' } },
-        leases: { orderBy: { leaseEndDate: 'asc' } },
-        maintenanceRecords: { orderBy: { createdAt: 'desc' } },
-        timelineEvents: { orderBy: { eventDate: 'desc' } },
-        documents: {
-          select: {
-            id: true,
-            fileName: true,
-            mimeType: true,
-            sizeBytes: true,
-            sha256Checksum: true,
-            createdAt: true,
-          },
-          orderBy: { createdAt: 'desc' },
+    const [passports, valuationCases] = await Promise.all([
+      db.propertyPassport.findMany({
+        where: {
+          ownerUserId: session.user.id,
+          deletedAt: null,
         },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+        include: {
+          expenses: { orderBy: { expenseDate: 'desc' } },
+          leases: { orderBy: { leaseEndDate: 'asc' } },
+          maintenanceRecords: { orderBy: { createdAt: 'desc' } },
+          timelineEvents: { orderBy: { eventDate: 'desc' } },
+          documents: {
+            select: {
+              id: true,
+              fileName: true,
+              mimeType: true,
+              sizeBytes: true,
+              sha256Checksum: true,
+              createdAt: true,
+            },
+            orderBy: { createdAt: 'desc' },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+      }),
+      db.valuationCase.findMany({
+        where: { ownerUserId: session.user.id },
+        select: {
+          id: true,
+          referenceCode: true,
+          propertyTitle: true,
+          locality: true,
+          city: true,
+          assetCategory: true,
+          status: true,
+          confidenceLabel: true,
+          marketValueMidPaise: true,
+          lastEvaluatedAt: true,
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 25,
+      }),
+    ]);
 
     const summary = computeOwnerPortfolioSummary(passports);
 
     return NextResponse.json({
       summary,
       passports: passports.map(serializePassport),
+      valuationHistory: valuationCases.map((vc) => ({
+        ...vc,
+        marketValueMidPaise:
+          vc.marketValueMidPaise !== null ? vc.marketValueMidPaise.toString() : null,
+      })),
     });
   } catch (err) {
     console.error('[GET /api/real-estate/property-os]', err);
@@ -434,8 +458,18 @@ export async function POST(req: NextRequest) {
 
     if (action === 'ADD_DOCUMENT') {
       const docKey = typeof body?.documentKey === 'string' ? body.documentKey.trim() : '';
-      if (!docKey || docKey.length > 240) {
-        return NextResponse.json({ error: 'Valid documentKey (1-240 chars) is required.' }, { status: 400 });
+      if (
+        !docKey ||
+        docKey.length > 240 ||
+        docKey.includes('..') ||
+        docKey.includes('\\') ||
+        docKey.startsWith('/') ||
+        /[\x00-\x1f]/.test(docKey)
+      ) {
+        return NextResponse.json(
+          { error: 'Valid safe documentKey reference (1-240 chars, no path traversal) is required.' },
+          { status: 400 }
+        );
       }
       const current = await db.propertyPassport.findUnique({
         where: { id: targetPassportId },
@@ -448,7 +482,14 @@ export async function POST(req: NextRequest) {
         },
         select: { id: true, documentKeys: true },
       });
-      return NextResponse.json({ passport: updated }, { status: 201 });
+      return NextResponse.json(
+        {
+          passport: updated,
+          notice:
+            'Metadata reference recorded only. Binary file uploads remain fail-closed (HTTP 503) pending external malware-scanner provisioning.',
+        },
+        { status: 201 }
+      );
     }
 
     return NextResponse.json({ error: 'Unsupported Property OS action.' }, { status: 400 });
@@ -494,9 +535,40 @@ const updateLeaseSchema = z.object({
   status: z.enum(['ACTIVE', 'EXPIRING_SOON', 'ENDED']).optional(),
 });
 
+const updatePassportSchema = z.object({
+  action: z.literal('UPDATE_PASSPORT'),
+  id: z.string().trim().min(1),
+  nickname: z.string().trim().min(2).max(120).optional(),
+  occupancyStatus: z.enum(['OWNER_OCCUPIED', 'RENTED', 'VACANT']).optional(),
+  currentEstimatedRupees: z.number().finite().min(0).max(100_000_000_000).optional(),
+  carpetAreaSqFt: z.number().finite().positive().max(1_000_000).nullable().optional(),
+  ownershipNotes: z.string().trim().max(1000).nullable().optional(),
+});
+
+const updateMaintenanceSchema = z.object({
+  action: z.literal('UPDATE_MAINTENANCE'),
+  id: z.string().trim().min(1),
+  title: z.string().trim().min(2).max(160).optional(),
+  contractorName: z.string().trim().max(120).nullable().optional(),
+  costRupees: z.number().finite().min(0).max(1_000_000_000).optional(),
+  scheduledDate: z
+    .string()
+    .refine((v) => !Number.isNaN(new Date(v).getTime()), 'Invalid scheduledDate')
+    .nullable()
+    .optional(),
+  completedDate: z
+    .string()
+    .refine((v) => !Number.isNaN(new Date(v).getTime()), 'Invalid completedDate')
+    .nullable()
+    .optional(),
+  status: z.enum(['OPEN', 'SCHEDULED', 'COMPLETED']).optional(),
+  notes: z.string().trim().max(600).nullable().optional(),
+});
+
 /**
  * PATCH /api/real-estate/property-os
- * Strictly Zod-validated, owner-isolated edit for PropertyExpense and PropertyLease records (403 on IDOR).
+ * Strictly Zod-validated, owner-isolated edit for PropertyPassport, PropertyExpense,
+ * PropertyLease, and PropertyMaintenance records (403 on IDOR).
  */
 export async function PATCH(req: NextRequest) {
   try {
@@ -507,6 +579,94 @@ export async function PATCH(req: NextRequest) {
     const userId = session.user.id;
     const body = await req.json();
     const action = body?.action;
+
+    if (action === 'UPDATE_PASSPORT') {
+      const parsed = updatePassportSchema.safeParse(body);
+      if (!parsed.success) {
+        return NextResponse.json(
+          { error: 'Invalid passport update payload.', details: parsed.error.flatten().fieldErrors },
+          { status: 400 }
+        );
+      }
+      const d = parsed.data;
+      const existing = await db.propertyPassport.findUnique({
+        where: { id: d.id },
+        select: { id: true, ownerUserId: true, deletedAt: true },
+      });
+      if (!existing || existing.deletedAt) {
+        return NextResponse.json({ error: 'Property Passport not found.' }, { status: 404 });
+      }
+      if (existing.ownerUserId !== userId) {
+        return NextResponse.json({ error: 'Forbidden: You do not own this Property Passport.' }, { status: 403 });
+      }
+      const updated = await db.propertyPassport.update({
+        where: { id: d.id },
+        data: {
+          ...(d.nickname !== undefined ? { nickname: d.nickname } : {}),
+          ...(d.occupancyStatus !== undefined ? { occupancyStatus: d.occupancyStatus } : {}),
+          ...(d.currentEstimatedRupees !== undefined
+            ? { currentEstimatedPaise: BigInt(Math.round(d.currentEstimatedRupees * 100)) }
+            : {}),
+          ...(d.carpetAreaSqFt !== undefined ? { carpetAreaSqFt: d.carpetAreaSqFt } : {}),
+          ...(d.ownershipNotes !== undefined ? { ownershipNotes: d.ownershipNotes } : {}),
+        },
+        include: {
+          expenses: { orderBy: { expenseDate: 'desc' } },
+          leases: { orderBy: { leaseEndDate: 'asc' } },
+          maintenanceRecords: { orderBy: { createdAt: 'desc' } },
+          timelineEvents: { orderBy: { eventDate: 'desc' } },
+        },
+      });
+      return NextResponse.json({ passport: serializePassport(updated) });
+    }
+
+    if (action === 'UPDATE_MAINTENANCE') {
+      const parsed = updateMaintenanceSchema.safeParse(body);
+      if (!parsed.success) {
+        return NextResponse.json(
+          { error: 'Invalid maintenance update payload.', details: parsed.error.flatten().fieldErrors },
+          { status: 400 }
+        );
+      }
+      const d = parsed.data;
+      const existing = await db.propertyMaintenance.findUnique({
+        where: { id: d.id },
+        select: { id: true, ownerUserId: true, status: true, completedDate: true },
+      });
+      if (!existing) {
+        return NextResponse.json({ error: 'Maintenance record not found.' }, { status: 404 });
+      }
+      if (existing.ownerUserId !== userId) {
+        return NextResponse.json({ error: 'Forbidden: You do not own this maintenance record.' }, { status: 403 });
+      }
+      const resolvedCompletedDate =
+        d.completedDate !== undefined
+          ? d.completedDate
+            ? new Date(d.completedDate)
+            : null
+          : d.status === 'COMPLETED' && !existing.completedDate
+            ? new Date()
+            : undefined;
+      const updated = await db.propertyMaintenance.update({
+        where: { id: d.id },
+        data: {
+          ...(d.title !== undefined ? { title: d.title } : {}),
+          ...(d.contractorName !== undefined ? { contractorName: d.contractorName } : {}),
+          ...(d.costRupees !== undefined
+            ? { costPaise: BigInt(Math.round(d.costRupees * 100)) }
+            : {}),
+          ...(d.scheduledDate !== undefined
+            ? { scheduledDate: d.scheduledDate ? new Date(d.scheduledDate) : null }
+            : {}),
+          ...(resolvedCompletedDate !== undefined ? { completedDate: resolvedCompletedDate } : {}),
+          ...(d.status !== undefined ? { status: d.status } : {}),
+          ...(d.notes !== undefined ? { notes: d.notes } : {}),
+        },
+      });
+      return NextResponse.json({
+        maintenance: { ...updated, costPaise: updated.costPaise.toString() },
+      });
+    }
 
     if (action === 'UPDATE_EXPENSE') {
       const parsed = updateExpenseSchema.safeParse(body);
@@ -628,6 +788,50 @@ export async function DELETE(req: NextRequest) {
       }
       await db.propertyLease.delete({ where: { id } });
       return NextResponse.json({ deleted: true, type, id });
+    }
+
+    if (type === 'MAINTENANCE') {
+      const existing = await db.propertyMaintenance.findUnique({
+        where: { id },
+        select: { id: true, ownerUserId: true },
+      });
+      if (!existing) return NextResponse.json({ error: 'Maintenance record not found.' }, { status: 404 });
+      if (existing.ownerUserId !== userId) {
+        return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
+      }
+      await db.propertyMaintenance.delete({ where: { id } });
+      return NextResponse.json({ deleted: true, type, id });
+    }
+
+    if (type === 'TIMELINE') {
+      const existing = await db.propertyTimelineEvent.findUnique({
+        where: { id },
+        select: { id: true, ownerUserId: true },
+      });
+      if (!existing) return NextResponse.json({ error: 'Timeline event not found.' }, { status: 404 });
+      if (existing.ownerUserId !== userId) {
+        return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
+      }
+      await db.propertyTimelineEvent.delete({ where: { id } });
+      return NextResponse.json({ deleted: true, type, id });
+    }
+
+    if (type === 'PASSPORT') {
+      const existing = await db.propertyPassport.findUnique({
+        where: { id },
+        select: { id: true, ownerUserId: true, deletedAt: true },
+      });
+      if (!existing || existing.deletedAt) {
+        return NextResponse.json({ error: 'Property Passport not found.' }, { status: 404 });
+      }
+      if (existing.ownerUserId !== userId) {
+        return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
+      }
+      await db.propertyPassport.update({
+        where: { id },
+        data: { deletedAt: new Date() },
+      });
+      return NextResponse.json({ deleted: true, softDeleted: true, type, id });
     }
 
     return NextResponse.json({ error: 'Unsupported delete type.' }, { status: 400 });
