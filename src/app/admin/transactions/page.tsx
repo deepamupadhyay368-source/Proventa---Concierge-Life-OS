@@ -262,6 +262,14 @@ export default function AdminTransactionsEvidencePage() {
         </div>
 
         <div className="flex items-center gap-2.5 font-mono">
+          <Link
+            href="/admin/jantri"
+            className="px-3 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Jantri Editions</span>
+          </Link>
+
           <button
             onClick={handleExportCsv}
             className="px-3 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors"
