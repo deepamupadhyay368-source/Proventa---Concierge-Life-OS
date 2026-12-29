@@ -71,41 +71,48 @@ describe('PROVENTA — MEMBERSHIP CHECKOUT & PAYMENT SECURITY SUITE', { timeout:
     });
   }, 60000);
 
-  // 1, 2, 3: Canonical Plans and Pricing Tests
-  it('1. should resolve Select plan with exact canonical price of ₹2,499 (249,900 paise)', () => {
-    const plan = getPlanById('select');
-    expect(plan).toBeDefined();
-    expect(plan?.name).toBe('SELECT');
-    expect(plan?.priceInr).toBe(2499);
-    expect(plan?.pricePaise).toBe(249900);
-    expect(plan?.formattedPrice).toBe('₹2,499');
+  // 1, 2, 3: Canonical Plans and Pricing Tests (Current PROVENTA Home Catalogue)
+  it('1. should resolve Essential plan with exact canonical price of ₹349 (34,900 paise)', () => {
+    const plan = getPlanById('essential');
+    expect(plan).not.toBeNull();
+    expect(plan?.name).toBe('Essential');
+    expect(plan?.priceInr).toBe(349);
+    expect(plan?.pricePaise).toBe(34900);
+    expect(plan?.formattedPrice).toBe('₹349');
     expect(plan?.cadence).toBe('/month');
     expect(plan?.priorityLevel).toBe('STANDARD');
+    expect(getPlanById('select')?.id).toBe('essential');
   });
 
-  it('2. should resolve Private plan with exact canonical price of ₹4,999 (499,900 paise) and recommended badge', () => {
-    const plan = getPlanById('private');
-    expect(plan).toBeDefined();
-    expect(plan?.name).toBe('PRIVATE');
-    expect(plan?.priceInr).toBe(4999);
-    expect(plan?.pricePaise).toBe(499900);
-    expect(plan?.formattedPrice).toBe('₹4,999');
+  it('2. should resolve Family plan with exact canonical price of ₹699 (69,900 paise) and recommended badge', () => {
+    const plan = getPlanById('family');
+    expect(plan).not.toBeNull();
+    expect(plan?.name).toBe('Family');
+    expect(plan?.priceInr).toBe(699);
+    expect(plan?.pricePaise).toBe(69900);
+    expect(plan?.formattedPrice).toBe('₹699');
     expect(plan?.recommended).toBe(true);
     expect(plan?.priorityLevel).toBe('PRIORITY');
+    expect(getPlanById('private')?.id).toBe('family');
   });
 
-  it('3. should resolve Reserve plan with exact canonical price of ₹9,999 (999,900 paise) and dedicated priority', () => {
-    const plan = getPlanById('reserve');
-    expect(plan).toBeDefined();
-    expect(plan?.name).toBe('RESERVE');
-    expect(plan?.priceInr).toBe(9999);
-    expect(plan?.pricePaise).toBe(999900);
-    expect(plan?.formattedPrice).toBe('₹9,999');
+  it('3. should resolve Premium plan with exact canonical price of ₹1,199 (119,900 paise) and highest priority', () => {
+    const plan = getPlanById('premium');
+    expect(plan).not.toBeNull();
+    expect(plan?.name).toBe('Premium');
+    expect(plan?.priceInr).toBe(1199);
+    expect(plan?.pricePaise).toBe(119900);
+    expect(plan?.formattedPrice).toBe('₹1,199');
     expect(plan?.priorityLevel).toBe('HIGHEST_DEDICATED');
+    expect(getPlanById('reserve')?.id).toBe('premium');
   });
 
   // 4 & 5: Server-side pricing resolution & browser amount manipulation protection
   it('4 & 5. should enforce server-side pricing resolution and reject invalid/manipulated plan IDs', () => {
+    expect(isValidPlanId('essential')).toBe(true);
+    expect(isValidPlanId('family')).toBe(true);
+    expect(isValidPlanId('premium')).toBe(true);
+    expect(isValidPlanId('ESSENTIAL')).toBe(true);
     expect(isValidPlanId('select')).toBe(true);
     expect(isValidPlanId('private')).toBe(true);
     expect(isValidPlanId('reserve')).toBe(true);
@@ -113,12 +120,20 @@ describe('PROVENTA — MEMBERSHIP CHECKOUT & PAYMENT SECURITY SUITE', { timeout:
     expect(isValidPlanId('CUSTOM_VIP')).toBe(false);
     expect(isValidPlanId('discount_99')).toBe(false);
     expect(isValidPlanId('')).toBe(false);
+    expect(isValidPlanId('   ')).toBe(false);
+    expect(isValidPlanId(null)).toBe(false);
+    expect(isValidPlanId(undefined)).toBe(false);
     expect(getPlanById('manipulated_plan_id')).toBeNull();
+    expect(getPlanById('CUSTOM_VIP')).toBeNull();
+    expect(getPlanById('')).toBeNull();
+    expect(getPlanById('   ')).toBeNull();
+    expect(getPlanById(null)).toBeNull();
+    expect(getPlanById(undefined)).toBeNull();
   });
 
   // 6: Razorpay order creation for membership
-  it('6. should create a secure server-side Razorpay order for canonical Private plan amount', async () => {
-    const plan = getPlanById('private')!;
+  it('6. should create a secure server-side Razorpay order for canonical Family plan amount', async () => {
+    const plan = getPlanById('family')!;
     const idempotencyKey = `test_mem_order_${Date.now()}`;
 
     const order = await createRazorpayOrder({
@@ -136,7 +151,7 @@ describe('PROVENTA — MEMBERSHIP CHECKOUT & PAYMENT SECURITY SUITE', { timeout:
 
     expect(order).toBeDefined();
     expect(order.orderId).toBeDefined();
-    expect(order.amount).toBe(499900);
+    expect(order.amount).toBe(69900);
     expect(order.currency).toBe('INR');
     expect(order.status).toBe('PENDING');
   });
@@ -190,7 +205,7 @@ describe('PROVENTA — MEMBERSHIP CHECKOUT & PAYMENT SECURITY SUITE', { timeout:
 
   // 9 & 10: Server amount and currency validation
   it('9 & 10. should ensure payment records strictly validate expected paise and INR currency', async () => {
-    const plan = getPlanById('reserve')!;
+    const plan = getPlanById('premium')!;
     const idempotencyKey = `test_val_${Date.now()}`;
 
     const order = await createRazorpayOrder({
@@ -198,7 +213,7 @@ describe('PROVENTA — MEMBERSHIP CHECKOUT & PAYMENT SECURITY SUITE', { timeout:
       currency: 'INR',
       receipt: `RCPT-MEM-VAL`,
       customerId: testCustomerProfile.id,
-      notes: { type: 'MEMBERSHIP_SUBSCRIPTION', planId: 'reserve' },
+      notes: { type: 'MEMBERSHIP_SUBSCRIPTION', planId: 'premium' },
       idempotencyKey,
     });
 
@@ -207,7 +222,7 @@ describe('PROVENTA — MEMBERSHIP CHECKOUT & PAYMENT SECURITY SUITE', { timeout:
     });
 
     expect(payment).toBeDefined();
-    expect(payment?.amount).toBe(999900); // exactly ₹9,999 in paise
+    expect(payment?.amount).toBe(119900); // exactly ₹1,199 in paise
     expect(payment?.currency).toBe('INR');
   });
 

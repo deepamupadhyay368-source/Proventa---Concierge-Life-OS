@@ -31,7 +31,8 @@ export interface TwelveFactorItem {
   factorNumber: number;
   factorName: string;
   domain: 'VALUE_DRIVER' | 'LEGAL_RISK_INDICATOR';
-  score: number | null; // 0..100 for value drivers; null for separated legal risk indicator
+  score: number | null; // 0..100 for assessed value drivers; null when INSUFFICIENT_DATA or separated legal risk indicator
+  status: 'ASSESSED' | 'INSUFFICIENT_DATA' | 'SEPARATED_RISK_GATE';
   methodRelevance: string;
   deduplicationNote?: string;
   rationale: string;
@@ -39,109 +40,169 @@ export interface TwelveFactorItem {
 
 export interface TwelveFactorAnalysisSummary {
   factors: TwelveFactorItem[];
-  valueDriverCompositeScore: number; // Strictly informational 0..100 (NOT multiplied into value)
+  valueDriverCompositeScore: number | null; // Strictly informational mean of assessed inputs ONLY (null if zero inputs supplied; NOT multiplied into value)
+  assessedDriversCount: number;
+  totalValueDriversCount: number;
   legalRiskStatus: string;
   infrastructureValuationGuardNote: string;
 }
 
+function resolveScore(raw: number | undefined): { score: number | null; status: 'ASSESSED' | 'INSUFFICIENT_DATA' } {
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    const clamped = Math.max(0, Math.min(100, Math.round(raw * 10) / 10));
+    return { score: clamped, status: 'ASSESSED' };
+  }
+  return { score: null, status: 'INSUFFICIENT_DATA' };
+}
+
 export function runExtendedTwelveFactorAnalysis(input: TwelveFactorInput): TwelveFactorAnalysisSummary {
   // Guard: Proposed infrastructure NEVER receives an operational value premium
-  const rawInfraScore = input.infrastructureAccessScore ?? 65;
   const infraStage = input.infrastructureStage ?? 'OPERATIONAL';
+  const rawInfraResolved = resolveScore(input.infrastructureAccessScore);
   const effectiveInfraScore =
-    infraStage === 'PROPOSED'
-      ? Math.min(50, rawInfraScore)
-      : infraStage === 'APPROVED'
-        ? Math.min(60, rawInfraScore)
-        : infraStage === 'UNDER_CONSTRUCTION'
-          ? Math.min(72, rawInfraScore)
-          : rawInfraScore;
+    rawInfraResolved.score === null
+      ? null
+      : infraStage === 'PROPOSED'
+        ? Math.min(50, rawInfraResolved.score)
+        : infraStage === 'APPROVED'
+          ? Math.min(60, rawInfraResolved.score)
+          : infraStage === 'UNDER_CONSTRUCTION'
+            ? Math.min(72, rawInfraResolved.score)
+            : rawInfraResolved.score;
 
   const infraGuardNote =
     infraStage === 'PROPOSED'
       ? 'Infrastructure is classified as PROPOSED — strictly excluded from current market value premiums.'
       : `Infrastructure stage classified as ${infraStage}; only verified operational connectivity is capitalised.`;
 
+  const f1 = resolveScore(input.locationQualityScore);
+  const f2 = resolveScore(input.comparableEvidenceScore);
+  const f4 = resolveScore(input.neighbourhoodDevScore);
+  const f5 = resolveScore(input.propertyCharacteristicsScore);
+  const f6 = resolveScore(input.constructionQualityScore);
+  const f7 = resolveScore(input.ageDepreciationScore);
+  const f8 = resolveScore(input.rentalPotentialScore);
+  const f9 = resolveScore(input.supplyDemandScore);
+  const f11 = resolveScore(input.liquidityMarketabilityScore);
+  const f12 = resolveScore(input.marketConditionsScore);
+
   const factors: TwelveFactorItem[] = [
     {
       factorNumber: 1,
       factorName: 'Location Quality',
       domain: 'VALUE_DRIVER',
-      score: input.locationQualityScore ?? 72,
+      score: f1.score,
+      status: f1.status,
       methodRelevance: 'Sales Comparison, Income Cap, Land Residual',
-      rationale: 'Micro-market centrality, employment corridor access, and institutional demand.',
+      rationale:
+        f1.status === 'ASSESSED'
+          ? 'Micro-market centrality, employment corridor access, and institutional demand.'
+          : 'INSUFFICIENT_DATA: No verified location quality score supplied.',
     },
     {
       factorNumber: 2,
       factorName: 'Comparable Transaction Evidence',
       domain: 'VALUE_DRIVER',
-      score: input.comparableEvidenceScore ?? 55,
+      score: f2.score,
+      status: f2.status,
       methodRelevance: 'Sales Comparison, Reconciliation Confidence',
-      rationale: 'Density and verification quality of registered sale deeds vs asking listings.',
+      rationale:
+        f2.status === 'ASSESSED'
+          ? 'Density and verification quality of registered sale deeds vs asking listings.'
+          : 'INSUFFICIENT_DATA: No comparable evidence score supplied.',
     },
     {
       factorNumber: 3,
       factorName: 'Infrastructure & Connectivity',
       domain: 'VALUE_DRIVER',
       score: effectiveInfraScore,
+      status: rawInfraResolved.status,
       methodRelevance: 'Sales Comparison, Income Cap',
-      rationale: infraGuardNote,
+      rationale:
+        rawInfraResolved.status === 'ASSESSED'
+          ? infraGuardNote
+          : `INSUFFICIENT_DATA: No verified infrastructure access score supplied. ${infraGuardNote}`,
     },
     {
       factorNumber: 4,
       factorName: 'Neighbourhood Development',
       domain: 'VALUE_DRIVER',
-      score: input.neighbourhoodDevScore ?? 70,
+      score: f4.score,
+      status: f4.status,
       methodRelevance: 'Sales Comparison, Land Residual',
       deduplicationNote: 'Dampened against Location Quality to avoid double counting.',
-      rationale: 'Civic amenities, social infrastructure, and adjacent commercial activity.',
+      rationale:
+        f4.status === 'ASSESSED'
+          ? 'Civic amenities, social infrastructure, and adjacent commercial activity.'
+          : 'INSUFFICIENT_DATA: No verified neighbourhood development score supplied.',
     },
     {
       factorNumber: 5,
       factorName: 'Property Characteristics',
       domain: 'VALUE_DRIVER',
-      score: input.propertyCharacteristicsScore ?? 74,
+      score: f5.score,
+      status: f5.status,
       methodRelevance: 'Sales Comparison, Cost Approach',
-      rationale: 'Layout efficiency, floor plate, frontage, clear height, or plot geometry.',
+      rationale:
+        f5.status === 'ASSESSED'
+          ? 'Layout efficiency, floor plate, frontage, clear height, or plot geometry.'
+          : 'INSUFFICIENT_DATA: No verified property characteristics score supplied.',
     },
     {
       factorNumber: 6,
       factorName: 'Construction Quality',
       domain: 'VALUE_DRIVER',
-      score: input.constructionQualityScore ?? 72,
+      score: f6.score,
+      status: f6.status,
       methodRelevance: 'Cost Approach, Sales Comparison',
-      rationale: 'Structural specification, MEP standards, and finish grade.',
+      rationale:
+        f6.status === 'ASSESSED'
+          ? 'Structural specification, MEP standards, and finish grade.'
+          : 'INSUFFICIENT_DATA: No verified construction quality score supplied.',
     },
     {
       factorNumber: 7,
       factorName: 'Age & Depreciation',
       domain: 'VALUE_DRIVER',
-      score: input.ageDepreciationScore ?? 75,
+      score: f7.score,
+      status: f7.status,
       methodRelevance: 'Cost Approach, Sales Comparison',
       deduplicationNote: 'Combined with building condition in Sales Comparison with 40% dampening guard.',
-      rationale: 'Remaining economic life, physical wear, and functional/economic obsolescence.',
+      rationale:
+        f7.status === 'ASSESSED'
+          ? 'Remaining economic life, physical wear, and functional/economic obsolescence.'
+          : 'INSUFFICIENT_DATA: No verified age/depreciation score supplied.',
     },
     {
       factorNumber: 8,
       factorName: 'Rental Potential',
       domain: 'VALUE_DRIVER',
-      score: input.rentalPotentialScore ?? 68,
+      score: f8.score,
+      status: f8.status,
       methodRelevance: 'Income Capitalisation, DCF',
-      rationale: 'Tenant depth, lease velocity, and net yield sustainability.',
+      rationale:
+        f8.status === 'ASSESSED'
+          ? 'Tenant depth, lease velocity, and net yield sustainability.'
+          : 'INSUFFICIENT_DATA: No verified rental potential score supplied.',
     },
     {
       factorNumber: 9,
       factorName: 'Supply & Demand Balance',
       domain: 'VALUE_DRIVER',
-      score: input.supplyDemandScore ?? 66,
+      score: f9.score,
+      status: f9.status,
       methodRelevance: 'Income Cap, Land Residual, DCF',
-      rationale: 'Micro-market inventory overhang, absorption pace, and upcoming pipeline.',
+      rationale:
+        f9.status === 'ASSESSED'
+          ? 'Micro-market inventory overhang, absorption pace, and upcoming pipeline.'
+          : 'INSUFFICIENT_DATA: No verified supply & demand score supplied.',
     },
     {
       factorNumber: 10,
       factorName: 'Legal & Regulatory Status',
       domain: 'LEGAL_RISK_INDICATOR',
       score: null, // Strictly separated from value driver composite
+      status: 'SEPARATED_RISK_GATE',
       methodRelevance: 'Risk-Adjusted Assessment (Output 4 ONLY)',
       rationale: `Legal/regulatory status (${input.legalRegulatoryStatus ?? 'PENDING_VERIFICATION'}) is evaluated separately in Output 4 and never blended into a numeric value multiplier.`,
     },
@@ -149,27 +210,45 @@ export function runExtendedTwelveFactorAnalysis(input: TwelveFactorInput): Twelv
       factorNumber: 11,
       factorName: 'Liquidity & Marketability',
       domain: 'VALUE_DRIVER',
-      score: input.liquidityMarketabilityScore ?? 65,
+      score: f11.score,
+      status: f11.status,
       methodRelevance: 'Reconciliation Range & Exit Assumptions',
-      rationale: 'Typical marketing period, buyer depth, and ticket-size liquidity.',
+      rationale:
+        f11.status === 'ASSESSED'
+          ? 'Typical marketing period, buyer depth, and ticket-size liquidity.'
+          : 'INSUFFICIENT_DATA: No verified liquidity/marketability score supplied.',
     },
     {
       factorNumber: 12,
       factorName: 'Macro & Local Market Conditions',
       domain: 'VALUE_DRIVER',
-      score: input.marketConditionsScore ?? 70,
+      score: f12.score,
+      status: f12.status,
       methodRelevance: 'DCF Discount Rate, Terminal Cap Rate, Reconciliation',
-      rationale: 'Interest rate regime, regional credit availability, and Gujarat corridor price cycle.',
+      rationale:
+        f12.status === 'ASSESSED'
+          ? 'Interest rate regime, regional credit availability, and Gujarat corridor price cycle.'
+          : 'INSUFFICIENT_DATA: No verified macro/local market conditions score supplied.',
     },
   ];
 
-  const numericDrivers = factors.filter((f) => f.domain === 'VALUE_DRIVER' && f.score !== null);
+  const allValueDrivers = factors.filter((f) => f.domain === 'VALUE_DRIVER');
+  const assessedDrivers = allValueDrivers.filter((f) => f.score !== null);
   const composite =
-    numericDrivers.reduce((sum, f) => sum + (f.score ?? 0), 0) / Math.max(1, numericDrivers.length);
+    assessedDrivers.length > 0
+      ? Number(
+          (
+            assessedDrivers.reduce((sum, f) => sum + (f.score ?? 0), 0) /
+            assessedDrivers.length
+          ).toFixed(1)
+        )
+      : null;
 
   return {
     factors,
-    valueDriverCompositeScore: Number(composite.toFixed(1)),
+    valueDriverCompositeScore: composite,
+    assessedDriversCount: assessedDrivers.length,
+    totalValueDriversCount: allValueDrivers.length,
     legalRiskStatus: input.legalRegulatoryStatus ?? 'PENDING_VERIFICATION',
     infrastructureValuationGuardNote: infraGuardNote,
   };

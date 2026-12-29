@@ -61,7 +61,10 @@ export function buildValuationIntelligencePdf(input: ValuationPdfReportInput): {
       'Output 3 — Investor-Specific Value (DCF)': formatPaiseInr(outputs.investmentValueOutput.investorAcquisitionValuePaise),
       'DCF Property IRR / Equity IRR': `${outputs.investmentValueOutput.basePropertyIrrPct ?? 'N/A'}% / ${outputs.investmentValueOutput.baseLeveragedEquityIrrPct ?? 'N/A'}%`,
       'Output 4 — Risk Indicators / Critical': `${outputs.riskAdjustedOutput.identifiedRiskIndicators.length} total / ${outputs.riskAdjustedOutput.criticalUnresolvedIssues.length} critical`,
-      '12-Factor Value Driver Composite': `${outputs.twelveFactorSummary.valueDriverCompositeScore} / 100 (Legal Risk Separated)`,
+      '12-Factor Value Driver Composite':
+      outputs.twelveFactorSummary.valueDriverCompositeScore !== null
+        ? `${outputs.twelveFactorSummary.valueDriverCompositeScore} / 100 (${outputs.twelveFactorSummary.assessedDriversCount}/${outputs.twelveFactorSummary.totalValueDriversCount} assessed; Legal Risk Separated)`
+        : 'INSUFFICIENT_DATA (No assessed driver inputs; Legal Risk Separated)',
       'Evidence Confidence': `${conf} (${outputs.evidenceConfidence.compositeEvidenceScore}/100)`,
       'Reconciliation Variance': outputs.reconciliation.interMethodVariancePct !== null ? `${outputs.reconciliation.interMethodVariancePct}%` : 'Single Approach',
     },

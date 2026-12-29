@@ -294,17 +294,26 @@ describe('PROVENTA — 3 COMPLIMENTARY REQUESTS / ACQUISITION ENTITLEMENT SUITE'
 
   // 11. Canonical membership tiers and pricing
   it('11. should preserve canonical membership plans and pricing', () => {
-    const select = getPlanById('select');
-    const privatePlan = getPlanById('private');
-    const reserve = getPlanById('reserve');
+    const essential = getPlanById('essential');
+    const family = getPlanById('family');
+    const premium = getPlanById('premium');
 
-    expect(select?.pricePaise).toBe(249900);
-    expect(select?.formattedPrice).toBe('₹2,499');
+    expect(essential?.name).toBe('Essential');
+    expect(essential?.pricePaise).toBe(34900);
+    expect(essential?.formattedPrice).toBe('₹349');
 
-    expect(privatePlan?.pricePaise).toBe(499900);
-    expect(privatePlan?.formattedPrice).toBe('₹4,999');
+    expect(family?.name).toBe('Family');
+    expect(family?.pricePaise).toBe(69900);
+    expect(family?.formattedPrice).toBe('₹699');
 
-    expect(reserve?.pricePaise).toBe(999900);
-    expect(reserve?.formattedPrice).toBe('₹9,999');
+    expect(premium?.name).toBe('Premium');
+    expect(premium?.pricePaise).toBe(119900);
+    expect(premium?.formattedPrice).toBe('₹1,199');
+
+    // Legacy compatibility aliases resolve strictly to the current canonical catalogue
+    expect(getPlanById('select')?.id).toBe('essential');
+    expect(getPlanById('private')?.id).toBe('family');
+    expect(getPlanById('reserve')?.id).toBe('premium');
+    expect(getPlanById('invalid_plan_id')).toBeNull();
   });
 });

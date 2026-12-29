@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { verifyPaymentSignature } from '@/lib/payments/razorpay';
-import { getPlanById } from '@/lib/membership/plans';
+import { getPlanById, isValidPlanId } from '@/lib/membership/plans';
 import { createAuditLog } from '@/lib/audit';
 import { z } from 'zod';
 
@@ -28,11 +28,11 @@ export async function POST(req: NextRequest) {
 
     const { orderId, paymentId, signature, planId } = parsed.data;
 
-    // 1. Resolve Canonical Server-Side Plan
-    const canonicalPlan = getPlanById(planId);
+    // 1. Resolve Canonical Server-Side Plan (strict rejection of invalid/manipulated identifiers)
+    const canonicalPlan = isValidPlanId(planId) ? getPlanById(planId) : null;
     if (!canonicalPlan) {
       return NextResponse.json(
-        { error: 'Invalid membership plan specified' },
+        { error: 'Invalid membership plan specified. Must be essential, family, or premium.' },
         { status: 400 }
       );
     }

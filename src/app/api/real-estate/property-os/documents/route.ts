@@ -2,6 +2,10 @@ import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
+import {
+  getMalwareScannerReadiness,
+  scanDocumentFailClosed,
+} from '@/lib/security/malware-scanner-adapter';
 
 const ALLOWED_MIME_TYPES = new Set([
   'application/pdf',
@@ -19,9 +23,9 @@ function sanitizeFilename(name: string): string {
 /**
  * POST /api/real-estate/property-os/documents
  * Private binary document upload for a Property Passport.
- * Enforces strict authentication, passport ownership (403 on IDOR),
- * MIME allowlist, 10 MB limit, safe filename, and SHA-256 checksum.
- * Never exposes public URLs; all downloads require authenticated ownership check.
+ * Enforces strict authentication, fail-closed external malware scanning (HTTP 503 when unconfigured/unavailable),
+ * passport ownership (403 on IDOR), MIME allowlist, 10 MB limit, safe filename, and SHA-256 checksum.
+ * Never persists any file before a CLEAN external scan verdict.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -30,6 +34,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
     }
     const userId = session.user.id;
+
+    // FAIL-CLOSED UPLOAD & EXTERNAL MALWARE SCANNER GATE (matches Valuation & Risk routes)
+    const uploadsEnabled = process.env.PROPERTY_OS_UPLOADS_ENABLED === 'true';
+    const scannerReadiness = getMalwareScannerReadiness(process.env);
+    if (!uploadsEnabled || !scannerReadiness.scannerOperational) {
+      return NextResponse.json(
+        {
+          error:
+            'Document uploads are disabled until external malware-scanning service is configured and PROPERTY_OS_UPLOADS_ENABLED=true.',
+          code: 'UPLOADS_DISABLED_PENDING_EXTERNAL_AV',
+        },
+        { status: 503 }
+      );
+    }
 
     const formData = await req.formData();
     const passportId = String(formData.get('passportId') || '').trim();
@@ -69,8 +87,51 @@ export async function POST(req: NextRequest) {
     }
 
     const bytes = Buffer.from(await file.arrayBuffer());
-    const sha256Checksum = crypto.createHash('sha256').update(bytes).digest('hex');
     const safeName = sanitizeFilename(file.name);
+
+    // Mandatory fail-closed malware scan BEFORE any database/object-storage persistence
+    const scanResult = await scanDocumentFailClosed({
+      fileName: safeName,
+      mimeType: file.type,
+      buffer: bytes,
+      env: process.env,
+    });
+
+    if (scanResult.verdict !== 'CLEAN' || scanResult.quarantined) {
+      if (scanResult.verdict === 'INFECTED_QUARANTINED') {
+        return NextResponse.json(
+          {
+            error: 'Document failed malware/active-content scanning and was rejected.',
+            code: 'DOCUMENT_INFECTED_REJECTED',
+            scanId: scanResult.scanId,
+            verdict: scanResult.verdict,
+          },
+          { status: 422 }
+        );
+      }
+      if (scanResult.verdict === 'INVALID_FILE_BLOCKED') {
+        return NextResponse.json(
+          {
+            error: scanResult.reason || 'Document failed security pre-scan validation.',
+            code: 'DOCUMENT_INVALID_BLOCKED',
+            scanId: scanResult.scanId,
+            verdict: scanResult.verdict,
+          },
+          { status: 400 }
+        );
+      }
+      return NextResponse.json(
+        {
+          error: 'Malware scanning service unavailable or timed out; upload rejected fail-closed.',
+          code: 'SCANNER_UNAVAILABLE_REJECTED',
+          scanId: scanResult.scanId,
+          verdict: scanResult.verdict,
+        },
+        { status: 503 }
+      );
+    }
+
+    const sha256Checksum = scanResult.sha256 || crypto.createHash('sha256').update(bytes).digest('hex');
     const storageKey = `private/property-os/${userId}/${passportId}/${Date.now()}-${crypto.randomBytes(4).toString('hex')}-${safeName}`;
 
     const doc = await db.propertyDocument.create({
@@ -102,6 +163,8 @@ export async function POST(req: NextRequest) {
         document: {
           ...doc,
           downloadUrl: `/api/real-estate/property-os/documents/${doc.id}`,
+          scanId: scanResult.scanId,
+          scanVerdict: scanResult.verdict,
         },
       },
       { status: 201 }

@@ -147,7 +147,12 @@ export async function POST(
     },
     twelveFactorSummary: {
       factors: [],
-      valueDriverCompositeScore: Number(rawTwelve.valueDriverCompositeScore ?? 0),
+      valueDriverCompositeScore:
+        typeof rawTwelve.valueDriverCompositeScore === 'number'
+          ? rawTwelve.valueDriverCompositeScore
+          : null,
+      assessedDriversCount: Number(rawTwelve.assessedDriversCount ?? 0),
+      totalValueDriversCount: Number(rawTwelve.totalValueDriversCount ?? 11),
       legalRiskStatus: String(rawTwelve.legalRiskStatus ?? 'PENDING_VERIFICATION'),
       infrastructureValuationGuardNote: String(rawTwelve.infrastructureValuationGuardNote ?? ''),
     },

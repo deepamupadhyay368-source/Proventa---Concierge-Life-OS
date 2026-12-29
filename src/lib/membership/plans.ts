@@ -166,12 +166,18 @@ export function getCanonicalPlan(planString?: string | null): MembershipPlan {
 }
 
 export const isValidPlanId = (id?: string | null): boolean => {
-  if (!id) return false;
-  return ['essential', 'family', 'premium', 'select', 'private', 'reserve'].includes(id.toLowerCase());
+  if (!id || typeof id !== 'string') return false;
+  const normalized = id.toLowerCase().trim();
+  return Object.prototype.hasOwnProperty.call(CANONICAL_MEMBERSHIP_PLANS, normalized);
 };
 
-export const getPlanById = (id?: string | null): MembershipPlan => {
-  return getCanonicalPlan(id);
+export const getPlanById = (id?: string | null): MembershipPlan | null => {
+  if (!id || typeof id !== 'string') return null;
+  const normalized = id.toLowerCase().trim();
+  if (!Object.prototype.hasOwnProperty.call(CANONICAL_MEMBERSHIP_PLANS, normalized)) {
+    return null;
+  }
+  return CANONICAL_MEMBERSHIP_PLANS[normalized];
 };
 
 export const MEMBERSHIP_PAYMENT_DISCLOSURE =

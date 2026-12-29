@@ -26,11 +26,11 @@ export async function POST(req: NextRequest) {
 
     const { planId, idempotencyKey: customIdempotencyKey } = parsed.data;
 
-    // 1. Authoritative Server-Side Plan Resolution (never trust client amounts)
-    const canonicalPlan = getPlanById(planId);
+    // 1. Authoritative Server-Side Plan Resolution (never trust client amounts or invalid IDs)
+    const canonicalPlan = isValidPlanId(planId) ? getPlanById(planId) : null;
     if (!canonicalPlan) {
       return NextResponse.json(
-        { error: 'Invalid membership plan selected. Must be select, private, or reserve.' },
+        { error: 'Invalid membership plan selected. Must be essential, family, or premium.' },
         { status: 400 }
       );
     }
