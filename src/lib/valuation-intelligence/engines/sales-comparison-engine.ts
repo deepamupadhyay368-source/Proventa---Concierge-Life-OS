@@ -56,6 +56,8 @@ export interface ComparablePropertyRecord {
   verificationStatus: 'VERIFIED_REGISTERED' | 'VERIFIED_PROFESSIONAL' | 'USER_DOCUMENT' | 'ASKING_LISTING';
   identityResolutionStatus?: 'RESOLVED' | 'NEEDS_HUMAN_REVIEW' | 'UNRESOLVED' | null;
   duplicateOfId?: string | null;
+  amendedFromId?: string | null;
+  supersededById?: string | null;
   isLatestVersion?: boolean | null;
 }
 
@@ -276,6 +278,8 @@ export function runSalesComparisonEngine(params: {
         exclusionReason = 'CITY_MACRO entity excluded from neighborhood verified comparable pool.';
       } else if (comp.duplicateOfId) {
         exclusionReason = `Duplicate record (duplicateOfId=${comp.duplicateOfId}) excluded.`;
+      } else if (comp.supersededById) {
+        exclusionReason = `Superseded record (supersededById=${comp.supersededById}) excluded.`;
       } else if (comp.isLatestVersion === false) {
         exclusionReason = 'Superseded revision (isLatestVersion=false) excluded.';
       } else if (
@@ -283,6 +287,11 @@ export function runSalesComparisonEngine(params: {
         comp.identityResolutionStatus === 'UNRESOLVED'
       ) {
         exclusionReason = `Unresolved deed identity (${comp.identityResolutionStatus}) excluded.`;
+      } else if (
+        comp.verificationStatus === 'VERIFIED_REGISTERED' &&
+        (!comp.deedId || !comp.deedId.trim())
+      ) {
+        exclusionReason = 'Missing required deed identifier (deedId) for verified registered transaction; excluded fail-closed.';
       } else if (seenVerifiedIds.has(normId) || (normDeedId && seenDeedIds.has(normDeedId))) {
         exclusionReason = `Duplicate comparable identifier (${normDeedId ?? comp.id}) excluded.`;
       } else {

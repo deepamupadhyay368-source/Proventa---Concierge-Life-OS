@@ -59,6 +59,13 @@ const evaluateSchema = z.object({
           'USER_DOCUMENT',
           'ASKING_LISTING',
         ]),
+        deedId: z.string().trim().optional().nullable(),
+        identityResolutionStatus: z.enum(['RESOLVED', 'NEEDS_HUMAN_REVIEW', 'UNRESOLVED']).optional().nullable(),
+        duplicateOfId: z.string().trim().optional().nullable(),
+        amendedFromId: z.string().trim().optional().nullable(),
+        supersededById: z.string().trim().optional().nullable(),
+        isLatestVersion: z.boolean().optional().nullable(),
+        localityEntityKind: z.enum(['LOCALITY', 'INDUSTRIAL_BELT', 'CITY_MACRO', 'CORRIDOR']).optional().nullable(),
       })
     )
     .default([]),
@@ -231,8 +238,23 @@ export async function POST(
   const assetCategory = valCase.assetCategory as AssetCategory;
   const valuationPurpose = valCase.valuationPurpose as ValuationPurpose;
 
-  const verifiedComps = d.comparables.filter((c) => c.verificationStatus !== 'ASKING_LISTING');
-  const listingComps = d.comparables.filter((c) => c.verificationStatus === 'ASKING_LISTING');
+  const isAsking = (c: (typeof d.comparables)[number]) =>
+    c.verificationStatus === 'ASKING_LISTING' || c.evidenceClassification === 'PUBLIC_MARKET_LISTING';
+  const isEligibleVerified = (c: (typeof d.comparables)[number]) => {
+    if (isAsking(c)) return false;
+    if (c.localityEntityKind === 'CITY_MACRO') return false;
+    if (c.duplicateOfId || c.supersededById) return false;
+    if (c.isLatestVersion === false) return false;
+    if (c.identityResolutionStatus === 'NEEDS_HUMAN_REVIEW' || c.identityResolutionStatus === 'UNRESOLVED') {
+      return false;
+    }
+    if (c.verificationStatus === 'VERIFIED_REGISTERED' && (!c.deedId || !c.deedId.trim())) {
+      return false;
+    }
+    return true;
+  };
+  const verifiedComps = d.comparables.filter(isEligibleVerified);
+  const listingComps = d.comparables.filter(isAsking);
 
   // 1. Automatic Methodology Selection (Part D)
   const selections = selectValuationMethodologies({

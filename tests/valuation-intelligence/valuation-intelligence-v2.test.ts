@@ -413,6 +413,7 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
       historicalRecords: [
         {
           id: 'h1',
+          deedId: 'DEED-HIST-01',
           label: 'Past 1',
           assetCategory: 'RESIDENTIAL_APARTMENT',
           city: 'Ahmedabad',
@@ -427,6 +428,7 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
         },
         {
           id: 'h2',
+          deedId: 'DEED-HIST-02',
           label: 'Past 2',
           assetCategory: 'RESIDENTIAL_APARTMENT',
           city: 'Ahmedabad',
@@ -441,6 +443,7 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
         },
         {
           id: 'h3',
+          deedId: 'DEED-HIST-03',
           label: 'Past 3',
           assetCategory: 'RESIDENTIAL_APARTMENT',
           city: 'Ahmedabad',

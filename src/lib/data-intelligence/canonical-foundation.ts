@@ -373,6 +373,7 @@ export function buildSourceDocumentRetrievalSignature(params: {
 
 export const AVM_ELIGIBLE_TRANSACTION_WHERE = {
   isLatestVersion: true,
+  supersededById: null,
   duplicateOfId: null,
   deedIdentityKey: { not: null },
   identityResolutionStatus: 'RESOLVED' as const,
