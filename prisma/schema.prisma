@@ -3291,13 +3291,22 @@ model Developer {
   totalCompletedProjects Int                        @default(0)
   totalOngoingProjects   Int                        @default(0)
   verificationStatus     EvidenceVerificationStatus @default(VERIFIED)
+  // Stage E.1: GujRERA promoter identity & statewide expansion fields
+  normalizedNameKey      String?
+  promoterType           String?                    // COMPANY, LLP, PARTNERSHIP, INDIVIDUAL, TRUST, SOCIETY, GOVT_BODY
+  publicContactInfo      String?
+  stateCode              String                     @default("GJ")
+  duplicateOfDeveloperId String?
   createdAt              DateTime                   @default(now())
   updatedAt              DateTime                   @updatedAt
 
   projects               Project[]
+  historicalSnapshots    GujReraDeveloperSnapshot[]
 
   @@index([slug])
   @@index([name])
+  @@index([normalizedNameKey])
+  @@index([duplicateOfDeveloperId])
 }
 
 model Locality {
@@ -3464,6 +3473,18 @@ model Project {
   adminApprovedAt      DateTime?
   adminApprovedBy      String?
 
+  // Stage E.1: GujRERA normalised identity, geography, phase & rights governance
+  normalizedReraKey    String?
+  registeredName       String?
+  projectPhase         String?
+  parentProjectId      String?
+  stateCode            String                     @default("GJ")
+  taluka               String?
+  surveyOrPlotRef      String?
+  actualCompletionDate DateTime?
+  geoResolutionStatus  String                     @default("UNVERIFIED") // RESOLVED, AMBIGUOUS_GEO, UNMAPPED_STATEWIDE, UNVERIFIED
+  rightsClassification DataRightsClassification   @default(UNKNOWN)
+
   createdAt            DateTime                   @default(now())
   updatedAt            DateTime                   @updatedAt
 
@@ -3485,12 +3506,16 @@ model Project {
   regulatoryEvents     ProjectRegulatoryEvent[]
   historicalSnapshots  ProjectHistoricalSnapshot[]
   candidates           ProjectCandidate[]
+  gujreraDisclosures   GujReraProjectDisclosure[]
 
   @@index([localityId])
   @@index([developerId])
   @@index([slug])
   @@index([reraNumber])
+  @@index([normalizedReraKey])
+  @@index([stateCode, district])
   @@index([district])
+  @@index([geoResolutionStatus])
   @@index([valuationEligibility])
   @@index([publicationStatus])
   @@index([isPubliclyVisible])
@@ -3606,6 +3631,12 @@ model SourceDocument {
   verifiedByUserId   String?
   verifiedAt         DateTime?
   remarks            String?
+  // Stage E.1: Rights classification, versioning & extraction tracking
+  rightsClassification DataRightsClassification @default(UNKNOWN)
+  publicationDate    DateTime?
+  supersedesDocumentId String?
+  extractionStatus   String                     @default("PENDING") // PENDING, EXTRACTED, FAILED, MANUAL_REVIEW
+  versionNumber      Int                        @default(1)
   createdAt          DateTime                   @default(now())
   updatedAt          DateTime                   @updatedAt
 
@@ -3616,12 +3647,15 @@ model SourceDocument {
   listings           PropertyListing[]
   jantriBenchmarks   JantriBenchmark[]
   constructionProgress ProjectConstructionProgress[]
+  gujreraDisclosures GujReraProjectDisclosure[]
+  regulatoryEvents   ProjectRegulatoryEvent[]
 
   @@index([sourceId])
   @@index([localityId])
   @@index([projectId])
   @@index([documentType])
   @@index([checksumSha256])
+  @@index([rightsClassification])
 }
 
 model PropertyTransaction {
@@ -3934,21 +3968,31 @@ model ProjectConstructionProgress {
 }
 
 model ProjectRegulatoryEvent {
-  id                  String   @id @default(cuid())
-  projectId           String
-  eventType           String   // REGISTRATION_GRANTED, EXTENSION_APPROVED, ALTERATION_RECORDED, COMPLAINT_DISPOSED, COMPLETION_CERTIFIED, PENALTY_NOTICE
-  eventDate           DateTime
-  regulatoryAuthority String   @default("GUJRERA")
-  orderNumber         String?
-  description         String
-  orderDocumentUrl    String?
-  impactAssessment    String?
-  createdAt           DateTime @default(now())
+  id                   String                     @id @default(cuid())
+  projectId            String
+  eventType            String                     // REGISTRATION_GRANTED, EXTENSION_APPROVED, ALTERATION_RECORDED, COMPLAINT_DISPOSED, COMPLETION_CERTIFIED, PENALTY_NOTICE, SUSPENSION, REVOCATION, APPEAL_ORDER, REGULATORY_DIRECTION
+  eventDate            DateTime
+  regulatoryAuthority  String                     @default("GUJRERA")
+  orderNumber          String?
+  description          String
+  orderDocumentUrl     String?
+  impactAssessment     String?
+  // Stage E.1: Provenance, rights, penalty & supersession chain
+  sourceDocumentId     String?
+  rightsClassification DataRightsClassification   @default(UNKNOWN)
+  penaltyAmountPaise   BigInt?
+  appealStatus         String?
+  supersedesEventId    String?
+  verificationStatus   EvidenceVerificationStatus @default(PENDING_VERIFICATION)
+  createdAt            DateTime                   @default(now())
 
-  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project              Project                    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sourceDocument       SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
 
   @@index([projectId])
   @@index([eventDate])
+  @@index([sourceDocumentId])
+  @@index([eventType])
   @@map("project_regulatory_events")
 }
 
@@ -5940,6 +5984,185 @@ model RateLimitBucket {
 
   @@index([resetAtMs])
   @@map("rate_limit_buckets")
+}
+
+// ============================================================
+// STAGE E.1: GUJRERA INTELLIGENCE DATABASE FOUNDATION
+// ============================================================
+
+enum DataRightsClassification {
+  PUBLIC_REFERENCE_ONLY
+  AUTHORISED_IMPORT
+  AUTHORISED_FOR_ANALYTICS
+  AUTHORISED_FOR_ML
+  RESTRICTED
+  UNKNOWN
+}
+
+enum GujReraImportBatchStatus {
+  PREVIEWED
+  PENDING_APPROVAL
+  PROCESSING
+  COMPLETED
+  PARTIAL_FAILURE
+  FAILED
+  ROLLED_BACK
+}
+
+model GujReraSourceRegistry {
+  id                        String                   @id @default(cuid())
+  sourceCode                String                   @unique
+  officialName              String
+  authority                 String                   @default("GUJRERA")
+  stateCode                 String                   @default("GJ")
+  sourceUrl                 String
+  permittedAcquisitionMethod String                  // OFFICIAL_API, AUTHORISED_FEED, OFFICIAL_EXPORT, ADMIN_IMPORT, MANUAL_PORTAL_REFERENCE
+  permittedReuseSummary     String
+  licensingRestrictions     String
+  retrievalFrequencyPolicy  String                   @default("UNVERIFIED_PENDING_PORTAL_TERMS_REVIEW")
+  rightsClassification      DataRightsClassification @default(UNKNOWN)
+  mlRightsStatus            DataRightsClassification @default(UNKNOWN)
+  automationPermitted       Boolean                  @default(false)
+  hasCaptchaOrAuthGate      Boolean                  @default(true)
+  termsReviewedAt           DateTime?
+  termsReviewNotes          String?
+  operationalStatus         String                   @default("MANUAL_IMPORT_ONLY")
+  createdAt                 DateTime                 @default(now())
+  updatedAt                 DateTime                 @updatedAt
+
+  importBatches             GujReraImportBatch[]
+
+  @@index([stateCode])
+  @@index([rightsClassification])
+  @@map("gujrera_source_registry")
+}
+
+model GujReraImportBatch {
+  id                   String                   @id @default(cuid())
+  batchCode            String                   @unique
+  sourceCode           String
+  inputFormat          String                   // CSV, JSON, XLSX_CONVERTED_JSON, DOCUMENT_METADATA, AUTHORISED_API
+  idempotencyKey       String                   @unique
+  payloadSha256        String
+  stateCode            String                   @default("GJ")
+  districtScope        String?
+  status               GujReraImportBatchStatus @default(PREVIEWED)
+  totalRecords         Int                      @default(0)
+  validRecords         Int                      @default(0)
+  duplicateRecords     Int                      @default(0)
+  ambiguousGeoRecords  Int                      @default(0)
+  failedRecords        Int                      @default(0)
+  importedByUserId     String
+  approvedByUserId     String?
+  approvedAt           DateTime?
+  previewJson          Json?
+  failureReportJson    Json?
+  retryCount           Int                      @default(0)
+  lastRetriedAt        DateTime?
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+
+  source               GujReraSourceRegistry    @relation(fields: [sourceCode], references: [sourceCode])
+  items                GujReraImportItem[]
+  disclosures          GujReraProjectDisclosure[]
+  developerSnapshots   GujReraDeveloperSnapshot[]
+
+  @@index([sourceCode])
+  @@index([status])
+  @@index([payloadSha256])
+  @@index([createdAt])
+  @@map("gujrera_import_batches")
+}
+
+model GujReraImportItem {
+  id                   String             @id @default(cuid())
+  batchId              String
+  rowIndex             Int
+  externalDedupeKey    String
+  rawReraNumber        String?
+  normalizedReraNumber String?
+  rawProjectName       String?
+  rawPromoterName      String?
+  rawDistrict          String?
+  rawTaluka            String?
+  rawCity              String?
+  rawLocality          String?
+  rawPinCode           String?
+  rawPayloadJson       Json
+  itemStatus           String             @default("PREVIEW") // PREVIEW, PENDING_REVIEW, AMBIGUOUS_GEO, DUPLICATE_DETECTED, APPROVED_IMPORTED, AMENDED_EXISTING, REJECTED, FAILED
+  validationErrorsJson Json?
+  fieldProvenanceJson  Json?
+  matchedProjectId     String?
+  matchedDeveloperId   String?
+  reviewNotes          String?
+  reviewedByUserId     String?
+  reviewedAt           DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  batch                GujReraImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, externalDedupeKey])
+  @@index([batchId, itemStatus])
+  @@index([normalizedReraNumber])
+  @@index([matchedProjectId])
+  @@map("gujrera_import_items")
+}
+
+model GujReraProjectDisclosure {
+  id                     String                     @id @default(cuid())
+  projectId              String
+  sourceDocumentId       String?
+  batchId                String?
+  disclosureType         String                     // QPR, FORM_1_ARCHITECT, FORM_2_ENGINEER, FORM_3_CA, FORM_5_AUDIT, EXTENSION_APPLICATION, EXTENSION_DECISION, AMENDMENT, APPROVED_PLAN, COMPLETION_CERT
+  reportingPeriod        String?
+  filingDate             DateTime?
+  disclosedProgressPct   Float?
+  certifyingPartyName    String?
+  certifyingPartyRegNo   String?
+  proposedCompletionDate DateTime?
+  revisedCompletionDate  DateTime?
+  actualCompletionDate   DateTime?
+  summaryJson            Json?
+  rightsClassification   DataRightsClassification   @default(UNKNOWN)
+  verificationStatus     EvidenceVerificationStatus @default(PENDING_VERIFICATION)
+  versionNumber          Int                        @default(1)
+  supersedesId           String?
+  isLatest               Boolean                    @default(true)
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
+
+  project                Project                    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sourceDocument         SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
+  batch                  GujReraImportBatch?        @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  supersedes             GujReraProjectDisclosure?  @relation("DisclosureSupersession", fields: [supersedesId], references: [id], onDelete: SetNull)
+  supersededBy           GujReraProjectDisclosure[] @relation("DisclosureSupersession")
+
+  @@index([projectId, disclosureType, isLatest])
+  @@index([sourceDocumentId])
+  @@index([batchId])
+  @@index([supersedesId])
+  @@map("gujrera_project_disclosures")
+}
+
+model GujReraDeveloperSnapshot {
+  id               String              @id @default(cuid())
+  developerId      String
+  snapshotDate     DateTime            @default(now())
+  sourceCode       String?
+  batchId          String?
+  changedFields    String[]
+  previousDataJson Json?
+  newDataJson      Json
+  reason           String?
+  createdAt        DateTime            @default(now())
+
+  developer        Developer           @relation(fields: [developerId], references: [id], onDelete: Cascade)
+  batch            GujReraImportBatch? @relation(fields: [batchId], references: [id], onDelete: SetNull)
+
+  @@index([developerId, snapshotDate])
+  @@index([batchId])
+  @@map("gujrera_developer_snapshots")
 }
 
 
