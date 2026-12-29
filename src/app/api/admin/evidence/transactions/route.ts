@@ -28,14 +28,20 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const localityId = searchParams.get('localityId') || undefined;
     const status = searchParams.get('status') as EvidenceVerificationStatus | undefined;
+    const identityStatus = searchParams.get('identityResolutionStatus') || undefined;
+    const duplicatesOnly = searchParams.get('duplicatesOnly') === 'true';
     const search = searchParams.get('search') || undefined;
-    const limit = parseInt(searchParams.get('limit') || '50', 10);
-    const page = parseInt(searchParams.get('page') || '1', 10);
+    const rawLimit = parseInt(searchParams.get('limit') || '50', 10);
+    const rawPage = parseInt(searchParams.get('page') || '1', 10);
+    const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 100) : 50;
+    const page = Number.isFinite(rawPage) ? Math.max(rawPage, 1) : 1;
     const skip = (page - 1) * limit;
 
     const where: any = {
       ...(localityId ? { localityId } : {}),
       ...(status ? { verificationStatus: status } : {}),
+      ...(identityStatus ? { identityResolutionStatus: identityStatus } : {}),
+      ...(duplicatesOnly ? { duplicateOfId: { not: null } } : {}),
       ...(search
         ? {
             OR: [

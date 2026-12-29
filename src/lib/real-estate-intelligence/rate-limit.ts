@@ -1,24 +1,34 @@
 /**
- * PROVENTA — Atomic Distributed Sliding-Window Rate Limiter (Phase 8.8)
- * - Uses atomic Redis Lua script (`ZREMRANGEBYSCORE` + `ZCARD` + `ZADD` + `PEXPIRE`)
- *   when `REDIS_URL` is configured and reachable via `src/lib/redis.ts`.
- * - Explicitly falls back to process-local sliding window (`backend: 'memory-fallback'`)
- *   when Redis is unconfigured or degraded, without claiming distributed guarantees in fallback mode.
+ * PROVENTA — Atomic Distributed Rate Limiter (Stage 2D)
+ *
+ * Resolution hierarchy (zero paid services required):
+ * 1. Atomic PostgreSQL UPSERT on `rate_limit_buckets` (`backend: 'postgres'`) —
+ *    single-statement atomic conflict resolution (`INSERT ... ON CONFLICT DO UPDATE`),
+ *    eliminating read-modify-write races across concurrent serverless Vercel instances.
+ * 2. Optional atomic Redis Lua script (`backend: 'redis'`) when `REDIS_URL` is configured
+ *    or injected via `redisOverride`.
+ * 3. Explicit process-local fallback (`backend: 'memory-fallback'`) ONLY when neither
+ *    PostgreSQL nor Redis is reachable (never claiming distributed guarantees).
  */
 
 import crypto from 'node:crypto';
 import { getRedisClient } from '@/lib/redis';
+import { db } from '@/lib/db';
 
 export interface RateLimitResult {
   allowed: boolean;
   remaining: number;
   resetInMs: number;
   retryAfterSeconds: number;
-  backend: 'redis' | 'memory-fallback';
+  backend: 'postgres' | 'redis' | 'memory-fallback';
 }
 
 export interface RedisEvalLike {
   eval(script: string, numkeys: number, ...args: (string | number)[]): Promise<unknown>;
+}
+
+export interface PgRateLimitQueryExecutor {
+  $queryRawUnsafe<T = unknown>(query: string, ...values: unknown[]): Promise<T>;
 }
 
 const SLIDING_WINDOW_LUA = `
@@ -42,6 +52,22 @@ end
 redis.call('ZADD', key, now, member)
 redis.call('PEXPIRE', key, window)
 return {1, limit - count - 1, window}
+`;
+
+const PG_ATOMIC_UPSERT_SQL = `
+INSERT INTO "rate_limit_buckets" ("bucket_key", "count", "reset_at_ms", "updated_at")
+VALUES ($1, 1, $2::bigint, NOW())
+ON CONFLICT ("bucket_key") DO UPDATE SET
+  "count" = CASE
+    WHEN "rate_limit_buckets"."reset_at_ms" <= $3::bigint THEN 1
+    ELSE "rate_limit_buckets"."count" + 1
+  END,
+  "reset_at_ms" = CASE
+    WHEN "rate_limit_buckets"."reset_at_ms" <= $3::bigint THEN $2::bigint
+    ELSE "rate_limit_buckets"."reset_at_ms"
+  END,
+  "updated_at" = NOW()
+RETURNING "count", "reset_at_ms"
 `;
 
 interface BucketEntry {
@@ -89,15 +115,59 @@ export function checkRateLimit(
 }
 
 /**
- * Atomic distributed sliding-window rate limiter.
- * Accepts optional `redisOverride` for deterministic multi-instance testing.
+ * Atomic PostgreSQL fixed-window distributed rate limit check.
+ */
+export async function checkPostgresRateLimit(
+  key: string,
+  limit = 60,
+  windowMs = 60_000,
+  now = Date.now(),
+  pgExecutor: PgRateLimitQueryExecutor = db
+): Promise<RateLimitResult | null> {
+  try {
+    const bucketKey = `proventa:rl:${key}`;
+    const nextResetAtMs = now + windowMs;
+    const rows = await pgExecutor.$queryRawUnsafe<Array<{ count: number | bigint; reset_at_ms: number | bigint | string }>>(
+      PG_ATOMIC_UPSERT_SQL,
+      bucketKey,
+      nextResetAtMs,
+      now
+    );
+
+    if (!Array.isArray(rows) || rows.length === 0) {
+      return null;
+    }
+
+    const count = Number(rows[0].count);
+    const resetAtMs = Number(rows[0].reset_at_ms);
+    const resetInMs = Math.max(1000, resetAtMs - now);
+    const allowed = count <= limit;
+
+    return {
+      allowed,
+      remaining: Math.max(0, limit - count),
+      resetInMs,
+      retryAfterSeconds: allowed ? 0 : Math.ceil(resetInMs / 1000),
+      backend: 'postgres',
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Atomic distributed rate limiter.
+ * - Uses Redis when explicitly configured or injected via `redisOverride`.
+ * - Otherwise uses atomic PostgreSQL `rate_limit_buckets` (`backend: 'postgres'`).
+ * - Falls back to process-local memory only if both distributed stores are unavailable.
  */
 export async function checkRateLimitAsync(
   key: string,
   limit = 60,
   windowMs = 60_000,
   redisOverride?: RedisEvalLike | null,
-  now = Date.now()
+  now = Date.now(),
+  pgOverride?: PgRateLimitQueryExecutor | null
 ): Promise<RateLimitResult> {
   const client = redisOverride !== undefined ? redisOverride : getRedisClient();
 
@@ -127,11 +197,42 @@ export async function checkRateLimitAsync(
         };
       }
     } catch {
-      // Redis degraded or unavailable: fall back explicitly to process-local window
+      // Redis degraded or unavailable: proceed to atomic PostgreSQL store
+    }
+  }
+
+  if (pgOverride !== null && (pgOverride !== undefined || process.env.DATABASE_URL)) {
+    const pgResult = await checkPostgresRateLimit(key, limit, windowMs, now, pgOverride ?? db);
+    if (pgResult) {
+      return pgResult;
     }
   }
 
   return checkRateLimit(key, limit, windowMs, now);
+}
+
+/**
+ * Purges expired rows from `rate_limit_buckets` (bounded batch).
+ */
+export async function cleanupExpiredRateLimitBuckets(
+  now = Date.now(),
+  pgExecutor: PgRateLimitQueryExecutor = db
+): Promise<number> {
+  try {
+    const rows = await pgExecutor.$queryRawUnsafe<Array<{ deleted_count: number | bigint }>>(
+      `WITH deleted AS (
+         DELETE FROM "rate_limit_buckets"
+         WHERE "bucket_key" IN (
+           SELECT "bucket_key" FROM "rate_limit_buckets" WHERE "reset_at_ms" <= $1::bigint LIMIT 500
+         )
+         RETURNING 1
+       ) SELECT COUNT(*)::int AS deleted_count FROM deleted`,
+      now
+    );
+    return Number(rows?.[0]?.deleted_count ?? 0);
+  } catch {
+    return 0;
+  }
 }
 
 export function getClientIpFromHeaders(headers: Headers): string {

@@ -5,6 +5,7 @@ export interface EvidenceEligibilityResult {
   eligible: boolean;
   eligibleCount: number;
   reason?: string;
+  error?: string;
   code?: string;
 }
 
@@ -97,7 +98,7 @@ export async function checkEvidenceEligibility(
         'Paid valuation reports for this locality are temporarily disabled until sufficient verified registered transaction evidence is established.',
       reason:
         'Paid valuation reports for this locality are temporarily disabled until sufficient verified registered transaction evidence is established.',
-    } as any;
+    };
   }
 
   return {

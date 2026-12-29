@@ -5928,3 +5928,18 @@ model RiskAuditTrail {
   @@map("risk_audit_trails")
 }
 
+// ============================================================
+// STAGE 2D: ATOMIC POSTGRESQL DISTRIBUTED RATE-LIMIT BUCKETS
+// ============================================================
+
+model RateLimitBucket {
+  bucketKey String   @id @map("bucket_key")
+  count     Int      @default(1)
+  resetAtMs BigInt   @map("reset_at_ms")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@index([resetAtMs])
+  @@map("rate_limit_buckets")
+}
+
+
