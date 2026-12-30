@@ -1,11 +1,11 @@
 /**
- * PROVENTA — Hardened Backup Archive Verification Utility (Stage F)
+ * PROVENTA — Hardened Backup Archive Verification Utility (Stage F.1.2)
  *
  * Replaces the previous hardcoded `sampleState` stub with genuine on-disk
- * SHA-256 verification (timingSafeEqual) and optional `pg_restore --list`
+ * SHA-256 verification (timingSafeEqual) and strict-by-default `pg_restore --list`
  * table-of-contents inspection. Fails closed when checksum files are missing
  * or mismatched, and reports `TOOL_UNAVAILABLE` honestly when `pg_restore`
- * is not installed (never claims archive restorability without checking).
+ * is not installed. `TOOL_UNAVAILABLE` is NEVER represented as `verified: true`.
  */
 
 import fs from 'node:fs';
@@ -13,9 +13,11 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 export type TocVerificationStatus = 'VERIFIED' | 'TOOL_UNAVAILABLE' | 'INVALID_ARCHIVE';
+export type OverallVerificationStatus = 'FULLY_VERIFIED' | 'CHECKSUM_ONLY_UNVERIFIED_TOC' | 'FAILED';
 
 export interface ArchiveVerificationResult {
   verified: boolean;
+  verificationStatus: OverallVerificationStatus;
   archivePath: string;
   sizeBytes: number;
   computedSha256: string;
@@ -24,6 +26,7 @@ export interface ArchiveVerificationResult {
   tocStatus: TocVerificationStatus;
   tocEntryCount: number | null;
   errors: string[];
+  warnings: string[];
 }
 
 export function verifySnapshotIntegrity(snapshotPayload: string | Buffer, expectedChecksum: string): boolean {
@@ -60,11 +63,14 @@ export function verifyBackupArchive(
   options: VerifyArchiveOptions = {}
 ): ArchiveVerificationResult {
   const errors: string[] = [];
+  const warnings: string[] = [];
   const checksumPath = options.checksumPath ?? `${archivePath}.sha256`;
+  const requireTocVerification = options.requireTocVerification ?? true;
 
   if (!fs.existsSync(archivePath)) {
     return {
       verified: false,
+      verificationStatus: 'FAILED',
       archivePath,
       sizeBytes: 0,
       computedSha256: '',
@@ -73,6 +79,7 @@ export function verifyBackupArchive(
       tocStatus: 'INVALID_ARCHIVE',
       tocEntryCount: null,
       errors: [`FAIL-CLOSED: Archive file not found: ${archivePath}`],
+      warnings,
     };
   }
 
@@ -121,8 +128,10 @@ export function verifyBackupArchive(
     const e = err as NodeJS.ErrnoException & { message?: string };
     if (e?.code === 'ENOENT' || /not recognized|ENOENT/i.test(e?.message ?? '')) {
       tocStatus = 'TOOL_UNAVAILABLE';
-      if (options.requireTocVerification) {
+      if (requireTocVerification) {
         errors.push('FAIL-CLOSED: pg_restore binary is unavailable; cannot verify archive TOC.');
+      } else {
+        warnings.push('CHECKSUM_ONLY: pg_restore binary is unavailable; archive TOC was NOT verified.');
       }
     } else {
       tocStatus = 'INVALID_ARCHIVE';
@@ -130,10 +139,17 @@ export function verifyBackupArchive(
     }
   }
 
-  const verified = errors.length === 0 && checksumMatch && (options.requireTocVerification ? tocStatus === 'VERIFIED' : tocStatus !== 'INVALID_ARCHIVE');
+  // TOOL_UNAVAILABLE can NEVER produce verified: true (full verification requires checksum + TOC)
+  const verified = errors.length === 0 && checksumMatch && tocStatus === 'VERIFIED';
+  const verificationStatus: OverallVerificationStatus = verified
+    ? 'FULLY_VERIFIED'
+    : errors.length === 0 && checksumMatch && !requireTocVerification && tocStatus === 'TOOL_UNAVAILABLE'
+      ? 'CHECKSUM_ONLY_UNVERIFIED_TOC'
+      : 'FAILED';
 
   return {
     verified,
+    verificationStatus,
     archivePath,
     sizeBytes: bytes.length,
     computedSha256,
@@ -142,6 +158,7 @@ export function verifyBackupArchive(
     tocStatus,
     tocEntryCount,
     errors,
+    warnings,
   };
 }
 
@@ -152,9 +169,10 @@ if (require.main === module) {
     console.error('Usage: tsx scripts/verify-backup.ts <path/to/backup.dump> [path/to/backup.dump.sha256]');
     process.exit(1);
   }
+  // Strict fail-closed by default unless caller explicitly sets PROVENTA_REQUIRE_TOC=false
   const result = verifyBackupArchive(archiveArg, {
     checksumPath: checksumArg,
-    requireTocVerification: process.env.PROVENTA_REQUIRE_TOC === 'true',
+    requireTocVerification: process.env.PROVENTA_REQUIRE_TOC !== 'false',
   });
   console.log(JSON.stringify(result, null, 2));
   if (!result.verified) {

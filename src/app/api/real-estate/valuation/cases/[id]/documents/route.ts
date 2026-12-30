@@ -8,6 +8,7 @@ import {
   getClientIpFromHeaders,
 } from '@/lib/real-estate-intelligence/rate-limit';
 import { validateAndScanValuationDocument } from '@/lib/valuation-intelligence/document-pipeline';
+import { getMalwareScannerReadiness } from '@/lib/security/malware-scanner-adapter';
 
 const uploadSchema = z.object({
   title: z.string().trim().min(2).max(180),
@@ -45,13 +46,13 @@ export async function POST(
     );
   }
 
-  // Explicit server-side configuration gate (Section B):
-  // Document uploads remain disabled in production unless explicitly enabled alongside AV configuration.
-  if (process.env.VALUATION_UPLOADS_ENABLED !== 'true') {
+  // Explicit unified fail-closed AV configuration gate (matches Property OS, Risk, and Storage routes)
+  const scannerReadiness = getMalwareScannerReadiness(process.env);
+  if (process.env.VALUATION_UPLOADS_ENABLED !== 'true' || !scannerReadiness.scannerOperational) {
     return NextResponse.json(
       {
         error:
-          'Document uploads are disabled pending explicit server-side AV configuration (VALUATION_UPLOADS_ENABLED=true and VALUATION_AV_SCANNER_URL).',
+          'Document uploads are disabled pending explicit server-side AV configuration (VALUATION_UPLOADS_ENABLED=true, HTTPS scanner URL, and webhook secret).',
         code: 'DOCUMENT_UPLOADS_DISABLED_PENDING_AV_CONFIG',
       },
       { status: 503, headers: buildRateLimitHeaders(rl) }

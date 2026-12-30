@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAuth } from '@/lib/auth/session';
+import { isAppError } from '@/lib/errors';
 import { trackEvent } from '@/lib/analytics';
 
 export async function POST(req: NextRequest) {
@@ -26,46 +27,42 @@ export async function POST(req: NextRequest) {
     const timestamp = new Date();
     const anonymizedEmail = `deleted-${user.id}-${Date.now()}@anonymized.proventa.in`;
 
-    // Audit log before mutation
-    await db.auditLog.create({
-      data: {
-        actorId: user.id,
-        actorRole: 'CUSTOMER',
-        action: 'DELETE_DATA',
-        resourceType: 'User',
-        resourceId: user.id,
-        after: {
-          requestedAt: timestamp.toISOString(),
-          dpdpCompliance: 'Right to Erasure fulfilled',
+    // Atomic DPDP erasure + audit log + security event + session revocation
+    await db.$transaction([
+      db.auditLog.create({
+        data: {
+          actorId: user.id,
+          actorRole: 'CUSTOMER',
+          action: 'DELETE_DATA',
+          resourceType: 'User',
+          resourceId: user.id,
+          after: {
+            requestedAt: timestamp.toISOString(),
+            dpdpCompliance: 'Right to Erasure fulfilled',
+          },
         },
-      },
-    });
-
-    // Record security event
-    await db.securityEvent.create({
-      data: {
-        type: 'ACCOUNT_LOCKED',
-        userId: user.id,
-        details: { reason: 'Customer invoked DPDP right to erasure' },
-      },
-    });
-
-    // Anonymize user record and mark deleted
-    await db.user.update({
-      where: { id: user.id },
-      data: {
-        email: anonymizedEmail,
-        name: 'Deleted User',
-        phone: null,
-        status: 'DELETED',
-        deletedAt: timestamp,
-      },
-    });
-
-    // Revoke all active sessions
-    await db.session.deleteMany({
-      where: { userId: user.id },
-    });
+      }),
+      db.securityEvent.create({
+        data: {
+          type: 'ACCOUNT_LOCKED',
+          userId: user.id,
+          details: { reason: 'Customer invoked DPDP right to erasure' },
+        },
+      }),
+      db.user.update({
+        where: { id: user.id },
+        data: {
+          email: anonymizedEmail,
+          name: 'Deleted User',
+          phone: null,
+          status: 'DELETED',
+          deletedAt: timestamp,
+        },
+      }),
+      db.session.deleteMany({
+        where: { userId: user.id },
+      }),
+    ]);
 
     void trackEvent({
       event: 'customer_account_deleted',
@@ -77,6 +74,9 @@ export async function POST(req: NextRequest) {
       message: 'Your account and personal identifying data have been erased in compliance with DPDP.',
     });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Unauthorized' }, { status: 500 });
+    if (isAppError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    }
+    return NextResponse.json({ error: 'Account deletion failed.' }, { status: 500 });
   }
 }

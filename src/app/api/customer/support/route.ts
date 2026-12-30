@@ -2,6 +2,7 @@
 import { db } from '@/lib/db';
 import { requireAuth } from '@/lib/auth/session';
 import { supportTicketSchema } from '@/lib/validation/schemas';
+import { isAppError } from '@/lib/errors';
 import { trackEvent } from '@/lib/analytics';
 
 export async function POST(req: NextRequest) {
@@ -33,6 +34,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, ticket });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Unauthorized' }, { status: 500 });
+    if (isAppError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    }
+    return NextResponse.json({ error: 'Failed to create support ticket' }, { status: 500 });
   }
 }

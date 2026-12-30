@@ -557,22 +557,38 @@ describe('Stage 4E Fixture Tests — Admin RBAC, Non-Admin Denial, Boundary Reme
       })
     );
 
-    vi.doMock('@/lib/db', () => ({
-      db: {
-        systemSetting: {
-          findUnique: vi.fn(async ({ where }: { where: { key: string } }) =>
-            store.has(where.key) ? { key: where.key, value: store.get(where.key)! } : null
-          ),
-          update: vi.fn(async ({ where, data }: { where: { key: string }; data: { value: string } }) => {
-            store.set(where.key, data.value);
-            return { key: where.key, value: data.value };
-          }),
-        },
-        valuationCostBenchmark: { create: createBenchmarkMock },
-        infrastructureAsset: { create: vi.fn() },
-        valuationAuditEvent: { create: createAuditMock },
+    const mockDb = {
+      systemSetting: {
+        findUnique: vi.fn(async ({ where }: { where: { key: string } }) =>
+          store.has(where.key) ? { key: where.key, value: store.get(where.key)! } : null
+        ),
+        update: vi.fn(async ({ where, data }: { where: { key: string }; data: { value: string } }) => {
+          store.set(where.key, data.value);
+          return { key: where.key, value: data.value };
+        }),
+        upsert: vi.fn(async ({ where, update, create }: { where: { key: string }; update: { value: string }; create: { value: string } }) => {
+          const val = store.has(where.key) ? update.value : create.value;
+          store.set(where.key, val);
+          return { key: where.key, value: val };
+        }),
       },
-    }));
+      projectCandidate: {
+        findUnique: vi.fn(async () => null),
+        update: vi.fn(async () => ({})),
+      },
+      sourceDocument: {
+        updateMany: vi.fn(async () => ({ count: 0 })),
+      },
+      evidenceAuditLog: {
+        create: vi.fn(async () => ({ id: 'ev-audit-1' })),
+      },
+      valuationCostBenchmark: { create: createBenchmarkMock },
+      infrastructureAsset: { create: vi.fn() },
+      valuationAuditEvent: { create: createAuditMock },
+      $transaction: vi.fn(async (cb: (tx: unknown) => Promise<unknown>) => cb(mockDb)),
+    };
+
+    vi.doMock('@/lib/db', () => ({ db: mockDb }));
 
     const { applyHumanReviewDecision } = await import('@/lib/data-intelligence/connectors/live-extraction-runner');
 
@@ -691,28 +707,44 @@ describe('Stage 4E Fixture Tests — Admin RBAC, Non-Admin Denial, Boundary Reme
         user: { id: 'admin-stage4e-1', email: 'admin@staging.proventa.in', roles: ['ADMIN'] },
       }),
     }));
-    vi.doMock('@/lib/db', () => ({
-      db: {
-        systemSetting: {
-          findUnique: vi.fn(async ({ where }: { where: { key: string } }) =>
-            store.has(where.key) ? { key: where.key, value: store.get(where.key)! } : null
-          ),
-          update: vi.fn(async ({ where, data }: { where: { key: string }; data: { value: string } }) => {
-            store.set(where.key, data.value);
-            return { key: where.key, value: data.value };
-          }),
-        },
-        valuationCostBenchmark: { create: vi.fn() },
-        infrastructureAsset: { create: vi.fn() },
-        valuationAuditEvent: {
-          create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
-            const id = `audit-${auditCreates.length + 1}`;
-            auditCreates.push({ id, ...data });
-            return { id };
-          }),
-        },
+    const mockDb = {
+      systemSetting: {
+        findUnique: vi.fn(async ({ where }: { where: { key: string } }) =>
+          store.has(where.key) ? { key: where.key, value: store.get(where.key)! } : null
+        ),
+        update: vi.fn(async ({ where, data }: { where: { key: string }; data: { value: string } }) => {
+          store.set(where.key, data.value);
+          return { key: where.key, value: data.value };
+        }),
+        upsert: vi.fn(async ({ where, update, create }: { where: { key: string }; update: { value: string }; create: { value: string } }) => {
+          const val = store.has(where.key) ? update.value : create.value;
+          store.set(where.key, val);
+          return { key: where.key, value: val };
+        }),
       },
-    }));
+      projectCandidate: {
+        findUnique: vi.fn(async () => null),
+        update: vi.fn(async () => ({})),
+      },
+      sourceDocument: {
+        updateMany: vi.fn(async () => ({ count: 0 })),
+      },
+      evidenceAuditLog: {
+        create: vi.fn(async () => ({ id: 'ev-audit-1' })),
+      },
+      valuationCostBenchmark: { create: vi.fn() },
+      infrastructureAsset: { create: vi.fn() },
+      valuationAuditEvent: {
+        create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
+          const id = `audit-${auditCreates.length + 1}`;
+          auditCreates.push({ id, ...data });
+          return { id };
+        }),
+      },
+      $transaction: vi.fn(async (cb: (tx: unknown) => Promise<unknown>) => cb(mockDb)),
+    };
+
+    vi.doMock('@/lib/db', () => ({ db: mockDb }));
 
     const { POST: reviewPost } = await import('@/app/api/admin/research-lab/review/route');
     const flagRes = await reviewPost(

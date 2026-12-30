@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# PROVENTA — Hardened Native PostgreSQL Backup Script (Stage F)
+# PROVENTA — Hardened Native PostgreSQL Backup Script (Stage F.1.2)
 #
-# - Requires unpooled direct PostgreSQL endpoint (refuses Neon -pooler URLs).
-# - Prefers PGPASSFILE (0600) so credentials never appear on CLI process args.
+# - Requires unpooled direct PostgreSQL endpoint (refuses Neon -pooler hosts).
+# - Requires PGHOST, PGDATABASE, PGUSER, and PGPASSFILE (0600/0400).
+# - Never accepts or passes DIRECT_URL on CLI process arguments.
 # - Generates custom-format compressed pg_dump (-Fc -Z 9) + SHA-256 + TOC list.
-# - Encrypts with `age` when PROVENTA_BACKUP_AGE_PUBKEY is provided; NEVER
-#   falsely claims encryption when no encryption key/tool is configured.
-# - Zero AWS. Intended off-host target: private encrypted Cloudflare R2 bucket.
+# - Checks `age` BEFORE dumping when PROVENTA_BACKUP_AGE_PUBKEY is set; NEVER
+#   falsely claims encryption when no encryption key is configured.
+# - Zero AWS. Proposed off-host target (not yet wired): private encrypted R2.
 # ==============================================================================
 
 set -euo pipefail
@@ -19,7 +20,7 @@ BACKUP_FILE="${BACKUP_DIR}/${ARCHIVE_BASE}.dump"
 CHECKSUM_FILE="${BACKUP_FILE}.sha256"
 TOC_FILE="${BACKUP_FILE}.toc"
 
-# 1. Verify required client tooling
+# 1. Verify required client tooling (including `age` BEFORE creating plaintext dump)
 for bin in pg_dump pg_restore sha256sum; do
   if ! command -v "${bin}" >/dev/null 2>&1; then
     echo "FAIL-CLOSED: Required binary '${bin}' is not installed on PATH." >&2
@@ -27,21 +28,38 @@ for bin in pg_dump pg_restore sha256sum; do
   fi
 done
 
-# 2. Enforce unpooled connection metadata (never pass secrets on argv)
-TARGET_HOST="${PGHOST:-}"
-if [ -z "${TARGET_HOST}" ] && [ -n "${DIRECT_URL:-}" ]; then
-  # Extract host safely without echoing connection string
-  TARGET_HOST=$(printf '%s' "${DIRECT_URL}" | sed -E 's|^[^@]*@([^/:?]+).*|\1|')
-fi
-
-if [ -z "${TARGET_HOST}" ]; then
-  echo "FAIL-CLOSED: Set PGHOST/PGDATABASE/PGUSER/PGPASSFILE (recommended) or unpooled DIRECT_URL." >&2
+if [ -n "${PROVENTA_BACKUP_AGE_PUBKEY:-}" ] && ! command -v age >/dev/null 2>&1; then
+  echo "FAIL-CLOSED: PROVENTA_BACKUP_AGE_PUBKEY is set, but 'age' binary is missing. Aborting before dump." >&2
   exit 2
 fi
 
+# 2. Enforce credential hygiene & unpooled connection metadata (zero URLs on argv)
+if [ -z "${PGHOST:-}" ] || [ -z "${PGDATABASE:-}" ] || [ -z "${PGUSER:-}" ]; then
+  echo "FAIL-CLOSED: Set PGHOST, PGDATABASE, PGUSER, and PGPASSFILE (0600/0400). DIRECT_URL CLI arguments are disabled." >&2
+  exit 2
+fi
+
+if [ -z "${PGPASSFILE:-}" ]; then
+  echo "FAIL-CLOSED: PGPASSFILE is required (mode 600 or 400). Do not pass passwords or URLs on CLI arguments." >&2
+  exit 2
+fi
+
+if [ ! -f "${PGPASSFILE}" ]; then
+  echo "FAIL-CLOSED: PGPASSFILE '${PGPASSFILE}' does not exist." >&2
+  exit 2
+fi
+
+PERMS=$(stat -c "%a" "${PGPASSFILE}" 2>/dev/null || stat -f "%Lp" "${PGPASSFILE}" 2>/dev/null || echo "")
+if [ -z "${PERMS}" ] || { [ "${PERMS}" != "600" ] && [ "${PERMS}" != "400" ]; }; then
+  echo "FAIL-CLOSED: PGPASSFILE permissions (${PERMS:-unknown}) must be strictly 600 or 400." >&2
+  exit 2
+fi
+
+TARGET_HOST="${PGHOST}"
+
 case "${TARGET_HOST}" in
   *-pooler*)
-    echo "FAIL-CLOSED: Refusing pooled endpoint ('${TARGET_HOST}'). Use the unpooled DIRECT_URL host for pg_dump." >&2
+    echo "FAIL-CLOSED: Refusing pooled endpoint ('${TARGET_HOST}'). Use the unpooled direct host for pg_dump." >&2
     exit 2
     ;;
   *ep-gentle-butterfly-b3rhjylc*|*neon-aqua-coin*)
@@ -52,43 +70,21 @@ case "${TARGET_HOST}" in
     ;;
 esac
 
-if [ -n "${PGPASSFILE:-}" ]; then
-  if [ ! -f "${PGPASSFILE}" ]; then
-    echo "FAIL-CLOSED: PGPASSFILE '${PGPASSFILE}' does not exist." >&2
-    exit 2
-  fi
-  PERMS=$(stat -c "%a" "${PGPASSFILE}" 2>/dev/null || stat -f "%Lp" "${PGPASSFILE}" 2>/dev/null || echo "")
-  if [ -n "${PERMS}" ] && [ "${PERMS}" != "600" ] && [ "${PERMS}" != "400" ]; then
-    echo "FAIL-CLOSED: PGPASSFILE permissions (${PERMS}) must be 600 or 400." >&2
-    exit 2
-  fi
-fi
-
 mkdir -p "${BACKUP_DIR}"
 chmod 700 "${BACKUP_DIR}"
 
+export PGPORT="${PGPORT:-5432}"
 export PGSSLMODE="${PGSSLMODE:-require}"
 START_MS=$(date +%s%3N 2>/dev/null || echo "0")
 
 echo "[$(date -u)] Starting native PostgreSQL backup (custom format, host=${TARGET_HOST})..."
 
-if [ -n "${PGHOST:-}" ]; then
-  pg_dump \
-    --format=custom \
-    --compress=9 \
-    --no-owner \
-    --no-privileges \
-    --file="${BACKUP_FILE}"
-else
-  # Fallback when caller supplies unpooled DIRECT_URL instead of PGPASSFILE
-  pg_dump \
-    --format=custom \
-    --compress=9 \
-    --no-owner \
-    --no-privileges \
-    --dbname="${DIRECT_URL}" \
-    --file="${BACKUP_FILE}"
-fi
+pg_dump \
+  --format=custom \
+  --compress=9 \
+  --no-owner \
+  --no-privileges \
+  --file="${BACKUP_FILE}"
 
 END_MS=$(date +%s%3N 2>/dev/null || echo "0")
 DURATION_MS=0
@@ -103,10 +99,6 @@ chmod 600 "${BACKUP_FILE}" "${CHECKSUM_FILE}" "${TOC_FILE}"
 
 FINAL_ARCHIVE="${BACKUP_FILE}"
 if [ -n "${PROVENTA_BACKUP_AGE_PUBKEY:-}" ]; then
-  if ! command -v age >/dev/null 2>&1; then
-    echo "FAIL-CLOSED: PROVENTA_BACKUP_AGE_PUBKEY is set, but 'age' binary is missing." >&2
-    exit 2
-  fi
   age -r "${PROVENTA_BACKUP_AGE_PUBKEY}" -o "${BACKUP_FILE}.age" "${BACKUP_FILE}"
   sha256sum "${BACKUP_FILE}.age" > "${BACKUP_FILE}.age.sha256"
   chmod 600 "${BACKUP_FILE}.age" "${BACKUP_FILE}.age.sha256"
@@ -118,7 +110,7 @@ else
 fi
 
 echo "[$(date -u)] Backup complete (${DURATION_MS} ms): ${FINAL_ARCHIVE}"
-echo "[$(date -u)] Off-host Cloudflare R2 archival is externally gated; do not delete verified remote archives."
+echo "[$(date -u)] Off-host Cloudflare R2 archival is NOT yet wired (externally gated); do not delete verified remote archives."
 
 # Rotate local plaintext/encrypted archives older than 30 days
 find "${BACKUP_DIR}" -maxdepth 1 -name "proventa_db_*.dump*" -mtime +30 -delete

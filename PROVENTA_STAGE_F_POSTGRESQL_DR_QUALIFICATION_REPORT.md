@@ -3,11 +3,11 @@
 **Date:** 2026-12-30  
 **Worktree:** `C:\Users\Deepam\.gemini\antigravity\scratch\proventa-wt-stage2d-p1`  
 **Branch:** `feat/proventa-master-p1-foundation`  
-**HEAD:** `d467996590906f8f066ec69d6c19b7453d93f719`  
+**Audit Baseline Commit (Stage F / F.1):** `d467996590906f8f066ec69d6c19b7453d93f719` → hardened & committed at `537f9c51c46fb1ee5a7302fd8cd0ddfa39aa20b3` *(Stage F.1.2 closure edits uncommitted, awaiting approval)*  
 **Protected Production `main`:** `d97d777400f5a9c691c8343f6f81b9b29ec0751e` (**UNTOUCHED**)  
-**Final Verdict:** **`BLOCKED — ENVIRONMENT REQUIREMENT`**
+**Final Verdict:** **`BLOCKED — ENVIRONMENT REQUIREMENT`** *(Native live backup/restore rehearsal still blocked; RPO/RTO NOT YET MEASURED)*
 
-*(No commit created; awaiting explicit approval. Zero Production DB access, zero AWS, zero software installed, zero Docker started, zero disposable DB provisioned, **₹0** spend.)*
+*(No Stage F.1.2 commit created; awaiting explicit approval. Zero Production DB access, zero AWS, zero software installed, zero Docker started, zero disposable DB provisioned, **₹0** spend.)*
 
 ---
 
@@ -34,10 +34,10 @@
 
 | Script | Status | Hardening Completed & Verified |
 |---|---|---|
-| `scripts/db-backup.sh` | **PASS (Hardened; Live Run Pending Tools)** | Enforces required binaries (`pg_dump`/`pg_restore`/`sha256sum`), refuses Neon `-pooler` hosts, enforces explicit `PROVENTA_ALLOW_PROD_BACKUP=YES` for prod hosts, checks `PGPASSFILE` perms (`600`/`400`), emits `.toc` via `pg_restore --list`, logs duration, performs real `age` encryption when `PROVENTA_BACKUP_AGE_PUBKEY` is set (else warns `UNENCRYPTED_LOCAL_ARCHIVE`), never claims fake encryption. `bash -n` exit `0`. |
-| `scripts/db-restore.sh` | **PASS (Hardened; Live Run Pending Tools)** | Always aborts on forbidden Production hosts (`ep-gentle-butterfly-b3rhjylc`, `neon-aqua-coin`) and `-pooler` hosts, **fails closed on missing/mismatched `.sha256`**, validates TOC before connect, **aborts if target DB has `>0` base tables**, removes `--clean`, executes `--exit-on-error --single-transaction`, logs duration. `bash -n` exit `0`. |
-| `scripts/verify-backup.ts` | **PASS (Hardened; Unit-Tested)** | Replaced hardcoded `sampleState` stub with real on-disk SHA-256 (`timingSafeEqual`), fail-closed missing/corrupt `.sha256` rejection, and `pg_restore --list` TOC parsing that honestly reports `TOOL_UNAVAILABLE` when `pg_restore` is absent. |
-| `tests/stage-f/backup-verification.test.ts` | **PASS** | `7/7 PASS` (`965ms`, `VITEST EXIT: 0`); `tsc.cmd --noEmit` exit `0`. |
+| `scripts/db-backup.sh` | **PASS (Hardened F.1.2; Live Run Pending Tools)** | Enforces required binaries (`pg_dump`/`pg_restore`/`sha256sum`) and checks `age` **before** dumping when `PROVENTA_BACKUP_AGE_PUBKEY` is set; requires `PGHOST`/`PGDATABASE`/`PGUSER`/`PGPASSFILE` (`600`/`400`) with zero `DIRECT_URL` CLI argv fallback; refuses Neon `-pooler` hosts; requires explicit `PROVENTA_ALLOW_PROD_BACKUP=YES` for prod hosts; emits `.toc` via `pg_restore --list`, logs duration, performs real `age` encryption when key is set (else warns `UNENCRYPTED_LOCAL_ARCHIVE`), never claims fake encryption. |
+| `scripts/db-restore.sh` | **PASS (Hardened F.1.2; Live Run Pending Tools)** | Requires `PGHOST`/`PGDATABASE`/`PGUSER`/`PGPASSFILE` (`600`/`400`) with zero `DIRECT_URL` CLI argv fallback; rejects encrypted `*.age`/`*.gpg` archives until decrypted; always aborts on forbidden Production hosts (`ep-gentle-butterfly-b3rhjylc`, `neon-aqua-coin`) and `-pooler` hosts; **fails closed on missing/mismatched `.sha256`**; validates TOC before connect; **aborts if target DB has `>0` base tables**; removes `--clean`; executes `--exit-on-error --single-transaction`; logs duration. |
+| `scripts/verify-backup.ts` | **PASS (Hardened F.1.2; Unit-Tested)** | Real on-disk SHA-256 (`timingSafeEqual`), fail-closed missing/corrupt `.sha256` rejection, and **strict-by-default** `pg_restore --list` TOC parsing. Honestly reports `TOOL_UNAVAILABLE` when `pg_restore` is absent and **never** represents `TOOL_UNAVAILABLE` as `verified: true` (returns `verificationStatus: 'FAILED'` in strict/default mode, or `'CHECKSUM_ONLY_UNVERIFIED_TOC'` with `verified: false` when `requireTocVerification: false`). |
+| `tests/stage-f/backup-verification.test.ts` | **PASS (See F.1.2 Closure Report)** | Covers checksum validation, missing/corrupt archives, `TOOL_UNAVAILABLE` strict/default vs explicit checksum-only mode, full TOC pass, and shell-script guard assertions including absence of active `DIRECT_URL` argv usage. |
 | `scripts/stage4b-neon-recovery-drill.mjs` | **BLOCKED** | Fail-closed Neon branching drill; requires `NEON_API_KEY` + `NEON_STAGING_PROJECT_ID` (absent). |
 | `scripts/db/bootstrap-fresh-db.mjs` | **PASS (PRIOR)** | Stage B.1 verified empty-DB bootstrap (`198` tables, `17` migrations; updated to `18` migrations after Stage E.1) and fail-closed guards. Must **never** run on populated DBs. |
 
@@ -61,8 +61,8 @@
 
 1. **Tooling Host:** Provide either (a) a machine/CI runner with PostgreSQL client tools (`pg_dump`, `pg_restore`, `psql` matching **PostgreSQL 18.x**), **or** (b) permission to start Docker Desktop and pull `postgres:18-alpine`.
 2. **Disposable Empty Database:** Provide or approve creating an isolated empty disposable PostgreSQL DB (e.g., temporary Neon staging branch or ephemeral local container) strictly separate from `neondb` and Production.
-3. **Unpooled Connection String:** Supply staging **`DIRECT_URL`** (never pooler URL, never Production).
-4. **Optional Script Hardening (on approval):** Update `scripts/db-backup.sh` and `scripts/db-restore.sh` to enforce fail-closed `.sha256`, `PGPASSFILE`, `--exit-on-error`, encryption (`age`/`gpg`), forbidden-Production-host guard, and non-destructive empty-DB check (documented in `PROVENTA_POSTGRESQL_BACKUP_RESTORE_RUNBOOK.md`).
+3. **Unpooled Staging Credentials (`PGPASSFILE`):** Supply staging unpooled endpoint details via `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, and a `0600` `PGPASSFILE` (never pooler host, never `DIRECT_URL` on CLI argv, never Production).
+4. **Script Hardening Status:** **COMPLETED locally (Stage F.1 commit `537f9c51` + Stage F.1.2 closure edits).** Remaining external infrastructure (private encrypted Cloudflare R2 upload automation, `age` key management, and scheduled backup runner) is not yet implemented and awaits explicit approval/credentials.
 
 ---
 

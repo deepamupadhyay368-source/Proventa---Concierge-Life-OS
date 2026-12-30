@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
 import { processUploadedRiskDocument } from '@/lib/risk-intelligence/document-pipeline';
+import { getMalwareScannerReadiness } from '@/lib/security/malware-scanner-adapter';
 import {
   checkRateLimitAsync,
   getClientIpFromHeaders,
@@ -49,15 +50,15 @@ export async function POST(
     return NextResponse.json({ error: 'Rate limit exceeded.' }, { status: 429 });
   }
 
-  // FAIL-CLOSED UPLOAD & EXTERNAL MALWARE SCANNER GATE (Release Safeguard #6)
+  // FAIL-CLOSED UPLOAD & EXTERNAL MALWARE SCANNER GATE (unified across all 4 upload routes)
   // Document uploads remain disabled unless RISK_UPLOADS_ENABLED === 'true' AND
-  // an external malware scanning webhook (ClamAV/VirusTotal/CloudAV) is configured.
+  // an HTTPS external malware scanner + webhook secret (>=16 chars) are configured.
   const uploadsEnabled = process.env.RISK_UPLOADS_ENABLED === 'true';
-  const avWebhookUrl = (process.env.RISK_AV_WEBHOOK_URL || process.env.VALUATION_AV_WEBHOOK_URL || '').trim();
-  if (!uploadsEnabled || !avWebhookUrl) {
+  const scannerReadiness = getMalwareScannerReadiness(process.env);
+  if (!uploadsEnabled || !scannerReadiness.scannerOperational) {
     return NextResponse.json(
       {
-        error: 'Document uploads are disabled until external malware-scanning service is configured and RISK_UPLOADS_ENABLED=true.',
+        error: 'Document uploads are disabled until external malware-scanning service is configured (HTTPS endpoint + webhook secret) and RISK_UPLOADS_ENABLED=true.',
         code: 'UPLOADS_DISABLED_PENDING_EXTERNAL_AV',
       },
       { status: 503 }

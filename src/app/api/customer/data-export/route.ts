@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { createAuditLog } from '@/lib/audit';
+import { isAppError } from '@/lib/errors';
 
 export async function GET(req: NextRequest) {
   try {
@@ -118,7 +119,10 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (error: any) {
+    if (isAppError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    }
     console.error('[GET /api/customer/data-export]', error);
-    return NextResponse.json({ error: error.message || 'Export failed' }, { status: 500 });
+    return NextResponse.json({ error: 'Export failed' }, { status: 500 });
   }
 }

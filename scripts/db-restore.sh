@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# PROVENTA — Hardened Non-Destructive PostgreSQL Restore Script (Stage F)
+# PROVENTA — Hardened Non-Destructive PostgreSQL Restore Script (Stage F.1.2)
 #
 # Safety Guarantees:
+#  - Requires PGHOST, PGDATABASE, PGUSER, and PGPASSFILE (0600/0400).
+#  - Never accepts or passes DIRECT_URL on CLI process arguments.
+#  - Rejects encrypted archives (*.age / *.gpg) until decrypted & verified.
 #  - Always ABORTS on forbidden Production hosts (ep-gentle-butterfly-b3rhjylc, neon-aqua-coin).
 #  - Always FAILS CLOSED if the .sha256 checksum file is missing or mismatches.
 #  - Always REFUSES Neon -pooler endpoints (requires unpooled direct host).
@@ -33,6 +36,13 @@ if [ ! -f "${BACKUP_FILE}" ]; then
   exit 2
 fi
 
+case "${BACKUP_FILE}" in
+  *.age|*.gpg)
+    echo "FAIL-CLOSED: Encrypted archive ('${BACKUP_FILE}') must be decrypted and checksum-verified before restore." >&2
+    exit 2
+    ;;
+esac
+
 # 2. Fail-closed checksum verification (missing checksum is NOT allowed)
 if [ ! -f "${CHECKSUM_FILE}" ]; then
   echo "FAIL-CLOSED: Required checksum file '${CHECKSUM_FILE}' is missing. Restore aborted." >&2
@@ -51,16 +61,29 @@ pg_restore --list "${BACKUP_FILE}" >/dev/null || {
   exit 2
 }
 
-# 4. Enforce non-Production, unpooled target host
-TARGET_HOST="${PGHOST:-}"
-if [ -z "${TARGET_HOST}" ] && [ -n "${DIRECT_URL:-}" ]; then
-  TARGET_HOST=$(printf '%s' "${DIRECT_URL}" | sed -E 's|^[^@]*@([^/:?]+).*|\1|')
-fi
-
-if [ -z "${TARGET_HOST}" ]; then
-  echo "FAIL-CLOSED: Set PGHOST/PGDATABASE/PGUSER/PGPASSFILE (recommended) or unpooled DIRECT_URL." >&2
+# 4. Enforce credential hygiene, non-Production, and unpooled target host (zero URLs on argv)
+if [ -z "${PGHOST:-}" ] || [ -z "${PGDATABASE:-}" ] || [ -z "${PGUSER:-}" ]; then
+  echo "FAIL-CLOSED: Set PGHOST, PGDATABASE, PGUSER, and PGPASSFILE (0600/0400). DIRECT_URL CLI arguments are disabled." >&2
   exit 2
 fi
+
+if [ -z "${PGPASSFILE:-}" ]; then
+  echo "FAIL-CLOSED: PGPASSFILE is required (mode 600 or 400). Do not pass passwords or URLs on CLI arguments." >&2
+  exit 2
+fi
+
+if [ ! -f "${PGPASSFILE}" ]; then
+  echo "FAIL-CLOSED: PGPASSFILE '${PGPASSFILE}' does not exist." >&2
+  exit 2
+fi
+
+PERMS=$(stat -c "%a" "${PGPASSFILE}" 2>/dev/null || stat -f "%Lp" "${PGPASSFILE}" 2>/dev/null || echo "")
+if [ -z "${PERMS}" ] || { [ "${PERMS}" != "600" ] && [ "${PERMS}" != "400" ]; }; then
+  echo "FAIL-CLOSED: PGPASSFILE permissions (${PERMS:-unknown}) must be strictly 600 or 400." >&2
+  exit 2
+fi
+
+TARGET_HOST="${PGHOST}"
 
 case "${TARGET_HOST}" in
   *ep-gentle-butterfly-b3rhjylc*|*neon-aqua-coin*)
@@ -73,14 +96,11 @@ case "${TARGET_HOST}" in
     ;;
 esac
 
+export PGPORT="${PGPORT:-5432}"
 export PGSSLMODE="${PGSSLMODE:-require}"
 
 # 5. Confirm target database is genuinely EMPTY (0 base tables)
-if [ -n "${PGHOST:-}" ]; then
-  TABLE_COUNT=$(psql -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")
-else
-  TABLE_COUNT=$(psql "${DIRECT_URL}" -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")
-fi
+TABLE_COUNT=$(psql -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")
 
 if [ "${TABLE_COUNT}" != "0" ]; then
   echo "FAIL-CLOSED ABORT: Target database is NOT empty (${TABLE_COUNT} base tables found). Never restore over an existing DB." >&2
@@ -101,23 +121,13 @@ fi
 START_MS=$(date +%s%3N 2>/dev/null || echo "0")
 echo "[$(date -u)] Initiating atomic pg_restore into empty target (${TARGET_HOST})..."
 
-if [ -n "${PGHOST:-}" ]; then
-  pg_restore \
-    --no-owner \
-    --no-privileges \
-    --exit-on-error \
-    --single-transaction \
-    --dbname="${PGDATABASE}" \
-    "${BACKUP_FILE}"
-else
-  pg_restore \
-    --no-owner \
-    --no-privileges \
-    --exit-on-error \
-    --single-transaction \
-    --dbname="${DIRECT_URL}" \
-    "${BACKUP_FILE}"
-fi
+pg_restore \
+  --no-owner \
+  --no-privileges \
+  --exit-on-error \
+  --single-transaction \
+  --dbname="${PGDATABASE}" \
+  "${BACKUP_FILE}"
 
 END_MS=$(date +%s%3N 2>/dev/null || echo "0")
 DURATION_MS=0

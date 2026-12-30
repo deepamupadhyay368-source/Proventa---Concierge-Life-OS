@@ -4,6 +4,7 @@ import { requireAuth } from '@/lib/auth/session';
 import { updatePreferenceSchema } from '@/lib/validation/schemas';
 import { trackEvent } from '@/lib/analytics';
 import { getOrCreateCustomerProfile } from '@/lib/membership/entitlement';
+import { isAppError } from '@/lib/errors';
 
 export async function GET() {
   try {
@@ -64,7 +65,10 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, preference });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to save preference' }, { status: 500 });
+    if (isAppError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    }
+    return NextResponse.json({ error: 'Failed to save preference' }, { status: 500 });
   }
 }
 
@@ -81,6 +85,9 @@ export async function DELETE(req: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to delete' }, { status: 500 });
+    if (isAppError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    }
+    return NextResponse.json({ error: 'Failed to delete preference' }, { status: 500 });
   }
 }
