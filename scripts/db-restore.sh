@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# PROVENTA Production PostgreSQL Disaster Recovery Restore Script
+# PROVENTA — Hardened Non-Destructive PostgreSQL Restore Script (Stage F)
 #
-# Verifies SHA-256 integrity checksum before executing pg_restore.
+# Safety Guarantees:
+#  - Always ABORTS on forbidden Production hosts (ep-gentle-butterfly-b3rhjylc, neon-aqua-coin).
+#  - Always FAILS CLOSED if the .sha256 checksum file is missing or mismatches.
+#  - Always REFUSES Neon -pooler endpoints (requires unpooled direct host).
+#  - Always ABORTS if the target database is NOT empty (0 base tables required).
+#  - Executes inside --single-transaction with --exit-on-error (no --clean overwrite).
 # ==============================================================================
 
 set -euo pipefail
@@ -15,40 +20,110 @@ fi
 BACKUP_FILE="$1"
 CHECKSUM_FILE="${BACKUP_FILE}.sha256"
 
-if [ ! -f "${BACKUP_FILE}" ]; then
-  echo "Error: Backup file '${BACKUP_FILE}' does not exist." >&2
-  exit 1
-fi
-
-if [ -f "${CHECKSUM_FILE}" ]; then
-  echo "[$(date -u)] Verifying cryptographic SHA-256 integrity checksum..."
-  sha256sum -c "${CHECKSUM_FILE}" || {
-    echo "CRITICAL: Checksum verification failed! Corrupted or tampered archive." >&2
+# 1. Verify required client tooling
+for bin in pg_restore psql sha256sum; do
+  if ! command -v "${bin}" >/dev/null 2>&1; then
+    echo "FAIL-CLOSED: Required binary '${bin}' is not installed on PATH." >&2
     exit 2
-  }
-  echo "[$(date -u)] Checksum verified successfully."
+  fi
+done
+
+if [ ! -f "${BACKUP_FILE}" ]; then
+  echo "FAIL-CLOSED: Backup file '${BACKUP_FILE}' does not exist." >&2
+  exit 2
+fi
+
+# 2. Fail-closed checksum verification (missing checksum is NOT allowed)
+if [ ! -f "${CHECKSUM_FILE}" ]; then
+  echo "FAIL-CLOSED: Required checksum file '${CHECKSUM_FILE}' is missing. Restore aborted." >&2
+  exit 2
+fi
+
+echo "[$(date -u)] Verifying SHA-256 integrity checksum..."
+sha256sum -c "${CHECKSUM_FILE}" || {
+  echo "FAIL-CLOSED: Checksum verification failed! Archive may be corrupted or tampered." >&2
+  exit 2
+}
+
+# 3. Verify archive TOC before connecting to target database
+pg_restore --list "${BACKUP_FILE}" >/dev/null || {
+  echo "FAIL-CLOSED: pg_restore --list failed; archive is unreadable or invalid." >&2
+  exit 2
+}
+
+# 4. Enforce non-Production, unpooled target host
+TARGET_HOST="${PGHOST:-}"
+if [ -z "${TARGET_HOST}" ] && [ -n "${DIRECT_URL:-}" ]; then
+  TARGET_HOST=$(printf '%s' "${DIRECT_URL}" | sed -E 's|^[^@]*@([^/:?]+).*|\1|')
+fi
+
+if [ -z "${TARGET_HOST}" ]; then
+  echo "FAIL-CLOSED: Set PGHOST/PGDATABASE/PGUSER/PGPASSFILE (recommended) or unpooled DIRECT_URL." >&2
+  exit 2
+fi
+
+case "${TARGET_HOST}" in
+  *ep-gentle-butterfly-b3rhjylc*|*neon-aqua-coin*)
+    echo "FAIL-CLOSED ABORT: Forbidden Production host '${TARGET_HOST}'! Never restore over Production." >&2
+    exit 2
+    ;;
+  *-pooler*)
+    echo "FAIL-CLOSED: Refusing pooled endpoint ('${TARGET_HOST}'). Use an unpooled direct host." >&2
+    exit 2
+    ;;
+esac
+
+export PGSSLMODE="${PGSSLMODE:-require}"
+
+# 5. Confirm target database is genuinely EMPTY (0 base tables)
+if [ -n "${PGHOST:-}" ]; then
+  TABLE_COUNT=$(psql -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")
 else
-  echo "Warning: Checksum file not found. Proceeding with caution..."
+  TABLE_COUNT=$(psql "${DIRECT_URL}" -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")
 fi
 
-if [ -z "${DATABASE_URL:-}" ]; then
-  echo "Error: Target DATABASE_URL is not defined." >&2
-  exit 1
+if [ "${TABLE_COUNT}" != "0" ]; then
+  echo "FAIL-CLOSED ABORT: Target database is NOT empty (${TABLE_COUNT} base tables found). Never restore over an existing DB." >&2
+  exit 2
 fi
 
-read -p "WARNING: This will restore database from ${BACKUP_FILE}. Proceed? (type YES): " CONFIRM
+# 6. Explicit confirmation
+CONFIRM="${PROVENTA_RESTORE_CONFIRM:-}"
 if [ "${CONFIRM}" != "YES" ]; then
-  echo "Restore aborted by user."
+  read -r -p "Restore ${BACKUP_FILE} into EMPTY target host '${TARGET_HOST}'? (type YES): " CONFIRM
+fi
+if [ "${CONFIRM}" != "YES" ]; then
+  echo "Restore aborted by operator."
   exit 0
 fi
 
-echo "[$(date -u)] Initiating pg_restore into target database..."
-pg_restore \
-  --clean \
-  --if-exists \
-  --no-owner \
-  --no-privileges \
-  --dbname="${DATABASE_URL}" \
-  "${BACKUP_FILE}"
+# 7. Atomic non-destructive restore
+START_MS=$(date +%s%3N 2>/dev/null || echo "0")
+echo "[$(date -u)] Initiating atomic pg_restore into empty target (${TARGET_HOST})..."
 
-echo "[$(date -u)] Restore completed successfully."
+if [ -n "${PGHOST:-}" ]; then
+  pg_restore \
+    --no-owner \
+    --no-privileges \
+    --exit-on-error \
+    --single-transaction \
+    --dbname="${PGDATABASE}" \
+    "${BACKUP_FILE}"
+else
+  pg_restore \
+    --no-owner \
+    --no-privileges \
+    --exit-on-error \
+    --single-transaction \
+    --dbname="${DIRECT_URL}" \
+    "${BACKUP_FILE}"
+fi
+
+END_MS=$(date +%s%3N 2>/dev/null || echo "0")
+DURATION_MS=0
+if [ "${START_MS}" != "0" ] && [ "${END_MS}" != "0" ]; then
+  DURATION_MS=$((END_MS - START_MS))
+fi
+
+echo "[$(date -u)] Restore completed atomically in ${DURATION_MS} ms."
+echo "[$(date -u)] NEXT STEP: Run post-restore SQL parity checks & prisma migrate status before declaring recovery verified."
