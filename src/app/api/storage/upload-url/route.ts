@@ -8,10 +8,24 @@ import {
   generateCustomerObjectKey,
   generatePresignedUploadUrl,
 } from '@/lib/storage';
+import { getMalwareScannerReadiness } from '@/lib/security/malware-scanner-adapter';
 
 export async function POST(req: NextRequest) {
   try {
     const user = await requireAuth();
+
+    // Fail-closed external AV gate: never issue presigned upload URLs while AV scanner is unprovisioned
+    const avReadiness = getMalwareScannerReadiness();
+    if (!avReadiness.scannerOperational) {
+      return NextResponse.json(
+        {
+          error: avReadiness.readinessSummary,
+          code: 'UPLOADS_DISABLED_PENDING_EXTERNAL_AV',
+        },
+        { status: 503 }
+      );
+    }
+
     const body = await req.json();
     const { filename, mimeType, sizeBytes, requestId, customerId: targetCustomerIdParam } = body;
 

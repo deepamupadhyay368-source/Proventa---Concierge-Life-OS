@@ -191,18 +191,28 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        // Otherwise, update Concierge payment table record
+        // Otherwise, update Concierge / Membership payment table record with amount check & replay idempotency
         const payment = await db.payment.findFirst({
           where: {
             OR: [
-              { providerOrderId: orderId },
-              { providerRef: paymentId },
+              ...(orderId ? [{ providerOrderId: orderId }] : []),
+              ...(paymentId ? [{ providerRef: paymentId }] : []),
               ...(taskId ? [{ taskId }] : []),
             ],
           },
         });
 
-        if (payment && payment.status !== 'CAPTURED') {
+        if (payment && typeof amountPaise === 'number' && payment.amount !== amountPaise) {
+          console.error('[Razorpay Webhook] Payment amount mismatch:', {
+            expected: payment.amount,
+            received: amountPaise,
+            orderId,
+          });
+          return NextResponse.json({ error: 'Payment amount mismatch' }, { status: 400 });
+        }
+
+        const wasAlreadyCaptured = payment?.status === 'CAPTURED';
+        if (payment && !wasAlreadyCaptured && payment.status !== 'REFUNDED') {
           await db.payment.update({
             where: { id: payment.id },
             data: {
@@ -212,8 +222,12 @@ export async function POST(req: NextRequest) {
           });
         }
 
-        // Handle Membership Subscription Payment
-        if (notes.type === 'MEMBERSHIP_SUBSCRIPTION' || notes.planId) {
+        // Handle Membership Subscription Payment (idempotent: never double-extend renewal on duplicate webhook)
+        if (
+          !wasAlreadyCaptured &&
+          payment?.status !== 'REFUNDED' &&
+          (notes.type === 'MEMBERSHIP_SUBSCRIPTION' || notes.planId)
+        ) {
           const planName = notes.planName || (notes.planId ? notes.planId.toUpperCase() : 'SELECT');
           const customerId = notes.customerId;
           const userId = notes.userId;
@@ -553,6 +567,21 @@ export async function POST(req: NextRequest) {
         });
 
         if (payment) {
+          // Idempotent refund handling: ignore duplicate refund.processed for already-refunded payment
+          if (payment.status === 'REFUNDED' && payment.refundRef === refundRef) {
+            return NextResponse.json({
+              success: true,
+              alreadyProcessed: true,
+              refundRef,
+            });
+          }
+          if (payment.status === 'REFUNDED') {
+            return NextResponse.json(
+              { error: 'Payment is already refunded.' },
+              { status: 409 }
+            );
+          }
+
           await db.payment.update({
             where: { id: payment.id },
             data: {

@@ -3,12 +3,21 @@ import { logger } from '@/lib/logger';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const FROM = process.env.EMAIL_FROM ?? 'Proventa <hello@proventa.in>';
+const FROM = process.env.EMAIL_FROM ?? 'PROVENTA <hello@proventa.in>';
 const REPLY_TO = process.env.EMAIL_REPLY_TO ?? 'support@proventa.in';
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://proventa.in';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.proventa.in';
 
-// Centralized email dispatcher prioritizing native Gmail SMTP (proventa.in@gmail.com)
-// with Resend fallback.
+export function escapeHtml(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Centralized email dispatcher prioritizing configured SMTP with Resend fallback.
+// Never uses hardcoded onboarding@resend.dev fallback when sending domain is unverified.
 export async function sendEmail(params: {
   to: string;
   subject: string;
@@ -44,11 +53,11 @@ export async function sendEmail(params: {
     }
   }
 
-  // 2. Secondary: Resend API
-  if (resend) {
+  // 2. Secondary: Resend API (requires verified non-gmail sender domain)
+  if (resend && !FROM.includes('@gmail.com')) {
     try {
       await resend.emails.send({
-        from: FROM.includes('@gmail.com') ? 'Proventa <onboarding@resend.dev>' : FROM,
+        from: FROM,
         to: params.to,
         reply_to: replyTo,
         subject: params.subject,
@@ -193,55 +202,62 @@ h2 { font-size: 22px; font-weight: 600; margin: 0 0 20px; letter-spacing: -0.5px
 </head>
 <body>
 <div class="wrapper">
-<div class="header"><div class="logo">PROVENTA<span>Industrial Procurement Platform</span></div></div>
+<div class="header"><div class="logo">PROVENTA<span>Real Estate Value Intelligence</span></div></div>
 ${content}
-<div class="footer"><p>PROVENTA — Industrial Procurement Platform<br>If you did not request this, you can ignore this email safely.</p></div>
+<div class="footer"><p>PROVENTA — Real Estate Value Intelligence<br>Ahmedabad &amp; Gandhinagar, Gujarat · If you did not request this, you can ignore this email safely.</p></div>
 </div>
 </body>
 </html>`;
 }
 
 function buildVerificationEmail({ name, url }: { name: string; url: string }): string {
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(url);
   return emailWrapper(`
 <div class="card">
 <h2>Verify your email address.</h2>
-<p>Hello ${name},</p>
-<p>Please verify your email address to activate your Proventa account.</p>
-<a href="${url}" class="cta">Verify Email Address</a>
-<p style="font-size:13px;color:#928f88;">This link expires in 24 hours. If the button doesn't work, copy and paste this URL:<br>${url}</p>
+<p>Hello ${safeName},</p>
+<p>Please verify your email address to activate your PROVENTA Real Estate Value Intelligence account.</p>
+<a href="${safeUrl}" class="cta">Verify Email Address</a>
+<p style="font-size:13px;color:#928f88;">This link expires in 24 hours. If the button doesn't work, copy and paste this URL:<br>${safeUrl}</p>
 </div>`);
 }
 
 function buildPasswordResetEmail({ name, url }: { name: string; url: string }): string {
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(url);
   return emailWrapper(`
 <div class="card">
 <h2>Reset your password.</h2>
-<p>Hello ${name},</p>
-<p>We received a request to reset your Proventa password. Click below to choose a new password.</p>
-<a href="${url}" class="cta">Reset Password</a>
+<p>Hello ${safeName},</p>
+<p>We received a request to reset your PROVENTA password. Click below to choose a new password.</p>
+<a href="${safeUrl}" class="cta">Reset Password</a>
 <p style="font-size:13px;color:#928f88;">This link expires in 1 hour. If you didn't request this, your password remains unchanged.</p>
 </div>`);
 }
 
 function buildWave1RegistrationEmail({ name }: { name: string }): string {
+  const safeName = escapeHtml(name);
   return emailWrapper(`
 <div class="card">
 <h2>You're on the list.</h2>
-<p>Hello ${name},</p>
-<p>Thank you for joining the Proventa Wave 1 waitlist. We're building something we think you'll find genuinely useful.</p>
-<p>When we're ready to invite you, you'll hear from us directly at this address. We'll keep it brief.</p>
+<p>Hello ${safeName},</p>
+<p>Thank you for registering interest in PROVENTA Real Estate Value Intelligence.</p>
+<p>When your access is ready, we will notify you directly at this address.</p>
 <p>In the meantime, if you have questions, reply to this email.</p>
 </div>`);
 }
 
 function buildWave1InvitationEmail({ name, url }: { name: string; url: string }): string {
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(url);
   return emailWrapper(`
 <div class="card">
-<h2>Your invitation to Proventa.</h2>
-<p>Hello ${name},</p>
-<p>You've been invited to join Proventa Cohort 1.</p>
-<p>Your invitation is ready. Click below to create your account.</p>
-<a href="${url}" class="cta">Accept Invitation</a>
+<h2>Your invitation to PROVENTA.</h2>
+<p>Hello ${safeName},</p>
+<p>You've been invited to access PROVENTA Real Estate Value Intelligence.</p>
+<p>Click below to complete your account setup.</p>
+<a href="${safeUrl}" class="cta">Accept Invitation</a>
 <p style="font-size:13px;color:#928f88;">This invitation expires in 7 days.</p>
 </div>`);
 }
@@ -477,8 +493,8 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
   ${categoryBadge}
 </div>
 <h2>${heading}</h2>
-<p>Hello ${params.name},</p>
-<p>Your lifestyle arrangement has been directly executed and confirmed with the service provider by your Proventa Concierge.</p>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>Your confirmed PROVENTA request has been recorded under the reference below.</p>
 
 <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:14px;text-align:left;">
   <tbody>
