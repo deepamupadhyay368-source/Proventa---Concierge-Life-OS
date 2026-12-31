@@ -51,9 +51,9 @@ async function inspectHeader(page, label) {
     const header = document.querySelector('header');
     const text = header ? header.innerText : '';
     const loginLinks = header ? header.querySelectorAll('a[href="/login"]').length : 0;
-    const signupLinks = header ? header.querySelectorAll('a[href="/signup"]').length : 0;
+    const priceCtaLinks = header ? header.querySelectorAll('a[href="/price"]').length : 0;
     const hasSignInText = /\bSign In\b/i.test(text);
-    const hasGetStartedText = /\bGet Started\b/i.test(text);
+    const hasAnalysePropertyText = /\bAnalyse Property\b/i.test(text);
     const hasSignOutText = /\bSign Out\b/i.test(text);
     const hasAccountControl =
       /\bDashboard\b/i.test(text) ||
@@ -62,9 +62,9 @@ async function inspectHeader(page, label) {
     return {
       url: window.location.pathname,
       loginLinks,
-      signupLinks,
+      priceCtaLinks,
       hasSignInText,
-      hasGetStartedText,
+      hasAnalysePropertyText,
       hasSignOutText,
       hasAccountControl,
       headerText: text.replace(/\s+/g, ' ').trim(),
@@ -73,9 +73,9 @@ async function inspectHeader(page, label) {
   console.log(`[HEADER ${label}]`, JSON.stringify({
     url: info.url,
     loginLinks: info.loginLinks,
-    signupLinks: info.signupLinks,
+    priceCtaLinks: info.priceCtaLinks,
     hasSignInText: info.hasSignInText,
-    hasGetStartedText: info.hasGetStartedText,
+    hasAnalysePropertyText: info.hasAnalysePropertyText,
     hasSignOutText: info.hasSignOutText,
     hasAccountControl: info.hasAccountControl,
   }));
@@ -85,7 +85,6 @@ async function inspectHeader(page, label) {
 async function assertAuthenticatedHeader(page, label, expectedNamePart) {
   const info = await inspectHeader(page, label);
   assert(info.loginLinks === 0 && !info.hasSignInText, `[${label}] Sign In reappeared in header! (${info.headerText})`);
-  assert(info.signupLinks === 0 && !info.hasGetStartedText, `[${label}] Get Started reappeared in header! (${info.headerText})`);
   assert(info.hasAccountControl, `[${label}] Authenticated account controls missing in header! (${info.headerText})`);
   if (expectedNamePart && !label.includes('DASHBOARD')) {
     assert(
@@ -234,7 +233,7 @@ async function main() {
     await page.goto(`${BASE_URL}/price`, { waitUntil: 'networkidle' });
     const loggedOutHeader = await inspectHeader(page, '14-PRICE-SIGNED-OUT');
     assert(loggedOutHeader.loginLinks > 0 && loggedOutHeader.hasSignInText, 'Public Sign In link did not return after sign out');
-    assert(loggedOutHeader.signupLinks > 0 && loggedOutHeader.hasGetStartedText, 'Public Get Started link did not return after sign out');
+    assert(loggedOutHeader.priceCtaLinks > 0 && loggedOutHeader.hasAnalysePropertyText, 'Public Analyse Property CTA did not return after sign out');
     const sessionAfterLogout = await page.evaluate(async () => {
       const r = await fetch('/api/auth/session');
       return { status: r.status, body: await r.json() };

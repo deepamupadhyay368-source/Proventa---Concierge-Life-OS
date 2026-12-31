@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useSession } from 'next-auth/react';
 import {
   Building2,
   Calculator,
@@ -15,6 +16,10 @@ import {
   Bell,
   Plus,
 } from 'lucide-react';
+import {
+  createSessionLoadGuard,
+  type SessionRequestToken,
+} from './session-load-guard';
 import {
   ALL_ASSET_CATEGORIES,
   VALUATION_STATUTORY_DISCLAIMER,
@@ -83,7 +88,24 @@ function fmtPaiseStr(paiseStr?: string | null): string {
   return `${sign}INR ${Math.round(abs).toLocaleString('en-IN')}`;
 }
 
+function parseOptionalPositive(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const parsed = Number(trimmed);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+function parseOptionalNonNegative(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const parsed = Number(trimmed);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
 export function ValuationIntelligenceWorkspace() {
+  const { data: session, status: sessionStatus } = useSession();
+  const sessionUserId = session?.user?.id ?? null;
+  const sessionGuardRef = useRef(createSessionLoadGuard());
   const [activeTab, setActiveTab] = useState<TabKey>('new');
   const [cases, setCases] = useState<Array<Record<string, unknown>>>([]);
   const [selectedCase, setSelectedCase] = useState<Record<string, unknown> | null>(null);
@@ -104,51 +126,85 @@ export function ValuationIntelligenceWorkspace() {
   const [areaValue, setAreaValue] = useState('2500');
   const [areaUnit, setAreaUnit] = useState<MeasurementUnit>('SQ_FT');
   const [areaDefinition, setAreaDefinition] = useState<AreaDefinition>('CARPET');
-  const [monthlyRent, setMonthlyRent] = useState('225000');
-  const [localCapRate, setLocalCapRate] = useState('7.5');
-  const [landRateSqFt, setLandRateSqFt] = useState('8500');
-  const [buildingAgeYears, setBuildingAgeYears] = useState('4');
-  const [jantriValue, setJantriValue] = useState('18500000');
+  const [monthlyRent, setMonthlyRent] = useState('');
+  const [localCapRate, setLocalCapRate] = useState('');
+  const [landRateSqFt, setLandRateSqFt] = useState('');
+  const [buildingAgeYears, setBuildingAgeYears] = useState('');
+  const [jantriValue, setJantriValue] = useState('');
   const [amendReason, setAmendReason] = useState('');
   const [reportInfo, setReportInfo] = useState<{ reportReference: string; downloadUrl: string; sha256: string } | null>(null);
   const [persistedReports, setPersistedReports] = useState<Array<Record<string, unknown>>>([]);
   const [showReportPreview, setShowReportPreview] = useState(false);
 
-  async function loadCasesAndSources() {
+  const resetUserScopedState = useCallback(() => {
+    setCases([]);
+    setSelectedCase(null);
+    setEvalResult(null);
+    setSources([]);
+    setPersistedReports([]);
+    setReportInfo(null);
+    setShowReportPreview(false);
+    setStatusMsg(null);
+    setErrorMsg(null);
+    setAmendReason('');
+    setBusy(false);
+    setActiveTab('new');
+  }, []);
+
+  const loadCasesAndSources = useCallback(async (expectedToken?: SessionRequestToken) => {
+    const guard = sessionGuardRef.current;
+    const loadToken = guard.beginLoad(expectedToken);
+    if (!loadToken) return;
     try {
       const [cRes, sRes, rRes] = await Promise.all([
-        fetch('/api/real-estate/valuation/cases'),
-        fetch('/api/real-estate/valuation/sources'),
-        fetch('/api/real-estate/reports'),
+        fetch('/api/real-estate/valuation/cases', { signal: loadToken.signal }),
+        fetch('/api/real-estate/valuation/sources', { signal: loadToken.signal }),
+        fetch('/api/real-estate/reports', { signal: loadToken.signal }),
       ]);
-      if (cRes.status === 401 || sRes.status === 401) {
+      if (!guard.isLoadCurrent(loadToken)) return;
+      if (cRes.status === 401 || sRes.status === 401 || rRes.status === 401) {
         setAuthRequired(true);
+        setCases([]);
+        setSelectedCase(null);
+        setEvalResult(null);
+        setSources([]);
+        setPersistedReports([]);
+        setReportInfo(null);
+        setShowReportPreview(false);
         return;
       }
       setAuthRequired(false);
       if (cRes.ok) {
         const cj = await cRes.json();
+        if (!guard.isLoadCurrent(loadToken)) return;
         setCases(cj.cases ?? []);
       }
       if (sRes.ok) {
         const sj = await sRes.json();
+        if (!guard.isLoadCurrent(loadToken)) return;
         setSources(sj.sources ?? []);
       }
       if (rRes.ok) {
         const rj = await rRes.json();
+        if (!guard.isLoadCurrent(loadToken)) return;
         setPersistedReports(rj.reports ?? []);
       }
     } catch {
-      // ignore transient load failure
+      // ignore abort or transient load failure
     }
-  }
+  }, []);
 
   async function handleSelectHistoryCase(caseId: string) {
+    const guard = sessionGuardRef.current;
+    const requestToken = guard.captureRequest();
     setBusy(true);
     setErrorMsg(null);
     try {
-      const res = await fetch(`/api/real-estate/valuation/cases/${caseId}`);
+      const res = await fetch(`/api/real-estate/valuation/cases/${caseId}`, {
+        signal: requestToken.signal ?? undefined,
+      });
       const json = await res.json();
+      if (!guard.isCurrent(requestToken)) return;
       if (!res.ok || !json.valuationCase) {
         throw new Error(json.error || 'Failed to load saved valuation case.');
       }
@@ -184,18 +240,44 @@ export function ValuationIntelligenceWorkspace() {
       setStatusMsg(`Loaded saved case ${String(vc.referenceCode)}.`);
       setActiveTab('dashboard');
     } catch (err) {
+      if (!guard.isCurrent(requestToken)) return;
       setErrorMsg(err instanceof Error ? err.message : 'Unable to open valuation case.');
     } finally {
-      setBusy(false);
+      if (guard.isCurrent(requestToken)) {
+        setBusy(false);
+      }
     }
   }
 
   useEffect(() => {
-    loadCasesAndSources();
+    const guard = sessionGuardRef.current;
+    return () => {
+      guard.dispose();
+    };
   }, []);
+
+  useEffect(() => {
+    const guard = sessionGuardRef.current;
+    const transition = guard.transition(sessionStatus, sessionUserId);
+    if (transition.action === 'wait' || transition.action === 'noop') {
+      return;
+    }
+    if (transition.action === 'clear') {
+      resetUserScopedState();
+      setAuthRequired(true);
+      return;
+    }
+    if (transition.resetPrevious) {
+      resetUserScopedState();
+    }
+    setAuthRequired(false);
+    void loadCasesAndSources(transition.token);
+  }, [sessionStatus, sessionUserId, loadCasesAndSources, resetUserScopedState]);
 
   async function handleCreateAndEvaluate(e: React.FormEvent) {
     e.preventDefault();
+    const guard = sessionGuardRef.current;
+    const requestToken = guard.captureRequest();
     setBusy(true);
     setErrorMsg(null);
     setStatusMsg(null);
@@ -203,6 +285,7 @@ export function ValuationIntelligenceWorkspace() {
       const createRes = await fetch('/api/real-estate/valuation/cases', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: requestToken.signal ?? undefined,
         body: JSON.stringify({
           assetCategory,
           propertySubtype,
@@ -218,151 +301,158 @@ export function ValuationIntelligenceWorkspace() {
           },
         }),
       });
+      if (!guard.isCurrent(requestToken)) return;
       if (createRes.status === 401) {
         setAuthRequired(true);
         throw new Error('Please sign in to create and evaluate a Valuation Intelligence case.');
       }
       const createJson = await createRes.json();
+      if (!guard.isCurrent(requestToken)) return;
       if (!createRes.ok) throw new Error(createJson.error || 'Failed to create valuation case.');
 
       const createdCase = createJson.valuationCase;
       const areaSqFt = createdCase.areaSpecs?.[0]?.standardisedSqFt || Number(areaValue) || 1000;
-      const rentVal = Number(monthlyRent) || 0;
-      const capVal = Number(localCapRate) || 7.5;
-      const landVal = Number(landRateSqFt) || 0;
+      const rentVal = parseOptionalPositive(monthlyRent);
+      const capVal = parseOptionalPositive(localCapRate);
+      const landVal = parseOptionalPositive(landRateSqFt);
+      const ageVal = parseOptionalNonNegative(buildingAgeYears);
+      const jantriVal = parseOptionalPositive(jantriValue);
+
+      // Never inject hardcoded/synthetic comparable deeds or listings, and never
+      // coerce blank optional assumptions into zero or plausible fallback rates.
+      // Only methods with explicit inputs are populated; missing inputs remain null.
+      const incomeInput =
+        rentVal !== null && capVal !== null
+          ? {
+              monthlyMarketRentRupees: rentVal,
+              rentEvidenceSource: 'MARKET_RENTAL_COMPS',
+              vacancyRatePct: 7,
+              localCapRatePct: capVal,
+              localCapRateEvidenceNote: `${city} ${locality} user-supplied cap-rate input (unverified)`,
+            }
+          : null;
+      const costInput =
+        landVal !== null && ageVal !== null
+          ? {
+              landAreaSqFt: areaSqFt,
+              landRatePerSqFtRupees: landVal,
+              landEvidenceSource: `${locality} user-supplied land rate input (unverified)`,
+              buildingBuiltUpAreaSqFt: areaSqFt,
+              constructionGrade: assetCategory.includes('INDUSTRIAL') || assetCategory.includes('WAREHOUSE') ? 'GRADE_A_INDUSTRIAL' : 'PREMIUM',
+              buildingAgeYears: ageVal,
+            }
+          : null;
+      const dcfInput =
+        rentVal !== null && capVal !== null && landVal !== null
+          ? {
+              initialAcquisitionPriceRupees: Math.round(areaSqFt * landVal),
+              acquisitionCostsPct: 6,
+              year1GrossRentRupees: rentVal * 12,
+              rentalGrowthPct: 5,
+              vacancyPct: 7,
+              opexPctOfEgi: 15,
+              annualCapexPctOfEgi: 2,
+              holdingPeriodYears: 7,
+              discountRatePct: 11,
+              terminalCapRatePct: capVal + 0.5,
+              financing: { ltvPct: 60, interestRatePct: 9.25, loanTenureYears: 15 },
+            }
+          : null;
 
       const evalRes = await fetch(`/api/real-estate/valuation/cases/${createdCase.id}/evaluate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: requestToken.signal ?? undefined,
         body: JSON.stringify({
-          comparables: [
-            {
-              id: 'comp-reg-1',
-              label: `${locality} Verified Comparable Deed #1`,
-              assetCategory,
-              locality,
-              distanceKm: 0.6,
-              transactionDate: '2026-08-15',
-              transactionValueRupees: Math.round(areaSqFt * (landVal > 0 ? landVal * 1.45 : 12000)),
-              areaSqFt,
-              areaDefinition,
-              buildingAgeYears: Number(buildingAgeYears) || 4,
-              constructionQuality: 'PREMIUM',
-              condition: 'GOOD',
-              evidenceSource: 'IGR Gujarat Index-II / User-Verified Deed',
-              evidenceClassification: 'VERIFIED_TRANSACTION',
-              verificationStatus: 'VERIFIED_REGISTERED',
-            },
-            {
-              id: 'comp-lst-2',
-              label: `${locality} Supplementary Asking Listing #2`,
-              assetCategory,
-              locality,
-              distanceKm: 1.1,
-              transactionDate: '2026-10-20',
-              transactionValueRupees: Math.round(areaSqFt * (landVal > 0 ? landVal * 1.58 : 13200)),
-              areaSqFt: Math.round(areaSqFt * 1.05),
-              areaDefinition,
-              buildingAgeYears: (Number(buildingAgeYears) || 4) + 1,
-              constructionQuality: 'STANDARD',
-              condition: 'GOOD',
-              evidenceSource: 'Public Market Listing (Supplementary Only)',
-              evidenceClassification: 'PUBLIC_MARKET_LISTING',
-              verificationStatus: 'ASKING_LISTING',
-            },
-          ],
-          incomeInput:
-            rentVal > 0
-              ? {
-                  monthlyMarketRentRupees: rentVal,
-                  rentEvidenceSource: 'MARKET_RENTAL_COMPS',
-                  vacancyRatePct: 7,
-                  localCapRatePct: capVal,
-                  localCapRateEvidenceNote: `${city} ${locality} local market cap-rate benchmark`,
-                }
-              : null,
-          costInput:
-            landVal > 0
-              ? {
-                  landAreaSqFt: areaSqFt,
-                  landRatePerSqFtRupees: landVal,
-                  landEvidenceSource: `${locality} Gujarat land benchmark`,
-                  buildingBuiltUpAreaSqFt: areaSqFt,
-                  constructionGrade: assetCategory.includes('INDUSTRIAL') || assetCategory.includes('WAREHOUSE') ? 'GRADE_A_INDUSTRIAL' : 'PREMIUM',
-                  buildingAgeYears: Number(buildingAgeYears) || 4,
-                }
-              : null,
-          dcfInput:
-            rentVal > 0
-              ? {
-                  initialAcquisitionPriceRupees: Math.round(areaSqFt * (landVal > 0 ? landVal * 1.45 : 12000)),
-                  acquisitionCostsPct: 6,
-                  year1GrossRentRupees: rentVal * 12,
-                  rentalGrowthPct: 5,
-                  vacancyPct: 7,
-                  opexPctOfEgi: 15,
-                  annualCapexPctOfEgi: 2,
-                  holdingPeriodYears: 7,
-                  discountRatePct: 11,
-                  terminalCapRatePct: capVal + 0.5,
-                  financing: { ltvPct: 60, interestRatePct: 9.25, loanTenureYears: 15 },
-                }
-              : null,
-          jantriValueRupees: Number(jantriValue) > 0 ? Number(jantriValue) : null,
+          comparables: [],
+          incomeInput,
+          costInput,
+          dcfInput,
+          jantriValueRupees: jantriVal,
           infrastructureStage: 'OPERATIONAL',
           riskIndicators: [],
         }),
       });
       const evalJson = await evalRes.json();
+      if (!guard.isCurrent(requestToken)) return;
       if (!evalRes.ok) throw new Error(evalJson.error || 'Evaluation failed.');
 
       setSelectedCase(createdCase);
       setEvalResult(evalJson);
-      setStatusMsg(`Evaluated ${createdCase.referenceCode} across all applicable engines.`);
+      const salesMethod = Array.isArray(evalJson?.methodResults)
+        ? evalJson.methodResults.find((m: Record<string, unknown>) => m.method === 'SALES_COMPARISON')
+        : null;
+      const salesAbstained =
+        salesMethod?.selectionStatus === 'INSUFFICIENT_EVIDENCE' ||
+        salesMethod?.selectionStatus === 'INSUFFICIENT_DATA';
+      setStatusMsg(
+        salesAbstained
+          ? `Evaluated ${createdCase.referenceCode}. Sales Comparison abstained (${String(salesMethod?.selectionStatus)}) because no verified registered comparables were attached.`
+          : `Evaluated ${createdCase.referenceCode} across all applicable engines.`
+      );
       setActiveTab('dashboard');
-      await loadCasesAndSources();
+      await loadCasesAndSources(requestToken);
     } catch (err) {
+      if (!guard.isCurrent(requestToken)) return;
       setErrorMsg(err instanceof Error ? err.message : 'Unable to evaluate valuation case.');
     } finally {
-      setBusy(false);
+      if (guard.isCurrent(requestToken)) {
+        setBusy(false);
+      }
     }
   }
 
   async function handleGenerateReport() {
     if (!selectedCase?.id) return;
+    const guard = sessionGuardRef.current;
+    const requestToken = guard.captureRequest();
     setBusy(true);
     setErrorMsg(null);
     try {
-      const res = await fetch(`/api/real-estate/valuation/cases/${selectedCase.id}/report`, { method: 'POST' });
+      const res = await fetch(`/api/real-estate/valuation/cases/${selectedCase.id}/report`, {
+        method: 'POST',
+        signal: requestToken.signal ?? undefined,
+      });
       const data = await res.json();
+      if (!guard.isCurrent(requestToken)) return;
       if (!res.ok) throw new Error(data.error || 'Report generation failed.');
       setReportInfo(data);
       setShowReportPreview(true);
       setStatusMsg(`Generated free institutional PDF report ${data.reportReference}.`);
-      await loadCasesAndSources();
+      await loadCasesAndSources(requestToken);
     } catch (err) {
+      if (!guard.isCurrent(requestToken)) return;
       setErrorMsg(err instanceof Error ? err.message : 'Failed to generate report.');
     } finally {
-      setBusy(false);
+      if (guard.isCurrent(requestToken)) {
+        setBusy(false);
+      }
     }
   }
 
   async function handleEnableMonitoring() {
     if (!selectedCase?.id) return;
+    const guard = sessionGuardRef.current;
+    const requestToken = guard.captureRequest();
     setBusy(true);
     try {
       const res = await fetch(`/api/real-estate/valuation/cases/${selectedCase.id}/monitor`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: requestToken.signal ?? undefined,
         body: JSON.stringify({ alertFrequency: 'MONTHLY', materialChangePct: 5, isActive: true }),
       });
       const data = await res.json();
+      if (!guard.isCurrent(requestToken)) return;
       if (!res.ok) throw new Error(data.error || 'Monitoring update failed.');
       setStatusMsg(data.cadenceNotice || 'Monitoring enabled.');
     } catch (err) {
+      if (!guard.isCurrent(requestToken)) return;
       setErrorMsg(err instanceof Error ? err.message : 'Failed to enable monitoring.');
     } finally {
-      setBusy(false);
+      if (guard.isCurrent(requestToken)) {
+        setBusy(false);
+      }
     }
   }
 
@@ -371,22 +461,29 @@ export function ValuationIntelligenceWorkspace() {
       setErrorMsg('Please enter a documented reviewer reason (min 5 characters).');
       return;
     }
+    const guard = sessionGuardRef.current;
+    const requestToken = guard.captureRequest();
     setBusy(true);
     try {
       const res = await fetch(`/api/real-estate/valuation/cases/${selectedCase.id}/amend`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: requestToken.signal ?? undefined,
         body: JSON.stringify({ action: 'APPROVED', reason: amendReason.trim() }),
       });
       const data = await res.json();
+      if (!guard.isCurrent(requestToken)) return;
       if (!res.ok) throw new Error(data.error || 'Reviewer approval failed.');
       setStatusMsg('Reviewer approval recorded with immutable version history.');
       setAmendReason('');
-      await loadCasesAndSources();
+      await loadCasesAndSources(requestToken);
     } catch (err) {
+      if (!guard.isCurrent(requestToken)) return;
       setErrorMsg(err instanceof Error ? err.message : 'Reviewer action failed.');
     } finally {
-      setBusy(false);
+      if (guard.isCurrent(requestToken)) {
+        setBusy(false);
+      }
     }
   }
 
@@ -581,17 +678,22 @@ export function ValuationIntelligenceWorkspace() {
 
               {/* Group 03 */}
               <div className="p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9C7A4C]">
-                    03 &middot; Income, Benchmark &amp; Statutory Inputs
+                    03 &middot; Optional User-Supplied Assumptions (Unverified) &amp; Statutory Ref
                   </span>
-                  <span className="text-[10px] font-mono text-[#615B52]">Integer-Paise Exact</span>
+                  <span className="text-[10px] font-mono text-[#615B52]">Blank fields remain missing (never 0)</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <p className="text-[11px] text-[#615B52] leading-relaxed">
+                  <strong>Provenance rule:</strong> Values entered below are treated as <em>user-supplied (unverified)</em> unless backed by an independently verified record or official statutory Jantri schedule. Leaving a field blank keeps it missing; Sales Comparison abstains with <code className="font-mono">INSUFFICIENT_EVIDENCE</code> without verified registered comparables. Income Capitalisation requires both Monthly Rent and Local Cap Rate; Cost Approach requires both Land Rate and Building Age.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-[#1D1B18] mb-1">Monthly Rent (INR)</label>
                     <input
                       type="number"
+                      min="1"
+                      placeholder="Optional"
                       value={monthlyRent}
                       onChange={(e) => setMonthlyRent(e.target.value)}
                       className="w-full h-10 px-3 border border-[#DDD5C5] rounded-[3px] text-xs text-[#1D1B18] bg-[#FFFFFF] font-mono"
@@ -601,7 +703,9 @@ export function ValuationIntelligenceWorkspace() {
                     <label className="block text-xs font-semibold text-[#1D1B18] mb-1">Local Cap Rate (%)</label>
                     <input
                       type="number"
+                      min="0.1"
                       step="0.1"
+                      placeholder="Optional"
                       value={localCapRate}
                       onChange={(e) => setLocalCapRate(e.target.value)}
                       className="w-full h-10 px-3 border border-[#DDD5C5] rounded-[3px] text-xs text-[#1D1B18] bg-[#FFFFFF] font-mono"
@@ -611,8 +715,21 @@ export function ValuationIntelligenceWorkspace() {
                     <label className="block text-xs font-semibold text-[#1D1B18] mb-1">Land Rate (INR/sq.ft)</label>
                     <input
                       type="number"
+                      min="1"
+                      placeholder="Optional"
                       value={landRateSqFt}
                       onChange={(e) => setLandRateSqFt(e.target.value)}
+                      className="w-full h-10 px-3 border border-[#DDD5C5] rounded-[3px] text-xs text-[#1D1B18] bg-[#FFFFFF] font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1D1B18] mb-1">Building Age (Years)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="Optional"
+                      value={buildingAgeYears}
+                      onChange={(e) => setBuildingAgeYears(e.target.value)}
                       className="w-full h-10 px-3 border border-[#DDD5C5] rounded-[3px] text-xs text-[#1D1B18] bg-[#FFFFFF] font-mono"
                     />
                   </div>
@@ -620,6 +737,8 @@ export function ValuationIntelligenceWorkspace() {
                     <label className="block text-xs font-semibold text-[#1D1B18] mb-1">Gujarat Jantri Ref (INR)</label>
                     <input
                       type="number"
+                      min="1"
+                      placeholder="Optional statutory"
                       value={jantriValue}
                       onChange={(e) => setJantriValue(e.target.value)}
                       className="w-full h-10 px-3 border border-[#DDD5C5] rounded-[3px] text-xs text-[#1D1B18] bg-[#FFFFFF] font-mono"
