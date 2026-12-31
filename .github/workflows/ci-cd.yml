@@ -16,7 +16,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_USER: proventa_ci
           POSTGRES_PASSWORD: proventa_ci_password_mock
@@ -24,7 +24,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -h 127.0.0.1 -U proventa_ci -d proventa_ci_db"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -50,13 +50,14 @@ jobs:
         run: npm ci
 
       - name: Setup Ephemeral CI Database
-        # NOTE: Retained on postgres:16-alpine + `prisma db push` pending owner approval.
-        # Raw `prisma migrate deploy` stops at migration #15 on empty DBs due to historical drift
-        # (see PROVENTA_DATABASE_INITIALIZATION_AND_MIGRATION_STRATEGY.md).
-        # Target follow-up: test `node scripts/db/bootstrap-fresh-db.mjs` on postgres:18-alpine.
+        # Fresh empty CI databases use scripts/db/bootstrap-fresh-db.mjs (Option A)
+        # because raw sequential `prisma migrate deploy` stops at migration #15 on empty DBs
+        # (predates 38 legacy tables). Populated staging/Production DBs continue to use
+        # `prisma migrate deploy` exclusively (never this script).
         run: |
           npx prisma generate
-          npx prisma db push --skip-generate
+          node scripts/db/bootstrap-fresh-db.mjs
+          npx prisma migrate status
           npx tsx prisma/seed.ts
         env:
           NODE_ENV: development
