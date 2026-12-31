@@ -182,7 +182,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('Error creating valuation request:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'An unexpected error occurred while saving property parameters.' },
+      { success: false, error: 'An unexpected error occurred while saving property parameters.' },
       { status: 500 }
     );
   }

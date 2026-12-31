@@ -66,6 +66,6 @@ export async function POST(
     if (error?.name === 'AuthorizationError' || error?.message?.includes('Authorization')) {
       return NextResponse.json({ error: 'Unauthorized: ADMIN privilege required' }, { status: 403 });
     }
-    return NextResponse.json({ error: error.message || 'Failed to add internal note' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to add internal note' }, { status: 500 });
   }
 }

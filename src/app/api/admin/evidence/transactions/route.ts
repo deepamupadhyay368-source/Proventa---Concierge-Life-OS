@@ -95,7 +95,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[API admin/evidence/transactions GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to list transactions' },
+      { success: false, error: 'Failed to list transactions' },
       { status: 500 }
     );
   }

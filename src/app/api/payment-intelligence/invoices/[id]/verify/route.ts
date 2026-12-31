@@ -36,7 +36,7 @@ export async function POST(
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error.message || 'Verification update failed' },
+      { success: false, error: 'Verification update failed' },
       { status: 500 }
     );
   }

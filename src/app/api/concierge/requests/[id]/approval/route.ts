@@ -78,6 +78,6 @@ export async function POST(
 
     return NextResponse.json({ success: true, approval }, { status: 201 });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Unauthorized' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

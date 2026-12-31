@@ -80,8 +80,23 @@ function encodeRfc3986(value: string): string {
   return encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
 }
 
-function encodeObjectPath(bucket: string, key: string): string {
+function assertSafeObjectKey(key: string): string {
+  if (!key || typeof key !== 'string' || key.includes('\0') || key.includes('\\')) {
+    throw new AppError('Invalid object storage key', 'STORAGE_INVALID_KEY', 400);
+  }
   const cleanKey = key.replace(/^\/+/, '');
+  if (!cleanKey) {
+    throw new AppError('Object storage key cannot be empty', 'STORAGE_INVALID_KEY', 400);
+  }
+  const parts = cleanKey.split('/');
+  if (parts.some((seg) => seg === '' || seg === '.' || seg === '..')) {
+    throw new AppError('Object storage key contains disallowed path traversal segment', 'STORAGE_INVALID_KEY', 400);
+  }
+  return cleanKey;
+}
+
+function encodeObjectPath(bucket: string, key: string): string {
+  const cleanKey = assertSafeObjectKey(key);
   const segments = [bucket, ...cleanKey.split('/')].map((seg) => encodeRfc3986(seg));
   return `/${segments.join('/')}`;
 }

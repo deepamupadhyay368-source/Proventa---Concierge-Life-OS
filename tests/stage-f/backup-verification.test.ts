@@ -163,9 +163,43 @@ describe('Stage F — Hardened Backup Verification (verify-backup.ts)', () => {
     expect(res.warnings).toHaveLength(0);
   });
 
-  it('verifies hardened shell scripts enforce credential hygiene and fail-closed guards', () => {
+  it('reports ENCRYPTED_DECRYPT_REQUIRED honestly for .dump.age without running pg_restore', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pv-stagef-enc-'));
+    tempDirs.push(dir);
+    const encPath = path.join(dir, 'sample.dump.age');
+    const encBytes = Buffer.from('age-encryption.org/v1\nencrypted-ciphertext');
+    const sha = crypto.createHash('sha256').update(encBytes).digest('hex');
+    fs.writeFileSync(encPath, encBytes);
+    fs.writeFileSync(`${encPath}.sha256`, `${sha}  sample.dump.age\n`, 'utf8');
+
+    let listCalled = false;
+    const okEnc = verifyBackupArchive(encPath, {
+      runPgRestoreList: () => {
+        listCalled = true;
+        return 'should-not-run';
+      },
+    });
+    expect(listCalled).toBe(false);
+    expect(okEnc.checksumMatch).toBe(true);
+    expect(okEnc.tocStatus).toBe('ENCRYPTED_DECRYPT_REQUIRED');
+    expect(okEnc.verificationStatus).toBe('ENCRYPTED_CHECKSUM_ONLY');
+    expect(okEnc.verified).toBe(false);
+    expect(okEnc.warnings.some((w) => w.includes('ENCRYPTED_ARCHIVE'))).toBe(true);
+
+    fs.writeFileSync(`${encPath}.sha256`, `${'0'.repeat(64)}  sample.dump.age\n`, 'utf8');
+    const badEnc = verifyBackupArchive(encPath);
+    expect(badEnc.checksumMatch).toBe(false);
+    expect(badEnc.tocStatus).toBe('ENCRYPTED_DECRYPT_REQUIRED');
+    expect(badEnc.verificationStatus).toBe('FAILED');
+    expect(badEnc.verified).toBe(false);
+  });
+
+  it('verifies hardened shell scripts, parity SQL, and .gitattributes enforce Phase 1 DR safeguards', () => {
     const backupSh = fs.readFileSync(path.join(process.cwd(), 'scripts/db-backup.sh'), 'utf8');
     const restoreSh = fs.readFileSync(path.join(process.cwd(), 'scripts/db-restore.sh'), 'utf8');
+    const paritySql = fs.readFileSync(path.join(process.cwd(), 'scripts/dr-parity-check.sql'), 'utf8');
+    const gitattributes = fs.readFileSync(path.join(process.cwd(), '.gitattributes'), 'utf8');
+
     const activeBackupLines = backupSh
       .split(/\r?\n/)
       .filter((l) => !l.trim().startsWith('#'))
@@ -174,6 +208,10 @@ describe('Stage F — Hardened Backup Verification (verify-backup.ts)', () => {
       .split(/\r?\n/)
       .filter((l) => !l.trim().startsWith('#'))
       .join('\n');
+    const activeParityLines = paritySql
+      .split(/\r?\n/)
+      .filter((l) => !l.trim().startsWith('--'))
+      .join('\n');
 
     // Credential hygiene: NO DIRECT_URL variable expansion or URL CLI args in active lines
     expect(activeBackupLines).not.toMatch(/\$(\{)?DIRECT_URL/);
@@ -181,7 +219,25 @@ describe('Stage F — Hardened Backup Verification (verify-backup.ts)', () => {
     expect(activeBackupLines).not.toContain('--dbname=');
     expect(activeRestoreLines).not.toContain('psql "${');
 
-    // Backup script guards
+    // Backup script Phase 1.1 hardening guards (flock, unique PID, ownership-tracked cleanup)
+    expect(activeBackupLines).toContain('umask 077');
+    expect(activeBackupLines).toContain('trap cleanup_partial EXIT');
+    expect(activeBackupLines).toContain("trap 'exit 130' INT");
+    expect(activeBackupLines).toContain("trap 'exit 143' TERM");
+    expect(activeBackupLines).toContain('for bin in date flock pg_dump');
+    expect(activeBackupLines).toContain('flock -n 9');
+    expect(activeBackupLines).toContain('.proventa-backup.lock');
+    expect(activeBackupLines).toContain('ARTIFACTS_ARMED=1');
+    expect(activeBackupLines).toContain('proventa_db_${TIMESTAMP}_pid$$');
+    expect(activeBackupLines).toContain('if [ "${removed}" -gt 0 ]; then');
+    expect(activeBackupLines.indexOf('for bin in date flock pg_dump')).toBeGreaterThan(-1);
+    expect(activeBackupLines.indexOf('for bin in date flock pg_dump')).toBeLessThan(
+      activeBackupLines.indexOf('TIMESTAMP=$(date')
+    );
+    expect(activeBackupLines).toContain('PROVENTA_BACKUP_AGE_RECIPIENTS_FILE');
+    expect(activeBackupLines).toContain('AGE-SECRET-KEY-');
+    expect(activeBackupLines).toContain('age -R "${PROVENTA_BACKUP_AGE_RECIPIENTS_FILE}"');
+    expect(activeBackupLines).toContain('age -r "${PROVENTA_BACKUP_AGE_PUBKEY}"');
     expect(activeBackupLines).toContain('PGHOST');
     expect(activeBackupLines).toContain('PGDATABASE');
     expect(activeBackupLines).toContain('PGUSER');
@@ -196,20 +252,37 @@ describe('Stage F — Hardened Backup Verification (verify-backup.ts)', () => {
     expect(activeBackupLines.indexOf('command -v age')).toBeGreaterThan(-1);
     expect(activeBackupLines.indexOf('command -v age')).toBeLessThan(activeBackupLines.indexOf('pg_dump \\'));
 
-    // Restore script guards
+    // Restore script Phase 1 hardening guards (host/cred checks BEFORE sha256sum -c)
+    expect(activeRestoreLines.indexOf('ep-gentle-butterfly-b3rhjylc')).toBeGreaterThan(-1);
+    expect(activeRestoreLines.indexOf('ep-gentle-butterfly-b3rhjylc')).toBeLessThan(
+      activeRestoreLines.indexOf('sha256sum -c')
+    );
     expect(activeRestoreLines).toContain('PGHOST');
     expect(activeRestoreLines).toContain('PGDATABASE');
     expect(activeRestoreLines).toContain('PGUSER');
     expect(activeRestoreLines).toContain('PGPASSFILE');
     expect(activeRestoreLines).toContain('"600"');
     expect(activeRestoreLines).toContain('"400"');
-    expect(activeRestoreLines).toContain('ep-gentle-butterfly-b3rhjylc');
     expect(activeRestoreLines).toContain('neon-aqua-coin');
     expect(activeRestoreLines).toContain('*-pooler*');
     expect(activeRestoreLines).toContain('*.age|*.gpg');
     expect(activeRestoreLines).toContain('Required checksum file');
+    expect(activeRestoreLines).toContain('pg_namespace');
+    expect(activeRestoreLines).toContain('pg_type');
+    expect(activeRestoreLines).toContain('pg_proc');
+    expect(activeRestoreLines).toContain("grep -qE '^[0-9]+$'");
     expect(activeRestoreLines).not.toContain('--clean');
     expect(activeRestoreLines).toContain('--single-transaction');
     expect(activeRestoreLines).toContain('--exit-on-error');
+
+    // Parity SQL fixes Stage G.1 ORDER BY bug and stays strictly read-only
+    expect(activeParityLines).toContain('GROUP BY n.nspname, c.relname, con.contype');
+    expect(activeParityLines).toContain('ORDER BY n.nspname, c.relname, con.contype::text');
+    expect(activeParityLines).not.toMatch(/\bORDER BY\s+1\s*,\s*2\b/i);
+    expect(activeParityLines).not.toMatch(/\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE)\b/i);
+
+    // .gitattributes enforces LF on shell and SQL scripts
+    expect(gitattributes).toContain('*.sh text eol=lf');
+    expect(gitattributes).toContain('*.sql text eol=lf');
   });
 });

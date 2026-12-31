@@ -266,7 +266,7 @@ export class ModularToolRegistry {
         to: z.string().email(),
         subject: z.string(),
         body: z.string(),
-        metadata: z.record(z.any()).optional(),
+        metadata: z.record(z.string(), z.any()).optional(),
       }),
       execute: async (input) => {
         return {

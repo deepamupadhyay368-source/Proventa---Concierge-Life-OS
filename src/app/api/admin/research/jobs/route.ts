@@ -26,9 +26,9 @@ export async function GET(req: NextRequest) {
     });
 
     return NextResponse.json({ success: true, data: jobs });
-  } catch (error: any) {
-    console.error('Admin jobs error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    console.error('Admin jobs error:', error instanceof Error ? error.message : String(error));
+    return NextResponse.json({ success: false, error: 'Failed to load administrative jobs' }, { status: 500 });
   }
 }
 
@@ -64,8 +64,8 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ success: false, error: 'Unknown job action' }, { status: 400 });
-  } catch (error: any) {
-    console.error('Job run error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    console.error('Job run error:', error instanceof Error ? error.message : String(error));
+    return NextResponse.json({ success: false, error: 'Failed to execute job action' }, { status: 500 });
   }
 }

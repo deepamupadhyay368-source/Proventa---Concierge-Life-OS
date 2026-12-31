@@ -1,8 +1,8 @@
 # PROVENTA — POSTGRESQL NATIVE BACKUP & DISASTER RECOVERY RUNBOOK
 
-**Version:** 1.1 (Stage F.1.2 — Scripts Hardened & Unit-Tested · **Live Rehearsal Still Blocked**)  
-**Status:** Local Script Hardening Complete · **RPO/RTO Targets: NOT YET MEASURED**  
-**Scope:** Native binary PostgreSQL backups (`pg_dump -Fc` / `pg_restore`) with zero AWS. *(Proposed future off-host archive: private encrypted Cloudflare R2 bucket — not yet wired in scripts.)*
+**Version:** 1.2 (Phase 1 No-Cost DR Hardening — Local G.1 Synthetic Rehearsal PASSED · **Production DR NOT Complete**)  
+**Status:** Local Script Hardening Complete · **Production RPO/RTO: NOT YET MEASURED**  
+**Scope:** Native binary PostgreSQL 18.x backups (`pg_dump -Fc` / `pg_restore`) with zero AWS. *(Proposed future off-host archive: private encrypted Cloudflare R2 bucket — not yet wired in scripts.)*
 
 ---
 
@@ -36,8 +36,11 @@ export PGSSLMODE="require"
 export PGPASSFILE="/secure/path/.pgpass"             # chmod 600 (or 400) required
 export PROVENTA_BACKUP_DIR="/var/backups/proventa"  # chmod 700 enforced by script
 
-# Optional encryption for off-host storage (recommended; checked BEFORE dumping):
-export PROVENTA_BACKUP_AGE_PUBKEY="age1..."
+# Encryption for off-host storage (recommended; checked BEFORE dumping):
+# Option A (Recommended): Multi-recipient file (primary + offline break-glass public age1 keys ONLY)
+export PROVENTA_BACKUP_AGE_RECIPIENTS_FILE="/secure/path/age-recipients.txt"
+# Option B (Backward-compatible): Single public key (do NOT set both Option A and Option B)
+# export PROVENTA_BACKUP_AGE_PUBKEY="age1..."
 
 # Explicit opt-in ONLY if backing up a protected Production host:
 # export PROVENTA_ALLOW_PROD_BACKUP="YES"
@@ -45,22 +48,34 @@ export PROVENTA_BACKUP_AGE_PUBKEY="age1..."
 bash scripts/db-backup.sh
 ```
 
-**Actual enforced script behaviour (verified in Stage F.1.2):**
-1. Verifies `pg_dump`, `pg_restore`, and `sha256sum` exist on `PATH` (exits `2` if missing).
-2. If `PROVENTA_BACKUP_AGE_PUBKEY` is set, verifies `age` exists on `PATH` **before** running `pg_dump` (prevents leaving an unencrypted `.dump` on disk).
-3. Requires `PGHOST`, `PGDATABASE`, `PGUSER`, and `PGPASSFILE` (exits `2` if missing); rejects `DIRECT_URL` CLI argument usage.
-4. Verifies `PGPASSFILE` exists and permissions are strictly `600` or `400` (exits `2` otherwise, including if permissions cannot be read).
-5. Refuses any `*-pooler*` host (exits `2`); requires `PROVENTA_ALLOW_PROD_BACKUP=YES` for `ep-gentle-butterfly-b3rhjylc` or `neon-aqua-coin`.
-6. Creates `BACKUP_DIR` with `chmod 700`, runs `pg_dump --format=custom --compress=9 --no-owner --no-privileges --file="${BACKUP_FILE}"` using libpq environment variables only (zero URL args).
-7. Validates archive readability with `pg_restore --list "${BACKUP_FILE}" > "${TOC_FILE}"`, computes `${BACKUP_FILE}.sha256`, and applies `chmod 600` to all output files.
-8. When `PROVENTA_BACKUP_AGE_PUBKEY` is set: encrypts to `.dump.age`, writes `.dump.age.sha256`, applies `chmod 600`, removes plaintext `.dump` and `.dump.sha256`, and retains `.toc` (`chmod 600`).
-9. When `PROVENTA_BACKUP_AGE_PUBKEY` is unset: prints explicit warning `UNENCRYPTED_LOCAL_ARCHIVE` (never falsely claims encryption).
-10. Rotates local `proventa_db_*.dump*` files older than 30 days. Off-host Cloudflare R2 archival is **not yet implemented**.
+**Actual enforced script behaviour (Phase 1.1 hardened):**
+1. Enables `umask 077` immediately and registers `trap cleanup_partial EXIT` (plus `INT`/`TERM` traps) that removes **only** incomplete artifacts owned by the current failed run, prints the cleanup message **only when files were actually removed**, and releases the lock file descriptor.
+2. Verifies `date`, `flock`, `pg_dump`, `pg_restore`, `sha256sum`, `stat`, and `find` exist on `PATH` **before** generating timestamps or touching disk (exits `2` if missing; never falls back to unsafe concurrency).
+3. If encryption is configured (`PROVENTA_BACKUP_AGE_RECIPIENTS_FILE` or `PROVENTA_BACKUP_AGE_PUBKEY`, mutually exclusive), verifies `age` exists on `PATH` **before** dumping; for recipients files, rejects missing files, files containing `AGE-SECRET-KEY-` private keys, or files with zero `age1...` public recipients.
+4. Requires `PGHOST`, `PGDATABASE`, `PGUSER`, and `PGPASSFILE` (exits `2` if missing); rejects `DIRECT_URL` CLI argument usage.
+5. Verifies `PGPASSFILE` exists and permissions are strictly `600` or `400` (exits `2` otherwise, including if permissions cannot be read).
+6. Refuses any `*-pooler*` host (exits `2`); requires `PROVENTA_ALLOW_PROD_BACKUP=YES` for `ep-gentle-butterfly-b3rhjylc` or `neon-aqua-coin`.
+7. Creates `BACKUP_DIR` with `chmod 700` and acquires an exclusive non-blocking `flock -n 9` lock on `${BACKUP_DIR}/.proventa-backup.lock` (exits `2` immediately if another backup holds the lock; the lockfile itself is intentionally retained to preserve `flock` inode identity).
+8. Uses a unique per-run archive name (`proventa_db_<UTC>_pid<PID>.dump*`) and refuses to overwrite any pre-existing artifact before invoking `pg_dump --format=custom --compress=9 --no-owner --no-privileges --file="${BACKUP_FILE}"`.
+9. Validates archive readability with `pg_restore --list "${BACKUP_FILE}" > "${TOC_FILE}"`, computes `${BACKUP_FILE}.sha256`, and applies `chmod 600` to all output files.
+10. Encrypts with `age -R` (multi-recipient) or `age -r` (single recipient) to `.dump.age`, writes `.dump.age.sha256`, applies `chmod 600`, removes plaintext `.dump` and `.dump.sha256`, and retains `.toc` (`chmod 600`).
+11. When no encryption option is set: prints explicit warning `UNENCRYPTED_LOCAL_ARCHIVE` (never falsely claims encryption).
+12. Performs **local ephemeral 30-day rotation only** (`find ... -mtime +30 -delete`). Tiered weekly/monthly off-host Cloudflare R2 archival is **not yet implemented**.
 
-### Recommended Retention Policy *(Proposed — Pending Off-Host R2 Provisioning)*
+> **Locking dependency:** `flock` (`util-linux` on Debian/Ubuntu, BusyBox on Alpine) is mandatory. Stock Git Bash on Windows does not bundle `flock`; run `scripts/db-backup.sh` on a POSIX/Linux host or container.
+
+### Multi-Recipient `age` Key Custody & Recovery SOP *(Design — Manual Setup Required)*
+- **Never generate, store, or commit `AGE-SECRET-KEY-` files inside the repository.**
+- Create an `age-recipients.txt` file containing **public `age1...` keys only**:
+  - Recipient 1 (**Primary Operations**): encrypted secret manager / operator workstation used for routine DR drills.
+  - Recipient 2 (**Offline Break-Glass**): generated offline on an air-gapped device and stored in sealed physical/offline custody separated from the primary operator (protects against primary key loss or operator unavailability).
+- **Separation of duties:** The backup runner receives **only** the public recipients file (encrypt-only capability, zero decrypt access).
+- **Rotation:** Generate a new keypair, add the new public key to `age-recipients.txt`, keep the old private key in offline archive custody until all backups encrypted under it expire, run a decrypt verification drill, then retire the old public key from new backups.
+
+### Proposed Tiered Retention Policy *(Pending Off-Host R2 & CA/Legal Confirmation)*
 - **Daily:** 30 days (encrypted private off-host R2 + local ephemeral copy).
 - **Weekly:** 12 weeks (Sunday UTC snapshot).
-- **Monthly:** 7 years (compliance/statutory archive; verify annual restore drill).
+- **Monthly:** Multi-year archival (**exact statutory retention period requires formal CA/legal confirmation** — not claimed compliant yet).
 
 ---
 
@@ -100,7 +115,7 @@ chmod 600 "${DEC_ARCHIVE}" "${DEC_ARCHIVE}.sha256"
 npx tsx scripts/verify-backup.ts "${DEC_ARCHIVE}" "${DEC_ARCHIVE}.sha256"
 ```
 
-> **Note on `scripts/verify-backup.ts`:** Defaults to **strict mode** (requires valid SHA-256 **and** valid `pg_restore --list` TOC). If `pg_restore` is unavailable, `tocStatus` reports `TOOL_UNAVAILABLE`, `verified` is **`false`**, `verificationStatus` is `FAILED`, and the CLI exits `1`. Setting `PROVENTA_REQUIRE_TOC=false` enables honest checksum-only inspection (`verificationStatus: "CHECKSUM_ONLY_UNVERIFIED_TOC"`), while still keeping `verified: false` and exiting `1` so `TOOL_UNAVAILABLE` can never masquerade as a fully verified archive.
+> **Note on `scripts/verify-backup.ts`:** Defaults to **strict mode** (requires valid SHA-256 **and** valid `pg_restore --list` TOC). If `pg_restore` is unavailable, `tocStatus` reports `TOOL_UNAVAILABLE`, `verified` is **`false`**, `verificationStatus` is `FAILED`, and the CLI exits `1`. If an encrypted archive (`*.age` / `*.gpg`) is passed directly, SHA-256 is still checked via `timingSafeEqual`, `tocStatus` reports `ENCRYPTED_DECRYPT_REQUIRED`, `verificationStatus` is `ENCRYPTED_CHECKSUM_ONLY` (if checksum matches), `verified` remains **`false`**, and the CLI exits `1` until decrypted. Setting `PROVENTA_REQUIRE_TOC=false` enables honest checksum-only inspection (`verificationStatus: "CHECKSUM_ONLY_UNVERIFIED_TOC"`), while still keeping `verified: false` and exiting `1`.
 
 ### 3B. Running the Hardened Restore Script (`scripts/db-restore.sh`)
 
@@ -118,18 +133,17 @@ export PGPASSFILE="/secure/path/.pgpass"   # chmod 600 (or 400) required
 bash scripts/db-restore.sh "${DEC_ARCHIVE}"
 ```
 
-**Actual enforced script behaviour (verified in Stage F.1.2):**
-1. Verifies `pg_restore`, `psql`, and `sha256sum` exist on `PATH` (exits `2` if missing).
+**Actual enforced script behaviour (Phase 1 hardened):**
+1. Verifies `date`, `pg_restore`, `psql`, `sha256sum`, and `stat` exist on `PATH` (exits `2` if missing).
 2. Rejects missing files and encrypted archives (`*.age`, `*.gpg`) (exits `2`).
-3. Fails closed if `${BACKUP_FILE}.sha256` is missing or `sha256sum -c` fails (exits `2`).
-4. Runs pre-connect `pg_restore --list "${BACKUP_FILE}"` validation before touching any database (exits `2` on failure).
-5. Requires `PGHOST`, `PGDATABASE`, `PGUSER`, and `PGPASSFILE` (`0600`/`0400`) — zero `DIRECT_URL` CLI argument fallback.
-6. Unconditionally aborts (exits `2`) on `ep-gentle-butterfly-b3rhjylc`, `neon-aqua-coin`, and any `*-pooler*` host.
-7. Queries `information_schema.tables` base table count and aborts (exits `2`) if `!= "0"`.
-8. Requires explicit `YES` confirmation (interactive prompt or `PROVENTA_RESTORE_CONFIRM=YES`).
-9. Executes `pg_restore --no-owner --no-privileges --exit-on-error --single-transaction --dbname="${PGDATABASE}" "${BACKUP_FILE}"` — **no `--clean` overwrite flag**.
-10. Logs restore duration in milliseconds and reminds the operator to run post-restore SQL parity checks and `prisma migrate status`.
-11. Delete decrypted plaintext `${DEC_ARCHIVE}` and `${DEC_ARCHIVE}.sha256` after rehearsal completion.
+3. **Before checksum/connect:** requires `PGHOST`, `PGDATABASE`, `PGUSER`, and `PGPASSFILE` (`0600`/`0400`) — zero `DIRECT_URL` CLI argument fallback — and unconditionally aborts (exits `2`) on `ep-gentle-butterfly-b3rhjylc`, `neon-aqua-coin`, and any `*-pooler*` host.
+4. Fails closed if `${BACKUP_FILE}.sha256` is missing or `sha256sum -c` fails (exits `2`).
+5. Runs pre-connect `pg_restore --list "${BACKUP_FILE}"` validation before touching any database (exits `2` on failure).
+6. Checks target database emptiness across **all non-system schemas**, tables, partitioned tables, views, materialized views, foreign tables, sequences, user-defined types/enums/domains, and routines; aborts (exits `2`) if count is non-zero or query output is ambiguous/non-numeric.
+7. Requires explicit `YES` confirmation (interactive prompt or `PROVENTA_RESTORE_CONFIRM=YES`).
+8. Executes `pg_restore --no-owner --no-privileges --exit-on-error --single-transaction --dbname="${PGDATABASE}" "${BACKUP_FILE}"` — **no `--clean` overwrite flag**.
+9. Logs restore duration in milliseconds and reminds the operator to run `scripts/dr-parity-check.sql` (on both source and target) and `prisma migrate status`.
+10. Delete decrypted plaintext `${DEC_ARCHIVE}` and `${DEC_ARCHIVE}.sha256` after rehearsal completion.
 
 ---
 

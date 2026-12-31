@@ -12,8 +12,16 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
-export type TocVerificationStatus = 'VERIFIED' | 'TOOL_UNAVAILABLE' | 'INVALID_ARCHIVE';
-export type OverallVerificationStatus = 'FULLY_VERIFIED' | 'CHECKSUM_ONLY_UNVERIFIED_TOC' | 'FAILED';
+export type TocVerificationStatus =
+  | 'VERIFIED'
+  | 'TOOL_UNAVAILABLE'
+  | 'INVALID_ARCHIVE'
+  | 'ENCRYPTED_DECRYPT_REQUIRED';
+export type OverallVerificationStatus =
+  | 'FULLY_VERIFIED'
+  | 'CHECKSUM_ONLY_UNVERIFIED_TOC'
+  | 'ENCRYPTED_CHECKSUM_ONLY'
+  | 'FAILED';
 
 export interface ArchiveVerificationResult {
   verified: boolean;
@@ -104,6 +112,28 @@ export function verifyBackupArchive(
         errors.push('FAIL-CLOSED: Archive SHA-256 mismatch (possible corruption or tampering).');
       }
     }
+  }
+
+  // Encrypted archives (*.age / *.gpg) cannot be TOC-inspected directly without decrypting first
+  const isEncryptedArchive = /\.(age|gpg)$/i.test(archivePath);
+  if (isEncryptedArchive) {
+    warnings.push(
+      'ENCRYPTED_ARCHIVE: Decrypt archive before running pg_restore --list TOC verification.'
+    );
+    return {
+      verified: false,
+      verificationStatus:
+        errors.length === 0 && checksumMatch ? 'ENCRYPTED_CHECKSUM_ONLY' : 'FAILED',
+      archivePath,
+      sizeBytes: bytes.length,
+      computedSha256,
+      expectedSha256,
+      checksumMatch,
+      tocStatus: 'ENCRYPTED_DECRYPT_REQUIRED',
+      tocEntryCount: null,
+      errors,
+      warnings,
+    };
   }
 
   // Honest pg_restore --list TOC check (never claim VERIFIED without running it)

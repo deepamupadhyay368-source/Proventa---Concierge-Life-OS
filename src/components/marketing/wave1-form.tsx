@@ -18,6 +18,7 @@ import {
   Check,
 } from 'lucide-react';
 
+type FormInput = z.input<typeof wave1RegisterSchema>;
 type FormData = z.infer<typeof wave1RegisterSchema>;
 
 const MEMBERSHIP_TIERS = [
@@ -71,7 +72,7 @@ export function Wave1Form({ prefilledIntent }: { prefilledIntent?: string }) {
     setValue,
     trigger,
     formState: { errors },
-  } = useForm<FormData>({
+  } = useForm<FormInput, unknown, FormData>({
     resolver: zodResolver(wave1RegisterSchema),
     defaultValues: {
       membershipTier: 'PRIVATE_INDIVIDUAL',
@@ -141,7 +142,7 @@ export function Wave1Form({ prefilledIntent }: { prefilledIntent?: string }) {
           Your details have been placed directly with our Managing Concierge. A private member representative will reach out via WhatsApp / phone within 24 hours.
         </p>
         <div className="p-4 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] text-xs text-[#68736D] max-w-sm mx-auto space-y-1">
-          <p className="font-semibold text-[#263238]">Membership Tier: <span className="text-[#263238] font-normal">{selectedTier.replace(/_/g, ' ')}</span></p>
+          <p className="font-semibold text-[#263238]">Membership Tier: <span className="text-[#263238] font-normal">{(selectedTier ?? 'PRIVATE_INDIVIDUAL').replace(/_/g, ' ')}</span></p>
           <p>Location: {watch('city')} · Preferred Channel: {watch('communicationPref')}</p>
         </div>
       </div>

@@ -238,6 +238,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     if (error?.name === 'AuthorizationError' || error?.message?.includes('Authorization')) {
       return NextResponse.json({ error: 'Unauthorized: Concierge access required' }, { status: 403 });
     }
-    return NextResponse.json({ error: error?.message || 'Failed to fetch task workspace data' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to fetch task workspace data' }, { status: 500 });
   }
 }

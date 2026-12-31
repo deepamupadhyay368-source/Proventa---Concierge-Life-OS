@@ -155,7 +155,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error('Error submitting quotation:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to submit quotation' },
+      { success: false, error: 'Failed to submit quotation' },
       { status: 500 }
     );
   }

@@ -46,6 +46,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(result, { status: 201 });
   } catch (err: any) {
     console.error('[POST /api/tasks/from-request]', err);
-    return NextResponse.json({ error: err.message || 'Failed to process demo request' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to process demo request' }, { status: 500 });
   }
 }

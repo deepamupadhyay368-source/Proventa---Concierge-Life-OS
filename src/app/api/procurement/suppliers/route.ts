@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error('Error registering supplier:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to register supplier' },
+      { success: false, error: 'Failed to register supplier' },
       { status: 500 }
     );
   }

@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[API admin/evidence/import POST]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Import processing failure' },
+      { success: false, error: 'Import processing failure' },
       { status: 500 }
     );
   }

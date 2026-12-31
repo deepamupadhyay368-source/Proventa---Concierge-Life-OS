@@ -193,7 +193,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error('Error creating RFQ:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to create RFQ' },
+      { success: false, error: 'Failed to create RFQ' },
       { status: 500 }
     );
   }

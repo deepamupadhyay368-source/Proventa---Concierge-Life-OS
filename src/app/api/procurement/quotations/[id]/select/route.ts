@@ -98,7 +98,7 @@ export async function POST(
     }
 
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to select quotation' },
+      { success: false, error: 'Failed to select quotation' },
       { status: 500 }
     );
   }

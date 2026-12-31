@@ -53,6 +53,6 @@ export async function POST(
     return NextResponse.json(result);
   } catch (error: any) {
     console.error('[POST /api/tasks/[id]/approve]', error);
-    return NextResponse.json({ error: error.message || 'Approval execution failed' }, { status: 500 });
+    return NextResponse.json({ error: 'Approval execution failed' }, { status: 500 });
   }
 }

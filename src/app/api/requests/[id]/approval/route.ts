@@ -131,6 +131,6 @@ export async function POST(
 
     return NextResponse.json({ success: true, response });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to process approval' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to process approval' }, { status: 500 });
   }
 }

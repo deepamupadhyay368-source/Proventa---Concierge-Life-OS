@@ -51,7 +51,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[register-wizard GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to retrieve wizard data' },
+      { success: false, error: 'Failed to retrieve wizard data' },
       { status: 500 }
     );
   }

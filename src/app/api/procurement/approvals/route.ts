@@ -123,6 +123,6 @@ export async function POST(request: Request) {
     );
   } catch (error: any) {
     console.error('[Procurement Approvals POST]', error);
-    return NextResponse.json({ success: false, error: error.message || 'Approval operation failed' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Approval operation failed' }, { status: 500 });
   }
 }

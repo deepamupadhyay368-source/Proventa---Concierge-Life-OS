@@ -16,6 +16,14 @@ export function escapeHtml(raw: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+function safeActionUrl(rawUrl: string): string {
+  const trimmed = String(rawUrl || '').trim();
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('/')) {
+    return escapeHtml(trimmed);
+  }
+  return escapeHtml(APP_URL);
+}
+
 // Centralized email dispatcher prioritizing configured SMTP with Resend fallback.
 // Never uses hardcoded onboarding@resend.dev fallback when sending domain is unverified.
 export async function sendEmail(params: {
@@ -59,7 +67,7 @@ export async function sendEmail(params: {
       await resend.emails.send({
         from: FROM,
         to: params.to,
-        reply_to: replyTo,
+        replyTo,
         subject: params.subject,
         html: params.html,
       });
@@ -81,7 +89,7 @@ export async function sendVerificationEmail(params: {
   name: string;
   token: string;
 }) {
-  const url = `${APP_URL}/verify?token=${params.token}`;
+  const url = `${APP_URL}/verify?token=${encodeURIComponent(params.token)}`;
   await dispatchEmail({
     to: params.email,
     subject: 'Verify your Proventa account',
@@ -94,7 +102,7 @@ export async function sendPasswordResetEmail(params: {
   name: string;
   token: string;
 }) {
-  const url = `${APP_URL}/reset-password?token=${params.token}`;
+  const url = `${APP_URL}/reset-password?token=${encodeURIComponent(params.token)}`;
   await dispatchEmail({
     to: params.email,
     subject: 'Reset your Proventa password',
@@ -149,7 +157,7 @@ export async function sendWave1InvitationEmail(params: {
   name: string;
   token: string;
 }) {
-  const url = `${APP_URL}/wave1/accept?token=${params.token}`;
+  const url = `${APP_URL}/wave1/accept?token=${encodeURIComponent(params.token)}`;
   await dispatchEmail({
     to: params.email,
     subject: 'Your invitation to Proventa Cohort 1',
@@ -527,11 +535,11 @@ export async function sendPaymentRequiredEmail(params: {
 <div style="display:inline-block;padding:4px 10px;background:#fef3c7;color:#92400e;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
   PAYMENT AUTHORIZATION REQUIRED
 </div>
-<h2>Payment Required for Dispatch</h2>
-<p>Hello ${params.name},</p>
-<p>Your approved lifestyle arrangement for <strong>${params.title}</strong> is ready for booking dispatch upon payment authorization of <strong>${params.amountFormatted}</strong>.</p>
-<a href="${params.actionUrl}" class="cta">Authorize & Pay via Secure Checkout</a>
-<p style="font-size:13px;color:#928f88;">Payments are securely processed via Razorpay with encrypted UPI & card settlement.</p>
+<h2>Payment Authorization Required</h2>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>Your approved PROVENTA request for <strong>${escapeHtml(params.title)}</strong> is ready to proceed upon payment authorization of <strong>${escapeHtml(params.amountFormatted)}</strong>.</p>
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">Authorize &amp; Pay via Secure Checkout</a>
+<p style="font-size:13px;color:#928f88;">Payments are securely processed via Razorpay with encrypted UPI &amp; card settlement.</p>
 </div>`),
   });
 }
@@ -550,13 +558,13 @@ export async function sendPaymentConfirmedEmail(params: {
     html: emailWrapper(`
 <div class="card">
 <div style="display:inline-block;padding:4px 10px;background:#ecfdf5;color:#047857;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
-  PAYMENT CONFIRMED & CAPTURED
+  PAYMENT CONFIRMED &amp; CAPTURED
 </div>
 <h2>Payment Verified Successfully</h2>
-<p>Hello ${params.name},</p>
-<p>We've received your payment of <strong>${params.amountFormatted}</strong> (Ref #${params.paymentRef}) for <strong>${params.title}</strong>.</p>
-<p>Your provider reservation has been dispatched for authoritative execution.</p>
-<a href="${params.actionUrl}" class="cta">Track Live Execution Status</a>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>We've received your payment of <strong>${escapeHtml(params.amountFormatted)}</strong> (Ref #${escapeHtml(params.paymentRef)}) for <strong>${escapeHtml(params.title)}</strong>.</p>
+<p>Your PROVENTA order has been confirmed and queued for processing.</p>
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">View Status in PROVENTA</a>
 </div>`),
   });
 }
@@ -570,17 +578,17 @@ export async function sendExecutionFailureEmail(params: {
 }) {
   await dispatchEmail({
     to: params.email,
-    subject: `Concierge Desk Update: ${params.title}`,
+    subject: `PROVENTA Request Update: ${params.title}`,
     html: emailWrapper(`
 <div class="card">
 <div style="display:inline-block;padding:4px 10px;background:#fee2e2;color:#991b1b;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
-  CONCIERGE ASSISTANCE INITIATED
+  MANUAL REVIEW INITIATED
 </div>
-<h2>Your Concierge is Handling Your Request</h2>
-<p>Hello ${params.name},</p>
-<p>While processing <strong>${params.title}</strong>, our automated provider gateway encountered a condition requiring direct desk coordination: <em>${params.reason}</em>.</p>
-<p>Your Senior Concierge has claimed this request to complete the reservation directly with the venue.</p>
-<a href="${params.actionUrl}" class="cta">View Live Concierge Updates</a>
+<h2>Our Team Is Reviewing Your Request</h2>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>While processing <strong>${escapeHtml(params.title)}</strong>, our gateway encountered a condition requiring manual review: <em>${escapeHtml(params.reason)}</em>.</p>
+<p>An authorised PROVENTA specialist will follow up directly on your request.</p>
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">View Updates in PROVENTA</a>
 </div>`),
   });
 }
@@ -601,11 +609,11 @@ export async function sendCancellationRefundEmail(params: {
 <div style="display:inline-block;padding:4px 10px;background:#f1f5f9;color:#475569;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
   CANCELLATION PROCESSED
 </div>
-<h2>Reservation Cancelled</h2>
-<p>Hello ${params.name},</p>
-<p>Your reservation for <strong>${params.title}</strong> has been cancelled under reference <strong>#${params.cancellationRef}</strong>.</p>
-${params.refundAmountFormatted ? `<p>A refund of <strong>${params.refundAmountFormatted}</strong> has been initiated back to your original payment method.</p>` : ''}
-<a href="${params.actionUrl}" class="cta">View Activity in Dashboard</a>
+<h2>Order Cancelled</h2>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>Your request for <strong>${escapeHtml(params.title)}</strong> has been cancelled under reference <strong>#${escapeHtml(params.cancellationRef)}</strong>.</p>
+${params.refundAmountFormatted ? `<p>A refund of <strong>${escapeHtml(params.refundAmountFormatted)}</strong> has been initiated back to your original payment method.</p>` : ''}
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">View Activity in Dashboard</a>
 </div>`),
   });
 }

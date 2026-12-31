@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: ok });
   } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message || 'Unauthorized' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }
 
@@ -69,6 +69,6 @@ export async function DELETE(req: NextRequest) {
 
     return NextResponse.json({ success: ok, message: 'Consent successfully withdrawn.' });
   } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message || 'Unauthorized' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

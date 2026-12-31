@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     }
 
     const expectedSecret = configuredSecret || 'proventa_partner_secret';
-    if (!secret) {
+    if (typeof secret !== 'string' || !secret.trim()) {
       return NextResponse.json({ error: 'Unauthorized: missing webhook secret' }, { status: 401 });
     }
 
@@ -37,13 +37,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'externalReferenceId is required' }, { status: 400 });
     }
 
+    const taskClauses = [
+      ...(typeof taskId === 'string' && taskId.trim() ? [{ id: taskId.trim() }] : []),
+      ...(typeof publicId === 'string' && publicId.trim() ? [{ publicId: publicId.trim() }] : []),
+    ];
+    if (taskClauses.length === 0) {
+      return NextResponse.json({ error: 'taskId or publicId is required' }, { status: 400 });
+    }
+
     const task = await db.task.findFirst({
-      where: {
-        OR: [
-          taskId ? { id: taskId } : {},
-          publicId ? { publicId } : {},
-        ],
-      },
+      where: { OR: taskClauses },
       include: { customer: { include: { user: true } } },
     });
 
@@ -133,6 +136,6 @@ export async function POST(req: NextRequest) {
     });
   } catch (err: any) {
     logger.error({ err }, '[PartnerWebhook] Processing error');
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
   }
 }

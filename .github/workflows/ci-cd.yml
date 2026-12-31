@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Verify & Build
@@ -47,6 +50,10 @@ jobs:
         run: npm ci
 
       - name: Setup Ephemeral CI Database
+        # NOTE: Retained on postgres:16-alpine + `prisma db push` pending owner approval.
+        # Raw `prisma migrate deploy` stops at migration #15 on empty DBs due to historical drift
+        # (see PROVENTA_DATABASE_INITIALIZATION_AND_MIGRATION_STRATEGY.md).
+        # Target follow-up: test `node scripts/db/bootstrap-fresh-db.mjs` on postgres:18-alpine.
         run: |
           npx prisma generate
           npx prisma db push --skip-generate

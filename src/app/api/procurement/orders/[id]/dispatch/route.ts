@@ -132,7 +132,7 @@ export async function POST(
   } catch (error: any) {
     console.error('Error updating order dispatch:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to update dispatch details' },
+      { success: false, error: 'Failed to update dispatch details' },
       { status: 500 }
     );
   }

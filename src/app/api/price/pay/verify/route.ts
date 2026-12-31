@@ -331,7 +331,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Payment verification or valuation calculation failed.',
+        error: 'Payment verification or valuation calculation failed.',
       },
       { status: 500 }
     );

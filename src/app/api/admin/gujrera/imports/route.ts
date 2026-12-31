@@ -122,6 +122,6 @@ export async function POST(req: NextRequest) {
     const e = err as Error & { statusCode?: number; code?: string };
     const status = e.statusCode ?? 500;
     console.error('[POST /api/admin/gujrera/imports]', e.message);
-    return NextResponse.json({ error: e.message || 'Import operation failed.', code: e.code }, { status });
+    return NextResponse.json({ error: 'Import operation failed.', code: e.code }, { status });
   }
 }

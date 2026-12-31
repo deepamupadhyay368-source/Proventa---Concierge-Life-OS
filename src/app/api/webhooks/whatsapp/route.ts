@@ -68,12 +68,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ status: 'ignored_no_message' });
     }
 
-    const fromPhone = message.from;
+    const fromPhone = typeof message.from === 'string' ? message.from : '';
     const text = (message.text?.body || message.button?.text || '').trim().toLowerCase();
 
-    logger.info({ fromPhone, text }, '[WhatsApp Webhook] Inbound message received');
-
     const cleanPhone = fromPhone.replace(/[^0-9]/g, '');
+    if (cleanPhone.length < 10) {
+      logger.warn({ phoneLen: cleanPhone.length }, '[WhatsApp Webhook] Invalid sender phone format');
+      return NextResponse.json({ status: 'invalid_sender' }, { status: 400 });
+    }
+
+    logger.info({ phoneLast4: cleanPhone.slice(-4), textLength: text.length }, '[WhatsApp Webhook] Inbound message received');
+
     const user = await db.user.findFirst({
       where: {
         OR: [
@@ -86,7 +91,7 @@ export async function POST(req: NextRequest) {
     });
 
     if (!user || !user.customerProfile) {
-      logger.warn({ cleanPhone }, '[WhatsApp Webhook] Unrecognized phone number');
+      logger.warn({ phoneLast4: cleanPhone.slice(-4) }, '[WhatsApp Webhook] Unrecognized phone number');
       return NextResponse.json({ status: 'user_not_found' });
     }
 
@@ -144,6 +149,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ status: 'unhandled_command' });
   } catch (err: any) {
     logger.error({ err }, '[WhatsApp Webhook] Handler error');
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
   }
 }

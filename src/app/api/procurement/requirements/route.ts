@@ -107,6 +107,6 @@ export async function POST(request: Request) {
     );
   } catch (error: any) {
     console.error('[Procurement Requirements POST]', error);
-    return NextResponse.json({ success: false, error: error.message || 'Failed to create requirement' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Failed to create requirement' }, { status: 500 });
   }
 }

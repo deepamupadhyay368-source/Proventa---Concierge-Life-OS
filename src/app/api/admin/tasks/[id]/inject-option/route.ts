@@ -79,6 +79,6 @@ export async function POST(
 
     return NextResponse.json({ success: true, task: updatedTask, injectedOption: newOption });
   } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

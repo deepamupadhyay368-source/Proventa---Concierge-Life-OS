@@ -7,7 +7,7 @@ import { POLICY_VERSIONS, POLICY_EFFECTIVE_DATES } from '@/lib/legal/versions';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Proventa Legal & Trust Center',
   description:
-    'Factual disclosures regarding personal data collection, sovereign processing, lifestyle preference handling, and customer rights for Proventa Concierge Life OS.',
+    'Factual disclosures regarding personal data collection, processing, retention, and customer rights for PROVENTA Real Estate Value Intelligence.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
           <main className="lg:col-span-3 bg-white p-8 sm:p-12 rounded-3xl border border-[#ded7cc] shadow-sm space-y-10">
             <LegalHeader
               title="Privacy Policy"
-              subtitle="This Privacy Policy explains factually and transparently how Proventa collects, processes, protects, and handles personal data across our Concierge Life OS."
+              subtitle="This Privacy Policy explains factually and transparently how PROVENTA collects, processes, protects, and handles personal data across our Real Estate Value Intelligence platform."
               version={POLICY_VERSIONS.privacy}
               effectiveDate={POLICY_EFFECTIVE_DATES.privacy}
             />
@@ -152,7 +152,7 @@ export default function PrivacyPolicyPage() {
                 <ul className="list-disc list-inside space-y-1 text-xs text-[#524e48] pl-2">
                   <li><strong>Hospitality &amp; Travel:</strong> Airlines, aviation GDS partners, hotel properties, fine dining venues, and chauffeur services.</li>
                   <li><strong>Payment Infrastructure:</strong> Razorpay Software Private Limited for secure payment processing and checkout.</li>
-                  <li><strong>Communications &amp; Cloud:</strong> Resend (transactional email), AWS/Cloudflare (sovereign cloud infrastructure).</li>
+                  <li><strong>Communications &amp; Cloud:</strong> Configured transactional email providers (SMTP / Resend when activated), Cloudflare R2 (private object storage, Zero-AWS policy), Vercel (application hosting), and Neon PostgreSQL (database hosting).</li>
                 </ul>
               </section>
 
@@ -180,7 +180,7 @@ export default function PrivacyPolicyPage() {
                   8. Data Retention &amp; Security Safeguards
                 </h2>
                 <p>
-                  Personal data is retained only as long as reasonably necessary to provide concierge services, maintain member preferences, and satisfy statutory tax or dispute resolution obligations.
+                  Personal data is retained only as long as reasonably necessary to provide platform services, maintain member preferences, and satisfy statutory tax or dispute resolution obligations. Formal legal and Chartered Accountant (CA) retention-schedule sign-off remains pending prior to commercial launch.
                 </p>
                 <p>
                   Security safeguards include: bcrypt password hashing (12 rounds), personal security key validation on logins, role-based access control (RBAC), multi-tenant customer data isolation, TLS 1.3 encryption in transit, and immutable audit logs.
@@ -208,7 +208,7 @@ export default function PrivacyPolicyPage() {
                   10. Eligibility &amp; Grievance Redressal
                 </h2>
                 <p>
-                  Proventa Concierge Life OS is intended exclusively for individuals aged 18 years or older. We do not knowingly collect personal data from minors.
+                  PROVENTA Real Estate Value Intelligence is intended exclusively for individuals aged 18 years or older. We do not knowingly collect personal data from minors.
                 </p>
                 <p>
                   For any questions, concerns, or privacy redressal, please contact our designated privacy desk at <a href="mailto:privacy@proventa.in" className="text-[#8a7053] underline font-medium">privacy@proventa.in</a> or visit our <Link href="/legal/grievance" className="text-[#8a7053] underline font-medium">Grievance Desk</Link>.

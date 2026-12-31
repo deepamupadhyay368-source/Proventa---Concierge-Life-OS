@@ -174,7 +174,7 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.error('[Leakage Detector POST]', error);
-    return NextResponse.json({ success: false, error: error.message || 'Leakage scan failed' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Leakage scan failed' }, { status: 500 });
   }
 }
 
@@ -250,6 +250,6 @@ export async function PATCH(request: Request) {
     });
   } catch (error: any) {
     console.error('[Leakage Detector PATCH]', error);
-    return NextResponse.json({ success: false, error: error.message || 'Failed to update leakage alert' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Failed to update leakage alert' }, { status: 500 });
   }
 }

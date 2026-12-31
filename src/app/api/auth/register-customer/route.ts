@@ -68,7 +68,7 @@ export async function POST(req: Request) {
   } catch (error: any) {
     console.error('Failed to register customer:', error);
     return NextResponse.json(
-      { error: error.message || 'Internal server error' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }

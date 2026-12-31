@@ -60,6 +60,6 @@ export async function POST(
 
     return NextResponse.json({ success: true, task: updatedTask });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to cancel task' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to cancel task' }, { status: 500 });
   }
 }

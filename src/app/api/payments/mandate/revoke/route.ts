@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[POST /api/payments/mandate/revoke]', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to revoke mandate' },
+      { error: 'Failed to revoke mandate' },
       { status: 500 }
     );
   }

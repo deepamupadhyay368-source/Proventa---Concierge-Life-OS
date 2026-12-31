@@ -10,7 +10,7 @@ const schema = z.object({
   amountPaise: z.number().int().positive(),
   idempotencyKey: z.string().min(6),
   currency: z.string().default('INR'),
-  notes: z.record(z.string()).optional(),
+  notes: z.record(z.string(), z.string()).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[POST /api/payments/intent]', error);
     return NextResponse.json(
-      { error: error.message || 'Payment intent generation failed' },
+      { error: 'Payment intent generation failed' },
       { status: 500 }
     );
   }

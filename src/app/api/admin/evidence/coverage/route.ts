@@ -69,7 +69,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[API admin/evidence/coverage GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Coverage assessment failure' },
+      { success: false, error: 'Coverage assessment failure' },
       { status: 500 }
     );
   }

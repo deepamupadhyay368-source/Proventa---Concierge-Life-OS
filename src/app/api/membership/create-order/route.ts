@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
     }
     console.error('[POST /api/membership/create-order]', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to create membership checkout order' },
+      { error: 'Failed to create membership checkout order' },
       { status: 500 }
     );
   }

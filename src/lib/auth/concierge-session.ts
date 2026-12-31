@@ -26,6 +26,9 @@ function getSecret(): string {
     }
     return 'proventa-concierge-dev-fallback-secret-non-production';
   }
+  if (process.env.NODE_ENV === 'production' && secret.length < 32) {
+    throw new Error('[PROVENTA SECURITY] Critical: AUTH_SECRET / JWT_SECRET must be at least 32 characters in production.');
+  }
   return secret;
 }
 
@@ -76,14 +79,27 @@ export function verifyConciergeToken(token: string): ConciergeSessionPayload | n
       return null;
     }
 
-    const payload: ConciergeSessionPayload = JSON.parse(Buffer.from(serialized, 'base64url').toString('utf-8'));
+    const payload = JSON.parse(Buffer.from(serialized, 'base64url').toString('utf-8')) as Partial<ConciergeSessionPayload>;
     const now = Math.floor(Date.now() / 1000);
 
-    if (payload.expiresAt && payload.expiresAt < now) {
-      return null; // Expired session
+    if (
+      !payload ||
+      typeof payload.id !== 'string' ||
+      !payload.id ||
+      typeof payload.email !== 'string' ||
+      !payload.email ||
+      !Array.isArray(payload.roles) ||
+      typeof payload.issuedAt !== 'number' ||
+      !Number.isFinite(payload.issuedAt) ||
+      typeof payload.expiresAt !== 'number' ||
+      !Number.isFinite(payload.expiresAt) ||
+      payload.expiresAt <= now ||
+      payload.expiresAt < payload.issuedAt
+    ) {
+      return null;
     }
 
-    return payload;
+    return payload as ConciergeSessionPayload;
   } catch {
     return null;
   }

@@ -47,13 +47,101 @@ export async function GET(req: NextRequest) {
     const privacyRequests = await db.privacyRequest.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: 'desc' },
+      take: 200,
     });
+
+    // Include Real Estate Intelligence & Property OS records owned by this user
+    let propertyPassports: Array<Record<string, unknown>> = [];
+    let valuationCases: Array<Record<string, unknown>> = [];
+    let realEstateReports: Array<Record<string, unknown>> = [];
+
+    try {
+      const passports = await db.propertyPassport.findMany({
+        where: { ownerUserId: user.id },
+        select: {
+          id: true,
+          passportCode: true,
+          nickname: true,
+          city: true,
+          locality: true,
+          propertyCategory: true,
+          propertyType: true,
+          carpetAreaSqFt: true,
+          purchasePricePaise: true,
+          currentEstimatedPaise: true,
+          occupancyStatus: true,
+          deletedAt: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 200,
+      });
+      propertyPassports = passports.map((p) => ({
+        ...p,
+        purchasePricePaise: p.purchasePricePaise.toString(),
+        currentEstimatedPaise: p.currentEstimatedPaise.toString(),
+      }));
+    } catch (err: any) {
+      if (err?.code !== 'P2021') throw err;
+    }
+
+    try {
+      const cases = await db.valuationCase.findMany({
+        where: { ownerUserId: user.id },
+        select: {
+          id: true,
+          referenceCode: true,
+          assetCategory: true,
+          propertyTitle: true,
+          city: true,
+          locality: true,
+          status: true,
+          confidenceLabel: true,
+          marketValueMinPaise: true,
+          marketValueMidPaise: true,
+          marketValueMaxPaise: true,
+          createdAt: true,
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 200,
+      });
+      valuationCases = cases.map((c) => ({
+        ...c,
+        marketValueMinPaise: c.marketValueMinPaise?.toString() ?? null,
+        marketValueMidPaise: c.marketValueMidPaise?.toString() ?? null,
+        marketValueMaxPaise: c.marketValueMaxPaise?.toString() ?? null,
+      }));
+    } catch (err: any) {
+      if (err?.code !== 'P2021') throw err;
+    }
+
+    try {
+      const reports = await db.realEstateReport.findMany({
+        where: { ownerUserId: user.id },
+        select: {
+          id: true,
+          reportReference: true,
+          reportType: true,
+          subjectTitle: true,
+          geography: true,
+          confidenceLevel: true,
+          sha256Checksum: true,
+          createdAt: true,
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 200,
+      });
+      realEstateReports = reports;
+    } catch (err: any) {
+      if (err?.code !== 'P2021') throw err;
+    }
 
     const exportPayload = {
       exportedAt: new Date().toISOString(),
       exportType: 'CUSTOMER_PERSONAL_DATA_DOSSIER',
       sovereignStewardshipNotice:
-        'This file contains the complete personal and operational records stored by Proventa for your account.',
+        'This file contains the personal, Property OS, valuation, and operational records stored by PROVENTA for your account.',
       account: userRecord,
       profile: profile
         ? {
@@ -101,6 +189,9 @@ export async function GET(req: NextRequest) {
         status: r.status,
         createdAt: r.createdAt,
       })),
+      propertyPassports,
+      valuationCases,
+      realEstateReports,
     };
 
     await createAuditLog({

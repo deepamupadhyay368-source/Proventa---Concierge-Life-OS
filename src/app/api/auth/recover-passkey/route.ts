@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import { createSecurityEvent } from '@/lib/audit';
 import { checkRateLimitAsync, getRateLimitKey } from '@/lib/security/rate-limit';
 import { resetPassKeyRateLimit, format12DigitPassKey } from '@/lib/auth/access-key';
+import { recordUserTokenRevocation } from '@/lib/auth/jwt-revocation';
 
 export async function handlePassKeyRecovery(req: NextRequest) {
   try {
@@ -74,6 +75,8 @@ export async function handlePassKeyRecovery(req: NextRequest) {
       resetPassKeyRateLimit(`passkey:${updated.email.toLowerCase().trim()}`);
     }
 
+    await recordUserTokenRevocation(userId);
+
     void createSecurityEvent('AUTH_KEY_ROTATED', {
       userId,
       data: { source: 'customer_created_recovery' },
@@ -88,7 +91,7 @@ export async function handlePassKeyRecovery(req: NextRequest) {
   } catch (error) {
     console.error('[API /api/auth/recover-passkey] Error:', error);
     return NextResponse.json(
-      { success: false, error: (error as Error).message || 'Failed to rotate pass key' },
+      { success: false, error: 'Failed to rotate pass key' },
       { status: 500 },
     );
   }

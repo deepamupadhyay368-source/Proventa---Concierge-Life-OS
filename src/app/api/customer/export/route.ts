@@ -75,7 +75,7 @@ export async function GET(req: NextRequest) {
         generatedAt: new Date().toISOString(),
         proventaVersion: '2.0-wave1',
         regulatoryStandard: 'Digital Personal Data Protection Act (DPDP) 2023',
-        description: 'Complete Personal Data Archive & Audit History for Proventa Concierge Life OS',
+        description: 'Complete Personal Data Archive & Audit History for PROVENTA Real Estate Value Intelligence',
       },
       user: fullUserData,
       requests,

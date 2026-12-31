@@ -79,6 +79,11 @@ export async function POST(req: NextRequest) {
           }
 
           // Confirm payment amount & currency
+          const valCurrency = paymentEntity.currency ? String(paymentEntity.currency).toUpperCase() : 'INR';
+          if (valCurrency !== 'INR') {
+            console.error('[Razorpay Webhook] Currency mismatch:', { expected: 'INR', received: valCurrency });
+            return NextResponse.json({ error: 'Currency mismatch' }, { status: 400 });
+          }
           if (valRequest.payment?.amountPaise && amountPaise !== valRequest.payment.amountPaise) {
             console.error('[Razorpay Webhook] Amount mismatch:', {
               expected: valRequest.payment.amountPaise,
@@ -191,16 +196,26 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        // Otherwise, update Concierge / Membership payment table record with amount check & replay idempotency
-        const payment = await db.payment.findFirst({
-          where: {
-            OR: [
-              ...(orderId ? [{ providerOrderId: orderId }] : []),
-              ...(paymentId ? [{ providerRef: paymentId }] : []),
-              ...(taskId ? [{ taskId }] : []),
-            ],
-          },
-        });
+        // Otherwise, update Concierge / Membership payment table record with amount, currency & order binding checks
+        const lookupClauses = [
+          ...(orderId ? [{ providerOrderId: orderId }] : []),
+          ...(paymentId ? [{ providerRef: paymentId }] : []),
+          ...(!orderId && !paymentId && taskId ? [{ taskId }] : []),
+        ];
+        const payment =
+          lookupClauses.length > 0
+            ? await db.payment.findFirst({ where: { OR: lookupClauses } })
+            : null;
+
+        const receivedCurrency = paymentEntity.currency ? String(paymentEntity.currency).toUpperCase() : 'INR';
+        if (payment && payment.currency && receivedCurrency !== payment.currency.toUpperCase()) {
+          console.error('[Razorpay Webhook] Payment currency mismatch:', {
+            expected: payment.currency,
+            received: receivedCurrency,
+            orderId,
+          });
+          return NextResponse.json({ error: 'Payment currency mismatch' }, { status: 400 });
+        }
 
         if (payment && typeof amountPaise === 'number' && payment.amount !== amountPaise) {
           console.error('[Razorpay Webhook] Payment amount mismatch:', {
@@ -328,16 +343,16 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        const payment = await db.payment.findFirst({
-          where: {
-            OR: [
-              { providerOrderId: orderId },
-              { providerRef: paymentId },
-            ],
-          },
-        });
+        const failLookupClauses = [
+          ...(orderId ? [{ providerOrderId: orderId }] : []),
+          ...(paymentId ? [{ providerRef: paymentId }] : []),
+        ];
+        const payment =
+          failLookupClauses.length > 0
+            ? await db.payment.findFirst({ where: { OR: failLookupClauses } })
+            : null;
 
-        if (payment) {
+        if (payment && payment.status !== 'CAPTURED' && payment.status !== 'REFUNDED') {
           await db.payment.update({
             where: { id: payment.id },
             data: {
@@ -348,18 +363,24 @@ export async function POST(req: NextRequest) {
         }
 
         if (taskId) {
-          await db.task.update({
+          const existingTask = await db.task.findUnique({
             where: { id: taskId },
-            data: { paymentStatus: 'FAILED' },
+            select: { paymentStatus: true },
           });
+          if (existingTask && existingTask.paymentStatus !== 'CAPTURED' && existingTask.paymentStatus !== 'REFUNDED') {
+            await db.task.update({
+              where: { id: taskId },
+              data: { paymentStatus: 'FAILED' },
+            });
 
-          await appendTaskEvent({
-            taskId,
-            eventType: 'PAYMENT_FAILED',
-            actorRole: 'SYSTEM',
-            message: `Payment attempt failed: ${failureReason}`,
-            data: { paymentId, failureReason },
-          });
+            await appendTaskEvent({
+              taskId,
+              eventType: 'PAYMENT_FAILED',
+              actorRole: 'SYSTEM',
+              message: `Payment attempt failed: ${failureReason}`,
+              data: { paymentId, failureReason },
+            });
+          }
         }
       }
     }
@@ -655,6 +676,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ received: true });
   } catch (err: any) {
     console.error('[Razorpay Webhook Error]', err);
-    return NextResponse.json({ error: err.message || 'Webhook processing failed' }, { status: 500 });
+    return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
   }
 }

@@ -69,7 +69,7 @@ export async function createRazorpayOrder(params: CreateOrderParams) {
     };
   }
 
-  let providerOrderId = `order_${Date.now()}_${Math.random().toString(36).slice(-6)}`;
+  let providerOrderId = `order_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
 
   // 2. Call Razorpay API if live/test credentials configured
   const isRealRazorpayConfigured =
@@ -241,7 +241,7 @@ export async function createUpiMandateSetup(params: {
     };
   }
 
-  const mandateRef = `mandate_auth_${Date.now()}_${Math.random().toString(36).slice(-6)}`;
+  const mandateRef = `mandate_auth_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
 
   // Save mandate in PENDING state until confirmed by UPI app authorization / webhook
   const paymentProfile = await db.customerPaymentProfile.upsert({
@@ -326,7 +326,7 @@ export async function chargeUpiMandate(params: {
     };
   }
 
-  const providerPaymentId = `pay_mandate_${Date.now()}_${Math.random().toString(36).slice(-6)}`;
+  const providerPaymentId = `pay_mandate_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
 
   const payment = await db.payment.upsert({
     where: { idempotencyKey },
@@ -385,8 +385,11 @@ export async function processPaymentRefund(params: {
     throw new Error(`[Refund] Cannot refund payment with status ${payment.status}. Must be CAPTURED.`);
   }
 
-  const refundAmount = amountPaise || payment.amount;
-  const refundRef = `rfd_${Date.now()}_${Math.random().toString(36).slice(-6)}`;
+  const refundAmount = amountPaise ?? payment.amount;
+  if (!Number.isInteger(refundAmount) || refundAmount <= 0 || refundAmount > payment.amount) {
+    throw new Error(`[Refund] Invalid refund amount (${refundAmount}). Must be between 1 and ${payment.amount} paise.`);
+  }
+  const refundRef = `rfd_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
 
   const updatedPayment = await db.payment.update({
     where: { id: paymentId },

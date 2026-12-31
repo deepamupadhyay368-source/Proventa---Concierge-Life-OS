@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
     if (isAppError(error)) {
       return NextResponse.json({ error: error.message }, { status: error.statusCode });
     }
-    return NextResponse.json({ error: error.message || 'Unauthorized' }, { status: 403 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
   }
 }
 
@@ -38,6 +38,6 @@ export async function POST(req: NextRequest) {
     if (isAppError(error)) {
       return NextResponse.json({ error: error.message }, { status: error.statusCode });
     }
-    return NextResponse.json({ error: error.message || 'Failed to execute reset' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to execute reset' }, { status: 500 });
   }
 }

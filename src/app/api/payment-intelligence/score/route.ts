@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[API payment-intelligence/score GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to retrieve payment score' },
+      { success: false, error: 'Failed to retrieve payment score' },
       { status: 500 }
     );
   }
@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[API payment-intelligence/score POST]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to recalculate payment score' },
+      { success: false, error: 'Failed to recalculate payment score' },
       { status: 500 }
     );
   }

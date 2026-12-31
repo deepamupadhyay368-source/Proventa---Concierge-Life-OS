@@ -242,7 +242,7 @@ export async function PATCH(
   } catch (error: any) {
     console.error('Error modifying RFQ:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to update RFQ' },
+      { success: false, error: 'Failed to update RFQ' },
       { status: 500 }
     );
   }

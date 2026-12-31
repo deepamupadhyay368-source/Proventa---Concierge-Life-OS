@@ -39,6 +39,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, asset }, { status: 201 });
   } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

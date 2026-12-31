@@ -86,6 +86,6 @@ export async function PATCH(
     if (error?.name === 'AuthorizationError' || error?.message?.includes('Authorization')) {
       return NextResponse.json({ error: 'Unauthorized: ADMIN privilege required' }, { status: 403 });
     }
-    return NextResponse.json({ error: error.message || 'Failed to update customer status' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to update customer status' }, { status: 500 });
   }
 }

@@ -71,6 +71,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, provider }, { status: 201 });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to create provider' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to create provider' }, { status: 500 });
   }
 }

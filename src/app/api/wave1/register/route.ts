@@ -115,10 +115,10 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ message: 'Registration received.' }, { status: 201 });
-  } catch (error: any) {
-    console.error('[wave1/register]', error);
+  } catch (error: unknown) {
+    console.error('[wave1/register]', error instanceof Error ? error.message : String(error));
     return NextResponse.json(
-      { error: 'Registration failed. Please try again.', details: error?.message || String(error) },
+      { error: 'Registration failed. Please try again.' },
       { status: 500 }
     );
   }

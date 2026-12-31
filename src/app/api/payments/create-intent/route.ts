@@ -28,6 +28,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, result });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Payment intent failed' }, { status: 500 });
+    return NextResponse.json({ error: 'Payment intent failed' }, { status: 500 });
   }
 }

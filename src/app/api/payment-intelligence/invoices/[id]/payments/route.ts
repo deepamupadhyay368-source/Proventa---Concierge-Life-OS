@@ -13,7 +13,7 @@ export async function GET(
     return NextResponse.json({ success: true, data: payments });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to list payments' },
+      { success: false, error: 'Failed to list payments' },
       { status: 500 }
     );
   }
@@ -85,7 +85,7 @@ export async function POST(
   } catch (error: any) {
     console.error('[API payment-intelligence/invoices/[id]/payments POST]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to record payment' },
+      { success: false, error: 'Failed to record payment' },
       { status: 500 }
     );
   }

@@ -70,6 +70,6 @@ export async function POST(
     return NextResponse.json(result);
   } catch (error: any) {
     console.error('[POST /api/tasks/[id]/options]', error);
-    return NextResponse.json({ error: error.message || 'Failed to cycle options' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to cycle options' }, { status: 500 });
   }
 }
