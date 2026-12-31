@@ -4,80 +4,93 @@
 
 @layer base {
   :root {
-    /* PROVENTA — CINEMATIC MIDNIGHT & CHAMPAGNE GOLD REAL ESTATE INTELLIGENCE */
-    --bg-app: #0A0E14;
-    --color-primary: #C8A96E;
-    --color-text: #F4EFE6;
-    --color-text-secondary: #A3A8B2;
-    --color-border: #1E2736;
-    --color-accent: #C8A96E;
-    --color-surface: #111722;
-    --color-success: #34D399;
-    --color-warning: #FBBF24;
-    --color-danger: #F87171;
-    --color-muted: #161E2B;
+    /* PROVENTA — LIGHT ENTERPRISE & PROFESSIONAL BLUE DESIGN SYSTEM */
+    --bg-canvas: #FFFFFF;
+    --bg-subtle: #F8FAFC;
+    --bg-surface: #F1F5F9;
+    --bg-elevated: #FFFFFF;
 
-    --background: 216 33% 6%;          /* #0A0E14 */
-    --foreground: 39 41% 93%;          /* #F4EFE6 */
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --text-inverse: #FFFFFF;
 
-    --card: 219 33% 10%;               /* #111722 */
-    --card-foreground: 39 41% 93%;     /* #F4EFE6 */
+    --brand-navy: #173B68;
+    --brand-navy-hover: #102A4B;
+    --brand-blue: #2563EB;
+    --brand-blue-hover: #1D4ED8;
+    --brand-blue-soft: #EFF6FF;
 
-    --popover: 219 33% 10%;
-    --popover-foreground: 39 41% 93%;
+    --border-default: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --ring-focus: #2563EB;
 
-    /* Champagne Gold Primary: #C8A96E */
-    --primary: 39 46% 61%;
-    --primary-foreground: 216 33% 6%;
+    --status-success: #047857;
+    --status-success-bg: #ECFDF5;
+    --status-warning: #92400E;
+    --status-warning-bg: #FFFBEB;
+    --status-danger: #B91C1C;
+    --status-danger-bg: #FEF2F2;
+    --status-info: #1D4ED8;
+    --status-info-bg: #EFF6FF;
 
-    /* Deep Slate Muted: #161E2B */
-    --secondary: 217 32% 13%;
-    --secondary-foreground: 39 41% 93%;
+    /* Backward-compatible semantic aliases */
+    --bg-app: var(--bg-canvas);
+    --color-primary: var(--brand-blue);
+    --color-text: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-border: var(--border-default);
+    --color-accent: var(--brand-blue-soft);
+    --color-surface: var(--bg-surface);
+    --color-success: var(--status-success);
+    --color-warning: var(--status-warning);
+    --color-danger: var(--status-danger);
+    --color-muted: var(--bg-subtle);
 
-    --muted: 217 32% 13%;
-    --muted-foreground: 220 9% 67%;    /* #A3A8B2 */
+    /* Tailwind / Shadcn HSL semantic variables */
+    --background: 0 0% 100%;           /* #FFFFFF */
+    --foreground: 222 47% 11%;         /* #0F172A */
 
-    /* Lustrous Champagne Gold: #C8A96E */
-    --accent: 39 46% 61%;
-    --accent-foreground: 216 33% 6%;
+    --card: 0 0% 100%;                 /* #FFFFFF */
+    --card-foreground: 222 47% 11%;    /* #0F172A */
 
-    --gold: 39 46% 61%;
+    --popover: 0 0% 100%;              /* #FFFFFF */
+    --popover-foreground: 222 47% 11%; /* #0F172A */
 
-    --destructive: 0 72% 60%;
-    --destructive-foreground: 39 41% 93%;
+    /* Professional Blue Primary: #2563EB */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
 
-    --border: 217 28% 17%;
-    --input: 217 28% 17%;
-    --ring: 39 46% 61%;
+    /* Surface Secondary: #F1F5F9 */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
 
-    --radius: 2px;
+    /* Muted Surface: #F1F5F9 / Muted Text: #64748B */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
 
-    /* Architectural Editorial Typography */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Georgia', 'Cambria', 'Times New Roman', Times, serif;
-    --font-mono: 'JetBrains Mono', 'Geist Mono', 'SFMono-Regular', 'Roboto Mono', 'Menlo', monospace;
-  }
+    /* Soft Blue Accent: #EFF6FF / Brand Navy Foreground: #173B68 */
+    --accent: 214 100% 97%;
+    --accent-foreground: 213 64% 25%;
 
-  .dark {
-    --background: 216 33% 6%;
-    --foreground: 39 41% 93%;
-    --card: 219 33% 10%;
-    --card-foreground: 39 41% 93%;
-    --popover: 219 33% 10%;
-    --popover-foreground: 39 41% 93%;
-    --primary: 39 46% 61%;
-    --primary-foreground: 216 33% 6%;
-    --secondary: 217 32% 13%;
-    --secondary-foreground: 39 41% 93%;
-    --muted: 217 32% 13%;
-    --muted-foreground: 220 9% 67%;
-    --accent: 39 46% 61%;
-    --accent-foreground: 216 33% 6%;
-    --destructive: 0 72% 60%;
-    --destructive-foreground: 39 41% 93%;
-    --border: 217 28% 17%;
-    --input: 217 28% 17%;
-    --ring: 39 46% 61%;
+    /* Legacy alias kept neutral to avoid introducing gold accent */
+    --gold: 213 64% 25%;
+
+    /* Danger: #B91C1C */
+    --destructive: 0 74% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border / Input: #E2E8F0, Focus Ring: #2563EB */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 6px;
+
+    /* Enterprise Sans-Serif Typography (zero-network system stack) */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: var(--font-sans);
+    --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Menlo', 'Consolas', monospace;
   }
 }
 
@@ -88,25 +101,27 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #0A0E14;
-    color: #F4EFE6;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: clip;
   }
 
   body {
-    background-color: #0A0E14;
-    color: #F4EFE6;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     min-height: 100vh;
     letter-spacing: -0.008em;
-    overflow-x: clip;
   }
 
   ::selection {
-    background-color: #C8A96E;
-    color: #0A0E14;
+    background-color: var(--brand-blue);
+    color: var(--text-inverse);
+  }
+
+  :focus-visible {
+    outline-color: var(--ring-focus);
   }
 
   .tabular-nums {
@@ -130,24 +145,24 @@
 
 @layer utilities {
   .font-editorial {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     letter-spacing: -0.02em;
   }
 
   .font-display {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     letter-spacing: -0.02em;
   }
 
   .editorial-rule {
     height: 1px;
-    background-color: #DDD5C5;
+    background-color: var(--border-default);
     width: 100%;
   }
 
   .editorial-rule-subtle {
     height: 1px;
-    background-color: #EBE4D7;
+    background-color: var(--bg-surface);
     width: 100%;
   }
 }
@@ -155,6 +170,6 @@
 @media print {
   body {
     background-color: #FFFFFF !important;
-    color: #263238 !important;
+    color: #0F172A !important;
   }
 }

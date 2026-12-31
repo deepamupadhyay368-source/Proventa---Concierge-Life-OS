@@ -67,7 +67,7 @@ export function InstitutionalAuthShell({
   return (
     <div className="min-h-screen bg-[#F7F7F2] text-[#263238] grid grid-cols-1 lg:grid-cols-12 font-sans selection:bg-[#173C32] selection:text-white">
       {/* Left Architectural Brand Column */}
-      <aside className="hidden lg:flex lg:col-span-5 bg-[#173C32] text-[#FFFFFF] border-r border-[#102B24] p-10 xl:p-12 flex-col justify-between relative overflow-hidden">
+      <aside className="hidden lg:flex lg:col-span-5 bg-[#173C32] text-[#FFFFFF] border-r border-[#102B24] p-7 xl:p-10 flex-col justify-between relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06] pointer-events-none"
           style={{
@@ -78,7 +78,7 @@ export function InstitutionalAuthShell({
           aria-hidden="true"
         />
 
-        <div className="relative z-10 space-y-8">
+        <div className="relative z-10 space-y-5 xl:space-y-7">
           <Link href="/" className="inline-flex items-center gap-3 group">
             <div className="w-9 h-9 bg-[#102B24] border border-[#B59A70]/60 rounded-[3px] flex flex-col items-center justify-center shrink-0">
               <span className="text-xs font-bold tracking-tight text-[#FFFFFF] leading-none">
@@ -111,7 +111,7 @@ export function InstitutionalAuthShell({
 
           {mode === 'member' ? (
             <div className="border border-[#B59A70]/40 bg-[#102B24] rounded-[4px] overflow-hidden">
-              <div className="relative aspect-[16/8] w-full">
+              <div className="relative aspect-[16/7] xl:aspect-[16/8] w-full">
                 <Image
                   src="/images/living/chapter-a-skyline.jpg"
                   alt="Ahmedabad & GIFT City architectural corridor"
@@ -137,11 +137,11 @@ export function InstitutionalAuthShell({
             </div>
           )}
 
-          <div className="space-y-3 pt-2">
+          <div className="space-y-2.5 pt-1">
             {pillars.map((p) => (
               <div
                 key={p.code}
-                className="flex items-start gap-3 pb-3 border-b border-white/10 last:border-b-0 last:pb-0"
+                className="flex items-start gap-3 pb-2.5 border-b border-white/10 last:border-b-0 last:pb-0"
               >
                 <span className="font-mono text-[11px] font-bold text-[#B59A70] pt-0.5 shrink-0">
                   {p.code}
@@ -164,8 +164,8 @@ export function InstitutionalAuthShell({
       </aside>
 
       {/* Right Credential Workspace Column */}
-      <main className="lg:col-span-7 flex flex-col justify-center items-center px-4 py-10 sm:px-8 lg:px-12">
-        <div className="w-full max-w-md space-y-6">
+      <main className="lg:col-span-7 flex flex-col justify-center items-center px-4 py-6 pb-8 sm:px-8 lg:px-10 xl:py-8">
+        <div className="w-full max-w-md space-y-4 sm:space-y-5">
           {/* Mobile & Compact Brand Header */}
           <div className="lg:hidden text-center space-y-2 pb-2">
             <Link href="/" className="inline-flex items-center gap-2.5">
@@ -187,7 +187,7 @@ export function InstitutionalAuthShell({
 
           {banner}
 
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] border-t-2 border-t-[#173C32] rounded-[4px] p-6 sm:p-8 shadow-[0_2px_6px_rgba(38,50,56,0.05)] space-y-6">
+          <div className="bg-[#FFFFFF] border border-[#DDE2DB] border-t-2 border-t-[#173C32] rounded-[4px] p-5 sm:p-6 xl:p-7 shadow-[0_2px_6px_rgba(38,50,56,0.05)] space-y-5">
             <div className="border-b border-[#DDE2DB] pb-4 space-y-1">
               <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#B59A70] font-semibold">
                 {eyebrow}
@@ -203,7 +203,7 @@ export function InstitutionalAuthShell({
 
           {footerAction}
 
-          <div className="text-center text-[11px] text-[#68736D] flex items-center justify-center gap-2 font-mono">
+          <div className="text-center text-[11px] text-[#68736D] flex flex-wrap items-center justify-center gap-2 font-mono pb-2">
             <Link href="/privacy" className="hover:text-[#173C32] hover:underline">
               Privacy Policy
             </Link>

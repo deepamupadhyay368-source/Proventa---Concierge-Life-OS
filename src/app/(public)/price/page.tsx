@@ -198,12 +198,12 @@ export default function ProventaPricePage() {
     <div className="min-h-screen bg-[#F6F4EE] text-[#1F2421] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Architectural Real Estate Mode Switcher */}
-        <div className="border-b border-[#E2DDD3] bg-[#FFFFFF] border px-6 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-8 overflow-x-auto">
+        <div className="border-b border-[#E2DDD3] bg-[#FFFFFF] border px-4 sm:px-6 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-0 sm:gap-6 min-w-0">
             <button
               type="button"
               onClick={() => setWorkspaceMode('MULTI_METHOD')}
-              className={`py-3.5 text-xs font-semibold tracking-wide whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+              className={`py-3 sm:py-3.5 text-left sm:text-center text-xs font-semibold tracking-wide sm:whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'MULTI_METHOD'
                   ? 'border-[#142E24] text-[#142E24]'
                   : 'border-transparent text-[#636B64] hover:text-[#1F2421]'
@@ -214,7 +214,7 @@ export default function ProventaPricePage() {
             <button
               type="button"
               onClick={() => setWorkspaceMode('RESIDENTIAL_12_FACTOR')}
-              className={`py-3.5 text-xs font-semibold tracking-wide whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+              className={`py-3 sm:py-3.5 text-left sm:text-center text-xs font-semibold tracking-wide sm:whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'RESIDENTIAL_12_FACTOR'
                   ? 'border-[#142E24] text-[#142E24]'
                   : 'border-transparent text-[#636B64] hover:text-[#1F2421]'
@@ -223,7 +223,7 @@ export default function ProventaPricePage() {
               12-Factor Residential Dossier (Guided Appraisal)
             </button>
           </div>
-          <span className="text-[10px] uppercase tracking-[0.18em] text-[#8C6D46] pb-2 sm:pb-0 font-semibold">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-[#8C6D46] pb-2.5 sm:pb-0 font-semibold whitespace-nowrap">
             Complimentary Advisory Access
           </span>
         </div>

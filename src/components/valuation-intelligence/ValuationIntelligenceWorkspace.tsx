@@ -514,7 +514,7 @@ export function ValuationIntelligenceWorkspace() {
           { label: 'Asset Categories', value: '11 Supported' },
           { label: 'Calculation Engines', value: '5 Independent' },
           { label: 'Outputs Produced', value: '4 Distinct' },
-          { label: 'Fee Policy', value: '₹0 · Payment Waived' },
+          { label: 'Fee Policy', value: '₹0 · Waived' },
         ]}
       />
 

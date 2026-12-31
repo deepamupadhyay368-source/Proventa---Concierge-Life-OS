@@ -3,19 +3,19 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-[3px] border px-2.5 py-0.5 text-[11px] font-medium tracking-wide transition-colors',
+  'inline-flex items-center rounded-[calc(var(--radius)-2px)] border px-2.5 py-0.5 text-[11px] font-medium tracking-wide transition-colors',
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-[#173C32] text-white',
-        brand: 'border-[#DDE2DB] bg-[#EEF0EA] text-[#173C32]',
-        secondary: 'border-[#DDE2DB] bg-[#EEF0EA] text-[#263238]',
-        outline: 'border-[#DDE2DB] bg-[#FFFFFF] text-[#263238]',
-        silver: 'border-[#DDE2DB] bg-[#F7F7F2] text-[#68736D]',
-        success: 'border-[#28734D]/25 bg-[#28734D]/10 text-[#28734D]',
-        warning: 'border-[#A66A20]/25 bg-[#A66A20]/10 text-[#A66A20]',
-        destructive: 'border-[#B44343]/25 bg-[#B44343]/10 text-[#B44343]',
-        info: 'border-[#B59A70]/35 bg-[#B59A70]/12 text-[#7A623E]',
+        default: 'border-transparent bg-[var(--brand-navy)] text-white',
+        brand: 'border-[#BFDBFE] bg-[var(--brand-blue-soft)] text-[var(--brand-navy)]',
+        secondary: 'border-border bg-secondary text-foreground',
+        outline: 'border-border bg-background text-foreground',
+        silver: 'border-border bg-[var(--bg-subtle)] text-[var(--text-secondary)]',
+        success: 'border-[#A7F3D0] bg-[var(--status-success-bg)] text-[var(--status-success)]',
+        warning: 'border-[#FDE68A] bg-[var(--status-warning-bg)] text-[var(--status-warning)]',
+        destructive: 'border-[#FECACA] bg-[var(--status-danger-bg)] text-[var(--status-danger)]',
+        info: 'border-[#BFDBFE] bg-[var(--status-info-bg)] text-[var(--status-info)]',
       },
     },
     defaultVariants: { variant: 'default' },

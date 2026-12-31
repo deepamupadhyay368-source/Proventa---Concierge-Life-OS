@@ -4,24 +4,24 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-[3px] text-sm font-medium ring-offset-[#F7F7F2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173C32] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius)] text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-[#173C32] text-white hover:bg-[#102B24] shadow-[0_1px_2px_rgba(38,50,56,0.08)] active:bg-[#0D231D]',
-        brand: 'bg-[#173C32] text-white hover:bg-[#102B24] shadow-[0_1px_2px_rgba(38,50,56,0.08)]',
-        outline: 'border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#263238] hover:border-[#B59A70]',
-        ghost: 'hover:bg-[#EEF0EA] text-[#263238] hover:text-[#173C32]',
-        link: 'text-[#173C32] underline-offset-4 hover:underline p-0 h-auto font-medium',
-        destructive: 'bg-[#B44343] text-white hover:bg-[#993636]',
-        secondary: 'bg-[#EEF0EA] text-[#263238] hover:bg-[#DDE2DB] border border-[#DDE2DB]',
+        default: 'bg-primary text-primary-foreground hover:bg-[var(--brand-blue-hover)] shadow-subtle active:bg-[#1E40AF]',
+        brand: 'bg-[var(--brand-navy)] text-white hover:bg-[var(--brand-navy-hover)] shadow-subtle',
+        outline: 'border border-input bg-background text-foreground hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]',
+        ghost: 'text-foreground hover:bg-[var(--bg-surface)] hover:text-[var(--brand-navy)]',
+        link: 'text-primary underline-offset-4 hover:underline p-0 h-auto font-medium',
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-[#991B1B]',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-[#E2E8F0] border border-border',
       },
       size: {
-        default: 'h-10 px-4 py-2 rounded-[3px]',
-        sm: 'h-8 rounded-[3px] px-3 text-xs',
-        lg: 'h-11 rounded-[3px] px-6 text-sm font-medium',
-        xl: 'h-12 rounded-[4px] px-7 text-base font-semibold',
-        icon: 'h-10 w-10 rounded-[3px]',
+        default: 'h-10 px-4 py-2 rounded-[var(--radius)]',
+        sm: 'h-8 rounded-[calc(var(--radius)-1px)] px-3 text-xs',
+        lg: 'h-11 rounded-[var(--radius)] px-6 text-sm font-medium',
+        xl: 'h-12 rounded-[calc(var(--radius)+2px)] px-7 text-base font-semibold',
+        icon: 'h-10 w-10 rounded-[var(--radius)]',
       },
     },
     defaultVariants: {

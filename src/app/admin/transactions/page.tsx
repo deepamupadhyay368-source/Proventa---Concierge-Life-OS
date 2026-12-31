@@ -261,7 +261,7 @@ export default function AdminTransactionsEvidencePage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 font-mono">
+        <div className="flex flex-wrap items-center gap-2 font-mono">
           <Link
             href="/admin/jantri"
             className="px-3 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors"
@@ -293,8 +293,8 @@ export default function AdminTransactionsEvidencePage() {
       </div>
 
       {/* Tabs / Status Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDE2DB] pb-2 text-xs font-mono">
-        <div className="flex items-center gap-1">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#DDE2DB] pb-3 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: 'ALL', label: 'All Records' },
             { id: 'PENDING_VERIFICATION', label: 'Pending Verification', badge: statusCounts['PENDING_VERIFICATION'] },
@@ -311,7 +311,7 @@ export default function AdminTransactionsEvidencePage() {
                   setActiveTab(tab.id);
                   setPage(1);
                 }}
-                className={`px-3 py-1.5 uppercase font-bold tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer ${
+                className={`h-9 px-3 uppercase font-bold tracking-wider transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-[#173C32] text-white shadow-xs'
                     : 'bg-white text-[#68736D] hover:text-[#263238] border border-[#DDE2DB]'
@@ -362,7 +362,14 @@ export default function AdminTransactionsEvidencePage() {
       </div>
 
       {/* Main Evidence Table */}
-      <div className="bg-white border border-[#DDE2DB] overflow-x-auto shadow-xs">
+      <div className="bg-white border border-[#DDE2DB] shadow-xs">
+        <div
+          className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] border-b border-[#DDE2DB] text-right"
+          aria-hidden="true"
+        >
+          Swipe table &rarr;
+        </div>
+        <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
             <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] text-[#263238] font-mono text-[11px]">
@@ -535,6 +542,7 @@ export default function AdminTransactionsEvidencePage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Pagination Footer */}
