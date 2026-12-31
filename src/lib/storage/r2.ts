@@ -179,12 +179,15 @@ function buildPresignedR2Url(params: {
 }
 
 function buildSignedR2Headers(params: {
-  method: 'HEAD' | 'DELETE';
+  method: 'HEAD' | 'DELETE' | 'PUT';
   bucket: string;
   key: string;
   endpoint: string;
   accessKeyId: string;
   secretAccessKey: string;
+  payloadHash?: string;
+  contentType?: string;
+  metadata?: Record<string, string>;
   now?: Date;
 }): { url: string; headers: Record<string, string> } {
   assertNonAwsEndpoint(params.endpoint);
@@ -194,10 +197,33 @@ function buildSignedR2Headers(params: {
   const { amzDate, dateStamp } = formatAmzDates(params.now ?? new Date());
   const region = 'auto';
   const credentialScope = `${dateStamp}/${region}/s3/aws4_request`;
-  const payloadHash = sha256Hex('');
+  const payloadHash = params.payloadHash ?? sha256Hex('');
 
-  const canonicalHeaders = `host:${host}\nx-amz-content-sha256:${payloadHash}\nx-amz-date:${amzDate}\n`;
-  const signedHeaders = 'host;x-amz-content-sha256;x-amz-date';
+  const headerPairs: Array<[string, string]> = [
+    ['host', host],
+    ['x-amz-content-sha256', payloadHash],
+    ['x-amz-date', amzDate],
+  ];
+  const outgoingHeaders: Record<string, string> = {
+    'x-amz-content-sha256': payloadHash,
+    'x-amz-date': amzDate,
+  };
+  if (params.contentType) {
+    headerPairs.push(['content-type', params.contentType]);
+    outgoingHeaders['Content-Type'] = params.contentType;
+  }
+  if (params.metadata) {
+    for (const [k, v] of Object.entries(params.metadata)) {
+      const lowerKey = `x-amz-meta-${k.toLowerCase().replace(/[^a-z0-9-]/g, '-')}`;
+      const cleanVal = String(v).replace(/[\r\n]+/g, ' ').trim();
+      headerPairs.push([lowerKey, cleanVal]);
+      outgoingHeaders[lowerKey] = cleanVal;
+    }
+  }
+  headerPairs.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+
+  const canonicalHeaders = headerPairs.map(([k, v]) => `${k}:${v}\n`).join('');
+  const signedHeaders = headerPairs.map(([k]) => k).join(';');
 
   const canonicalRequest = [
     params.method,
@@ -218,13 +244,153 @@ function buildSignedR2Headers(params: {
   const signingKey = deriveSigningKey(params.secretAccessKey, dateStamp, region);
   const signature = hmacSha256(signingKey, stringToSign).toString('hex');
 
+  outgoingHeaders.Authorization = `AWS4-HMAC-SHA256 Credential=${params.accessKeyId}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
+
   return {
     url: `${parsedEndpoint.origin}${canonicalUri}`,
+    headers: outgoingHeaders,
+  };
+}
+
+export interface BackupStorageConfig extends StorageConfig {
+  accessKeyId?: string;
+  secretAccessKey?: string;
+  missingVars: string[];
+}
+
+/**
+ * Validated configuration for PostgreSQL backup archives stored in Cloudflare R2.
+ * Requires explicit `R2_BACKUP_BUCKET` (NO hardcoded fallback bucket) and rejects AWS endpoints.
+ */
+export function getBackupStorageConfig(
+  env: Record<string, string | undefined> = process.env
+): BackupStorageConfig {
+  const accountId = String(env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+  const accessKeyId = String(env.R2_ACCESS_KEY_ID || '').trim();
+  const secretAccessKey = String(env.R2_SECRET_ACCESS_KEY || '').trim();
+  const bucket = String(env.R2_BACKUP_BUCKET || '').trim();
+  const customEndpoint = String(env.R2_ENDPOINT || '').trim();
+  const endpoint = customEndpoint || (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : undefined);
+
+  if (endpoint) {
+    assertNonAwsEndpoint(endpoint);
+  }
+
+  const missingVars: string[] = [];
+  if (!bucket) missingVars.push('R2_BACKUP_BUCKET');
+  if (!endpoint) missingVars.push('R2_ENDPOINT (or CLOUDFLARE_ACCOUNT_ID)');
+  if (!accessKeyId) missingVars.push('R2_ACCESS_KEY_ID');
+  if (!secretAccessKey) missingVars.push('R2_SECRET_ACCESS_KEY');
+
+  return {
+    provider: 'r2',
+    bucket,
+    region: 'auto',
+    endpoint,
+    accessKeyId: accessKeyId || undefined,
+    secretAccessKey: secretAccessKey || undefined,
+    missingVars,
+    isConfigured: missingVars.length === 0,
+  };
+}
+
+export async function putStorageObject(params: {
+  key: string;
+  body: Buffer;
+  contentType: string;
+  metadata?: Record<string, string>;
+  config?: BackupStorageConfig;
+  fetchImpl?: typeof fetch;
+}): Promise<{ etag: string | null; sha256: string; status: number }> {
+  const cfg = params.config ?? {
+    ...getStorageConfig(),
+    accessKeyId: String(process.env.R2_ACCESS_KEY_ID || '').trim() || undefined,
+    secretAccessKey: String(process.env.R2_SECRET_ACCESS_KEY || '').trim() || undefined,
+    missingVars: [],
+  };
+  if (!cfg.isConfigured || !cfg.endpoint || !cfg.accessKeyId || !cfg.secretAccessKey || !cfg.bucket) {
+    throw new AppError(
+      'Private Cloudflare R2 object storage is not configured for upload.',
+      'STORAGE_NOT_CONFIGURED',
+      503
+    );
+  }
+  const sha256 = sha256Hex(params.body);
+  const { url, headers } = buildSignedR2Headers({
+    method: 'PUT',
+    bucket: cfg.bucket,
+    key: params.key,
+    endpoint: cfg.endpoint,
+    accessKeyId: cfg.accessKeyId,
+    secretAccessKey: cfg.secretAccessKey,
+    payloadHash: sha256,
+    contentType: params.contentType,
+    metadata: params.metadata,
+  });
+  const fetcher = params.fetchImpl ?? fetch;
+  const res = await fetcher(url, {
+    method: 'PUT',
     headers: {
-      'x-amz-content-sha256': payloadHash,
-      'x-amz-date': amzDate,
-      Authorization: `AWS4-HMAC-SHA256 Credential=${params.accessKeyId}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`,
+      ...headers,
+      'Content-Length': String(params.body.byteLength),
     },
+    body: new Uint8Array(params.body),
+  });
+  if (!res.ok) {
+    throw new AppError(`Storage upload failed with HTTP ${res.status}`, 'STORAGE_UPLOAD_ERROR', 502);
+  }
+  return {
+    etag: res.headers?.get?.('etag') ?? null,
+    sha256,
+    status: res.status,
+  };
+}
+
+export async function headStorageObject(params: {
+  key: string;
+  config?: BackupStorageConfig;
+  fetchImpl?: typeof fetch;
+}): Promise<{ exists: boolean; contentLength: number | null; etag: string | null; metadata: Record<string, string> }> {
+  const cfg = params.config ?? {
+    ...getStorageConfig(),
+    accessKeyId: String(process.env.R2_ACCESS_KEY_ID || '').trim() || undefined,
+    secretAccessKey: String(process.env.R2_SECRET_ACCESS_KEY || '').trim() || undefined,
+    missingVars: [],
+  };
+  if (!cfg.isConfigured || !cfg.endpoint || !cfg.accessKeyId || !cfg.secretAccessKey || !cfg.bucket) {
+    return { exists: false, contentLength: null, etag: null, metadata: {} };
+  }
+  const { url, headers } = buildSignedR2Headers({
+    method: 'HEAD',
+    bucket: cfg.bucket,
+    key: params.key,
+    endpoint: cfg.endpoint,
+    accessKeyId: cfg.accessKeyId,
+    secretAccessKey: cfg.secretAccessKey,
+  });
+  const fetcher = params.fetchImpl ?? fetch;
+  const res = await fetcher(url, { method: 'HEAD', headers });
+  if (res.status === 404) {
+    return { exists: false, contentLength: null, etag: null, metadata: {} };
+  }
+  if (!res.ok) {
+    throw new AppError(`Storage HEAD failed with HTTP ${res.status}`, 'STORAGE_HEAD_ERROR', 502);
+  }
+  const metadata: Record<string, string> = {};
+  if (res.headers && typeof res.headers.forEach === 'function') {
+    res.headers.forEach((value, key) => {
+      if (key.toLowerCase().startsWith('x-amz-meta-')) {
+        metadata[key.toLowerCase().slice('x-amz-meta-'.length)] = value;
+      }
+    });
+  }
+  const lenHeader = res.headers?.get?.('content-length');
+  const contentLength = lenHeader && /^\d+$/.test(lenHeader) ? Number(lenHeader) : null;
+  return {
+    exists: true,
+    contentLength,
+    etag: res.headers?.get?.('etag') ?? null,
+    metadata,
   };
 }
 

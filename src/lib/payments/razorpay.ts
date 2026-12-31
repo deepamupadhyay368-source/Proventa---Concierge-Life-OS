@@ -9,6 +9,62 @@ const isProd = process.env.NODE_ENV === 'production';
 const key_id = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || (isProd ? '' : 'rzp_test_proventa_dev_key');
 const key_secret = process.env.RAZORPAY_KEY_SECRET || (isProd ? '' : 'rzp_test_secret_dev_key_32chars');
 
+export interface PaymentConfigurationReadiness {
+  mode: 'LIVE' | 'TEST' | 'UNCONFIGURED';
+  credentialsConfigured: boolean;
+  webhookSecretConfigured: boolean;
+  simulationFlagEnabled: boolean;
+  publicKeyMismatch: boolean;
+  safeForCurrentEnv: boolean;
+  errors: string[];
+}
+
+/**
+ * Pure read-only Razorpay configuration validator (Master 5.1).
+ * Never exposes secret values or initiates network calls.
+ */
+export function getPaymentConfigurationReadiness(
+  env: Record<string, string | undefined> = process.env
+): PaymentConfigurationReadiness {
+  const keyIdVal = (env.RAZORPAY_KEY_ID || '').trim();
+  const publicKeyVal = (env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '').trim();
+  const keySecretVal = (env.RAZORPAY_KEY_SECRET || '').trim();
+  const webhookSecretVal = (env.RAZORPAY_WEBHOOK_SECRET || '').trim();
+  const simulationFlagEnabled = env.ALLOW_PAYMENT_SIMULATION === 'true';
+  const prodEnv = env.NODE_ENV === 'production';
+
+  const mode: PaymentConfigurationReadiness['mode'] = keyIdVal.startsWith('rzp_live_')
+    ? 'LIVE'
+    : keyIdVal.startsWith('rzp_test_') && !keyIdVal.includes('rzp_test_proventa_dev')
+      ? 'TEST'
+      : 'UNCONFIGURED';
+
+  const errors: string[] = [];
+  const publicKeyMismatch = Boolean(keyIdVal && publicKeyVal && keyIdVal !== publicKeyVal);
+  if (publicKeyMismatch) {
+    errors.push('RAZORPAY_KEY_ID and NEXT_PUBLIC_RAZORPAY_KEY_ID do not match.');
+  }
+  if (prodEnv && simulationFlagEnabled) {
+    errors.push('ALLOW_PAYMENT_SIMULATION=true is strictly prohibited in production.');
+  }
+  if (!prodEnv && mode === 'LIVE') {
+    errors.push('Live Razorpay key (rzp_live_*) detected outside production environment.');
+  }
+  if (mode !== 'UNCONFIGURED' && !webhookSecretVal) {
+    errors.push('RAZORPAY_WEBHOOK_SECRET is required whenever Razorpay credentials are configured.');
+  }
+
+  return {
+    mode,
+    credentialsConfigured: Boolean(mode !== 'UNCONFIGURED' && keySecretVal),
+    webhookSecretConfigured: webhookSecretVal.length > 0,
+    simulationFlagEnabled,
+    publicKeyMismatch,
+    safeForCurrentEnv: errors.length === 0,
+    errors,
+  };
+}
+
 export const razorpayClient = new Razorpay({
   key_id: key_id || 'rzp_unconfigured',
   key_secret: key_secret || 'unconfigured_secret',

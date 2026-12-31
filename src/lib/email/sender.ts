@@ -24,6 +24,43 @@ function safeActionUrl(rawUrl: string): string {
   return escapeHtml(APP_URL);
 }
 
+/**
+ * Pure read-only email configuration readiness snapshot (Master 5.1).
+ * Never exposes secret values or triggers outbound SMTP/Resend traffic.
+ */
+export function getEmailConfigurationReadiness(
+  env: Record<string, string | undefined> = process.env
+) {
+  const smtpConfigured = Boolean(env.SMTP_USER?.trim() && env.SMTP_PASS?.trim());
+  const smtpService = (env.SMTP_SERVICE || 'gmail').trim().toLowerCase();
+  const resendApiKeyConfigured = Boolean(env.RESEND_API_KEY?.trim());
+  const fromAddress = (env.EMAIL_FROM || 'PROVENTA <hello@proventa.in>').trim();
+  const usesPersonalGmailFrom = /@gmail\.com\b/i.test(fromAddress);
+  const resendUsable = resendApiKeyConfigured && !usesPersonalGmailFrom;
+  const warnings: string[] = [];
+
+  if (smtpConfigured && smtpService === 'gmail' && env.NODE_ENV === 'production') {
+    warnings.push('Gmail SMTP is active in production; migrate to verified domain Resend (SPF/DKIM/DMARC).');
+  }
+  if (resendApiKeyConfigured && usesPersonalGmailFrom) {
+    warnings.push('RESEND_API_KEY is set but EMAIL_FROM uses @gmail.com; Resend fallback is disabled.');
+  }
+  if (!env.ADMIN_NOTIFICATION_EMAIL?.trim()) {
+    warnings.push('ADMIN_NOTIFICATION_EMAIL is unset; falling back to legacy default address.');
+  }
+
+  return {
+    smtpConfigured,
+    smtpService,
+    resendApiKeyConfigured,
+    resendUsable,
+    fromDomainVerifiedRequired: true,
+    usesPersonalGmailFrom,
+    operational: smtpConfigured || resendUsable,
+    warnings,
+  };
+}
+
 // Centralized email dispatcher prioritizing configured SMTP with Resend fallback.
 // Never uses hardcoded onboarding@resend.dev fallback when sending domain is unverified.
 export async function sendEmail(params: {
@@ -283,63 +320,63 @@ function buildWave1AdminNotificationEmail(details: Wave1RegistrationDetails): st
   <tbody>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;width:35%;font-weight:500;">Applicant Name</td>
-      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${details.name}</td>
+      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${escapeHtml(details.name)}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Email Address</td>
-      <td style="padding:10px 0;color:#0f172a;"><a href="mailto:${details.email}" style="color:#0284c7;text-decoration:none;">${details.email}</a></td>
+      <td style="padding:10px 0;color:#0f172a;"><a href="mailto:${encodeURIComponent(details.email)}" style="color:#0284c7;text-decoration:none;">${escapeHtml(details.email)}</a></td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Phone Number</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.phone || 'Not provided'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.phone || 'Not provided')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Target City</td>
-      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${details.city}</td>
+      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${escapeHtml(details.city)}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Profession / Role</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.profession || 'Not provided'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.profession || 'Not provided')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Organization / Company</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.company || 'Not provided'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.company || 'Not provided')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Membership Tier Applied</td>
-      <td style="padding:10px 0;color:#854d0e;font-weight:700;">${details.membershipTier || 'PRIVATE_INDIVIDUAL'}</td>
+      <td style="padding:10px 0;color:#854d0e;font-weight:700;">${escapeHtml(details.membershipTier || 'PRIVATE_INDIVIDUAL')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Annual Lifestyle Spend</td>
-      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${details.annualLifestyleSpend || 'Not specified'}</td>
+      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${escapeHtml(details.annualLifestyleSpend || 'Not specified')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Household Coverage</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.householdMembers || 1} Member(s)</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.householdMembers || 1)} Member(s)</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Priorities / Interests</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.primaryInterests && details.primaryInterests.length ? details.primaryInterests.join(', ') : 'None selected'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.primaryInterests && details.primaryInterests.length ? details.primaryInterests.join(', ') : 'None selected')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Dietary / Culinary</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.dietaryPreferences || 'None'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.dietaryPreferences || 'None')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Frequent Destinations</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.frequentDestinations || 'None'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.frequentDestinations || 'None')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Preferred Comm Channel</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.communicationPref || 'EMAIL'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.communicationPref || 'EMAIL')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Referral Source / Code</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.referralSource || 'Direct'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.referralSource || 'Direct')}</td>
     </tr>
     <tr>
       <td style="padding:12px 0;color:#64748b;vertical-align:top;font-weight:500;">Intended Delegation Use</td>
-      <td style="padding:12px 0;color:#0f172a;line-height:1.6;font-style:italic;">"${details.intendedUse || 'No specific notes entered'}"</td>
+      <td style="padding:12px 0;color:#0f172a;line-height:1.6;font-style:italic;">"${escapeHtml(details.intendedUse || 'No specific notes entered')}"</td>
     </tr>
   </tbody>
 </table>
@@ -466,8 +503,8 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
     .map(
       (r) => `
     <tr style="border-bottom:1px solid #f1f5f9;">
-      <td style="padding:10px 0;color:#64748b;width:35%;font-weight:500;">${r.label}</td>
-      <td style="padding:10px 0;color:${r.isHighlight ? '#047857' : '#0f172a'};font-family:${r.isHighlight ? 'monospace' : 'inherit'};font-weight:${r.isHighlight ? '700' : '600'};">${r.value}</td>
+      <td style="padding:10px 0;color:#64748b;width:35%;font-weight:500;">${escapeHtml(r.label)}</td>
+      <td style="padding:10px 0;color:${r.isHighlight ? '#047857' : '#0f172a'};font-family:${r.isHighlight ? 'monospace' : 'inherit'};font-weight:${r.isHighlight ? '700' : '600'};">${escapeHtml(r.value)}</td>
     </tr>`
     )
     .join('');
@@ -479,8 +516,8 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
       .map(
         (doc) => `
         <li style="margin-bottom:8px;">
-          <a href="${doc.url}" target="_blank" style="color:#6d5941;font-weight:600;text-decoration:underline;">
-            📎 ${doc.name}
+          <a href="${safeActionUrl(doc.url)}" target="_blank" rel="noopener noreferrer" style="color:#6d5941;font-weight:600;text-decoration:underline;">
+            📎 ${escapeHtml(doc.name)}
           </a>
         </li>`
       )
@@ -512,7 +549,7 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
 
 ${docsHtml}
 
-<a href="${actionUrl}" class="cta">View in PROVENTA</a>
+<a href="${safeActionUrl(actionUrl)}" class="cta">View in PROVENTA</a>
 
 <p style="font-size:13px;color:#928f88;margin-top:24px;">
   Your service is secured under this reference. If you require schedule modifications or additional concierge assistance, reply directly to this email or reach your dedicated desk.
