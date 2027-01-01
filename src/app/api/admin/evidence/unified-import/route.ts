@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
 
     const { importType, inputFormat, rawContent, provenance, dryRun, sourceId, localityIdMap } = parsed.data;
 
-    // Fetch existing VERIFIED deed/RERA keys read-only to prevent silent overwrites
+    // Fetch existing VERIFIED/APPROVED keys read-only to prevent silent overwrites
     const [verifiedDeeds, verifiedProjects] = await Promise.all([
       importType === 'REGISTERED_DEEDS'
         ? db.propertyTransaction.findMany({
@@ -96,9 +96,14 @@ export async function POST(req: NextRequest) {
       importType === 'GUJRERA_DISCLOSURES'
         ? db.project.findMany({
             where: { adminApprovalStatus: 'APPROVED', normalizedReraKey: { not: null } },
-            select: { normalizedReraKey: true },
+            select: { slug: true, normalizedReraKey: true },
           })
-        : Promise.resolve([]),
+        : importType === 'PROJECT_CATALOGUE'
+          ? db.project.findMany({
+              where: { adminApprovalStatus: 'APPROVED' },
+              select: { slug: true, normalizedReraKey: true },
+            })
+          : Promise.resolve([]),
     ]);
 
     const validation = validateUnifiedImportBatch({
@@ -107,7 +112,8 @@ export async function POST(req: NextRequest) {
       rawContent,
       inputFormat,
       existingVerifiedDeedKeys: new Set(verifiedDeeds.map((d) => d.deedIdentityKey!).filter(Boolean)),
-      existingVerifiedReraKeys: new Set(verifiedProjects.map((p) => p.normalizedReraKey!).filter(Boolean)),
+      existingVerifiedReraKeys: new Set(verifiedProjects.map((p) => p.normalizedReraKey).filter((k): k is string => Boolean(k))),
+      existingApprovedProjectSlugs: new Set(verifiedProjects.map((p) => p.slug.trim().toLowerCase()).filter(Boolean)),
     });
 
     if (!validation.rightsAllowed) {

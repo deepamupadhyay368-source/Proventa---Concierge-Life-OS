@@ -259,6 +259,7 @@ export function validateUnifiedImportBatch(params: {
   inputFormat: 'CSV' | 'JSON';
   existingVerifiedDeedKeys?: ReadonlySet<string>;
   existingVerifiedReraKeys?: ReadonlySet<string>;
+  existingApprovedProjectSlugs?: ReadonlySet<string>;
 }): UnifiedValidationReport {
   const fileChecksumSha256 = computeBatchChecksumSha256(params.rawContent);
   const batchId = `GJ-BATCH-${params.importType.slice(0, 4)}-${fileChecksumSha256.slice(0, 12).toUpperCase()}`;
@@ -582,6 +583,17 @@ export function validateUnifiedImportBatch(params: {
         rowHasError = true;
       }
       if (!rowHasError) {
+        const normalizedSlug = slug.trim().toLowerCase();
+        const normRera = reraNumber ? normalizeReraRegistrationNo(reraNumber) : null;
+        if (params.existingApprovedProjectSlugs?.has(normalizedSlug)) {
+          issues.push({ rowIndex: rowNo, field: 'slug', severity: 'CONFLICT', code: 'VERIFIED_RECORD_PROTECTED', message: `Existing APPROVED project '${slug}' cannot be overwritten silently.` });
+          rowHasConflict = true;
+        } else if (normRera && params.existingVerifiedReraKeys?.has(normRera)) {
+          issues.push({ rowIndex: rowNo, field: 'reraNumber', severity: 'CONFLICT', code: 'VERIFIED_RECORD_PROTECTED', message: `Existing APPROVED RERA project ${normRera} cannot be overwritten silently.` });
+          rowHasConflict = true;
+        }
+      }
+      if (!rowHasError && !rowIsDuplicate && !rowHasConflict) {
         normalizedRows.push({ name, slug, developer: developer || null, reraNumber: reraNumber || null, localitySlug: str('localitySlug') || null, adminApprovalStatus: 'PENDING_REVIEW' });
       }
     }

@@ -4,12 +4,14 @@ import {
   GUJARAT_IMPORT_TEMPLATES,
   GUJARAT_LAWFUL_ACQUISITION_REGISTER,
   canApproveOfficialTransactionData,
+  commitUnifiedImportBatch,
   computeBatchChecksumSha256,
   isValidGujaratReraId,
   normalizeAreaToSqFt,
   parseUnifiedCsv,
   validateUnifiedImportBatch,
 } from '@/lib/data-intelligence/gujarat-unified-ingestion';
+import type { PrismaClient } from '@prisma/client';
 import { selectValuationMethodologies } from '@/lib/valuation-intelligence/methodology-selector';
 import { reconcileValuation } from '@/lib/valuation-intelligence/reconciliation-engine';
 import { runSalesComparisonEngine } from '@/lib/valuation-intelligence/engines/sales-comparison-engine';
@@ -18,7 +20,8 @@ const { mockGetSession, mockDb, mockProcessEvidenceAction } = vi.hoisted(() => (
   mockGetSession: vi.fn(),
   mockDb: {
     propertyTransaction: { findMany: vi.fn().mockResolvedValue([]), create: vi.fn() },
-    project: { findMany: vi.fn().mockResolvedValue([]), upsert: vi.fn() },
+    project: { findMany: vi.fn().mockResolvedValue([]), findUnique: vi.fn(), upsert: vi.fn() },
+    locality: { findUnique: vi.fn() },
     sourceDocument: { upsert: vi.fn() },
     sroOffice: { upsert: vi.fn() },
     localityAlias: { upsert: vi.fn() },
@@ -419,5 +422,129 @@ describe('Master 5.14A — Server-Side Import Safety & RBAC Guarantees', () => {
         reason: expect.stringContaining('[NEEDS_CORRECTION]'),
       })
     );
+  });
+});
+
+describe('Master 5.14B — PROJECT_CATALOGUE Dry-Run Conflict Accuracy', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockDb.propertyTransaction.findMany.mockResolvedValue([]);
+    mockDb.project.findMany.mockResolvedValue([]);
+    mockDb.sourceDocument.upsert.mockResolvedValue({ id: 'doc-514b' });
+  });
+
+  const makeReq = (url: string, body: unknown) =>
+    new NextRequest(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+  it('20. counts existing APPROVED project slugs (case-insensitive) and RERA keys as conflicts and excludes them from normalizedRows', () => {
+    const csv = [
+      'slug,name,developer,reraNumber,localitySlug',
+      'Approved-Skyline,Approved Skyline,Dev A,,shela',
+      'new-slug-same-rera,Renamed Approved Project,Dev B,PR/GJ/AHMEDABAD/SANAND/AUDA/RAA00099/010126,shela',
+      'fresh-project-gota,Fresh Project,Dev C,,gota',
+    ].join('\n');
+
+    const res = validateUnifiedImportBatch({
+      importType: 'PROJECT_CATALOGUE',
+      provenance: AUTHORISED_PROVENANCE,
+      rawContent: csv,
+      inputFormat: 'CSV',
+      existingApprovedProjectSlugs: new Set(['approved-skyline']),
+      existingVerifiedReraKeys: new Set(['PR/GJ/AHMEDABAD/SANAND/AUDA/RAA00099/010126']),
+    });
+
+    expect(res.totalRows).toBe(3);
+    expect(res.validRowsCount).toBe(1);
+    expect(res.conflictRowsCount).toBe(2);
+    expect(res.errorRowsCount).toBe(0);
+    expect(res.normalizedRows).toHaveLength(1);
+    expect(res.normalizedRows[0]?.slug).toBe('fresh-project-gota');
+    expect(res.issues.filter((i) => i.severity === 'CONFLICT' && i.code === 'VERIFIED_RECORD_PROTECTED')).toHaveLength(2);
+  });
+
+  it('21. dryRun reports APPROVED PROJECT_CATALOGUE records (including null normalizedReraKey) as conflicts with zero database writes', async () => {
+    mockGetSession.mockResolvedValue({ user: { id: 'adm-1', email: 'admin@example.com', roles: ['ADMIN'] } });
+    mockDb.project.findMany.mockResolvedValue([{ slug: 'approved-skyline', normalizedReraKey: null }]);
+
+    const res = await unifiedImportPost(
+      makeReq('http://localhost/api/admin/evidence/unified-import', {
+        importType: 'PROJECT_CATALOGUE',
+        inputFormat: 'CSV',
+        dryRun: true,
+        provenance: AUTHORISED_PROVENANCE,
+        rawContent: [
+          'slug,name,developer,reraNumber,localitySlug',
+          'approved-skyline,Attempted Overwrite,New Dev,,shela',
+          'new-residence-bopal,New Residence,Safe Dev,,south-bopal',
+        ].join('\n'),
+      })
+    );
+
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(mockDb.project.findMany).toHaveBeenCalledWith({
+      where: { adminApprovalStatus: 'APPROVED' },
+      select: { slug: true, normalizedReraKey: true },
+    });
+    expect(json.dryRun).toBe(true);
+    expect(json.validation.conflictRowsCount).toBe(1);
+    expect(json.validation.validRowsCount).toBe(1);
+    expect(json.validation.normalizedRows).toHaveLength(1);
+    expect(mockDb.sourceDocument.upsert).not.toHaveBeenCalled();
+    expect(mockDb.project.upsert).not.toHaveBeenCalled();
+    expect(mockDb.propertyTransaction.create).not.toHaveBeenCalled();
+  });
+
+  it('22. commit (dryRun=false) returns 422 and performs zero writes when PROJECT_CATALOGUE hits an APPROVED record', async () => {
+    mockGetSession.mockResolvedValue({ user: { id: 'adm-1', email: 'admin@example.com', roles: ['SUPER_ADMIN'] } });
+    mockDb.project.findMany.mockResolvedValue([{ slug: 'approved-skyline', normalizedReraKey: null }]);
+
+    const res = await unifiedImportPost(
+      makeReq('http://localhost/api/admin/evidence/unified-import', {
+        importType: 'PROJECT_CATALOGUE',
+        inputFormat: 'CSV',
+        dryRun: false,
+        sourceId: 'src-proj-1',
+        provenance: AUTHORISED_PROVENANCE,
+        rawContent: [
+          'slug,name,developer,reraNumber,localitySlug',
+          'approved-skyline,Attempted Overwrite,New Dev,,shela',
+          'new-residence-bopal,New Residence,Safe Dev,,south-bopal',
+        ].join('\n'),
+      })
+    );
+
+    expect(res.status).toBe(422);
+    const json = await res.json();
+    expect(json.code).toBe('BATCH_VALIDATION_FAILED');
+    expect(json.validation.conflictRowsCount).toBe(1);
+    expect(mockDb.sourceDocument.upsert).not.toHaveBeenCalled();
+    expect(mockDb.project.upsert).not.toHaveBeenCalled();
+  });
+
+  it('23. preserves commit-time overwrite protection if commitUnifiedImportBatch encounters an APPROVED project', async () => {
+    mockDb.project.findUnique.mockResolvedValue({ id: 'proj-approved-1', adminApprovalStatus: 'APPROVED' });
+
+    const report = validateUnifiedImportBatch({
+      importType: 'PROJECT_CATALOGUE',
+      provenance: AUTHORISED_PROVENANCE,
+      rawContent: 'slug,name,developer,reraNumber,localitySlug\napproved-skyline,Overwrite Attempt,New Dev,,shela',
+      inputFormat: 'CSV',
+    });
+
+    const result = await commitUnifiedImportBatch({
+      db: mockDb as unknown as PrismaClient,
+      report,
+      provenance: AUTHORISED_PROVENANCE,
+      performedByUserId: 'adm-1',
+      sourceId: 'src-proj-1',
+    });
+
+    expect(result.committed).toBe(0);
+    expect(mockDb.project.upsert).not.toHaveBeenCalled();
   });
 });
