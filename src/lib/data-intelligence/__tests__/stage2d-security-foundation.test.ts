@@ -46,7 +46,13 @@ describe('Stage 2D Prompt 1 — Zero-AWS Storage & Security Verification', () =>
     const nextCfg = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
     expect(nextCfg).not.toContain('amazonaws.com');
     expect(nextCfg).not.toContain("'unsafe-eval'");
-    expect(nextCfg).toContain("frame-ancestors 'none'");
+    expect(nextCfg).toContain("X-Frame-Options");
+    expect(nextCfg).toContain("DENY");
+
+    // Authoritative per-request nonce CSP moved to src/lib/security/csp.ts (attached by src/middleware.ts)
+    const cspMod = fs.readFileSync(path.join(root, 'src/lib/security/csp.ts'), 'utf8');
+    expect(cspMod).toContain("frame-ancestors 'none'");
+    expect(cspMod).toContain("object-src 'none'");
   });
 
   it('rejects any amazonaws.com endpoint via R2_ENDPOINT fail-closed guard', () => {

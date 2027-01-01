@@ -23,27 +23,76 @@ interface LocalityCoverageItem {
   name: string;
   city: string;
   zone: string | null;
+  entityKind?: string;
+  corridors?: Array<{ slug: string; name: string; isPrimaryCorridor: boolean }>;
   totalRecords: number;
   verifiedTransactionsCount: number;
+  avmEligibleTransactionsCount?: number;
   pendingTransactionsCount: number;
+  needsHumanReviewTransactionsCount?: number;
+  duplicateTransactionsCount?: number;
+  supersededTransactionsCount?: number;
   verifiedListingsCount: number;
   pendingListingsCount: number;
   verifiedJantriCount: number;
+  activeJantriEdition?: string | null;
   totalProjects: number;
   valuationEligibility: 'VERIFIED_VALUATION_ELIGIBLE' | 'PRELIMINARY_CALIBRATION' | 'INSUFFICIENT_DATA' | 'RESTRICTED';
   valuationReady: boolean;
   evidenceGaps: string[];
-  projects: Array<{ id: string; name: string; slug: string; valuationEligibility: string }>;
-  updatedAt: string;
+  projects?: Array<{ id: string; name: string; slug: string; valuationEligibility: string }>;
+  updatedAt?: string;
+}
+
+interface PlatformSummary {
+  localitiesTotal: number;
+  ahmedabadLocalities: number;
+  gandhinagarLocalities: number;
+  industrialBeltsConfigured: string[];
+  corridorsTotal: number;
+  sroOfficesTotal: number;
+  transactions: {
+    verified: number;
+    avmEligible: number;
+    pending: number;
+    needsHumanReview: number;
+    duplicate: number;
+    rejected: number;
+    superseded: number;
+  };
+  jantriByCategory: {
+    totalBenchmarks: number;
+    residentialApartment: number;
+    residentialLand: number;
+    commercialShop: number;
+    commercialOffice: number;
+    industrial: number;
+  };
+  gujrera: {
+    sourcesRegistered: number;
+    importBatchesTotal: number;
+    disclosuresTotal: number;
+    developerSnapshotsTotal: number;
+    restrictedSources: number;
+  };
+  sourceFreshness: {
+    totalSources: number;
+    approvedSources: number;
+    oldestVerifiedDate: string | null;
+    newestVerifiedDate: string | null;
+    staleSourcesOver180Days: number;
+  };
 }
 
 const PRIORITY_LOCALITY_SLUGS = ['south-bopal', 'shela', 'gota', 'science-city'];
+const PLANNED_INDUSTRIAL_SLUGS = ['sanand', 'changodar'];
 
 export default function AdminCoverageDashboardPage() {
   const [coverageData, setCoverageData] = useState<LocalityCoverageItem[]>([]);
+  const [platformSummary, setPlatformSummary] = useState<PlatformSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [reassessingLocalityId, setReassessingLocalityId] = useState<string | null>(null);
-  const [filterScope, setFilterScope] = useState<'PRIORITY' | 'ALL'>('PRIORITY');
+  const [filterScope, setFilterScope] = useState<'PRIORITY' | 'INDUSTRIAL' | 'ALL'>('ALL');
   const [filterEligibility, setFilterEligibility] = useState<string>('ALL');
 
   const loadCoverage = async () => {
@@ -53,6 +102,7 @@ export default function AdminCoverageDashboardPage() {
       const json = await res.json();
       if (json.success && json.data) {
         setCoverageData(json.data);
+        if (json.platformSummary) setPlatformSummary(json.platformSummary);
       }
     } catch (err) {
       console.error('Failed to load coverage dashboard data:', err);
@@ -82,6 +132,13 @@ export default function AdminCoverageDashboardPage() {
 
   const filteredLocalities = coverageData.filter((loc) => {
     if (filterScope === 'PRIORITY' && !PRIORITY_LOCALITY_SLUGS.includes(loc.slug)) {
+      return false;
+    }
+    if (
+      filterScope === 'INDUSTRIAL' &&
+      loc.entityKind !== 'INDUSTRIAL_BELT' &&
+      !PLANNED_INDUSTRIAL_SLUGS.includes(loc.slug)
+    ) {
       return false;
     }
     if (filterEligibility !== 'ALL' && loc.valuationEligibility !== filterEligibility) {
@@ -173,9 +230,64 @@ export default function AdminCoverageDashboardPage() {
         </div>
       </div>
 
+      {/* Master 5.14 Platform Coverage Dimensions */}
+      {platformSummary && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+          <div className="p-4 bg-[#111722] border border-[#1E2736] space-y-1.5">
+            <span className="text-[10px] font-bold text-[#C8A96E] uppercase block">Geography &amp; SRO Offices</span>
+            <div className="text-[#F4EFE6]">
+              Localities: <strong>{platformSummary.localitiesTotal}</strong> ({platformSummary.ahmedabadLocalities} AHM / {platformSummary.gandhinagarLocalities} GND)
+            </div>
+            <div className="text-[#C4BCB0]">
+              SRO Offices: {platformSummary.sroOfficesTotal} &bull; Corridors: {platformSummary.corridorsTotal}
+            </div>
+            <div className="text-[10px] text-[#8A8374]">
+              Industrial belts: {platformSummary.industrialBeltsConfigured.length ? platformSummary.industrialBeltsConfigured.join(', ') : 'Sanand, Changodar (planned)'}
+            </div>
+          </div>
+
+          <div className="p-4 bg-[#111722] border border-[#1E2736] space-y-1.5">
+            <span className="text-[10px] font-bold text-[#C8A96E] uppercase block">Jantri Coverage by Category</span>
+            <div className="text-[#F4EFE6]">Total Benchmarks: <strong>{platformSummary.jantriByCategory.totalBenchmarks}</strong></div>
+            <div className="text-[#C4BCB0]">
+              Apt: {platformSummary.jantriByCategory.residentialApartment} &bull; Land: {platformSummary.jantriByCategory.residentialLand} &bull; Shop: {platformSummary.jantriByCategory.commercialShop}
+            </div>
+            <div className="text-[10px] text-[#8A8374]">
+              Office: {platformSummary.jantriByCategory.commercialOffice} &bull; Industrial: {platformSummary.jantriByCategory.industrial}
+            </div>
+          </div>
+
+          <div className="p-4 bg-[#111722] border border-[#1E2736] space-y-1.5">
+            <span className="text-[10px] font-bold text-[#C8A96E] uppercase block">GujRERA &amp; Governance</span>
+            <div className="text-[#F4EFE6]">
+              Disclosures: <strong>{platformSummary.gujrera.disclosuresTotal}</strong> &bull; Batches: {platformSummary.gujrera.importBatchesTotal}
+            </div>
+            <div className="text-[#C4BCB0]">
+              Sources: {platformSummary.gujrera.sourcesRegistered} ({platformSummary.gujrera.restrictedSources} restricted)
+            </div>
+            <div className="text-[10px] text-[#8A8374]">
+              Rejected: {platformSummary.transactions.rejected} &bull; Duplicates: {platformSummary.transactions.duplicate}
+            </div>
+          </div>
+
+          <div className="p-4 bg-[#111722] border border-[#1E2736] space-y-1.5">
+            <span className="text-[10px] font-bold text-[#C8A96E] uppercase block">Source Freshness</span>
+            <div className="text-[#F4EFE6]">
+              Approved: <strong>{platformSummary.sourceFreshness.approvedSources}</strong> / {platformSummary.sourceFreshness.totalSources}
+            </div>
+            <div className="text-[#C4BCB0]">
+              Stale (&gt;180d): {platformSummary.sourceFreshness.staleSourcesOver180Days}
+            </div>
+            <div className="text-[10px] text-[#8A8374]">
+              Latest: {platformSummary.sourceFreshness.newestVerifiedDate ? new Date(platformSummary.sourceFreshness.newestVerifiedDate).toLocaleDateString('en-IN') : 'None'}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Filter and Scope Controls */}
       <div className="bg-[#111722] border border-[#1E2736] p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono font-bold uppercase text-[11px] text-[#F4EFE6]">Geographic Focus:</span>
           <button
             onClick={() => setFilterScope('PRIORITY')}
@@ -185,7 +297,17 @@ export default function AdminCoverageDashboardPage() {
                 : 'bg-[#0D131D] text-[#C4BCB0] hover:text-[#F4EFE6]'
             }`}
           >
-            Phase 1 Scope (Bopal, Shela, Gota, Science City)
+            Phase 1 Residential
+          </button>
+          <button
+            onClick={() => setFilterScope('INDUSTRIAL')}
+            className={`px-3 py-1 font-mono text-xs uppercase font-bold tracking-wider cursor-pointer ${
+              filterScope === 'INDUSTRIAL'
+                ? 'bg-[#C8A96E] text-[#0A0E14]'
+                : 'bg-[#0D131D] text-[#C4BCB0] hover:text-[#F4EFE6]'
+            }`}
+          >
+            Industrial (Sanand / Changodar)
           </button>
           <button
             onClick={() => setFilterScope('ALL')}
@@ -195,7 +317,7 @@ export default function AdminCoverageDashboardPage() {
                 : 'bg-[#0D131D] text-[#C4BCB0] hover:text-[#F4EFE6]'
             }`}
           >
-            All Ahmedabad &amp; Gandhinagar ({coverageData.length})
+            All Localities ({coverageData.length})
           </button>
         </div>
 
@@ -320,7 +442,7 @@ export default function AdminCoverageDashboardPage() {
                     <span className="text-lg font-bold text-[#F4EFE6]">{loc.totalRecords}</span>
                     <span className="text-[10px] text-[#C4BCB0]">records</span>
                   </div>
-                  <span className="text-[10px] text-[#C4BCB0] block">Last audit: {new Date(loc.updatedAt).toLocaleDateString('en-IN')}</span>
+                  <span className="text-[10px] text-[#C4BCB0] block">Last audit: {loc.updatedAt ? new Date(loc.updatedAt).toLocaleDateString('en-IN') : 'Live'}</span>
                 </div>
               </div>
 

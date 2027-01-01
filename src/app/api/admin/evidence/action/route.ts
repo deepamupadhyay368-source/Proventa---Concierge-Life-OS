@@ -1,6 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth/session';
 import { processEvidenceAction } from '@/lib/real-estate/evidence-service';
+import { canApproveOfficialTransactionData } from '@/lib/data-intelligence/gujarat-unified-ingestion';
+
+const ACTION_ALIAS_MAP: Record<string, 'APPROVE' | 'REJECT' | 'FLAG' | 'CORRECT'> = {
+  APPROVE: 'APPROVE',
+  VERIFY: 'APPROVE',
+  REJECT: 'REJECT',
+  FLAG: 'FLAG',
+  NEEDS_CORRECTION: 'FLAG',
+  REQUEST_CORRECTION: 'FLAG',
+  RESTRICT_SOURCE: 'FLAG',
+  CORRECT: 'CORRECT',
+};
 
 export async function POST(req: NextRequest) {
   try {
@@ -13,13 +25,10 @@ export async function POST(req: NextRequest) {
     }
 
     const userRoles = (session.user.roles as string[]) || [];
-    const isAuthorized = userRoles.some((r) =>
-      ['SUPER_ADMIN', 'ADMIN', 'FOUNDER', 'MODERATOR'].includes(r)
-    );
-
-    if (!isAuthorized) {
+    // Strict governance RBAC: ordinary customers and non-governance roles cannot approve official transaction data
+    if (!canApproveOfficialTransactionData(userRoles)) {
       return NextResponse.json(
-        { success: false, error: 'Forbidden: Admin privileges required', code: 'FORBIDDEN' },
+        { success: false, error: 'Forbidden: Authorized governance role required to review official data', code: 'FORBIDDEN' },
         { status: 403 }
       );
     }
@@ -34,27 +43,38 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!entityId) {
+    if (!entityId || typeof entityId !== 'string') {
       return NextResponse.json(
         { success: false, error: 'entityId is required' },
         { status: 400 }
       );
     }
 
-    if (!action || !['APPROVE', 'REJECT', 'FLAG', 'CORRECT'].includes(action)) {
+    const normalizedAction = ACTION_ALIAS_MAP[String(action || '').toUpperCase()];
+    if (!normalizedAction) {
       return NextResponse.json(
-        { success: false, error: 'Invalid action (APPROVE, REJECT, FLAG, or CORRECT)' },
+        {
+          success: false,
+          error: 'Invalid action (APPROVE, VERIFY, REJECT, FLAG, NEEDS_CORRECTION, REQUEST_CORRECTION, RESTRICT_SOURCE, or CORRECT)',
+        },
         { status: 400 }
       );
     }
+
+    const taggedReason =
+      action === 'NEEDS_CORRECTION' || action === 'REQUEST_CORRECTION'
+        ? `[NEEDS_CORRECTION] ${reason || 'Correction requested by reviewer.'}`
+        : action === 'RESTRICT_SOURCE'
+          ? `[RESTRICTED_SOURCE] ${reason || 'Source usage restricted pending legal confirmation.'}`
+          : reason;
 
     const ipAddress = req.headers.get('x-forwarded-for')?.split(',')[0].trim();
 
     const result = await processEvidenceAction({
       entityType,
       entityId,
-      action,
-      reason,
+      action: normalizedAction,
+      reason: taggedReason,
       correctionData,
       reviewerUserId: session.user.id,
       reviewerEmail: session.user.email || undefined,
@@ -63,9 +83,12 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
+      decision: String(action || normalizedAction).toUpperCase(),
+      reviewedBy: session.user.id,
+      reviewedAt: new Date().toISOString(),
       data: result,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[API admin/evidence/action POST]', error);
     return NextResponse.json(
       { success: false, error: 'Evidence action processing failure' },

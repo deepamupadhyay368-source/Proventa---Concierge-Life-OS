@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { assessLocalityCoverage } from '@/lib/real-estate/evidence-service';
-import { computeCanonicalLocalityCoverage } from '@/lib/data-intelligence/locality-coverage';
+import { computeGujaratPlatformCoverage } from '@/lib/data-intelligence/gujarat-coverage-summary';
+import { canApproveOfficialTransactionData } from '@/lib/data-intelligence/gujarat-unified-ingestion';
 
 export async function GET(req: NextRequest) {
   try {
@@ -15,13 +16,9 @@ export async function GET(req: NextRequest) {
     }
 
     const userRoles = (session.user.roles as string[]) || [];
-    const isAuthorized = userRoles.some((r) =>
-      ['SUPER_ADMIN', 'ADMIN', 'FOUNDER', 'MODERATOR'].includes(r)
-    );
-
-    if (!isAuthorized) {
+    if (!canApproveOfficialTransactionData(userRoles)) {
       return NextResponse.json(
-        { success: false, error: 'Forbidden: Admin privileges required', code: 'FORBIDDEN' },
+        { success: false, error: 'Forbidden: Governance privileges required', code: 'FORBIDDEN' },
         { status: 403 }
       );
     }
@@ -34,8 +31,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: true, data: assessment });
     }
 
-    const canonical = await computeCanonicalLocalityCoverage(db);
-    const summary = canonical.map((loc) => ({
+    const { localities, platformSummary } = await computeGujaratPlatformCoverage(db);
+    const summary = localities.map((loc) => ({
       id: loc.id,
       slug: loc.slug,
       name: loc.name,
@@ -64,9 +61,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       success: true,
       data: summary,
+      platformSummary,
       count: summary.length,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[API admin/evidence/coverage GET]', error);
     return NextResponse.json(
       { success: false, error: 'Coverage assessment failure' },
