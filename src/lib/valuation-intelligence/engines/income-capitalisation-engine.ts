@@ -28,6 +28,9 @@ export interface IncomeCapitalisationInput {
   localCapRateEvidenceNote: string;
   /** Optional Commercial / Industrial lease metadata (never invented if omitted). */
   leaseStructure?: 'GROSS' | 'MODIFIED_GROSS' | 'TRIPLE_NET' | null;
+  /** Must be true (with VERIFIED_LEASE) before INR 0 landlord opex is permitted for TRIPLE_NET. */
+  leaseExpenseResponsibilityConfirmed?: boolean | null;
+  leaseTermsEvidenceNote?: string | null;
   occupancyRatePct?: number | null;
   remainingLeaseTermYears?: number | null;
   annualEscalationPct?: number | null;
@@ -133,14 +136,20 @@ export function runIncomeCapitalisationEngine(params: {
     (input.otherRecurringCostsAnnualRupees ?? 0);
 
   const isTripleNet = input.leaseStructure === 'TRIPLE_NET';
+  const tripleNetOpexConfirmed =
+    isTripleNet &&
+    input.rentEvidenceSource === 'VERIFIED_LEASE' &&
+    input.leaseExpenseResponsibilityConfirmed === true;
+  const unconfirmedTripleNet = isTripleNet && !tripleNetOpexConfirmed && itemisedOpex === 0 && input.operatingExpensesAnnualRupees == null;
+
   const totalOpexRupees =
     itemisedOpex > 0
       ? itemisedOpex
       : input.operatingExpensesAnnualRupees !== undefined && input.operatingExpensesAnnualRupees !== null
         ? input.operatingExpensesAnnualRupees
-        : isTripleNet
-          ? 0 // Triple-net (NNN) industrial/commercial tenants bear operating costs directly; disclosed below
-          : egiRupees * 0.15; // Explicitly disclosed 15% benchmark opex allowance if unitemised
+        : tripleNetOpexConfirmed
+          ? 0 // Permitted ONLY when VERIFIED_LEASE + explicit confirmation of tenant opex responsibility
+          : egiRupees * 0.15; // Conservative 15% benchmark opex allowance whenever responsibility is unconfirmed/unitemised
 
   const rawNoiRupees = egiRupees - totalOpexRupees;
   const noiRupees = Math.max(0, rawNoiRupees);
@@ -167,12 +176,13 @@ export function runIncomeCapitalisationEngine(params: {
     }
   }
 
-  const evidenceScore =
+  const baseEvidenceScore =
     input.rentEvidenceSource === 'VERIFIED_LEASE'
       ? 88
       : input.rentEvidenceSource === 'MARKET_RENTAL_COMPS'
         ? 76
         : 52;
+  const evidenceScore = unconfirmedTripleNet ? Math.min(baseEvidenceScore, 60) : baseEvidenceScore;
 
   const limitations: string[] = [];
   if (input.rentEvidenceSource === 'ASKING_RENT_ONLY') {
@@ -182,9 +192,11 @@ export function runIncomeCapitalisationEngine(params: {
   }
   if (itemisedOpex === 0 && input.operatingExpensesAnnualRupees == null) {
     limitations.push(
-      isTripleNet
-        ? 'TRIPLE_NET (NNN) lease structure specified without itemised landlord expenses; INR 0 landlord operating-expense allowance assumed (verify CAM/insurance recoveries).'
-        : 'Operating expenses were not itemised; a 15% EGI operating-expense allowance was applied.'
+      tripleNetOpexConfirmed
+        ? `TRIPLE_NET (NNN) confirmed via VERIFIED_LEASE${input.leaseTermsEvidenceNote ? ` (${input.leaseTermsEvidenceNote})` : ''}; INR 0 landlord operating-expense allowance applied (verify structural capex & CAM recoveries).`
+        : unconfirmedTripleNet
+          ? 'HUMAN_REVIEW_REQUIRED: TRIPLE_NET claimed without VERIFIED_LEASE and confirmed expense-responsibility clause; conservative 15% EGI operating-expense allowance applied to avoid overstating NOI or capital value.'
+          : 'Operating expenses were not itemised; a 15% EGI operating-expense allowance was applied.'
     );
   }
   if (rawNoiRupees < 0) {
@@ -224,6 +236,7 @@ export function runIncomeCapitalisationEngine(params: {
       localCapRatePct: input.localCapRatePct,
       grossYieldPct,
       leaseStructure: input.leaseStructure ?? null,
+      opexResponsibilityVerified: itemisedOpex > 0 || input.operatingExpensesAnnualRupees != null || tripleNetOpexConfirmed,
       occupancyRatePct: input.occupancyRatePct ?? null,
       remainingLeaseTermYears: input.remainingLeaseTermYears ?? null,
       annualEscalationPct: input.annualEscalationPct ?? null,

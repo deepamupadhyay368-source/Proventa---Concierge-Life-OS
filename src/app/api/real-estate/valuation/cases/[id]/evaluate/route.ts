@@ -108,6 +108,8 @@ const evaluateSchema = z.object({
       localCapRatePct: z.number().positive().max(100),
       localCapRateEvidenceNote: z.string().min(3),
       leaseStructure: z.enum(['GROSS', 'MODIFIED_GROSS', 'TRIPLE_NET']).optional().nullable(),
+      leaseExpenseResponsibilityConfirmed: z.boolean().optional().nullable(),
+      leaseTermsEvidenceNote: z.string().min(3).optional().nullable(),
       occupancyRatePct: z.number().min(0).max(100).optional().nullable(),
       remainingLeaseTermYears: z.number().nonnegative().optional().nullable(),
       annualEscalationPct: z.number().min(-10).max(30).optional().nullable(),
@@ -130,6 +132,8 @@ const evaluateSchema = z.object({
       economicObsolescencePct: z.number().min(0).max(40).optional().nullable(),
       plantAndMachineryValueRupees: z.number().positive().optional().nullable(),
       plantAndMachineryEvidenceSource: z.string().min(3).optional().nullable(),
+      plantAndMachineryExcludesBuildingAndLand: z.boolean().optional().nullable(),
+      plantAndMachineryIncludesEmbeddedMep: z.boolean().optional().nullable(),
     })
     .optional()
     .nullable(),

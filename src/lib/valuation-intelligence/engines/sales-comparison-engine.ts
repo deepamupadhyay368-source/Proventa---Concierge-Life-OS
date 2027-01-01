@@ -32,6 +32,7 @@ export interface AskingPriceCalibration {
 }
 
 export const MIN_VERIFIED_COMPARABLES = 3;
+export const MAX_TOTAL_NET_PHYSICAL_ADJUSTMENT_PCT = 25;
 
 export interface ComparablePropertyRecord {
   id: string;
@@ -253,14 +254,22 @@ export function runSalesComparisonEngine(params: {
     const signedAreaDiff = (comp.areaSqFt - subject.areaSqFt) / subject.areaSqFt;
     const areaScalePct = Number(Math.max(-8, Math.min(8, signedAreaDiff * 6)).toFixed(2));
 
-    // Only adjust age/condition/quality/floor when BOTH subject and comparable supply the attribute (no silent defaults)
+    // Only adjust age/condition/quality/floor when BOTH subject and comparable supply valid attributes (no silent defaults)
     const rawAgePct =
-      subject.buildingAgeYears != null && comp.buildingAgeYears != null
+      subject.buildingAgeYears != null &&
+      comp.buildingAgeYears != null &&
+      Number.isFinite(subject.buildingAgeYears) &&
+      Number.isFinite(comp.buildingAgeYears) &&
+      subject.buildingAgeYears >= 0 &&
+      comp.buildingAgeYears >= 0
         ? (comp.buildingAgeYears - subject.buildingAgeYears) * 0.6
         : 0;
     const rawCondPct =
-      subject.condition != null && comp.condition != null
-        ? ((CONDITION_RANK[subject.condition] ?? 2) - (CONDITION_RANK[comp.condition] ?? 2)) * 2.5
+      subject.condition != null &&
+      comp.condition != null &&
+      subject.condition in CONDITION_RANK &&
+      comp.condition in CONDITION_RANK
+        ? (CONDITION_RANK[subject.condition] - CONDITION_RANK[comp.condition]) * 2.5
         : 0;
     const combinedAgeCond =
       rawAgePct !== 0 && rawCondPct !== 0 && Math.sign(rawAgePct) === Math.sign(rawCondPct)
@@ -270,7 +279,12 @@ export function runSalesComparisonEngine(params: {
 
     const sector = classifyValuationSector(subject.assetCategory);
     let floorPct = 0;
-    if (subject.floor != null && comp.floor != null) {
+    if (
+      subject.floor != null &&
+      comp.floor != null &&
+      Number.isFinite(subject.floor) &&
+      Number.isFinite(comp.floor)
+    ) {
       if (subject.assetCategory === 'RETAIL') {
         // Retail ground-floor usability premium vs upper floors
         const subjGround = subject.floor === 0 ? 1 : 0;
@@ -284,37 +298,27 @@ export function runSalesComparisonEngine(params: {
     }
 
     const qualityDiff =
-      subject.constructionQuality != null && comp.constructionQuality != null
-        ? (QUALITY_RANK[subject.constructionQuality] ?? 1) - (QUALITY_RANK[comp.constructionQuality] ?? 1)
+      subject.constructionQuality != null &&
+      comp.constructionQuality != null &&
+      subject.constructionQuality in QUALITY_RANK &&
+      comp.constructionQuality in QUALITY_RANK
+        ? QUALITY_RANK[subject.constructionQuality] - QUALITY_RANK[comp.constructionQuality]
         : 0;
     const qualityPct = Number((qualityDiff * 4).toFixed(2));
 
-    // Sector-specific physical attribute adjustments (applied ONLY when both sides provide evidence)
+    // Sector-specific physical attribute adjustments (applied ONLY when both sides provide valid positive finite evidence)
+    const isPos = (v: number | null | undefined): v is number =>
+      typeof v === 'number' && Number.isFinite(v) && v > 0;
     let sectorAttrRaw = 0;
-    if (
-      (sector === 'COMMERCIAL' || sector === 'INDUSTRIAL') &&
-      subject.frontageFt != null &&
-      comp.frontageFt != null &&
-      comp.frontageFt > 0
-    ) {
+    if ((sector === 'COMMERCIAL' || sector === 'INDUSTRIAL') && isPos(subject.frontageFt) && isPos(comp.frontageFt)) {
       const frontageRatio = (subject.frontageFt - comp.frontageFt) / comp.frontageFt;
       sectorAttrRaw += Math.max(-5, Math.min(5, frontageRatio * 4));
     }
-    if (
-      (sector === 'INDUSTRIAL' || sector === 'LAND_OR_SPECIALISED') &&
-      subject.roadWidthMeters != null &&
-      comp.roadWidthMeters != null &&
-      comp.roadWidthMeters > 0
-    ) {
+    if ((sector === 'INDUSTRIAL' || sector === 'LAND_OR_SPECIALISED') && isPos(subject.roadWidthMeters) && isPos(comp.roadWidthMeters)) {
       const roadDiff = subject.roadWidthMeters - comp.roadWidthMeters;
       sectorAttrRaw += Math.max(-4, Math.min(4, roadDiff * 0.25));
     }
-    if (
-      subject.assetCategory === 'WAREHOUSE_LOGISTICS' &&
-      subject.clearHeightFt != null &&
-      comp.clearHeightFt != null &&
-      comp.clearHeightFt > 0
-    ) {
+    if (subject.assetCategory === 'WAREHOUSE_LOGISTICS' && isPos(subject.clearHeightFt) && isPos(comp.clearHeightFt)) {
       const heightDiff = subject.clearHeightFt - comp.clearHeightFt;
       sectorAttrRaw += Math.max(-5, Math.min(5, heightDiff * 0.5));
     }
@@ -371,15 +375,23 @@ export function runSalesComparisonEngine(params: {
       }
     }
 
-    const totalNetAdjustmentPct = Number(
-      (areaScalePct + ageConditionNetPct + floorPct + qualityPct + sectorAttributePct + askingNegotiationAdjustmentPct).toFixed(2)
+    const rawPhysicalSumPct = areaScalePct + ageConditionNetPct + floorPct + qualityPct + sectorAttributePct;
+    const physicalCapApplied = Math.abs(rawPhysicalSumPct) > MAX_TOTAL_NET_PHYSICAL_ADJUSTMENT_PCT;
+    const cappedPhysicalSumPct = Number(
+      Math.max(-MAX_TOTAL_NET_PHYSICAL_ADJUSTMENT_PCT, Math.min(MAX_TOTAL_NET_PHYSICAL_ADJUSTMENT_PCT, rawPhysicalSumPct)).toFixed(2)
     );
+    if (physicalCapApplied && includedInVerifiedCalculation) {
+      exclusionReason = null;
+    }
+    const totalNetAdjustmentPct = Number((cappedPhysicalSumPct + askingNegotiationAdjustmentPct).toFixed(2));
     const adjustedRate = Number((originalRate * (1 + totalNetAdjustmentPct / 100)).toFixed(2));
     const rawWeight = Math.max(0.05, (relevanceScore / 100) * reliabilityWeight);
 
     return {
       comp,
       rawWeight,
+      physicalCapApplied,
+      rawPhysicalSumPct: Number(rawPhysicalSumPct.toFixed(2)),
       detail: {
         id: comp.id,
         label: comp.label,
@@ -436,9 +448,17 @@ export function runSalesComparisonEngine(params: {
     'Correlated age and condition adjustments combined with a 40% dampening guard and +/-12% cap to prevent double counting.',
     'Asking listings are strictly separated as indicative asking-market context (0% weight in verified registered-deed calculations).',
   ];
-  const limitations: string[] = scored
-    .filter((s) => !s.detail.isAskingListing && s.detail.exclusionReason)
-    .map((s) => `Excluded ${s.detail.label}: ${s.detail.exclusionReason}`);
+  const limitations: string[] = [
+    ...scored
+      .filter((s) => !s.detail.isAskingListing && s.detail.exclusionReason)
+      .map((s) => `Excluded ${s.detail.label}: ${s.detail.exclusionReason}`),
+    ...scored
+      .filter((s) => s.detail.includedInVerifiedCalculation && s.physicalCapApplied)
+      .map(
+        (s) =>
+          `Adjustment cap applied on ${s.detail.label}: raw physical adjustment (${s.rawPhysicalSumPct}%) capped at ±${MAX_TOTAL_NET_PHYSICAL_ADJUSTMENT_PCT}% — review comparability manually.`
+      ),
+  ];
 
   if (listingMatchingCount > 0 && hasValidCal) {
     assumptions.push(

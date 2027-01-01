@@ -29,9 +29,11 @@ export interface CostApproachInput {
   economicLifeYears?: number | null;
   functionalObsolescencePct?: number | null; // 0..40
   economicObsolescencePct?: number | null;   // 0..40
-  /** Optional industrial plant & machinery valuation — included ONLY when backed by documentary source. */
+  /** Optional industrial plant & machinery valuation — included ONLY when backed by documentary source AND confirmed separate from land/building/MEP. */
   plantAndMachineryValueRupees?: number | null;
   plantAndMachineryEvidenceSource?: string | null;
+  plantAndMachineryExcludesBuildingAndLand?: boolean | null;
+  plantAndMachineryIncludesEmbeddedMep?: boolean | null;
 }
 
 // Versioned Gujarat R&B SOR / CPWD 2025-26 Indicative Replacement Rates (INR / sq.ft built-up)
@@ -105,24 +107,46 @@ export function runCostApproachEngine(params: {
   const totalDepreciationRupees = physicalDepRupees + functionalObsRupees + economicObsRupees;
   const depreciatedImprovementsRupees = Math.max(0, replacementCostNewRupees - totalDepreciationRupees);
 
-  // Include industrial plant & machinery ONLY when both positive value AND documentary source are provided
-  const hasSupportedPlantMachinery =
+  const realEstateOnlyValueRupees = landValueRupees + depreciatedImprovementsRupees;
+
+  // Include industrial plant & machinery ONLY when backed by documentary source
+  // AND explicitly confirmed to exclude land, building structure, and embedded MEP/building services.
+  const hasPlantInput =
     input.plantAndMachineryValueRupees != null &&
     Number.isFinite(input.plantAndMachineryValueRupees) &&
-    input.plantAndMachineryValueRupees > 0 &&
-    Boolean(input.plantAndMachineryEvidenceSource && input.plantAndMachineryEvidenceSource.trim().length >= 3);
+    input.plantAndMachineryValueRupees > 0;
+  const hasPlantSource = Boolean(
+    input.plantAndMachineryEvidenceSource && input.plantAndMachineryEvidenceSource.trim().length >= 3
+  );
+  const plantSeparationConfirmed =
+    input.plantAndMachineryExcludesBuildingAndLand === true &&
+    input.plantAndMachineryIncludesEmbeddedMep !== true;
+  const hasSupportedPlantMachinery = hasPlantInput && hasPlantSource && plantSeparationConfirmed;
+
   const plantAndMachineryRupees = hasSupportedPlantMachinery ? input.plantAndMachineryValueRupees! : 0;
-  const indicatedValueRupees = landValueRupees + depreciatedImprovementsRupees + plantAndMachineryRupees;
+  const indicatedValueRupees = realEstateOnlyValueRupees + plantAndMachineryRupees;
 
   const denominatorArea = input.buildingBuiltUpAreaSqFt > 0 ? input.buildingBuiltUpAreaSqFt : input.landAreaSqFt;
 
   const plantAssumptions = hasSupportedPlantMachinery
-    ? [`Plant & Machinery included: INR ${plantAndMachineryRupees.toLocaleString('en-IN')} (${input.plantAndMachineryEvidenceSource}).`]
+    ? [
+        `Plant & Machinery included separately: INR ${plantAndMachineryRupees.toLocaleString('en-IN')} (${input.plantAndMachineryEvidenceSource}; confirmed separate from land, building RCN & embedded MEP).`,
+        `Real-estate-only value (excl. Plant & Machinery): INR ${Math.round(realEstateOnlyValueRupees).toLocaleString('en-IN')}.`,
+      ]
     : [];
-  const plantLimitations =
-    input.plantAndMachineryValueRupees && input.plantAndMachineryValueRupees > 0 && !hasSupportedPlantMachinery
-      ? ['Plant & machinery figure was excluded because no documentary valuation source was provided.']
-      : [];
+  const plantLimitations: string[] = [];
+  if (hasPlantInput && !hasPlantSource) {
+    plantLimitations.push('Plant & machinery figure was excluded because no documentary valuation source was provided.');
+  } else if (hasPlantInput && hasPlantSource && !plantSeparationConfirmed) {
+    plantLimitations.push(
+      'Plant & machinery figure was excluded to prevent double-counting with land, building RCN, or embedded MEP/refrigeration services (requires explicit plantAndMachineryExcludesBuildingAndLand=true and plantAndMachineryIncludesEmbeddedMep=false).'
+    );
+  }
+  if (hasSupportedPlantMachinery) {
+    plantLimitations.push(
+      'Unit rate (INR/sq.ft) is computed on the real-estate-only basis to avoid distorting building comparability with movable plant & machinery.'
+    );
+  }
 
   return {
     method: 'COST_APPROACH',
@@ -131,8 +155,8 @@ export function runCostApproachEngine(params: {
     indicatedValuePaise: rupeesToPaise(indicatedValueRupees),
     rangeMinPaise: rupeesToPaise(indicatedValueRupees * 0.92),
     rangeMaxPaise: rupeesToPaise(indicatedValueRupees * 1.08),
-    unitRatePaise: rupeesToPaise(indicatedValueRupees / denominatorArea),
-    unitRateBasis: input.buildingBuiltUpAreaSqFt > 0 ? 'INR per sq.ft (Built-up)' : 'INR per sq.ft (Land)',
+    unitRatePaise: rupeesToPaise(realEstateOnlyValueRupees / denominatorArea),
+    unitRateBasis: input.buildingBuiltUpAreaSqFt > 0 ? 'INR per sq.ft (Built-up, Real Estate Only)' : 'INR per sq.ft (Land, Real Estate Only)',
     evidenceScore: input.replacementCostPerSqFtRupees ? 80 : 70,
     assumptions: [
       `Land value: ${input.landAreaSqFt.toLocaleString('en-IN')} sq.ft @ INR ${input.landRatePerSqFtRupees.toLocaleString('en-IN')}/sq.ft (${input.landEvidenceSource}).`,
@@ -153,7 +177,9 @@ export function runCostApproachEngine(params: {
       economicObsolescenceRupees: Number(economicObsRupees.toFixed(2)),
       totalDepreciationRupees: Number(totalDepreciationRupees.toFixed(2)),
       depreciatedImprovementsRupees: Number(depreciatedImprovementsRupees.toFixed(2)),
+      realEstateOnlyValueRupees: Number(realEstateOnlyValueRupees.toFixed(2)),
       plantAndMachineryIncludedRupees: Number(plantAndMachineryRupees.toFixed(2)),
+      plantAndMachineryExcludedForSafety: hasPlantInput && !hasSupportedPlantMachinery,
       indicatedValueRupees: Number(indicatedValueRupees.toFixed(2)),
     },
   };

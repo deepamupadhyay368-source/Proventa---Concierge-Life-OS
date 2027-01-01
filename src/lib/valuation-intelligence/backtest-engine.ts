@@ -80,22 +80,28 @@ export function runWalkForwardBacktest(params: {
     r.assetCategory === params.assetCategory &&
     r.city.toLowerCase() === params.city.toLowerCase();
 
-  const isEligibleBacktestRecord = (r: BacktestSampleRecord) =>
-    !isAskingComparable(r) &&
-    !r.duplicateOfId &&
-    !r.supersededById &&
-    r.isLatestVersion !== false &&
-    r.transactionValueRupees > 0 &&
-    r.areaSqFt > 0;
+  const isEligibleBacktestRecord = (r: BacktestSampleRecord) => {
+    const txMs = new Date(r.transactionDate).getTime();
+    if (!Number.isFinite(txMs)) return false;
+    if (isAskingComparable(r)) return false;
+    if (r.duplicateOfId || r.supersededById) return false;
+    if (r.isLatestVersion === false) return false;
+    if (r.identityResolutionStatus === 'NEEDS_HUMAN_REVIEW' || r.identityResolutionStatus === 'UNRESOLVED') {
+      return false;
+    }
+    return r.transactionValueRupees > 0 && r.areaSqFt > 0;
+  };
 
   // Strictly separate training/reference comps (<= cutoff) from out-of-sample test targets (> cutoff)
-  const referencePool = params.historicalRecords.filter(
-    (r) => matchesScope(r) && isEligibleBacktestRecord(r) && new Date(r.transactionDate).getTime() <= cutoffMs
-  );
+  const referencePool = params.historicalRecords.filter((r) => {
+    const txMs = new Date(r.transactionDate).getTime();
+    return matchesScope(r) && isEligibleBacktestRecord(r) && Number.isFinite(txMs) && txMs <= cutoffMs;
+  });
 
-  const postCutoffScoped = params.historicalRecords.filter(
-    (r) => matchesScope(r) && new Date(r.transactionDate).getTime() > cutoffMs
-  );
+  const postCutoffScoped = params.historicalRecords.filter((r) => {
+    const txMs = new Date(r.transactionDate).getTime();
+    return matchesScope(r) && Number.isFinite(txMs) && txMs > cutoffMs;
+  });
   const testTargets = postCutoffScoped.filter(isEligibleBacktestRecord);
   const excludedAskingOrInvalidTargetsCount = postCutoffScoped.length - testTargets.length;
 
@@ -108,6 +114,15 @@ export function runWalkForwardBacktest(params: {
   let in90Count = 0;
 
   for (const target of testTargets) {
+    const targetIdNorm = target.id.trim().toUpperCase();
+    const targetDeedNorm = target.deedId ? target.deedId.trim().toUpperCase() : null;
+    // Strict self-leakage exclusion: target can never match its own id or deedId in the reference pool
+    const perTargetReferencePool = referencePool.filter((r) => {
+      if (r.id.trim().toUpperCase() === targetIdNorm) return false;
+      if (targetDeedNorm && r.deedId && r.deedId.trim().toUpperCase() === targetDeedNorm) return false;
+      return true;
+    });
+
     const out = runSalesComparisonEngine({
       subject: {
         assetCategory: target.assetCategory,
@@ -119,9 +134,12 @@ export function runWalkForwardBacktest(params: {
         buildingAgeYears: target.buildingAgeYears,
         constructionQuality: target.constructionQuality,
         condition: target.condition,
+        frontageFt: target.frontageFt,
+        roadWidthMeters: target.roadWidthMeters,
+        clearHeightFt: target.clearHeightFt,
         asOfDate: params.asOfCutoffDate,
       },
-      comparables: referencePool,
+      comparables: perTargetReferencePool,
       selectionStatus: 'PRIMARY',
       selectionRationale: 'Walk-forward anti-leakage backtest evaluation',
     });

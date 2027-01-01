@@ -200,7 +200,7 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
     expect(compI1.adjustmentsPct.floorPct).toBe(0);
     expect(compI1.adjustmentsPct.sectorAttributePct).toBeGreaterThan(0);
 
-    // TRIPLE_NET without itemised landlord expenses uses INR 0 and discloses it honestly
+    // Confirmed TRIPLE_NET (VERIFIED_LEASE + explicit confirmation) permits INR 0 landlord opex with disclosure
     const nnn = runIncomeCapitalisationEngine({
       input: {
         areaSqFt: 10000,
@@ -210,14 +210,17 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
         localCapRatePct: 8.5,
         localCapRateEvidenceNote: 'Sanand/Changodar logistics cap benchmark',
         leaseStructure: 'TRIPLE_NET',
+        leaseExpenseResponsibilityConfirmed: true,
+        leaseTermsEvidenceNote: 'Clause 7.2 — Registered NNN Lease Deed',
       },
       selectionStatus: 'PRIMARY',
-      selectionRationale: 'NNN warehouse lease',
+      selectionRationale: 'Confirmed NNN warehouse lease',
     });
     expect(Number(nnn.totalOpexPaise)).toBe(0);
+    expect(nnn.calculationTrace.opexResponsibilityVerified).toBe(true);
     expect(nnn.limitations.some((l) => l.includes('TRIPLE_NET'))).toBe(true);
 
-    // Plant & machinery excluded without documentary source; included with source
+    // Plant & machinery excluded without documentary source; included only with source + explicit non-overlap confirmation
     const withoutSource = runCostApproachEngine({
       input: {
         assetCategory: 'INDUSTRIAL_BUILDING',
@@ -248,11 +251,17 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
         buildingAgeYears: 0,
         plantAndMachineryValueRupees: 5_000_000,
         plantAndMachineryEvidenceSource: 'IBBI Registered Plant & Machinery Valuer Report #PM-2026',
+        plantAndMachineryExcludesBuildingAndLand: true,
+        plantAndMachineryIncludesEmbeddedMep: false,
       },
       selectionStatus: 'PRIMARY',
-      selectionRationale: 'Industrial plant test with source',
+      selectionRationale: 'Industrial plant test with source and separation confirmation',
     });
     expect(withSource.calculationTrace.plantAndMachineryIncludedRupees).toBe(5_000_000);
+    expect(Number(withSource.unitRatePaise) / 100).toBeCloseTo(
+      Number(withSource.calculationTrace.realEstateOnlyValueRupees) / 5000,
+      0
+    );
   });
 
   it('6. 12-factor produces distinct sector-weighted informational scores while keeping Factor 10 separated', () => {
@@ -466,5 +475,133 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
     expect(() =>
       standardiseMeasurement({ value: 2, unit: 'BIGHA', areaDefinition: 'LAND_RECORD' })
     ).toThrow(/regionalVariant/i);
+  });
+
+  it('10. Master 5.15A-A: unconfirmed TRIPLE_NET falls back to conservative 15% opex and flags HUMAN_REVIEW_REQUIRED', () => {
+    const unconfirmed = runIncomeCapitalisationEngine({
+      input: {
+        areaSqFt: 10000,
+        monthlyMarketRentRupees: 250_000,
+        rentEvidenceSource: 'MARKET_RENTAL_COMPS',
+        vacancyRatePct: 0,
+        localCapRatePct: 8.5,
+        localCapRateEvidenceNote: 'Sanand industrial rent comps',
+        leaseStructure: 'TRIPLE_NET',
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Unconfirmed NNN claim',
+    });
+    // Annual rent 30L -> conservative 15% opex = 4.5L (NOI = 25.5L, NOT overstated 30L)
+    expect(Number(unconfirmed.totalOpexPaise) / 100).toBeCloseTo(450_000, 0);
+    expect(unconfirmed.evidenceScore).toBeLessThanOrEqual(60);
+    expect(unconfirmed.calculationTrace.opexResponsibilityVerified).toBe(false);
+    expect(unconfirmed.limitations.some((l) => l.includes('HUMAN_REVIEW_REQUIRED'))).toBe(true);
+  });
+
+  it('11. Master 5.15A-B: excludes Plant & Machinery when separation from building/land/embedded MEP is unconfirmed', () => {
+    const mepOverlap = runCostApproachEngine({
+      input: {
+        assetCategory: 'INDUSTRIAL_BUILDING',
+        city: 'Ahmedabad',
+        landAreaSqFt: 10000,
+        landRatePerSqFtRupees: 2000,
+        landEvidenceSource: 'GIDC Benchmark',
+        buildingBuiltUpAreaSqFt: 5000,
+        constructionGrade: 'COLD_STORAGE',
+        buildingAgeYears: 0,
+        plantAndMachineryValueRupees: 8_000_000,
+        plantAndMachineryEvidenceSource: 'Schedule PM-2026',
+        plantAndMachineryExcludesBuildingAndLand: true,
+        plantAndMachineryIncludesEmbeddedMep: true,
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Embedded MEP overlap test',
+    });
+    expect(mepOverlap.calculationTrace.plantAndMachineryIncludedRupees).toBe(0);
+    expect(mepOverlap.calculationTrace.plantAndMachineryExcludedForSafety).toBe(true);
+    expect(mepOverlap.limitations.some((l) => l.includes('double-counting'))).toBe(true);
+  });
+
+  it('12. Master 5.15A-C: caps stacked physical adjustments at ±25% and ignores invalid negative sector attributes', () => {
+    const extremeComps = [
+      makeDeed({
+        id: 'cap-1',
+        deedId: 'DEED-CAP-1',
+        assetCategory: 'RETAIL',
+        areaSqFt: 3000, // large areaScalePct (+8)
+        buildingAgeYears: 25, // old (+12 combined with NEEDS_RENOVATION)
+        condition: 'NEEDS_RENOVATION',
+        floor: 3, // Retail upper floor (+6)
+        constructionQuality: 'ECONOMY', // (+8)
+        frontageFt: 10, // (+5)
+        transactionValueRupees: 30_000_000,
+      }),
+      makeDeed({ id: 'cap-2', deedId: 'DEED-CAP-2', assetCategory: 'RETAIL', areaSqFt: 1000, transactionValueRupees: 10_000_000 }),
+      makeDeed({ id: 'cap-3', deedId: 'DEED-CAP-3', assetCategory: 'RETAIL', areaSqFt: 1000, transactionValueRupees: 10_000_000 }),
+    ];
+    const capped = runSalesComparisonEngine({
+      subject: {
+        assetCategory: 'RETAIL',
+        locality: 'South Bopal',
+        areaSqFt: 1000,
+        areaDefinition: 'CARPET',
+        buildingAgeYears: 0,
+        condition: 'EXCELLENT',
+        floor: 0,
+        constructionQuality: 'PREMIUM',
+        frontageFt: 40,
+      },
+      comparables: extremeComps,
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Extreme adjustment stacking cap test',
+    });
+    const c1 = capped.adjustedComparables.find((c) => c.id === 'cap-1')!;
+    expect(c1.adjustmentsPct.totalNetAdjustmentPct).toBe(25);
+    expect(capped.limitations.some((l) => l.includes('Adjustment cap applied'))).toBe(true);
+
+    // Invalid negative sector attributes must produce 0% sector adjustment
+    const badAttr = runSalesComparisonEngine({
+      subject: {
+        assetCategory: 'WAREHOUSE_LOGISTICS',
+        locality: 'South Bopal',
+        areaSqFt: 10000,
+        areaDefinition: 'CARPET',
+        roadWidthMeters: -12,
+        clearHeightFt: -30,
+      },
+      comparables: [
+        makeDeed({ id: 'w1', deedId: 'W1', assetCategory: 'WAREHOUSE_LOGISTICS', areaSqFt: 10000, roadWidthMeters: 18, clearHeightFt: 30 }),
+        makeDeed({ id: 'w2', deedId: 'W2', assetCategory: 'WAREHOUSE_LOGISTICS', areaSqFt: 10000, roadWidthMeters: 18, clearHeightFt: 30 }),
+        makeDeed({ id: 'w3', deedId: 'W3', assetCategory: 'WAREHOUSE_LOGISTICS', areaSqFt: 10000, roadWidthMeters: 18, clearHeightFt: 30 }),
+      ],
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Negative attribute guard',
+    });
+    expect(badAttr.adjustedComparables.every((c) => c.adjustmentsPct.sectorAttributePct === 0)).toBe(true);
+  });
+
+  it('13. Master 5.15A-D: backtest blocks target self-match (id/deedId), NaN dates, and unresolved identity records', () => {
+    const records: BacktestSampleRecord[] = [
+      { ...makeDeed({ id: 's1', deedId: 'SHARED-DEED', transactionDate: '2026-01-10' }), city: 'Ahmedabad' },
+      { ...makeDeed({ id: 's2', deedId: 'UNIQUE-2', transactionDate: '2026-02-10' }), city: 'Ahmedabad' },
+      { ...makeDeed({ id: 's3', deedId: 'UNIQUE-3', transactionDate: '2026-03-10' }), city: 'Ahmedabad' },
+      // Invalid NaN date (must never enter either pool)
+      { ...makeDeed({ id: 'bad-dt', deedId: 'BAD-DT', transactionDate: 'not-a-date' }), city: 'Ahmedabad' },
+      // Unresolved identity target (must be excluded)
+      { ...makeDeed({ id: 'unres', deedId: 'UNRES', transactionDate: '2026-08-01', identityResolutionStatus: 'NEEDS_HUMAN_REVIEW' }), city: 'Ahmedabad' },
+      // Post-cutoff target sharing deedId with pre-cutoff record s1 -> perTargetReferencePool drops s1, leaving only 2 (< 3) -> INSUFFICIENT_DATA!
+      { ...makeDeed({ id: 't-shared', deedId: 'SHARED-DEED', transactionDate: '2026-09-01' }), city: 'Ahmedabad' },
+    ];
+    const res = runWalkForwardBacktest({
+      assetCategory: 'RESIDENTIAL_APARTMENT',
+      city: 'Ahmedabad',
+      asOfCutoffDate: new Date('2026-06-01'),
+      historicalRecords: records,
+      dataOrigin: 'SYNTHETIC_FIXTURE',
+    });
+    expect(res.status).toBe('INSUFFICIENT_DATA');
+    expect(res.sampleCount).toBe(0);
+    expect(res.excludedAskingOrInvalidTargetsCount).toBe(1);
+    expect(res.antiLeakageVerified).toBe(true);
   });
 });
