@@ -7,7 +7,8 @@ import {
   getClientIpFromHeaders,
 } from '@/lib/real-estate-intelligence/rate-limit';
 import { buildValuationIntelligencePdf } from '@/lib/valuation-intelligence/report-builder';
-import { VALUATION_STATUTORY_DISCLAIMER, type MethodResultSummary, type ValuationMethodCode, type MethodSelectionStatus } from '@/lib/valuation-intelligence/types';
+import { classifyValuationSector, type ValuationSector } from '@/lib/valuation-intelligence/sector-valuation-profiles';
+import { VALUATION_STATUTORY_DISCLAIMER, type AssetCategory, type MethodResultSummary, type ValuationMethodCode, type MethodSelectionStatus } from '@/lib/valuation-intelligence/types';
 import type { FullValuationOutputs } from '@/lib/valuation-intelligence/reconciliation-engine';
 
 export async function POST(
@@ -151,12 +152,23 @@ export async function POST(
       requiredProfessionalVerification: (rawRisk.requiredProfessionalVerification as string[]) ?? [],
     },
     twelveFactorSummary: {
+      sector:
+        rawTwelve.sector === 'RESIDENTIAL' ||
+        rawTwelve.sector === 'COMMERCIAL' ||
+        rawTwelve.sector === 'INDUSTRIAL' ||
+        rawTwelve.sector === 'LAND_OR_SPECIALISED'
+          ? (rawTwelve.sector as ValuationSector)
+          : classifyValuationSector(valCase.assetCategory as AssetCategory),
       factors: Array.isArray(rawTwelve.factors)
         ? (rawTwelve.factors as FullValuationOutputs['twelveFactorSummary']['factors'])
         : [],
       valueDriverCompositeScore:
         typeof rawTwelve.valueDriverCompositeScore === 'number'
           ? rawTwelve.valueDriverCompositeScore
+          : null,
+      sectorWeightedCompositeScore:
+        typeof rawTwelve.sectorWeightedCompositeScore === 'number'
+          ? rawTwelve.sectorWeightedCompositeScore
           : null,
       assessedDriversCount: Number(rawTwelve.assessedDriversCount ?? 0),
       totalValueDriversCount: Number(rawTwelve.totalValueDriversCount ?? 11),

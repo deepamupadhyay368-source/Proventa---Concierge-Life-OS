@@ -10,22 +10,41 @@
 
 import { rupeesToPaise, type AssetCategory, type ValuationMethodCode } from './types';
 import { runSalesComparisonEngine, type ComparablePropertyRecord } from './engines/sales-comparison-engine';
+import { classifyValuationSector, type ValuationSector } from './sector-valuation-profiles';
+import { isAskingComparable } from './comparable-mapper';
 
 export interface BacktestSampleRecord extends ComparablePropertyRecord {
   city: string;
 }
 
+export type BacktestDataOrigin = 'EMPIRICAL_VERIFIED' | 'CALLER_SUPPLIED' | 'SYNTHETIC_FIXTURE';
+
+export interface BacktestOutlierRecord {
+  id: string;
+  locality: string;
+  actualValueRupees: number;
+  predictedValueRupees: number;
+  absPctError: number;
+}
+
 export interface BacktestResultSummary {
+  status: 'EVALUATED' | 'INSUFFICIENT_DATA';
+  sector: ValuationSector;
+  dataOrigin: BacktestDataOrigin;
   assetCategory: AssetCategory;
   city: string;
   methodology: ValuationMethodCode;
   asOfCutoffDateIso: string;
   sampleCount: number;
+  excludedAskingOrInvalidTargetsCount: number;
   mdapePct: number;
+  mapePct: number | null;
   maePaise: bigint;
   intervalCoverage80Pct: number;
   intervalCoverage90Pct: number;
   antiLeakageVerified: boolean;
+  outliers: BacktestOutlierRecord[];
+  limitations: string[];
   segmentedMetrics: {
     byLocality: Record<string, { count: number; mdapePct: number }>;
     byPriceSegment: Record<string, { count: number; mdapePct: number }>;
@@ -51,25 +70,37 @@ export function runWalkForwardBacktest(params: {
   city: string;
   asOfCutoffDate: Date;
   historicalRecords: BacktestSampleRecord[];
+  dataOrigin?: BacktestDataOrigin;
 }): BacktestResultSummary {
   const cutoffMs = params.asOfCutoffDate.getTime();
+  const sector = classifyValuationSector(params.assetCategory);
+  const dataOrigin: BacktestDataOrigin = params.dataOrigin ?? 'CALLER_SUPPLIED';
+
+  const matchesScope = (r: BacktestSampleRecord) =>
+    r.assetCategory === params.assetCategory &&
+    r.city.toLowerCase() === params.city.toLowerCase();
+
+  const isEligibleBacktestRecord = (r: BacktestSampleRecord) =>
+    !isAskingComparable(r) &&
+    !r.duplicateOfId &&
+    !r.supersededById &&
+    r.isLatestVersion !== false &&
+    r.transactionValueRupees > 0 &&
+    r.areaSqFt > 0;
 
   // Strictly separate training/reference comps (<= cutoff) from out-of-sample test targets (> cutoff)
   const referencePool = params.historicalRecords.filter(
-    (r) =>
-      r.assetCategory === params.assetCategory &&
-      r.city.toLowerCase() === params.city.toLowerCase() &&
-      new Date(r.transactionDate).getTime() <= cutoffMs
+    (r) => matchesScope(r) && isEligibleBacktestRecord(r) && new Date(r.transactionDate).getTime() <= cutoffMs
   );
 
-  const testTargets = params.historicalRecords.filter(
-    (r) =>
-      r.assetCategory === params.assetCategory &&
-      r.city.toLowerCase() === params.city.toLowerCase() &&
-      new Date(r.transactionDate).getTime() > cutoffMs
+  const postCutoffScoped = params.historicalRecords.filter(
+    (r) => matchesScope(r) && new Date(r.transactionDate).getTime() > cutoffMs
   );
+  const testTargets = postCutoffScoped.filter(isEligibleBacktestRecord);
+  const excludedAskingOrInvalidTargetsCount = postCutoffScoped.length - testTargets.length;
 
   const sampleResults: BacktestResultSummary['sampleResults'] = [];
+  const outliers: BacktestOutlierRecord[] = [];
   const localityErrors: Record<string, number[]> = {};
   const segmentErrors: Record<string, number[]> = {};
 
@@ -115,6 +146,16 @@ export function runWalkForwardBacktest(params: {
       withinRange,
     });
 
+    if (absPctErr > 25) {
+      outliers.push({
+        id: target.id,
+        locality: target.locality,
+        actualValueRupees: actual,
+        predictedValueRupees: Number(predicted.toFixed(2)),
+        absPctError: Number(absPctErr.toFixed(2)),
+      });
+    }
+
     if (!localityErrors[target.locality]) localityErrors[target.locality] = [];
     localityErrors[target.locality].push(absPctErr);
 
@@ -126,9 +167,30 @@ export function runWalkForwardBacktest(params: {
 
   const pctErrors = sampleResults.map((s) => s.absPctError);
   const absRupeeErrors = sampleResults.map((s) => Math.abs(s.predictedValueRupees - s.actualValueRupees));
+  const status: BacktestResultSummary['status'] = sampleResults.length > 0 ? 'EVALUATED' : 'INSUFFICIENT_DATA';
   const mdapePct = Number(median(pctErrors).toFixed(2));
+  const mapePct =
+    pctErrors.length > 0
+      ? Number((pctErrors.reduce((a, b) => a + b, 0) / pctErrors.length).toFixed(2))
+      : null;
   const maeRupees =
     absRupeeErrors.length > 0 ? absRupeeErrors.reduce((a, b) => a + b, 0) / absRupeeErrors.length : 0;
+
+  const limitations: string[] = [];
+  if (status === 'INSUFFICIENT_DATA') {
+    limitations.push(
+      `INSUFFICIENT_DATA: Zero out-of-sample predictions could be evaluated for ${params.assetCategory} in ${params.city} (pre-cutoff eligible reference pool: ${referencePool.length}; post-cutoff eligible targets: ${testTargets.length}). Minimum 3 pre-cutoff verified deeds are required per prediction.`
+    );
+  }
+  if (dataOrigin === 'SYNTHETIC_FIXTURE') {
+    limitations.push('SYNTHETIC_FIXTURE: Software verification run only — MUST NOT be represented as real-world empirical valuation accuracy.');
+  }
+  if (excludedAskingOrInvalidTargetsCount > 0) {
+    limitations.push(`${excludedAskingOrInvalidTargetsCount} post-cutoff asking listing(s), duplicate(s), or superseded record(s) were excluded from accuracy targets.`);
+  }
+  if (outliers.length > 0) {
+    limitations.push(`${outliers.length} outlier prediction(s) exceeded 25% absolute percentage error.`);
+  }
 
   const byLocality: Record<string, { count: number; mdapePct: number }> = {};
   for (const [loc, errs] of Object.entries(localityErrors)) {
@@ -141,18 +203,25 @@ export function runWalkForwardBacktest(params: {
   }
 
   return {
+    status,
+    sector,
+    dataOrigin,
     assetCategory: params.assetCategory,
     city: params.city,
     methodology: 'SALES_COMPARISON',
     asOfCutoffDateIso: params.asOfCutoffDate.toISOString(),
     sampleCount: sampleResults.length,
+    excludedAskingOrInvalidTargetsCount,
     mdapePct,
+    mapePct,
     maePaise: rupeesToPaise(maeRupees),
     intervalCoverage80Pct:
       sampleResults.length > 0 ? Number(((in80Count / sampleResults.length) * 100).toFixed(1)) : 0,
     intervalCoverage90Pct:
       sampleResults.length > 0 ? Number(((in90Count / sampleResults.length) * 100).toFixed(1)) : 0,
     antiLeakageVerified: true,
+    outliers,
+    limitations,
     segmentedMetrics: { byLocality, byPriceSegment },
     sampleResults,
   };

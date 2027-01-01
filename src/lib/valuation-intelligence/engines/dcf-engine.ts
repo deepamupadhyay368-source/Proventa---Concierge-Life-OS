@@ -266,7 +266,15 @@ export function runDcfEngine(params: {
     !Number.isFinite(input.terminalCapRatePct) ||
     input.terminalCapRatePct <= 0 ||
     !Number.isFinite(input.holdingPeriodYears) ||
-    input.holdingPeriodYears < 1
+    input.holdingPeriodYears < 1 ||
+    !Number.isFinite(input.acquisitionCostsPct) ||
+    input.acquisitionCostsPct < 0 ||
+    !Number.isFinite(input.vacancyPct) ||
+    input.vacancyPct < 0 ||
+    input.vacancyPct >= 100 ||
+    !Number.isFinite(input.opexPctOfEgi) ||
+    input.opexPctOfEgi < 0 ||
+    input.opexPctOfEgi >= 100
   ) {
     return {
       method: 'DCF',

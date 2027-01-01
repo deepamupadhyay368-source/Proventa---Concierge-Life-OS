@@ -37,6 +37,8 @@ export interface FullValuationOutputs {
     singleApproachNote: string | null;
     interMethodVariancePct: number | null;
     varianceWarning: string | null;
+    humanReviewRequired?: boolean;
+    humanReviewReasons?: string[];
   };
   marketValueOutput: {
     estimatedMarketValuePaise: bigint | null;
@@ -256,6 +258,22 @@ export function reconcileValuation(params: {
     evidenceConfidence: confidenceLabel,
   };
 
+  const humanReviewReasons: string[] = [];
+  if (params.riskAdjustedOutput.criticalUnresolvedIssues.length > 0) {
+    humanReviewReasons.push(
+      `${params.riskAdjustedOutput.criticalUnresolvedIssues.length} critical legal/title/regulatory issue(s) require specialist resolution (no arbitrary % discount applied).`
+    );
+  }
+  if (confidenceLabel === 'INSUFFICIENT_EVIDENCE') {
+    humanReviewReasons.push('Insufficient verified market evidence — manual valuer review required.');
+  }
+  if (singleApproachReliance) {
+    humanReviewReasons.push('Valuation relies on a single methodology.');
+  }
+  if (interMethodVariancePct !== null && interMethodVariancePct > 15) {
+    humanReviewReasons.push(`Material inter-method variance (${interMethodVariancePct}%) exceeds 15% tolerance.`);
+  }
+
   return {
     reconciliation: {
       weights,
@@ -263,6 +281,8 @@ export function reconcileValuation(params: {
       singleApproachNote,
       interMethodVariancePct,
       varianceWarning,
+      humanReviewRequired: humanReviewReasons.length > 0,
+      humanReviewReasons,
     },
     marketValueOutput: {
       estimatedMarketValuePaise: midPaise,

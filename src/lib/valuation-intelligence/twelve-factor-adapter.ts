@@ -9,6 +9,12 @@
  */
 
 import type { AssetCategory, InfrastructureStage } from './types';
+import {
+  classifyValuationSector,
+  SECTOR_TRACK_PROFILES,
+  type FactorRelevanceLevel,
+  type ValuationSector,
+} from './sector-valuation-profiles';
 
 export interface TwelveFactorInput {
   assetCategory: AssetCategory;
@@ -33,14 +39,19 @@ export interface TwelveFactorItem {
   domain: 'VALUE_DRIVER' | 'LEGAL_RISK_INDICATOR';
   score: number | null; // 0..100 for assessed value drivers; null when INSUFFICIENT_DATA or separated legal risk indicator
   status: 'ASSESSED' | 'INSUFFICIENT_DATA' | 'SEPARATED_RISK_GATE';
+  sectorRelevance: FactorRelevanceLevel;
+  sectorWeightPct: number; // Informational only — never multiplied into market value
+  sectorNote: string;
   methodRelevance: string;
   deduplicationNote?: string;
   rationale: string;
 }
 
 export interface TwelveFactorAnalysisSummary {
+  sector: ValuationSector;
   factors: TwelveFactorItem[];
-  valueDriverCompositeScore: number | null; // Strictly informational mean of assessed inputs ONLY (null if zero inputs supplied; NOT multiplied into value)
+  valueDriverCompositeScore: number | null; // Strictly informational unweighted mean of assessed inputs ONLY (null if zero inputs supplied; NOT multiplied into value)
+  sectorWeightedCompositeScore: number | null; // Strictly informational sector-weighted mean of assessed inputs ONLY (re-normalized across assessed drivers; NOT multiplied into value)
   assessedDriversCount: number;
   totalValueDriversCount: number;
   legalRiskStatus: string;
@@ -86,7 +97,10 @@ export function runExtendedTwelveFactorAnalysis(input: TwelveFactorInput): Twelv
   const f11 = resolveScore(input.liquidityMarketabilityScore);
   const f12 = resolveScore(input.marketConditionsScore);
 
-  const factors: TwelveFactorItem[] = [
+  const sector = classifyValuationSector(input.assetCategory);
+  const sectorProfile = SECTOR_TRACK_PROFILES[sector];
+
+  const baseFactors: Array<Omit<TwelveFactorItem, 'sectorRelevance' | 'sectorWeightPct' | 'sectorNote'>> = [
     {
       factorNumber: 1,
       factorName: 'Location Quality',
@@ -232,6 +246,16 @@ export function runExtendedTwelveFactorAnalysis(input: TwelveFactorInput): Twelv
     },
   ];
 
+  const factors: TwelveFactorItem[] = baseFactors.map((bf) => {
+    const fw = sectorProfile.factorWeights[bf.factorNumber];
+    return {
+      ...bf,
+      sectorRelevance: fw.relevance,
+      sectorWeightPct: fw.weightPct,
+      sectorNote: fw.sectorNote,
+    };
+  });
+
   const allValueDrivers = factors.filter((f) => f.domain === 'VALUE_DRIVER');
   const assessedDrivers = allValueDrivers.filter((f) => f.score !== null);
   const composite =
@@ -244,9 +268,22 @@ export function runExtendedTwelveFactorAnalysis(input: TwelveFactorInput): Twelv
         )
       : null;
 
+  const assessedWeightSum = assessedDrivers.reduce((sum, f) => sum + f.sectorWeightPct, 0);
+  const sectorWeightedComposite =
+    assessedDrivers.length > 0 && assessedWeightSum > 0
+      ? Number(
+          (
+            assessedDrivers.reduce((sum, f) => sum + (f.score ?? 0) * f.sectorWeightPct, 0) /
+            assessedWeightSum
+          ).toFixed(1)
+        )
+      : null;
+
   return {
+    sector,
     factors,
     valueDriverCompositeScore: composite,
+    sectorWeightedCompositeScore: sectorWeightedComposite,
     assessedDriversCount: assessedDrivers.length,
     totalValueDriversCount: allValueDrivers.length,
     legalRiskStatus: input.legalRegulatoryStatus ?? 'PENDING_VERIFICATION',

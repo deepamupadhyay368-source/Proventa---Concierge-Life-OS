@@ -65,6 +65,13 @@ export function buildValuationIntelligencePdf(input: ValuationPdfReportInput): {
       outputs.twelveFactorSummary.valueDriverCompositeScore !== null
         ? `${outputs.twelveFactorSummary.valueDriverCompositeScore} / 100 (${outputs.twelveFactorSummary.assessedDriversCount}/${outputs.twelveFactorSummary.totalValueDriversCount} assessed; Legal Risk Separated)`
         : 'INSUFFICIENT_DATA (No assessed driver inputs; Legal Risk Separated)',
+      '12-Factor Sector & Weighted Index':
+        outputs.twelveFactorSummary.sectorWeightedCompositeScore !== null
+          ? `${outputs.twelveFactorSummary.sector} — ${outputs.twelveFactorSummary.sectorWeightedCompositeScore} / 100 (informational only)`
+          : `${outputs.twelveFactorSummary.sector} — INSUFFICIENT_DATA`,
+      'Human-Review Gate': outputs.reconciliation.humanReviewRequired
+        ? `REQUIRED (${(outputs.reconciliation.humanReviewReasons ?? []).length} trigger(s))`
+        : 'NOT_TRIGGERED (Standard disclaimer still applies)',
       'Evidence Confidence': `${conf} (${outputs.evidenceConfidence.compositeEvidenceScore}/100)`,
       'Verified Registered Deeds Used': `${outputs.evidenceConfidence.verifiedTransactionsCount} deed(s) (eligible, resolved, non-duplicate)`,
       'Asking Listings (Context Only)': (() => {
@@ -99,6 +106,7 @@ export function buildValuationIntelligencePdf(input: ValuationPdfReportInput): {
     limitations: [
       ...(outputs.reconciliation.singleApproachNote ? [outputs.reconciliation.singleApproachNote] : []),
       ...(outputs.reconciliation.varianceWarning ? [outputs.reconciliation.varianceWarning] : []),
+      ...((outputs.reconciliation.humanReviewReasons ?? []).map((r) => `Human-Review Gate: ${r}`)),
       outputs.riskAdjustedOutput.qualitativeAssessmentSummary,
       ...outputs.riskAdjustedOutput.identifiedRiskIndicators
         .slice(0, 6)

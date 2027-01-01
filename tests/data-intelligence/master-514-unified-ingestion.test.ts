@@ -289,10 +289,12 @@ describe('Master 5.14 — Unified Gujarat Data Foundation & Ingestion Engine', (
         requiredProfessionalVerification: [],
       },
       twelveFactorSummary: {
+        sector: 'RESIDENTIAL',
         factors: [],
         totalValueDriversCount: 11,
         assessedDriversCount: 0,
         valueDriverCompositeScore: null,
+        sectorWeightedCompositeScore: null,
         legalRiskStatus: 'PENDING_VERIFICATION',
         infrastructureValuationGuardNote: 'Operational infrastructure only.',
       },

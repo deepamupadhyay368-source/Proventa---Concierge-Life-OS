@@ -26,6 +26,12 @@ export interface IncomeCapitalisationInput {
   otherRecurringCostsAnnualRupees?: number | null;
   localCapRatePct: number; // Must be locally supported (e.g. 7.5 for Ahmedabad Grade-A office, 8.2 for warehouse, 3.2 for residential)
   localCapRateEvidenceNote: string;
+  /** Optional Commercial / Industrial lease metadata (never invented if omitted). */
+  leaseStructure?: 'GROSS' | 'MODIFIED_GROSS' | 'TRIPLE_NET' | null;
+  occupancyRatePct?: number | null;
+  remainingLeaseTermYears?: number | null;
+  annualEscalationPct?: number | null;
+  securityDepositMonths?: number | null;
 }
 
 export interface CapRateSensitivityPoint {
@@ -82,7 +88,17 @@ export function runIncomeCapitalisationEngine(params: {
   }
 
   const effectiveMonthlyRent = input.monthlyContractualRentRupees ?? input.monthlyMarketRentRupees ?? 0;
-  if (!Number.isFinite(effectiveMonthlyRent) || effectiveMonthlyRent <= 0 || !Number.isFinite(input.vacancyRatePct) || input.vacancyRatePct < 0 || input.vacancyRatePct >= 100) {
+  if (
+    !Number.isFinite(effectiveMonthlyRent) ||
+    effectiveMonthlyRent <= 0 ||
+    !Number.isFinite(input.localCapRatePct) ||
+    input.localCapRatePct <= 0 ||
+    input.localCapRatePct > 100 ||
+    !Number.isFinite(input.vacancyRatePct) ||
+    input.vacancyRatePct < 0 ||
+    input.vacancyRatePct >= 100 ||
+    (input.operatingExpensesAnnualRupees != null && input.operatingExpensesAnnualRupees < 0)
+  ) {
     return {
       method: 'INCOME_CAPITALISATION',
       selectionStatus: 'INSUFFICIENT_EVIDENCE',
@@ -94,7 +110,7 @@ export function runIncomeCapitalisationEngine(params: {
       unitRateBasis: 'INR per sq.ft',
       evidenceScore: 0,
       assumptions: [],
-      limitations: ['Invalid rental rate or vacancy percentage (must be 0% <= vacancy < 100%) for Income Capitalisation.'],
+      limitations: ['Invalid rental rate, cap rate (must be 0 < cap <= 100%), operating expense, or vacancy percentage (0% <= vacancy < 100%) for Income Capitalisation.'],
       calculationTrace: {},
       grossAnnualRentPaise: null,
       effectiveGrossIncomePaise: null,
@@ -116,12 +132,15 @@ export function runIncomeCapitalisationEngine(params: {
     (input.propertyTaxAnnualRupees ?? 0) +
     (input.otherRecurringCostsAnnualRupees ?? 0);
 
+  const isTripleNet = input.leaseStructure === 'TRIPLE_NET';
   const totalOpexRupees =
     itemisedOpex > 0
       ? itemisedOpex
       : input.operatingExpensesAnnualRupees !== undefined && input.operatingExpensesAnnualRupees !== null
         ? input.operatingExpensesAnnualRupees
-        : egiRupees * 0.15; // Explicitly disclosed 15% benchmark opex allowance if unitemised
+        : isTripleNet
+          ? 0 // Triple-net (NNN) industrial/commercial tenants bear operating costs directly; disclosed below
+          : egiRupees * 0.15; // Explicitly disclosed 15% benchmark opex allowance if unitemised
 
   const rawNoiRupees = egiRupees - totalOpexRupees;
   const noiRupees = Math.max(0, rawNoiRupees);
@@ -162,7 +181,11 @@ export function runIncomeCapitalisationEngine(params: {
     );
   }
   if (itemisedOpex === 0 && input.operatingExpensesAnnualRupees == null) {
-    limitations.push('Operating expenses were not itemised; a 15% EGI operating-expense allowance was applied.');
+    limitations.push(
+      isTripleNet
+        ? 'TRIPLE_NET (NNN) lease structure specified without itemised landlord expenses; INR 0 landlord operating-expense allowance assumed (verify CAM/insurance recoveries).'
+        : 'Operating expenses were not itemised; a 15% EGI operating-expense allowance was applied.'
+    );
   }
   if (rawNoiRupees < 0) {
     limitations.push(
@@ -183,6 +206,11 @@ export function runIncomeCapitalisationEngine(params: {
     assumptions: [
       `Monthly rent basis: INR ${effectiveMonthlyRent.toLocaleString('en-IN')} (${input.monthlyContractualRentRupees ? 'Contractual Lease' : 'Market Estimate'}).`,
       `Vacancy allowance: ${input.vacancyRatePct}%.`,
+      ...(input.occupancyRatePct != null ? [`Reported occupancy rate: ${input.occupancyRatePct}%.`] : []),
+      ...(input.leaseStructure ? [`Lease structure: ${input.leaseStructure}.`] : []),
+      ...(input.remainingLeaseTermYears != null ? [`Remaining lease term: ${input.remainingLeaseTermYears} years.`] : []),
+      ...(input.annualEscalationPct != null ? [`Contractual annual escalation: ${input.annualEscalationPct}%.`] : []),
+      ...(input.securityDepositMonths != null ? [`Security deposit: ${input.securityDepositMonths} months.`] : []),
       `Local market capitalisation rate: ${input.localCapRatePct}% (${input.localCapRateEvidenceNote}).`,
       `Distinction preserved: Gross Yield = ${grossYieldPct}% vs Net Operating Income Cap Rate = ${input.localCapRatePct}%.`,
     ],
@@ -195,6 +223,10 @@ export function runIncomeCapitalisationEngine(params: {
       netOperatingIncomeRupees: Number(noiRupees.toFixed(2)),
       localCapRatePct: input.localCapRatePct,
       grossYieldPct,
+      leaseStructure: input.leaseStructure ?? null,
+      occupancyRatePct: input.occupancyRatePct ?? null,
+      remainingLeaseTermYears: input.remainingLeaseTermYears ?? null,
+      annualEscalationPct: input.annualEscalationPct ?? null,
     },
     grossAnnualRentPaise: rupeesToPaise(grossAnnualRentRupees),
     effectiveGrossIncomePaise: rupeesToPaise(egiRupees),

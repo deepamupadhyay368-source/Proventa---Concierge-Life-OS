@@ -19,6 +19,7 @@ import {
   type MethodResultSummary,
   type MethodSelectionStatus,
 } from '../types';
+import { classifyValuationSector } from '../sector-valuation-profiles';
 
 export interface AskingPriceCalibration {
   assetCategory: AssetCategory;
@@ -50,6 +51,9 @@ export interface ComparablePropertyRecord {
   constructionQuality?: 'ECONOMY' | 'STANDARD' | 'PREMIUM' | null;
   parkingSpaces?: number | null;
   amenitiesScore?: number | null;
+  frontageFt?: number | null;
+  roadWidthMeters?: number | null;
+  clearHeightFt?: number | null;
   condition?: 'EXCELLENT' | 'GOOD' | 'AVERAGE' | 'NEEDS_RENOVATION' | null;
   evidenceSource: string;
   evidenceClassification: EvidenceClassification;
@@ -71,6 +75,9 @@ export interface SalesComparisonSubject {
   buildingAgeYears?: number | null;
   constructionQuality?: 'ECONOMY' | 'STANDARD' | 'PREMIUM' | null;
   condition?: 'EXCELLENT' | 'GOOD' | 'AVERAGE' | 'NEEDS_RENOVATION' | null;
+  frontageFt?: number | null;
+  roadWidthMeters?: number | null;
+  clearHeightFt?: number | null;
   asOfDate?: Date;
 }
 
@@ -90,6 +97,7 @@ export interface AdjustedComparableDetail {
     ageConditionNetPct: number;
     floorPct: number;
     qualityPct: number;
+    sectorAttributePct?: number;
     askingNegotiationAdjustmentPct: number;
     totalNetAdjustmentPct: number;
   };
@@ -219,12 +227,22 @@ export function runSalesComparisonEngine(params: {
       subject.configuration && comp.configuration && subject.configuration.toLowerCase() === comp.configuration.toLowerCase()
         ? 8
         : 4;
-    const ageDiff = Math.abs((comp.buildingAgeYears ?? 5) - (subject.buildingAgeYears ?? 5));
-    const ageScore = Math.max(0, 7 - ageDiff * 0.6);
-    const condDiff = Math.abs(
-      (CONDITION_RANK[comp.condition ?? 'GOOD'] ?? 2) - (CONDITION_RANK[subject.condition ?? 'GOOD'] ?? 2)
-    );
-    const conditionScore = Math.max(0, 5 - condDiff * 1.5);
+    const ageDiff =
+      subject.buildingAgeYears != null && comp.buildingAgeYears != null
+        ? Math.abs(comp.buildingAgeYears - subject.buildingAgeYears)
+        : 0;
+    const ageScore =
+      subject.buildingAgeYears != null && comp.buildingAgeYears != null
+        ? Math.max(0, 7 - ageDiff * 0.6)
+        : 3.5;
+    const condDiff =
+      subject.condition != null && comp.condition != null
+        ? Math.abs((CONDITION_RANK[comp.condition] ?? 2) - (CONDITION_RANK[subject.condition] ?? 2))
+        : 0;
+    const conditionScore =
+      subject.condition != null && comp.condition != null
+        ? Math.max(0, 5 - condDiff * 1.5)
+        : 2.5;
     const reliabilityWeight = RELIABILITY_BY_STATUS[comp.verificationStatus];
     const reliabilityScore = reliabilityWeight * 15;
 
@@ -235,20 +253,72 @@ export function runSalesComparisonEngine(params: {
     const signedAreaDiff = (comp.areaSqFt - subject.areaSqFt) / subject.areaSqFt;
     const areaScalePct = Number(Math.max(-8, Math.min(8, signedAreaDiff * 6)).toFixed(2));
 
-    const rawAgePct = ((comp.buildingAgeYears ?? 5) - (subject.buildingAgeYears ?? 5)) * 0.6;
+    // Only adjust age/condition/quality/floor when BOTH subject and comparable supply the attribute (no silent defaults)
+    const rawAgePct =
+      subject.buildingAgeYears != null && comp.buildingAgeYears != null
+        ? (comp.buildingAgeYears - subject.buildingAgeYears) * 0.6
+        : 0;
     const rawCondPct =
-      ((CONDITION_RANK[subject.condition ?? 'GOOD'] ?? 2) - (CONDITION_RANK[comp.condition ?? 'GOOD'] ?? 2)) * 2.5;
+      subject.condition != null && comp.condition != null
+        ? ((CONDITION_RANK[subject.condition] ?? 2) - (CONDITION_RANK[comp.condition] ?? 2)) * 2.5
+        : 0;
     const combinedAgeCond =
-      Math.sign(rawAgePct) === Math.sign(rawCondPct) ? rawAgePct + rawCondPct * 0.6 : rawAgePct + rawCondPct;
+      rawAgePct !== 0 && rawCondPct !== 0 && Math.sign(rawAgePct) === Math.sign(rawCondPct)
+        ? rawAgePct + rawCondPct * 0.6
+        : rawAgePct + rawCondPct;
     const ageConditionNetPct = Number(Math.max(-12, Math.min(12, combinedAgeCond)).toFixed(2));
 
-    const floorDiff = (subject.floor ?? 0) - (comp.floor ?? 0);
-    const floorPct = Number(Math.max(-4, Math.min(4, floorDiff * 0.25)).toFixed(2));
+    const sector = classifyValuationSector(subject.assetCategory);
+    let floorPct = 0;
+    if (subject.floor != null && comp.floor != null) {
+      if (subject.assetCategory === 'RETAIL') {
+        // Retail ground-floor usability premium vs upper floors
+        const subjGround = subject.floor === 0 ? 1 : 0;
+        const compGround = comp.floor === 0 ? 1 : 0;
+        floorPct = Number(Math.max(-6, Math.min(6, (subjGround - compGround) * 6)).toFixed(2));
+      } else if (sector === 'RESIDENTIAL' || subject.assetCategory === 'COMMERCIAL_OFFICE') {
+        const floorDiff = subject.floor - comp.floor;
+        floorPct = Number(Math.max(-4, Math.min(4, floorDiff * 0.25)).toFixed(2));
+      }
+      // INDUSTRIAL & LAND: floorPct remains 0 (not applicable)
+    }
 
     const qualityDiff =
-      (QUALITY_RANK[subject.constructionQuality ?? 'STANDARD'] ?? 1) -
-      (QUALITY_RANK[comp.constructionQuality ?? 'STANDARD'] ?? 1);
+      subject.constructionQuality != null && comp.constructionQuality != null
+        ? (QUALITY_RANK[subject.constructionQuality] ?? 1) - (QUALITY_RANK[comp.constructionQuality] ?? 1)
+        : 0;
     const qualityPct = Number((qualityDiff * 4).toFixed(2));
+
+    // Sector-specific physical attribute adjustments (applied ONLY when both sides provide evidence)
+    let sectorAttrRaw = 0;
+    if (
+      (sector === 'COMMERCIAL' || sector === 'INDUSTRIAL') &&
+      subject.frontageFt != null &&
+      comp.frontageFt != null &&
+      comp.frontageFt > 0
+    ) {
+      const frontageRatio = (subject.frontageFt - comp.frontageFt) / comp.frontageFt;
+      sectorAttrRaw += Math.max(-5, Math.min(5, frontageRatio * 4));
+    }
+    if (
+      (sector === 'INDUSTRIAL' || sector === 'LAND_OR_SPECIALISED') &&
+      subject.roadWidthMeters != null &&
+      comp.roadWidthMeters != null &&
+      comp.roadWidthMeters > 0
+    ) {
+      const roadDiff = subject.roadWidthMeters - comp.roadWidthMeters;
+      sectorAttrRaw += Math.max(-4, Math.min(4, roadDiff * 0.25));
+    }
+    if (
+      subject.assetCategory === 'WAREHOUSE_LOGISTICS' &&
+      subject.clearHeightFt != null &&
+      comp.clearHeightFt != null &&
+      comp.clearHeightFt > 0
+    ) {
+      const heightDiff = subject.clearHeightFt - comp.clearHeightFt;
+      sectorAttrRaw += Math.max(-5, Math.min(5, heightDiff * 0.5));
+    }
+    const sectorAttributePct = Number(Math.max(-8, Math.min(8, sectorAttrRaw)).toFixed(2));
 
     const isAskingListing =
       comp.verificationStatus === 'ASKING_LISTING' ||
@@ -302,7 +372,7 @@ export function runSalesComparisonEngine(params: {
     }
 
     const totalNetAdjustmentPct = Number(
-      (areaScalePct + ageConditionNetPct + floorPct + qualityPct + askingNegotiationAdjustmentPct).toFixed(2)
+      (areaScalePct + ageConditionNetPct + floorPct + qualityPct + sectorAttributePct + askingNegotiationAdjustmentPct).toFixed(2)
     );
     const adjustedRate = Number((originalRate * (1 + totalNetAdjustmentPct / 100)).toFixed(2));
     const rawWeight = Math.max(0.05, (relevanceScore / 100) * reliabilityWeight);
@@ -326,6 +396,7 @@ export function runSalesComparisonEngine(params: {
           ageConditionNetPct,
           floorPct,
           qualityPct,
+          sectorAttributePct,
           askingNegotiationAdjustmentPct,
           totalNetAdjustmentPct,
         },

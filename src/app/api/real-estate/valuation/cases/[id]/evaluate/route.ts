@@ -27,9 +27,27 @@ import { VALUATION_DATA_SOURCE_REGISTRY } from '@/lib/valuation-intelligence/sou
 import { evaluateControlledRiskToValuation, type RiskDimensionKey } from '@/lib/shared-intelligence/risk-valuation-bridge';
 import { resolveCanonicalEntity } from '@/lib/shared-intelligence/entity-resolver';
 import { toJsonSafe } from '@/lib/valuation-intelligence/json-safe';
+import { identifyMissingSectorInputs } from '@/lib/valuation-intelligence/sector-valuation-profiles';
 import type { AreaDefinition, AssetCategory, ValuationPurpose } from '@/lib/valuation-intelligence/types';
 
 const evaluateSchema = z.object({
+  subjectDetails: z
+    .object({
+      configuration: z.string().trim().optional().nullable(),
+      floor: z.number().int().optional().nullable(),
+      buildingAgeYears: z.number().nonnegative().optional().nullable(),
+      constructionQuality: z.enum(['ECONOMY', 'STANDARD', 'PREMIUM']).optional().nullable(),
+      condition: z.enum(['EXCELLENT', 'GOOD', 'AVERAGE', 'NEEDS_RENOVATION']).optional().nullable(),
+      frontageFt: z.number().positive().optional().nullable(),
+      roadWidthMeters: z.number().positive().optional().nullable(),
+      clearHeightFt: z.number().positive().optional().nullable(),
+      occupancyRatePct: z.number().min(0).max(100).optional().nullable(),
+      remainingLeaseTermYears: z.number().nonnegative().optional().nullable(),
+      powerCapacityKva: z.number().positive().optional().nullable(),
+      hasWaterSupply: z.boolean().optional().nullable(),
+    })
+    .optional()
+    .nullable(),
   comparables: z
     .array(
       z.object({
@@ -47,6 +65,9 @@ const evaluateSchema = z.object({
         buildingAgeYears: z.number().nonnegative().optional().nullable(),
         constructionQuality: z.enum(['ECONOMY', 'STANDARD', 'PREMIUM']).optional().nullable(),
         condition: z.enum(['EXCELLENT', 'GOOD', 'AVERAGE', 'NEEDS_RENOVATION']).optional().nullable(),
+        frontageFt: z.number().positive().optional().nullable(),
+        roadWidthMeters: z.number().positive().optional().nullable(),
+        clearHeightFt: z.number().positive().optional().nullable(),
         evidenceSource: z.string(),
         evidenceClassification: z.enum([
           'OFFICIAL_VERIFIED_RECORD',
@@ -84,8 +105,13 @@ const evaluateSchema = z.object({
       insuranceAnnualRupees: z.number().nonnegative().optional().nullable(),
       propertyTaxAnnualRupees: z.number().nonnegative().optional().nullable(),
       otherRecurringCostsAnnualRupees: z.number().nonnegative().optional().nullable(),
-      localCapRatePct: z.number().positive(),
+      localCapRatePct: z.number().positive().max(100),
       localCapRateEvidenceNote: z.string().min(3),
+      leaseStructure: z.enum(['GROSS', 'MODIFIED_GROSS', 'TRIPLE_NET']).optional().nullable(),
+      occupancyRatePct: z.number().min(0).max(100).optional().nullable(),
+      remainingLeaseTermYears: z.number().nonnegative().optional().nullable(),
+      annualEscalationPct: z.number().min(-10).max(30).optional().nullable(),
+      securityDepositMonths: z.number().min(0).max(60).optional().nullable(),
     })
     .optional()
     .nullable(),
@@ -102,6 +128,8 @@ const evaluateSchema = z.object({
       economicLifeYears: z.number().positive().optional().nullable(),
       functionalObsolescencePct: z.number().min(0).max(40).optional().nullable(),
       economicObsolescencePct: z.number().min(0).max(40).optional().nullable(),
+      plantAndMachineryValueRupees: z.number().positive().optional().nullable(),
+      plantAndMachineryEvidenceSource: z.string().min(3).optional().nullable(),
     })
     .optional()
     .nullable(),
@@ -110,6 +138,7 @@ const evaluateSchema = z.object({
       landAreaSqFt: z.number().positive(),
       zoningClassification: z.string().optional().nullable(),
       zoningAndFsiVerified: z.boolean(),
+      zoningVerificationSource: z.string().min(3).optional().nullable(),
       permissibleFsi: z.number().positive(),
       saleableEfficiencyRatio: z.number().min(0.4).max(1).optional().nullable(),
       expectedSaleRatePerSqFtRupees: z.number().positive(),
@@ -286,6 +315,14 @@ export async function POST(
       locality: valCase.locality,
       areaSqFt,
       areaDefinition,
+      configuration: d.subjectDetails?.configuration ?? null,
+      floor: d.subjectDetails?.floor ?? null,
+      buildingAgeYears: d.subjectDetails?.buildingAgeYears ?? null,
+      constructionQuality: d.subjectDetails?.constructionQuality ?? null,
+      condition: d.subjectDetails?.condition ?? null,
+      frontageFt: d.subjectDetails?.frontageFt ?? null,
+      roadWidthMeters: d.subjectDetails?.roadWidthMeters ?? null,
+      clearHeightFt: d.subjectDetails?.clearHeightFt ?? null,
     },
     comparables: d.comparables as ComparablePropertyRecord[],
     askingCalibration: d.askingCalibration
@@ -419,6 +456,28 @@ export async function POST(
   if (!d.incomeInput) missingInfo.push('Local rental & capitalisation rate evidence');
   if (!d.costInput) missingInfo.push('Land rate & replacement construction cost parameters');
   if (d.residualInput && !d.residualInput.zoningAndFsiVerified) missingInfo.push('Verified GDCR zoning & permissible FSI');
+  missingInfo.push(
+    ...identifyMissingSectorInputs({
+      assetCategory,
+      areaDefinition,
+      configuration: d.subjectDetails?.configuration ?? null,
+      floor: d.subjectDetails?.floor ?? null,
+      buildingAgeYears: d.subjectDetails?.buildingAgeYears ?? null,
+      condition: d.subjectDetails?.condition ?? null,
+      constructionQuality: d.subjectDetails?.constructionQuality ?? null,
+      frontageFt: d.subjectDetails?.frontageFt ?? null,
+      occupancyRatePct: d.subjectDetails?.occupancyRatePct ?? d.incomeInput?.occupancyRatePct ?? null,
+      remainingLeaseTermYears: d.subjectDetails?.remainingLeaseTermYears ?? d.incomeInput?.remainingLeaseTermYears ?? null,
+      monthlyRentRupees: d.incomeInput?.monthlyContractualRentRupees ?? d.incomeInput?.monthlyMarketRentRupees ?? null,
+      localCapRatePct: d.incomeInput?.localCapRatePct ?? null,
+      landAreaSqFt: d.costInput?.landAreaSqFt ?? d.residualInput?.landAreaSqFt ?? null,
+      zoningAndFsiVerified: d.residualInput?.zoningAndFsiVerified ?? null,
+      roadWidthMeters: d.subjectDetails?.roadWidthMeters ?? null,
+      clearHeightFt: d.subjectDetails?.clearHeightFt ?? null,
+      powerCapacityKva: d.subjectDetails?.powerCapacityKva ?? null,
+      hasWaterSupply: d.subjectDetails?.hasWaterSupply ?? null,
+    })
+  );
 
   const sourcesSearchedCount = VALUATION_DATA_SOURCE_REGISTRY.length;
   const sourcesUnavailableCount = VALUATION_DATA_SOURCE_REGISTRY.filter(
