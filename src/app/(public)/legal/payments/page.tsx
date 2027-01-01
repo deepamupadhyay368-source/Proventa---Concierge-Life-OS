@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 
 export default function PaymentTermsPage() {
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#141312] pt-24 pb-20 font-sans">
+    <div className="min-h-screen bg-[#0D131D] text-[#F4EFE6] pt-24 pb-20 font-sans">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
           {/* Sidebar Navigation */}
           <aside className="hidden lg:block lg:col-span-1 space-y-4">
-            <div className="sticky top-28 p-4 bg-white rounded-2xl border border-[#ded7cc] shadow-xs space-y-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#8a7053]">
+            <div className="sticky top-28 p-4 bg-[#111722] rounded-2xl border border-[#1E2736] shadow-xs space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#C8A96E]">
                 Legal &amp; Trust Index
               </p>
               <LegalNav />
@@ -26,7 +26,7 @@ export default function PaymentTermsPage() {
           </aside>
 
           {/* Main Content Area */}
-          <main className="lg:col-span-3 bg-white p-8 sm:p-12 rounded-3xl border border-[#ded7cc] shadow-sm space-y-10">
+          <main className="lg:col-span-3 bg-[#111722] p-8 sm:p-12 rounded-3xl border border-[#1E2736] shadow-sm space-y-10">
             <LegalHeader
               title="Payment Terms &amp; Security"
               subtitle="Clear and factual standards governing concierge service payments, third-party provider disbursements, Razorpay checkout, and our non-custodial financial policy."
@@ -34,21 +34,21 @@ export default function PaymentTermsPage() {
               effectiveDate={POLICY_EFFECTIVE_DATES.payments}
             />
 
-            <div className="space-y-10 text-sm text-[#3b3834] leading-relaxed">
+            <div className="space-y-10 text-sm text-[#C4BCB0] leading-relaxed">
               {/* Section 1: Non-Custodial Standard */}
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   1. Non-Custodial Financial Safety Standard
                 </h2>
                 <p>
                   Proventa maintains a strict non-custodial payment security architecture. At no point does Proventa collect, handle, or store sensitive banking or cardholder data on its own servers.
                 </p>
-                <div className="p-4 rounded-2xl bg-[#faf8f5] border border-[#ded7cc] space-y-2">
-                  <div className="flex items-center gap-2 font-semibold text-xs text-[#141312]">
-                    <ShieldCheck className="w-4 h-4 text-[#8a7053]" />
+                <div className="p-4 rounded-2xl bg-[#0D131D] border border-[#1E2736] space-y-2">
+                  <div className="flex items-center gap-2 font-semibold text-xs text-[#F4EFE6]">
+                    <ShieldCheck className="w-4 h-4 text-[#C8A96E]" />
                     <span>Protected Financial Boundaries:</span>
                   </div>
-                  <ul className="list-disc list-inside text-xs text-[#6e6b65] space-y-1 pl-1">
+                  <ul className="list-disc list-inside text-xs text-[#C4BCB0] space-y-1 pl-1">
                     <li>We never store credit card or debit card numbers, CVVs, expiry dates, or PINs.</li>
                     <li>We never store UPI PINs, netbanking user IDs, or transaction passwords.</li>
                     <li>Payment processing is routed directly through PCI-DSS Level 1 certified gateways.</li>
@@ -58,7 +58,7 @@ export default function PaymentTermsPage() {
 
               {/* Section 2: Razorpay Integration */}
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   2. Authorized Payment Gateway &amp; Processing
                 </h2>
                 <p>
@@ -67,7 +67,7 @@ export default function PaymentTermsPage() {
                 <p>
                   Supported payment methods provided through Razorpay include:
                 </p>
-                <ul className="list-disc list-inside space-y-1 text-xs text-[#524e48] pl-2">
+                <ul className="list-disc list-inside space-y-1 text-xs text-[#C4BCB0] pl-2">
                   <li><strong>Unified Payments Interface (UPI):</strong> Instant QR, collect requests, and UPI Intent across Google Pay, PhonePe, Paytm, and BHIM.</li>
                   <li><strong>Credit &amp; Debit Cards:</strong> Visa, Mastercard, RuPay, and American Express with mandatory multi-factor authentication (OTP / 3D Secure).</li>
                   <li><strong>Netbanking:</strong> 50+ major Indian scheduled commercial banks.</li>
@@ -77,22 +77,22 @@ export default function PaymentTermsPage() {
 
               {/* Section 3: Dual Transaction Model */}
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   3. Concierge Fees vs. Third-Party Provider Charges
                 </h2>
                 <p>
                   Proventa operates under two distinct transaction models depending on the service category:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-1">
-                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
-                    <strong className="text-neutral-900 block font-semibold">A. Proventa Platform &amp; Concierge Fees</strong>
-                    <p className="text-neutral-600">
+                  <div className="p-4 rounded-xl bg-[#0D131D] border border-[#1E2736] space-y-2">
+                    <strong className="text-[#F4EFE6] block font-semibold">A. Proventa Platform &amp; Concierge Fees</strong>
+                    <p className="text-[#C4BCB0]">
                       Fees charged by Proventa for task research, itinerary planning, concierge curation, and priority management. Invoiced with applicable Goods and Services Tax (GST) under Indian tax laws.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
-                    <strong className="text-neutral-900 block font-semibold">B. Third-Party Provider Charges</strong>
-                    <p className="text-neutral-600">
+                  <div className="p-4 rounded-xl bg-[#0D131D] border border-[#1E2736] space-y-2">
+                    <strong className="text-[#F4EFE6] block font-semibold">B. Third-Party Provider Charges</strong>
+                    <p className="text-[#C4BCB0]">
                       Disbursements for airfare, hotel accommodations, dining deposits, or event passes. These are charges set directly by verified third-party merchants. Proventa facilitates payment authorization strictly upon explicit customer approval.
                     </p>
                   </div>
@@ -101,13 +101,13 @@ export default function PaymentTermsPage() {
 
               {/* Section 4: Explicit Approval Gate */}
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   4. Explicit Approval Gate Before Financial Commitment
                 </h2>
                 <p>
                   Proventa will NEVER charge or disburse funds for any non-recurring booking without prior, unambiguous customer authorization. Every recommendation cycle requires:
                 </p>
-                <ol className="list-decimal list-inside space-y-1.5 text-xs text-[#524e48] pl-2">
+                <ol className="list-decimal list-inside space-y-1.5 text-xs text-[#C4BCB0] pl-2">
                   <li>Presentation of a structured proposal card indicating itemized costs, merchant identity, and applicable cancellation terms.</li>
                   <li>Customer selection of the preferred option.</li>
                   <li>Customer click on <em>&quot;Approve &amp; Reserve&quot;</em> or entry of the personal security key before checkout execution.</li>
@@ -116,14 +116,14 @@ export default function PaymentTermsPage() {
 
               {/* Section 5: Invoicing, Receipts & Disputed Charges */}
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   5. Invoicing, Receipts &amp; Billing Inquiries
                 </h2>
                 <p>
                   Itemized digital receipts and payment confirmations are generated immediately upon successful transaction completion and delivered via in-app timeline cards and transactional email.
                 </p>
                 <p>
-                  If you notice any unexpected charge or discrepancies in your billing statements, contact our finance team immediately at <a href="mailto:concierge@proventa.in" className="text-[#8a7053] underline font-medium">concierge@proventa.in</a> or reference our <Link href="/legal/refunds" className="text-[#8a7053] underline font-medium">Cancellation &amp; Refund Policy</Link>.
+                  If you notice any unexpected charge or discrepancies in your billing statements, contact our finance team immediately at <a href="mailto:concierge@proventa.in" className="text-[#C8A96E] underline font-medium">concierge@proventa.in</a> or reference our <Link href="/legal/refunds" className="text-[#C8A96E] underline font-medium">Cancellation &amp; Refund Policy</Link>.
                 </p>
               </section>
             </div>

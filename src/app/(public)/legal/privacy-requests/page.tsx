@@ -90,13 +90,13 @@ export default function PrivacyRequestsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#141312] pt-24 pb-20 font-sans">
+    <div className="min-h-screen bg-[#0D131D] text-[#F4EFE6] pt-24 pb-20 font-sans">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
           {/* Sidebar Navigation */}
           <aside className="hidden lg:block lg:col-span-1 space-y-4">
-            <div className="sticky top-28 p-4 bg-white rounded-2xl border border-[#ded7cc] shadow-xs space-y-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#8a7053]">
+            <div className="sticky top-28 p-4 bg-[#111722] rounded-2xl border border-[#1E2736] shadow-xs space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#C8A96E]">
                 Legal &amp; Trust Index
               </p>
               <LegalNav />
@@ -104,7 +104,7 @@ export default function PrivacyRequestsPage() {
           </aside>
 
           {/* Main Content Area */}
-          <main className="lg:col-span-3 bg-white p-8 sm:p-12 rounded-3xl border border-[#ded7cc] shadow-sm space-y-10">
+          <main className="lg:col-span-3 bg-[#111722] p-8 sm:p-12 rounded-3xl border border-[#1E2736] shadow-sm space-y-10">
             <LegalHeader
               title="Data Rights &amp; Privacy Requests"
               subtitle="Exercise your sovereign data rights. Instantly download your full personal data dossier or submit formal requests for data access, correction, deletion, or consent withdrawal."
@@ -112,18 +112,18 @@ export default function PrivacyRequestsPage() {
               effectiveDate={POLICY_EFFECTIVE_DATES.privacy}
             />
 
-            <div className="space-y-10 text-sm text-[#3b3834] leading-relaxed">
+            <div className="space-y-10 text-sm text-[#C4BCB0] leading-relaxed">
               {/* Sovereign Data Export Box */}
-              <section className="p-6 rounded-2xl bg-[#faf8f5] border border-[#ded7cc] space-y-4">
+              <section className="p-6 rounded-2xl bg-[#0D131D] border border-[#1E2736] space-y-4">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-white rounded-xl border border-[#e8e2d8] text-[#8a7053] shrink-0">
+                  <div className="p-3 bg-[#111722] rounded-xl border border-[#1E2736] text-[#C8A96E] shrink-0">
                     <Download className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-base font-semibold text-[#141312]">
+                    <h3 className="text-base font-semibold text-[#F4EFE6]">
                       Instant Sovereign Data Export (JSON)
                     </h3>
-                    <p className="text-xs text-[#6e6b65]">
+                    <p className="text-xs text-[#C4BCB0]">
                       Download a machine-readable JSON dossier containing all your profile information, lifestyle preferences, task history, timeline events, and consent records.
                     </p>
                   </div>
@@ -139,13 +139,13 @@ export default function PrivacyRequestsPage() {
                     <Download className="w-4 h-4" />
                     {exportLoading ? 'Generating Export...' : 'Download My Data Dossier (.json)'}
                   </button>
-                  <span className="text-[11px] text-[#8a857e]">
+                  <span className="text-[11px] text-[#8A8374]">
                     Requires active session. No third-party data broker dependencies.
                   </span>
                 </div>
 
                 {exportError && (
-                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
+                  <div className="p-3 rounded-xl bg-amber-950/40 border border-amber-700/50 text-amber-300 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>{exportError}</span>
                   </div>
@@ -155,10 +155,10 @@ export default function PrivacyRequestsPage() {
               {/* Interactive Request Form */}
               <section className="space-y-6">
                 <div className="space-y-1">
-                  <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                  <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                     Submit a Formal Privacy Request
                   </h2>
-                  <p className="text-xs text-[#6e6b65]">
+                  <p className="text-xs text-[#C4BCB0]">
                     Our privacy desk will acknowledge and review your request under standard operating timelines.
                   </p>
                 </div>
@@ -167,8 +167,8 @@ export default function PrivacyRequestsPage() {
                   <div
                     className={`p-4 rounded-xl text-xs flex items-start gap-3 ${
                       statusMessage.type === 'success'
-                        ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
-                        : 'bg-rose-50 border border-rose-200 text-rose-900'
+                        ? 'bg-emerald-950/40 border border-emerald-700/50 text-emerald-300'
+                        : 'bg-rose-950/40 border border-rose-700/50 text-rose-300'
                     }`}
                   >
                     {statusMessage.type === 'success' ? (
@@ -188,7 +188,7 @@ export default function PrivacyRequestsPage() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label htmlFor="name" className="block text-xs font-semibold text-[#141312]">
+                      <label htmlFor="name" className="block text-xs font-semibold text-[#F4EFE6]">
                         Your Name
                       </label>
                       <input
@@ -197,12 +197,12 @@ export default function PrivacyRequestsPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Rahul Verma"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ded7cc] bg-white text-[#141312] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#1E2736] bg-[#111722] text-[#F4EFE6] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="email" className="block text-xs font-semibold text-[#141312]">
+                      <label htmlFor="email" className="block text-xs font-semibold text-[#F4EFE6]">
                         Email Address <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -212,20 +212,20 @@ export default function PrivacyRequestsPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="rahul@example.com"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ded7cc] bg-white text-[#141312] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#1E2736] bg-[#111722] text-[#F4EFE6] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="requestType" className="block text-xs font-semibold text-[#141312]">
+                    <label htmlFor="requestType" className="block text-xs font-semibold text-[#F4EFE6]">
                       Request Category <span className="text-rose-500">*</span>
                     </label>
                     <select
                       id="requestType"
                       value={formData.requestType}
                       onChange={(e) => setFormData({ ...formData, requestType: e.target.value })}
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ded7cc] bg-white text-[#141312] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#1E2736] bg-[#111722] text-[#F4EFE6] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
                     >
                       <option value="DATA_ACCESS">Data Access / Information Inquiry</option>
                       <option value="DATA_CORRECTION">Data Correction / Profile Update</option>
@@ -237,7 +237,7 @@ export default function PrivacyRequestsPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="details" className="block text-xs font-semibold text-[#141312]">
+                    <label htmlFor="details" className="block text-xs font-semibold text-[#F4EFE6]">
                       Specific Details / Instructions
                     </label>
                     <textarea
@@ -246,7 +246,7 @@ export default function PrivacyRequestsPage() {
                       value={formData.details}
                       onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                       placeholder="Please specify any specific tasks, records, or preferences you wish to review, update, or remove..."
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ded7cc] bg-white text-[#141312] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#1E2736] bg-[#111722] text-[#F4EFE6] focus:outline-hidden focus:ring-2 focus:ring-[#8a7053]"
                     />
                   </div>
 
@@ -262,33 +262,33 @@ export default function PrivacyRequestsPage() {
               </section>
 
               {/* Sovereign Rights Explanation */}
-              <section className="space-y-4 pt-4 border-t border-[#ded7cc]">
-                <h3 className="text-base font-semibold text-[#141312]">
+              <section className="space-y-4 pt-4 border-t border-[#1E2736]">
+                <h3 className="text-base font-semibold text-[#F4EFE6]">
                   Summary of Sovereign Member Rights
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                    <strong className="text-neutral-900 block font-semibold">Right to Know &amp; Access</strong>
-                    <p className="text-neutral-600">
+                  <div className="p-4 rounded-xl bg-[#0D131D] border border-[#1E2736] space-y-1">
+                    <strong className="text-[#F4EFE6] block font-semibold">Right to Know &amp; Access</strong>
+                    <p className="text-[#C4BCB0]">
                       Understand what personal preferences, task histories, and communications Proventa maintains on file.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                    <strong className="text-neutral-900 block font-semibold">Right to Rectification</strong>
-                    <p className="text-neutral-600">
+                  <div className="p-4 rounded-xl bg-[#0D131D] border border-[#1E2736] space-y-1">
+                    <strong className="text-[#F4EFE6] block font-semibold">Right to Rectification</strong>
+                    <p className="text-[#C4BCB0]">
                       Ensure your contact information, dietary requirements, and cabin preferences remain accurate and up-to-date.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                    <strong className="text-neutral-900 block font-semibold">Right to Erasure</strong>
-                    <p className="text-neutral-600">
+                  <div className="p-4 rounded-xl bg-[#0D131D] border border-[#1E2736] space-y-1">
+                    <strong className="text-[#F4EFE6] block font-semibold">Right to Erasure</strong>
+                    <p className="text-[#C4BCB0]">
                       Request permanent deletion of your account and associated concierge history (subject to mandatory statutory tax retention).
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                    <strong className="text-neutral-900 block font-semibold">Right to Grievance Redressal</strong>
-                    <p className="text-neutral-600">
-                      Direct escalation to our Grievance Desk via <a href="mailto:privacy@proventa.in" className="text-[#8a7053] underline">privacy@proventa.in</a>.
+                  <div className="p-4 rounded-xl bg-[#0D131D] border border-[#1E2736] space-y-1">
+                    <strong className="text-[#F4EFE6] block font-semibold">Right to Grievance Redressal</strong>
+                    <p className="text-[#C4BCB0]">
+                      Direct escalation to our Grievance Desk via <a href="mailto:privacy@proventa.in" className="text-[#C8A96E] underline">privacy@proventa.in</a>.
                     </p>
                   </div>
                 </div>

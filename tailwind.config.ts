@@ -11,12 +11,28 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        editorial: ['var(--font-sans)', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['var(--font-sans)', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        editorial: ['var(--font-serif)', 'Cormorant Garamond', 'Playfair Display', 'Georgia', 'Times New Roman', 'serif'],
+        display: ['var(--font-serif)', 'Cormorant Garamond', 'Playfair Display', 'Georgia', 'Times New Roman', 'serif'],
         mono: ['var(--font-mono)', 'JetBrains Mono', 'SFMono-Regular', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
       },
       colors: {
-        // PROVENTA LIGHT ENTERPRISE + PROFESSIONAL BLUE (OFFICIAL SEMANTIC TOKENS)
+        // PROVENTA CINEMATIC LUXURY (OFFICIAL SEMANTIC TOKENS)
+        luxury: {
+          midnight: 'var(--bg-canvas)',
+          secondary: 'var(--bg-subtle)',
+          surface: 'var(--bg-surface)',
+          elevated: 'var(--bg-elevated)',
+          gold: 'var(--brand-gold)',
+          'gold-hover': 'var(--brand-gold-hover)',
+          'gold-muted': 'var(--brand-gold-muted)',
+          'gold-soft': 'var(--brand-gold-soft)',
+          ivory: 'var(--text-primary)',
+          'ivory-soft': 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
+          border: 'var(--border-default)',
+          'border-strong': 'var(--border-strong)',
+          'border-gold': 'var(--border-gold)',
+        },
         enterprise: {
           canvas: 'var(--bg-canvas)',
           subtle: 'var(--bg-subtle)',

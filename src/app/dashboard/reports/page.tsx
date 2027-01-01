@@ -89,7 +89,7 @@ export default function SavedReportsPage() {
         actions={
           <Link
             href="/price"
-            className="h-10 px-5 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-mono font-bold uppercase tracking-wider rounded-[3px] inline-flex items-center gap-2 transition-colors"
+            className="h-10 px-5 bg-[#111722] hover:bg-[#161E2B] text-[#C8A96E] text-xs font-mono font-bold uppercase tracking-wider rounded-[3px] inline-flex items-center gap-2 transition-colors"
           >
             <PlusCircle className="h-3.5 w-3.5" />
             <span>New Free Property Valuation</span>
@@ -98,10 +98,10 @@ export default function SavedReportsPage() {
       />
 
       {/* Institutional PDF Reports */}
-      <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#173C32]">
-        <div className="px-5 py-4 border-b border-[#DDE2DB] bg-[#F7F7F2]/60 flex items-center justify-between">
-          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#173C32]" />
+      <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#C8A96E]">
+        <div className="px-5 py-4 border-b border-[#1E2736] bg-[#0A0E14]/60 flex items-center justify-between">
+          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+            <FileText className="w-4 h-4 text-[#C8A96E]" />
             <span>Generated Institutional PDF Reports ({pdfReports.length})</span>
           </h2>
           <StatusBadge tone="primary">SHA-256 Verified</StatusBadge>
@@ -117,17 +117,17 @@ export default function SavedReportsPage() {
             className="border-0 rounded-none"
           />
         ) : (
-          <div className="divide-y divide-[#DDE2DB]">
+          <div className="divide-y divide-[#1E2736]">
             {pdfReports.map((r) => (
               <div
                 key={r.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F2]/70 transition-colors"
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#161E2B]/70 transition-colors"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
-                    <span className="font-bold text-[#263238]">{r.reportReference}</span>
+                    <span className="font-bold text-[#F4EFE6]">{r.reportReference}</span>
                     <span className="text-[#DDE2DB]">&bull;</span>
-                    <span className="text-[#68736D]">{new Date(r.createdAt).toLocaleDateString('en-IN')}</span>
+                    <span className="text-[#C4BCB0]">{new Date(r.createdAt).toLocaleDateString('en-IN')}</span>
                     <StatusBadge
                       tone={
                         r.confidenceLevel === 'INSUFFICIENT_DATA'
@@ -140,14 +140,14 @@ export default function SavedReportsPage() {
                       {r.confidenceLevel}
                     </StatusBadge>
                   </div>
-                  <h3 className="font-editorial text-base font-bold text-[#263238]">{r.subjectTitle}</h3>
-                  <p className="text-xs text-[#68736D]">
+                  <h3 className="font-editorial text-base font-bold text-[#F4EFE6]">{r.subjectTitle}</h3>
+                  <p className="text-xs text-[#C4BCB0]">
                     {r.geography} &bull; <span className="font-mono">{r.pageCount} page PDF</span>
                   </p>
                 </div>
                 <a
                   href={r.downloadUrl}
-                  className="h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 self-start sm:self-center transition-colors"
+                  className="h-9 px-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 self-start sm:self-center transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download PDF</span>
@@ -160,9 +160,9 @@ export default function SavedReportsPage() {
 
       {/* 12-Factor Valuation Dossiers */}
       <InstitutionalCard className="overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#DDE2DB] bg-[#F7F7F2]/60 flex items-center justify-between">
-          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-[#173C32]" />
+        <div className="px-5 py-4 border-b border-[#1E2736] bg-[#0A0E14]/60 flex items-center justify-between">
+          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+            <Building2 className="w-4 h-4 text-[#C8A96E]" />
             <span>12-Factor Valuation Dossiers ({valuations.length})</span>
           </h2>
         </div>
@@ -177,7 +177,7 @@ export default function SavedReportsPage() {
             action={
               <Link
                 href="/price"
-                className="inline-flex items-center h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[3px]"
+                className="inline-flex items-center h-9 px-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] font-mono text-xs uppercase tracking-wider font-semibold rounded-[3px]"
               >
                 Generate Free Valuation Report
               </Link>
@@ -185,35 +185,35 @@ export default function SavedReportsPage() {
             className="border-0 rounded-none"
           />
         ) : (
-          <div className="divide-y divide-[#DDE2DB]">
+          <div className="divide-y divide-[#1E2736]">
             {valuations.map((v) => (
               <div
                 key={v.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F2]/60 transition-colors"
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#161E2B]/60 transition-colors"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
-                    <span className="font-bold text-[#263238]">{v.referenceNo}</span>
+                    <span className="font-bold text-[#F4EFE6]">{v.referenceNo}</span>
                     <span className="text-[#DDE2DB]">&bull;</span>
-                    <span className="text-[#68736D]">{new Date(v.createdAt).toLocaleDateString('en-IN')}</span>
+                    <span className="text-[#C4BCB0]">{new Date(v.createdAt).toLocaleDateString('en-IN')}</span>
                     <StatusBadge tone={v.status === 'COMPLETED' ? 'success' : 'warning'}>
                       {v.status}
                     </StatusBadge>
                   </div>
 
-                  <h3 className="font-editorial text-base font-bold text-[#263238]">
+                  <h3 className="font-editorial text-base font-bold text-[#F4EFE6]">
                     {v.bhk} BHK {v.projectName ? `${v.projectName}, ` : ''}{v.locality} ({v.carpetAreaSqFt} Sq.Ft)
                   </h3>
 
-                  <p className="text-xs text-[#68736D] font-sans truncate max-w-xl">
+                  <p className="text-xs text-[#C4BCB0] font-sans truncate max-w-xl">
                     {v.address}
                   </p>
 
                   {v.estimatedRange && (
                     <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono">
-                      <span className="text-[#173C32] font-bold">Valuation: {v.estimatedRange}</span>
-                      <span className="text-[#68736D]">(Midpoint: ₹{v.estimatedMidpointLakhs}L)</span>
-                      <span className="text-[#68736D]">Confidence: {v.confidenceLevel}</span>
+                      <span className="text-[#C8A96E] font-bold">Valuation: {v.estimatedRange}</span>
+                      <span className="text-[#C4BCB0]">(Midpoint: ₹{v.estimatedMidpointLakhs}L)</span>
+                      <span className="text-[#C4BCB0]">Confidence: {v.confidenceLevel}</span>
                     </div>
                   )}
                 </div>
@@ -222,7 +222,7 @@ export default function SavedReportsPage() {
                   {v.pdfDownloadUrl && (
                     <a
                       href={v.pdfDownloadUrl}
-                      className="h-9 px-3 border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#263238] text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 transition-colors"
+                      className="h-9 px-3 border border-[#1E2736] bg-[#111722] hover:bg-[#161E2B] text-[#F4EFE6] text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 transition-colors"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>PDF</span>
@@ -230,7 +230,7 @@ export default function SavedReportsPage() {
                   )}
                   <Link
                     href={v.reportUrl}
-                    className="h-9 px-4 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 transition-colors"
+                    className="h-9 px-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-mono uppercase tracking-wider font-semibold rounded-[3px] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>{v.status === 'COMPLETED' ? 'View Report' : 'Generate Report'}</span>
                     <ArrowUpRight className="h-3 w-3" />

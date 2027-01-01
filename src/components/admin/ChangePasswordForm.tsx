@@ -91,7 +91,7 @@ export function ChangePasswordForm() {
     return (
       <div className="bg-[#141210] border border-[#28734D]/25 rounded-2xl p-8 space-y-6 shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#28734D]/10 border border-[#28734D]/25 flex items-center justify-center text-[#28734D]">
+          <div className="w-10 h-10 rounded-xl bg-[#28734D]/10 border border-[#28734D]/25 flex items-center justify-center text-emerald-300">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -104,7 +104,7 @@ export function ChangePasswordForm() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#303942] space-y-2 font-mono">
+        <div className="p-4 rounded-xl bg-[#0A0E14] border border-[#E1E5E8] text-xs text-[#303942] space-y-2 font-mono">
           <p className="text-[#1F2933] font-medium">Security Confirmation:</p>
           <ul className="list-disc list-inside space-y-1 text-[#66717C]">
             <li>Your new private password has been safely hashed with bcrypt (12 rounds).</li>
@@ -123,7 +123,7 @@ export function ChangePasswordForm() {
           </button>
           <button
             onClick={() => setSuccess(false)}
-            className="px-4 py-2.5 rounded-xl bg-white border border-[#E1E5E8] hover:bg-[#F7F7F2] text-xs font-mono text-[#1F2933] transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#111722] border border-[#E1E5E8] hover:bg-[#161E2B] text-xs font-mono text-[#1F2933] transition-colors"
           >
             Done
           </button>
@@ -133,7 +133,7 @@ export function ChangePasswordForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-[#E1E5E8] rounded-2xl p-8 space-y-6 shadow-xs">
+    <form onSubmit={handleSubmit} className="bg-[#111722] border border-[#E1E5E8] rounded-2xl p-8 space-y-6 shadow-xs">
       <div className="space-y-1 pb-4 border-b border-[#E1E5E8]">
         <h2 className="text-base font-semibold text-[#1F2933] flex items-center gap-2">
           <KeyRound className="w-4 h-4 text-[#1F2933]" />
@@ -145,7 +145,7 @@ export function ChangePasswordForm() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
+        <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-700/50 text-rose-300 text-xs flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
           <div className="flex-1 leading-relaxed">{error}</div>
         </div>
@@ -163,7 +163,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setCurrentPassword(e.target.value)}
             required
             placeholder="Enter your current account password..."
-            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
+            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#0A0E14] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-[#111722] transition-colors font-mono"
           />
           <button
             type="button"
@@ -188,7 +188,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setNewPassword(e.target.value)}
             required
             placeholder="Choose a strong new password..."
-            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
+            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#0A0E14] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-[#111722] transition-colors font-mono"
           />
           <button
             type="button"
@@ -213,7 +213,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
             placeholder="Re-enter your new password..."
-            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-white transition-colors font-mono"
+            className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#0A0E14] border border-[#E1E5E8] text-xs text-[#1F2933] placeholder-[#66717C] focus:outline-none focus:border-[#1F2933] focus:bg-[#111722] transition-colors font-mono"
           />
           <button
             type="button"
@@ -227,32 +227,32 @@ export function ChangePasswordForm() {
       </div>
 
       {/* Live Strength Checklist */}
-      <div className="p-4 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] space-y-2">
+      <div className="p-4 rounded-xl bg-[#0A0E14] border border-[#E1E5E8] space-y-2">
         <span className="text-[10px] font-mono uppercase text-[#66717C] tracking-wider block">
           Password Complexity Requirements
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-          <div className={`flex items-center gap-2 ${checks.length ? 'text-emerald-700' : 'text-[#66717C]'}`}>
+          <div className={`flex items-center gap-2 ${checks.length ? 'text-emerald-300' : 'text-[#66717C]'}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${checks.length ? 'bg-emerald-600' : 'bg-[#A7B0B8]'}`} />
             <span>Minimum 10 characters</span>
           </div>
-          <div className={`flex items-center gap-2 ${checks.upper ? 'text-emerald-700' : 'text-[#66717C]'}`}>
+          <div className={`flex items-center gap-2 ${checks.upper ? 'text-emerald-300' : 'text-[#66717C]'}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${checks.upper ? 'bg-emerald-600' : 'bg-[#A7B0B8]'}`} />
             <span>One uppercase letter (A-Z)</span>
           </div>
-          <div className={`flex items-center gap-2 ${checks.lower ? 'text-emerald-700' : 'text-[#66717C]'}`}>
+          <div className={`flex items-center gap-2 ${checks.lower ? 'text-emerald-300' : 'text-[#66717C]'}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${checks.lower ? 'bg-emerald-600' : 'bg-[#A7B0B8]'}`} />
             <span>One lowercase letter (a-z)</span>
           </div>
-          <div className={`flex items-center gap-2 ${checks.number ? 'text-emerald-700' : 'text-[#66717C]'}`}>
+          <div className={`flex items-center gap-2 ${checks.number ? 'text-emerald-300' : 'text-[#66717C]'}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${checks.number ? 'bg-emerald-600' : 'bg-[#A7B0B8]'}`} />
             <span>One number (0-9)</span>
           </div>
-          <div className={`flex items-center gap-2 ${checks.special ? 'text-emerald-700' : 'text-[#66717C]'}`}>
+          <div className={`flex items-center gap-2 ${checks.special ? 'text-emerald-300' : 'text-[#66717C]'}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${checks.special ? 'bg-emerald-600' : 'bg-[#A7B0B8]'}`} />
             <span>One special symbol (!@#$%^&*...)</span>
           </div>
-          <div className={`flex items-center gap-2 ${checks.match ? 'text-emerald-700' : 'text-[#66717C]'}`}>
+          <div className={`flex items-center gap-2 ${checks.match ? 'text-emerald-300' : 'text-[#66717C]'}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${checks.match ? 'bg-emerald-600' : 'bg-[#A7B0B8]'}`} />
             <span>Both passwords match</span>
           </div>

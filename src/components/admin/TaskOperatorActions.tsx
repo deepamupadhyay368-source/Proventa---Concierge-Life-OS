@@ -40,7 +40,7 @@ export function TaskOperatorActions({
         <button
           onClick={() => handleUpdate('COMPLETED')}
           disabled={loading}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-xs font-mono text-emerald-700 font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/40 border border-emerald-700/50 hover:bg-emerald-950/50 text-xs font-mono text-emerald-300 font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
         >
           {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
           <span>Mark Completed</span>
@@ -51,9 +51,9 @@ export function TaskOperatorActions({
         <button
           onClick={() => handleUpdate('NEEDS_HUMAN')}
           disabled={loading}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#B59A70]/15 border border-[#B59A70]/35 hover:bg-[#EEF0EA] text-xs font-mono text-[#7A623E] font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#C8A96E]/15 border border-[#C8A96E]/35 hover:bg-[#161E2B] text-xs font-mono text-[#C8A96E] font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
         >
-          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <AlertTriangle className="w-3.5 h-3.5 text-[#7A623E]" />}
+          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <AlertTriangle className="w-3.5 h-3.5 text-[#C8A96E]" />}
           <span>Escalate</span>
         </button>
       )}
@@ -62,7 +62,7 @@ export function TaskOperatorActions({
         <button
           onClick={() => handleUpdate('CANCELLED')}
           disabled={loading}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 hover:bg-red-100 text-xs font-mono text-red-700 font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-950/40 border border-rose-700/50 hover:bg-rose-950/50 text-xs font-mono text-rose-300 font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
         >
           {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <XCircle className="w-3.5 h-3.5 text-red-600" />}
           <span>Cancel</span>

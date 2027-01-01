@@ -29,21 +29,21 @@ export default async function LoginPage({
       cardSubtitle="Access your Property Vault, tracked assets & valuation dossiers."
       banner={
         params.registered ? (
-          <div className="p-3 bg-[#28734D]/10 border border-[#28734D]/30 rounded-[4px] text-xs text-[#28734D] font-medium text-center">
+          <div className="p-3 bg-[#28734D]/10 border border-[#28734D]/30 rounded-[4px] text-xs text-emerald-300 font-medium text-center">
             Account created successfully. Please sign in with your email and password or PROVENTA Pass Key.
           </div>
         ) : undefined
       }
       footerAction={
-        <div className="border border-[#DDD5C5] rounded-[4px] bg-[#FFFFFF] p-4 text-xs text-[#1D1B18] flex items-center justify-between">
-          <span className="text-[#615B52]">New to PROVENTA?</span>
+        <div className="border border-[#1E2736] rounded-[4px] bg-[#111722] p-4 text-xs text-[#F4EFE6] flex items-center justify-between">
+          <span className="text-[#C4BCB0]">New to PROVENTA?</span>
           <Link
             href={
               params.callbackUrl
                 ? `/signup?callbackUrl=${encodeURIComponent(params.callbackUrl)}`
                 : '/signup'
             }
-            className="text-[#1A2E25] hover:underline font-semibold"
+            className="text-[#C8A96E] hover:underline font-semibold"
           >
             Create Account &rarr;
           </Link>

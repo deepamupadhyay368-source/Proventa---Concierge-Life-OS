@@ -32,7 +32,7 @@ export default async function AdminObservabilityPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-neutral-900">Agent Execution Telemetry & Observability</h1>
+        <h1 className="text-2xl font-bold text-[#F4EFE6]">Agent Execution Telemetry & Observability</h1>
         <p className="text-xs text-neutral-500 mt-1">
           Real-time metrics on agent execution, tool reliability, latencies, zero-hallucination compliance, and safety escalations.
         </p>
@@ -40,49 +40,49 @@ export default async function AdminObservabilityPage() {
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-4 shadow-sm">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Task Completion Rate</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
-          <p className="text-3xl font-bold text-neutral-900">{completionRate}%</p>
+          <p className="text-3xl font-bold text-[#F4EFE6]">{completionRate}%</p>
           <p className="text-xs text-neutral-400 mt-1">{confirmedTasks} of {totalTasks} tasks confirmed</p>
         </div>
 
-        <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-4 shadow-sm">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Tool Execution Reliability</span>
-            <Wrench className="h-4 w-4 text-blue-600" />
+            <Wrench className="h-4 w-4 text-[#C8A96E]" />
           </div>
-          <p className="text-3xl font-bold text-neutral-900">{toolSuccessRate}%</p>
+          <p className="text-3xl font-bold text-[#F4EFE6]">{toolSuccessRate}%</p>
           <p className="text-xs text-neutral-400 mt-1">Zero unverified bookings tolerated</p>
         </div>
 
-        <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-4 shadow-sm">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Average Agent Latency</span>
             <Clock className="h-4 w-4 text-amber-600" />
           </div>
-          <p className="text-3xl font-bold text-neutral-900">{avgLatency}ms</p>
+          <p className="text-3xl font-bold text-[#F4EFE6]">{avgLatency}ms</p>
           <p className="text-xs text-neutral-400 mt-1">Plan, check, execute & verify loop</p>
         </div>
 
-        <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-4 shadow-sm">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Safety Escalations</span>
-            <ShieldAlert className="h-4 w-4 text-[#B59A70]" />
+            <ShieldAlert className="h-4 w-4 text-[#C8A96E]" />
           </div>
-          <p className="text-3xl font-bold text-neutral-900">{escalatedTasks}</p>
+          <p className="text-3xl font-bold text-[#F4EFE6]">{escalatedTasks}</p>
           <p className="text-xs text-neutral-400 mt-1">Human concierge triage triggers</p>
         </div>
       </div>
 
       {/* Live Agent Runs Table */}
-      <div className="bg-white border border-neutral-200 rounded-xl p-6 shadow-sm">
+      <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-neutral-700" />
-            <h2 className="text-sm font-bold text-neutral-900 uppercase tracking-wider">Live Agent Run Telemetry (Recent 20)</h2>
+            <h2 className="text-sm font-bold text-[#F4EFE6] uppercase tracking-wider">Live Agent Run Telemetry (Recent 20)</h2>
           </div>
           <span className="text-xs text-neutral-400 font-mono">Telemetry Events Logged: {totalEvents}</span>
         </div>
@@ -90,7 +90,7 @@ export default async function AdminObservabilityPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-neutral-200 text-neutral-400 font-medium">
+              <tr className="border-b border-[#1E2736] text-neutral-400 font-medium">
                 <th className="pb-3 font-medium">TIMESTAMP</th>
                 <th className="pb-3 font-medium">AGENT</th>
                 <th className="pb-3 font-medium">TOOLS INVOKED</th>
@@ -101,12 +101,12 @@ export default async function AdminObservabilityPage() {
             </thead>
             <tbody className="divide-y divide-neutral-100 font-mono">
               {agentRuns.map((run) => (
-                <tr key={run.id} className="hover:bg-neutral-50/50">
+                <tr key={run.id} className="hover:bg-[#0D131D]/50">
                   <td className="py-3 text-neutral-500">{new Date(run.createdAt).toLocaleTimeString()}</td>
                   <td className="py-3 font-sans font-semibold text-neutral-800">{run.agentName}</td>
-                  <td className="py-3 text-neutral-600">
+                  <td className="py-3 text-[#C4BCB0]">
                     {run.toolsCalled?.map((t) => (
-                      <span key={t} className="inline-block px-2 py-0.5 bg-neutral-100 rounded text-[10px] mr-1">
+                      <span key={t} className="inline-block px-2 py-0.5 bg-[#161E2B] rounded text-[10px] mr-1">
                         {t}
                       </span>
                     )) || 'none'}
@@ -114,16 +114,16 @@ export default async function AdminObservabilityPage() {
                   <td className="py-3 text-neutral-500">{run.latencyMs || 0}ms</td>
                   <td className="py-3">
                     {run.success ? (
-                      <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-[10px] font-semibold">
+                      <span className="inline-flex items-center gap-1 text-emerald-300 bg-emerald-950/40 px-2 py-0.5 rounded text-[10px] font-semibold">
                         SUCCESS
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-amber-700 bg-amber-50 px-2 py-0.5 rounded text-[10px] font-semibold">
+                      <span className="inline-flex items-center gap-1 text-amber-300 bg-amber-950/40 px-2 py-0.5 rounded text-[10px] font-semibold">
                         RETRY / ESCALATED
                       </span>
                     )}
                   </td>
-                  <td className="py-3 text-neutral-600">Authoritative Confirmed</td>
+                  <td className="py-3 text-[#C4BCB0]">Authoritative Confirmed</td>
                 </tr>
               ))}
               {agentRuns.length === 0 && (

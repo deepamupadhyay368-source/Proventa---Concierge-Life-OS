@@ -50,21 +50,21 @@ export function AdminShell({
   const renderSidebarContent = (onNavigate?: () => void) => (
     <>
       <div>
-        <div className="h-1 bg-[#173C32] w-full" />
-        <div className="p-5 border-b border-[#DDE2DB] flex items-center justify-between gap-2">
-          <Link href="/" className="flex items-center gap-3" onClick={onNavigate}>
-            <div className="w-8 h-8 bg-[#173C32] rounded-[3px] flex flex-col items-center justify-center shrink-0">
-              <span className="text-[11px] font-bold tracking-tight text-white leading-none">
-                PV
+        <div className="h-[2px] bg-gradient-to-r from-[#C8A96E] via-[#C8A96E]/40 to-transparent w-full" />
+        <div className="p-5 border-b border-[#1E2736] flex items-center justify-between gap-2">
+          <Link href="/" className="flex items-center gap-3 group" onClick={onNavigate}>
+            <div className="w-8 h-8 bg-[#111722] border border-[#C8A96E]/60 rounded-[3px] flex flex-col items-center justify-center shrink-0">
+              <span className="font-editorial text-base font-semibold text-[#F4EFE6] leading-none">
+                P
               </span>
-              <span className="w-3.5 h-[2px] bg-[#B59A70] mt-0.5" />
+              <span className="w-3 h-[1.5px] bg-[#C8A96E] mt-0.5" />
             </div>
             <div>
-              <span className="font-sans text-base font-bold tracking-[0.18em] text-[#173C32] block leading-none">
+              <span className="font-editorial text-lg tracking-[0.2em] text-[#F4EFE6] group-hover:text-[#C8A96E] transition-colors block leading-none">
                 PROVENTA
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[#B59A70] block mt-1 font-semibold">
-                Real Estate Administration
+              <span className="font-mono text-[9px] uppercase tracking-widest text-[#C8A96E] block mt-1 font-medium">
+                Admin Console
               </span>
             </div>
           </Link>
@@ -72,7 +72,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={onNavigate}
-              className="lg:hidden p-1.5 text-[#68736D] hover:text-[#263238] border border-[#DDE2DB] rounded-[var(--radius)]"
+              className="lg:hidden p-1.5 text-[#C4BCB0] hover:text-[#F4EFE6] border border-[#1E2736] rounded-[4px]"
               aria-label="Close admin navigation"
             >
               <X className="h-4 w-4" />
@@ -83,7 +83,7 @@ export function AdminShell({
         <nav className="py-4 space-y-5" aria-label="Admin navigation">
           {ADMIN_GROUPS.map((group) => (
             <div key={group.title} className="space-y-1">
-              <div className="px-5 pb-1 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#B59A70]">
+              <div className="px-5 pb-1 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#C8A96E]">
                 {group.title}
               </div>
               {group.links.map((item) => {
@@ -97,16 +97,16 @@ export function AdminShell({
                     href={item.href}
                     onClick={onNavigate}
                     className={cn(
-                      'flex items-center justify-between px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] border-l-[3px] transition-colors',
+                      'flex items-center justify-between px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] border-l-[3px] transition-colors',
                       active
-                        ? 'border-l-[#173C32] bg-[#EEF0EA] text-[#173C32] font-bold'
-                        : 'border-l-transparent text-[#68736D] hover:bg-[#F7F7F2] hover:text-[#263238]',
+                        ? 'border-l-[#C8A96E] bg-[#C8A96E]/10 text-[#F4EFE6] font-bold'
+                        : 'border-l-transparent text-[#C4BCB0] hover:bg-[#161E2B]/60 hover:text-[#F4EFE6]',
                     )}
                   >
                     <span className="truncate">
                       {item.code} &mdash; {item.label}
                     </span>
-                    <span className={active ? 'text-[#173C32]' : 'text-[#DDE2DB]'}>&rarr;</span>
+                    <span className={active ? 'text-[#C8A96E]' : 'text-[#2B3648]'}>&rarr;</span>
                   </Link>
                 );
               })}
@@ -115,16 +115,16 @@ export function AdminShell({
         </nav>
       </div>
 
-      <div className="p-4 m-4 rounded-[4px] border border-[#DDE2DB] bg-[#F7F7F2] space-y-2">
+      <div className="p-4 m-4 rounded-[4px] border border-[#1E2736] bg-[#111722] space-y-2">
         <Link
           href="/dashboard"
           onClick={onNavigate}
-          className="flex items-center gap-1.5 text-xs font-semibold text-[#173C32] hover:underline font-mono"
+          className="flex items-center gap-1.5 text-xs font-semibold text-[#C8A96E] hover:underline font-mono"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Customer Dashboard</span>
         </Link>
-        <div className="text-[10px] text-[#68736D] font-mono">
+        <div className="text-[10px] text-[#8A8374] font-mono">
           Environment: Operations Workspace
         </div>
       </div>
@@ -132,21 +132,21 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F7F7F2] text-[#263238]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#0A0E14] text-[#F4EFE6]">
       {/* Desktop Operations Rail */}
-      <aside className="hidden lg:flex lg:w-72 shrink-0 bg-[#FFFFFF] text-[#263238] border-r border-[#DDE2DB] flex-col justify-between">
+      <aside className="hidden lg:flex lg:w-72 shrink-0 bg-[#0D131D] text-[#F4EFE6] border-r border-[#1E2736] flex-col justify-between">
         {renderSidebarContent()}
       </aside>
 
       {/* Mobile Slide-Over Admin Drawer */}
       {mobileNavOpen && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/40 lg:hidden flex"
+          className="fixed inset-0 z-50 bg-black/70 lg:hidden flex"
           role="dialog"
           aria-modal="true"
           aria-label="Admin navigation menu"
         >
-          <aside className="w-72 max-w-[85vw] bg-[#FFFFFF] text-[#263238] border-r border-[#DDE2DB] h-full flex flex-col justify-between overflow-y-auto">
+          <aside className="w-72 max-w-[85vw] bg-[#0D131D] text-[#F4EFE6] border-r border-[#1E2736] h-full flex flex-col justify-between overflow-y-auto">
             {renderSidebarContent(() => setMobileNavOpen(false))}
           </aside>
           <div className="flex-1" onClick={() => setMobileNavOpen(false)} />
@@ -154,33 +154,33 @@ export function AdminShell({
       )}
 
       {/* Main Content Area with Persistent Admin Header */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <div className="bg-[#FFFFFF] border-b border-[#DDE2DB] px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-3 sticky top-0 z-30">
+      <div className="flex-1 min-w-0 flex flex-col bg-[#0A0E14]">
+        <div className="bg-[#0D131D] border-b border-[#1E2736] px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-3 sticky top-0 z-30">
           <div className="flex items-center gap-2 text-xs font-mono min-w-0">
             <button
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
-              className="lg:hidden p-1.5 -ml-1 text-[#263238] hover:bg-[#F7F7F2] border border-[#DDE2DB] rounded-[var(--radius)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
+              className="lg:hidden p-1.5 -ml-1 text-[#F4EFE6] hover:bg-[#161E2B] border border-[#1E2736] rounded-[4px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96E]"
               aria-expanded={mobileNavOpen}
               aria-label="Toggle admin navigation"
             >
               {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
-            <ShieldCheck className="w-4 h-4 text-[#173C32] shrink-0" />
-            <span className="text-[#68736D] uppercase tracking-wider hidden sm:inline whitespace-nowrap">
+            <ShieldCheck className="w-4 h-4 text-[#C8A96E] shrink-0" />
+            <span className="text-[#8A8374] uppercase tracking-wider hidden sm:inline whitespace-nowrap">
               Admin Console
             </span>
-            <span className="text-[#DDE2DB] hidden sm:inline">/</span>
-            <span className="font-semibold text-[#263238] truncate">
+            <span className="text-[#2B3648] hidden sm:inline">/</span>
+            <span className="font-semibold text-[#F4EFE6] truncate">
               {activeLink ? `${activeLink.code} ${activeLink.label}` : 'Operations'}
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-3 text-[11px] font-mono shrink-0">
-            <Link href="/admin/research-lab" className="text-[#173C32] hover:underline font-semibold whitespace-nowrap">
+            <Link href="/admin/research-lab" className="text-[#C8A96E] hover:underline font-semibold whitespace-nowrap">
               Research Lab
             </Link>
-            <span className="text-[#DDE2DB]">|</span>
-            <Link href="/admin/audit" className="text-[#68736D] hover:text-[#263238] whitespace-nowrap">
+            <span className="text-[#2B3648]">|</span>
+            <Link href="/admin/audit" className="text-[#C4BCB0] hover:text-[#F4EFE6] whitespace-nowrap">
               Audit Trail
             </Link>
           </div>

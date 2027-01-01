@@ -42,12 +42,12 @@ export default function AdminSettingsPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-xl font-bold text-neutral-900">System Configuration & Feature Flags</h1>
+        <h1 className="text-xl font-bold text-[#F4EFE6]">System Configuration & Feature Flags</h1>
         <p className="text-xs text-neutral-500 mt-0.5">Control live platform capabilities, operational thresholds, and Cohort 1 rollout.</p>
       </div>
 
       {/* Feature Flags */}
-      <div className="bg-white border border-neutral-200 rounded-xl p-6 shadow-sm space-y-4">
+      <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-6 shadow-sm space-y-4">
         <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">Live Feature Flags</h2>
         <div className="divide-y divide-neutral-100">
           {defaultFlags.map((df) => {
@@ -56,14 +56,14 @@ export default function AdminSettingsPage() {
             return (
               <div key={df.key} className="py-3 flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-neutral-900 number-mono">{df.key}</p>
+                  <p className="text-xs font-bold text-[#F4EFE6] number-mono">{df.key}</p>
                   <p className="text-xs text-neutral-500 mt-0.5">{df.desc}</p>
                 </div>
 
                 <button
                   onClick={() => toggleFlag(df.key, isEnabled)}
                   className={`p-1.5 rounded-lg transition-colors flex items-center gap-1 text-xs font-semibold ${
-                    isEnabled ? 'text-green-700 bg-green-50' : 'text-neutral-400 bg-neutral-100'
+                    isEnabled ? 'text-emerald-300 bg-emerald-950/40' : 'text-neutral-400 bg-[#161E2B]'
                   }`}
                 >
                   {isEnabled ? (
@@ -82,20 +82,20 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Operations & SLA Settings */}
-      <div className="bg-white border border-neutral-200 rounded-xl p-6 shadow-sm space-y-4">
+      <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-6 shadow-sm space-y-4">
         <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">Operating SLA Targets (Cohort 1)</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200">
+          <div className="p-3 bg-[#0D131D] rounded-lg border border-[#1E2736]">
             <span className="text-neutral-500 block mb-1">Initial Response SLA</span>
-            <span className="text-base font-bold text-neutral-900">30 Minutes</span>
+            <span className="text-base font-bold text-[#F4EFE6]">30 Minutes</span>
           </div>
-          <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200">
+          <div className="p-3 bg-[#0D131D] rounded-lg border border-[#1E2736]">
             <span className="text-neutral-500 block mb-1">Options Prepared SLA</span>
-            <span className="text-base font-bold text-neutral-900">2 Hours</span>
+            <span className="text-base font-bold text-[#F4EFE6]">2 Hours</span>
           </div>
-          <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200">
+          <div className="p-3 bg-[#0D131D] rounded-lg border border-[#1E2736]">
             <span className="text-neutral-500 block mb-1">Execution SLA</span>
-            <span className="text-base font-bold text-neutral-900">4 Hours</span>
+            <span className="text-base font-bold text-[#F4EFE6]">4 Hours</span>
           </div>
         </div>
       </div>

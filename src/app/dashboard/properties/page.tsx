@@ -46,19 +46,19 @@ export default function MyPropertiesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E2736] pb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C8A96E] font-bold">
             Asset Registry
           </span>
-          <h1 className="text-2xl font-semibold text-[#263238]">
+          <h1 className="text-2xl font-semibold text-[#F4EFE6]">
             My Tracked Real Estate Portfolio
           </h1>
         </div>
 
         <Link
           href="/dashboard/property-vault?action=new"
-          className="h-10 px-4 bg-[#173C32] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#173C32]/90 self-start sm:self-auto whitespace-nowrap"
+          className="h-10 px-4 bg-[#C8A96E] text-[#0A0E14] text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#C8A96E]/90 self-start sm:self-auto whitespace-nowrap"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Add Property</span>
@@ -66,30 +66,30 @@ export default function MyPropertiesPage() {
       </div>
 
       {loading ? (
-        <div className="bg-white border border-[#DDE2DB] p-8 text-center text-xs text-[#68736D]">
+        <div className="bg-[#111722] border border-[#1E2736] p-8 text-center text-xs text-[#C4BCB0]">
           Loading your Property OS Vault…
         </div>
       ) : error ? (
-        <div role="alert" className="bg-red-50 border border-red-200 p-4 text-xs text-red-800">
+        <div role="alert" className="bg-rose-950/40 border border-rose-700/50 p-4 text-xs text-rose-300">
           {error}
         </div>
       ) : properties.length === 0 ? (
-        <div className="bg-white border border-[#DDE2DB] p-8 sm:p-10 text-center space-y-3">
-          <div className="h-10 w-10 mx-auto rounded-[var(--radius)] bg-[var(--bg-surface)] border border-[#DDE2DB] flex items-center justify-center text-[#173C32]">
+        <div className="bg-[#111722] border border-[#1E2736] p-8 sm:p-10 text-center space-y-3">
+          <div className="h-10 w-10 mx-auto rounded-[var(--radius)] bg-[var(--bg-surface)] border border-[#1E2736] flex items-center justify-center text-[#C8A96E]">
             <Building className="h-5 w-5" />
           </div>
           <div className="space-y-1 max-w-md mx-auto">
-            <h2 className="text-sm font-semibold text-[#263238]">
+            <h2 className="text-sm font-semibold text-[#F4EFE6]">
               No properties registered yet
             </h2>
-            <p className="text-xs text-[#68736D] leading-relaxed">
+            <p className="text-xs text-[#C4BCB0] leading-relaxed">
               Your private Property OS Vault currently holds 0 properties. Add a property to monitor documents, valuations, and risk intelligence.
             </p>
           </div>
           <div className="pt-1">
             <Link
               href="/dashboard/property-vault?action=new"
-              className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#173C32] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#173C32]/90"
+              className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#C8A96E] text-[#0A0E14] text-xs font-semibold uppercase tracking-wider hover:bg-[#C8A96E]/90"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Register First Property</span>
@@ -97,9 +97,9 @@ export default function MyPropertiesPage() {
           </div>
         </div>
       ) : (
-        <div className="bg-white border border-[#DDE2DB]">
+        <div className="bg-[#111722] border border-[#1E2736]">
           <div
-            className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] border-b border-[#DDE2DB] text-right"
+            className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] border-b border-[#1E2736] text-right"
             aria-hidden="true"
           >
             Swipe table &rarr;
@@ -107,7 +107,7 @@ export default function MyPropertiesPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[540px] text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#F7F7F2] border-b border-[#DDE2DB] text-[#263238]">
+                <tr className="bg-[#0A0E14] border-b border-[#1E2736] text-[#F4EFE6]">
                   <th className="p-3.5 font-bold uppercase tracking-wider">Property</th>
                   <th className="p-3.5 font-bold uppercase tracking-wider">Locality</th>
                   <th className="p-3.5 font-bold uppercase tracking-wider font-mono">Type</th>
@@ -115,23 +115,23 @@ export default function MyPropertiesPage() {
                   <th className="p-3.5 font-bold uppercase tracking-wider text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE2DB]/50">
+              <tbody className="divide-y divide-[#1E2736]/50">
                 {properties.map((p) => (
-                  <tr key={p.id} className="hover:bg-[#F7F7F2]/40 transition-colors">
+                  <tr key={p.id} className="hover:bg-[#161E2B]/40 transition-colors">
                     <td className="p-3.5">
-                      <div className="font-bold text-[#263238]">{p.title}</div>
+                      <div className="font-bold text-[#F4EFE6]">{p.title}</div>
                     </td>
-                    <td className="p-3.5 text-[#68736D]">
+                    <td className="p-3.5 text-[#C4BCB0]">
                       {p.locality}{p.city ? `, ${p.city}` : ''}
                     </td>
-                    <td className="p-3.5 font-mono text-[#263238]">{p.propertyType}</td>
-                    <td className="p-3.5 font-mono text-[#263238] tabular-nums">
+                    <td className="p-3.5 font-mono text-[#F4EFE6]">{p.propertyType}</td>
+                    <td className="p-3.5 font-mono text-[#F4EFE6] tabular-nums">
                       {p.carpetAreaSqFt ? `${p.carpetAreaSqFt} sq ft` : '—'}
                     </td>
                     <td className="p-3.5 text-right whitespace-nowrap">
                       <Link
                         href={`/dashboard/property-vault?id=${encodeURIComponent(p.id)}`}
-                        className="inline-flex items-center gap-1 h-8 px-3 bg-[#173C32] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#173C32]/90"
+                        className="inline-flex items-center gap-1 h-8 px-3 bg-[#C8A96E] text-[#0A0E14] text-[11px] font-bold uppercase tracking-wider hover:bg-[#C8A96E]/90"
                       >
                         <span>Vault</span>
                         <ArrowUpRight className="h-3 w-3" />

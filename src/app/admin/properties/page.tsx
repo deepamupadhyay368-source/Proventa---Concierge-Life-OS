@@ -136,38 +136,38 @@ export default function AdminPropertiesPage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#DDE2DB] pb-4">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
+      <div className="border-b border-[#1E2736] pb-4">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-[#C8A96E] font-bold">
           Real Estate Intelligence Moderation &amp; Data Governance
         </span>
-        <h1 className="font-display text-2xl font-bold text-[#263238]">
+        <h1 className="font-display text-2xl font-bold text-[#F4EFE6]">
           Property Registry Verification &amp; Market Ingestion Console
         </h1>
       </div>
 
       {statusMsg && (
-        <div className="rounded border border-emerald-400 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900">
+        <div className="rounded border border-emerald-400 bg-emerald-950/40 px-4 py-3 text-xs font-medium text-emerald-300">
           {statusMsg}
         </div>
       )}
 
       {/* Registry Verification Queue */}
-      <section className="bg-white border border-[#DDE2DB] overflow-hidden">
-        <div className="flex items-center justify-between bg-[#EEF0EA] border-b border-[#DDE2DB] px-4 py-3">
-          <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#263238]">
-            <ShieldCheck className="h-4 w-4 text-[#173C32]" />
+      <section className="bg-[#111722] border border-[#1E2736] overflow-hidden">
+        <div className="flex items-center justify-between bg-[#0D131D] border-b border-[#1E2736] px-4 py-3">
+          <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#F4EFE6]">
+            <ShieldCheck className="h-4 w-4 text-[#C8A96E]" />
             Living Property Registry Moderation ({properties.length})
           </h2>
         </div>
 
         {loading ? (
-          <div className="p-6 text-xs text-slate-500">Loading registry records...</div>
+          <div className="p-6 text-xs text-[#8A8374]">Loading registry records...</div>
         ) : properties.length === 0 ? (
-          <div className="p-6 text-xs text-slate-500">No public registry submissions recorded yet.</div>
+          <div className="p-6 text-xs text-[#8A8374]">No public registry submissions recorded yet.</div>
         ) : (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#EEF0EA]/60 border-b border-[#DDE2DB] text-[#263238]">
+              <tr className="bg-[#0D131D]/60 border-b border-[#1E2736] text-[#F4EFE6]">
                 <th className="p-3 font-bold">PV-PROP ID</th>
                 <th className="p-3 font-bold">Title &amp; Locality</th>
                 <th className="p-3 font-bold">Provenance</th>
@@ -175,17 +175,17 @@ export default function AdminPropertiesPage() {
                 <th className="p-3 font-bold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB]/50">
+            <tbody className="divide-y divide-[#1E2736]/50">
               {properties.map((p) => (
                 <tr key={p.id}>
-                  <td className="p-3 font-mono text-[#263238]">{p.proventaPropertyId}</td>
+                  <td className="p-3 font-mono text-[#F4EFE6]">{p.proventaPropertyId}</td>
                   <td className="p-3">
-                    <p className="font-semibold text-[#263238]">{p.title}</p>
-                    <p className="text-[11px] text-[#68736D]">
+                    <p className="font-semibold text-[#F4EFE6]">{p.title}</p>
+                    <p className="text-[11px] text-[#C4BCB0]">
                       {p.locality} &middot; {p.propertyType}
                     </p>
                   </td>
-                  <td className="p-3 text-[#68736D]">{p.sourceProvenance}</td>
+                  <td className="p-3 text-[#C4BCB0]">{p.sourceProvenance}</td>
                   <td className="p-3 font-mono font-bold">{p.verificationStatus}</td>
                   <td className="p-3">
                     <div className="flex gap-2">
@@ -214,15 +214,15 @@ export default function AdminPropertiesPage() {
 
       {/* Market Observation & Infrastructure Ingestion */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <form onSubmit={submitObservation} className="bg-white border border-[#DDE2DB] p-5 space-y-3 text-xs">
-          <h2 className="flex items-center gap-2 font-mono font-bold uppercase text-[#263238]">
-            <Database className="h-4 w-4 text-[#173C32]" /> Record Sourced Market Observation
+        <form onSubmit={submitObservation} className="bg-[#111722] border border-[#1E2736] p-5 space-y-3 text-xs">
+          <h2 className="flex items-center gap-2 font-mono font-bold uppercase text-[#F4EFE6]">
+            <Database className="h-4 w-4 text-[#C8A96E]" /> Record Sourced Market Observation
           </h2>
           <div className="grid grid-cols-2 gap-3">
             <select
               value={obsForm.locality}
               onChange={(e) => setObsForm({ ...obsForm, locality: e.target.value })}
-              className="border border-[#DDE2DB] px-2.5 py-2"
+              className="border border-[#1E2736] px-2.5 py-2"
             >
               {AHMEDABAD_GANDHINAGAR_LOCALITIES.map((l) => (
                 <option key={l.slug} value={l.name}>
@@ -233,7 +233,7 @@ export default function AdminPropertiesPage() {
             <select
               value={obsForm.verificationStatus}
               onChange={(e) => setObsForm({ ...obsForm, verificationStatus: e.target.value })}
-              className="border border-[#DDE2DB] px-2.5 py-2"
+              className="border border-[#1E2736] px-2.5 py-2"
             >
               <option value="VERIFIED">VERIFIED</option>
               <option value="ADMIN_SUBMITTED">ADMIN_SUBMITTED</option>
@@ -245,13 +245,13 @@ export default function AdminPropertiesPage() {
               value={obsForm.pricePerSqFtRupees}
               onChange={(e) => setObsForm({ ...obsForm, pricePerSqFtRupees: e.target.value })}
               placeholder="INR / sq ft"
-              className="border border-[#DDE2DB] px-2.5 py-2 font-mono"
+              className="border border-[#1E2736] px-2.5 py-2 font-mono"
             />
             <input
               value={obsForm.reportingPeriod}
               onChange={(e) => setObsForm({ ...obsForm, reportingPeriod: e.target.value })}
               placeholder="2026-Q4"
-              className="border border-[#DDE2DB] px-2.5 py-2 font-mono"
+              className="border border-[#1E2736] px-2.5 py-2 font-mono"
             />
           </div>
           <input
@@ -259,32 +259,32 @@ export default function AdminPropertiesPage() {
             value={obsForm.dataSource}
             onChange={(e) => setObsForm({ ...obsForm, dataSource: e.target.value })}
             placeholder="Original Data Source"
-            className="w-full border border-[#DDE2DB] px-2.5 py-2"
+            className="w-full border border-[#1E2736] px-2.5 py-2"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 bg-[#173C32] px-4 py-2 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 bg-[#C8A96E] px-4 py-2 text-xs font-semibold text-[#0A0E14]"
           >
             <Plus className="h-3.5 w-3.5" /> Save Observation
           </button>
         </form>
 
-        <form onSubmit={submitInfrastructure} className="bg-white border border-[#DDE2DB] p-5 space-y-3 text-xs">
-          <h2 className="flex items-center gap-2 font-mono font-bold uppercase text-[#263238]">
-            <Train className="h-4 w-4 text-[#173C32]" /> Record Infrastructure Asset
+        <form onSubmit={submitInfrastructure} className="bg-[#111722] border border-[#1E2736] p-5 space-y-3 text-xs">
+          <h2 className="flex items-center gap-2 font-mono font-bold uppercase text-[#F4EFE6]">
+            <Train className="h-4 w-4 text-[#C8A96E]" /> Record Infrastructure Asset
           </h2>
           <input
             required
             value={infraForm.name}
             onChange={(e) => setInfraForm({ ...infraForm, name: e.target.value })}
             placeholder="e.g. Ahmedabad Metro Phase 2 GIFT City Spur"
-            className="w-full border border-[#DDE2DB] px-2.5 py-2"
+            className="w-full border border-[#1E2736] px-2.5 py-2"
           />
           <div className="grid grid-cols-2 gap-3">
             <select
               value={infraForm.locality}
               onChange={(e) => setInfraForm({ ...infraForm, locality: e.target.value })}
-              className="border border-[#DDE2DB] px-2.5 py-2"
+              className="border border-[#1E2736] px-2.5 py-2"
             >
               {AHMEDABAD_GANDHINAGAR_LOCALITIES.map((l) => (
                 <option key={l.slug} value={l.name}>
@@ -295,7 +295,7 @@ export default function AdminPropertiesPage() {
             <select
               value={infraForm.status}
               onChange={(e) => setInfraForm({ ...infraForm, status: e.target.value })}
-              className="border border-[#DDE2DB] px-2.5 py-2"
+              className="border border-[#1E2736] px-2.5 py-2"
             >
               <option value="OPERATIONAL">OPERATIONAL</option>
               <option value="UNDER_CONSTRUCTION">UNDER_CONSTRUCTION</option>
@@ -308,11 +308,11 @@ export default function AdminPropertiesPage() {
             value={infraForm.sourceReference}
             onChange={(e) => setInfraForm({ ...infraForm, sourceReference: e.target.value })}
             placeholder="Official Source Reference"
-            className="w-full border border-[#DDE2DB] px-2.5 py-2"
+            className="w-full border border-[#1E2736] px-2.5 py-2"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 bg-[#173C32] px-4 py-2 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 bg-[#C8A96E] px-4 py-2 text-xs font-semibold text-[#0A0E14]"
           >
             <Plus className="h-3.5 w-3.5" /> Save Infrastructure Asset
           </button>

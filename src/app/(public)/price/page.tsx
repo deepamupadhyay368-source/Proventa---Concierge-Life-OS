@@ -195,18 +195,18 @@ export default function ProventaPricePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F4EE] text-[#1F2421] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#0D131D] text-[#F4EFE6] font-sans antialiased py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Architectural Real Estate Mode Switcher */}
-        <div className="border-b border-[#E2DDD3] bg-[#FFFFFF] border px-4 sm:px-6 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="border-b border-[#1E2736] bg-[#111722] border px-4 sm:px-6 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex flex-col sm:flex-row sm:items-center gap-0 sm:gap-6 min-w-0">
             <button
               type="button"
               onClick={() => setWorkspaceMode('MULTI_METHOD')}
               className={`py-3 sm:py-3.5 text-left sm:text-center text-xs font-semibold tracking-wide sm:whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'MULTI_METHOD'
-                  ? 'border-[#142E24] text-[#142E24]'
-                  : 'border-transparent text-[#636B64] hover:text-[#1F2421]'
+                  ? 'border-[#C8A96E]/45 text-[#C8A96E]'
+                  : 'border-transparent text-[#C4BCB0] hover:text-[#F4EFE6]'
               }`}
             >
               12-Factor &amp; 5-Method Valuation Studio
@@ -216,14 +216,14 @@ export default function ProventaPricePage() {
               onClick={() => setWorkspaceMode('RESIDENTIAL_12_FACTOR')}
               className={`py-3 sm:py-3.5 text-left sm:text-center text-xs font-semibold tracking-wide sm:whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 workspaceMode === 'RESIDENTIAL_12_FACTOR'
-                  ? 'border-[#142E24] text-[#142E24]'
-                  : 'border-transparent text-[#636B64] hover:text-[#1F2421]'
+                  ? 'border-[#C8A96E]/45 text-[#C8A96E]'
+                  : 'border-transparent text-[#C4BCB0] hover:text-[#F4EFE6]'
               }`}
             >
               12-Factor Residential Dossier (Guided Appraisal)
             </button>
           </div>
-          <span className="text-[10px] uppercase tracking-[0.18em] text-[#8C6D46] pb-2.5 sm:pb-0 font-semibold whitespace-nowrap">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-[#C8A96E] pb-2.5 sm:pb-0 font-semibold whitespace-nowrap">
             Complimentary Advisory Access
           </span>
         </div>
@@ -234,22 +234,22 @@ export default function ProventaPricePage() {
         <div className="max-w-4xl mx-auto space-y-8">
         
         {/* Header Banner */}
-        <div className="border-b border-[#DDD5C5] pb-6">
+        <div className="border-b border-[#1E2736] pb-6">
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-block w-2.5 h-2.5 bg-[#1A2E25]" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#1A2E25]">
+            <span className="inline-block w-2.5 h-2.5 bg-[#C8A96E]" />
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#C8A96E]">
               PROVENTA PRICE &bull; RESIDENTIAL VALUATION DOSSIER
             </span>
           </div>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#1D1B18]">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#F4EFE6]">
             Independent Property Valuation
           </h1>
-          <p className="text-sm sm:text-base text-[#615B52] mt-2 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#C4BCB0] mt-2 max-w-2xl leading-relaxed">
             Evidence-backed residential market valuation calibrated on empirical micro-market transaction benchmarks, GujRERA carpet area filings, and deterministic hedonic adjustments.
           </p>
 
           {/* Stepper Progress */}
-          <div className="mt-8 grid grid-cols-5 gap-2 border-t border-[#DDD5C5] pt-4">
+          <div className="mt-8 grid grid-cols-5 gap-2 border-t border-[#1E2736] pt-4">
             {[
               { num: 1, label: 'Location' },
               { num: 2, label: 'Type' },
@@ -260,12 +260,12 @@ export default function ProventaPricePage() {
               <div key={s.num} className="space-y-1">
                 <div
                   className={`h-1.5 transition-colors ${
-                    step >= s.num ? 'bg-[#1A2E25]' : 'bg-[#DDD5C5]'
+                    step >= s.num ? 'bg-[#C8A96E]' : 'bg-[#DDD5C5]'
                   }`}
                 />
                 <span
                   className={`text-[10px] font-mono uppercase tracking-wider block ${
-                    step === s.num ? 'text-[#1D1B18] font-bold' : 'text-[#615B52]'
+                    step === s.num ? 'text-[#F4EFE6] font-bold' : 'text-[#C4BCB0]'
                   }`}
                 >
                   {s.num}. {s.label}
@@ -277,56 +277,56 @@ export default function ProventaPricePage() {
 
         {/* Error Alert */}
         {errorMsg && (
-          <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-3">
+          <div className="p-4 bg-rose-950/40 border border-rose-700/50 text-rose-300 text-xs flex items-center gap-3">
             <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {/* Main Card Form */}
-        <div className="bg-white border border-[#DDD5C5] shadow-xs p-6 sm:p-10 space-y-8">
+        <div className="bg-[#111722] border border-[#1E2736] shadow-xs p-6 sm:p-10 space-y-8">
           
           {/* STEP 1: LOCATION */}
           {step === 1 && (
             <div className="space-y-6">
-              <div className="border-b border-[#DDD5C5] pb-3">
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1D1B18] flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#1A2E25]" />
+              <div className="border-b border-[#1E2736] pb-3">
+                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#C8A96E]" />
                   <span>Step 1: Property Location & Micro-Market</span>
                 </h2>
-                <p className="text-xs text-[#615B52] mt-1">
+                <p className="text-xs text-[#C4BCB0] mt-1">
                   Valuation is currently active for Ahmedabad Western Corridors (South Bopal, Shela, Gota, Science City).
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">State</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">State</label>
                   <input
                     type="text"
                     disabled
                     value={formData.state}
-                    className="w-full h-10 bg-[#EBE4D7] border border-[#DDD5C5] px-3 text-[#1D1B18] font-mono text-xs cursor-not-allowed"
+                    className="w-full h-10 bg-[#0D131D] border border-[#1E2736] px-3 text-[#F4EFE6] font-mono text-xs cursor-not-allowed"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">City</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">City</label>
                   <input
                     type="text"
                     disabled
                     value={formData.city}
-                    className="w-full h-10 bg-[#EBE4D7] border border-[#DDD5C5] px-3 text-[#1D1B18] font-mono text-xs cursor-not-allowed"
+                    className="w-full h-10 bg-[#0D131D] border border-[#1E2736] px-3 text-[#F4EFE6] font-mono text-xs cursor-not-allowed"
                   />
                 </div>
               </div>
 
               <div className="space-y-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Locality *</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Locality *</label>
                   <select
                     value={formData.localityId}
                     onChange={handleLocalityChange}
-                    className="w-full h-11 bg-white border border-[#DDD5C5] px-3 text-[#1D1B18] focus:outline-hidden focus:border-[#1A2E25] font-medium"
+                    className="w-full h-11 bg-[#111722] border border-[#1E2736] px-3 text-[#F4EFE6] focus:outline-hidden focus:border-[#C8A96E] font-medium"
                   >
                     {localities.map((loc) => (
                       <option key={loc.id} value={loc.id}>
@@ -337,14 +337,14 @@ export default function ProventaPricePage() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">
                     Project / Society Name (Optional if standalone)
                   </label>
                   {availableProjects.length > 0 ? (
                     <select
                       value={formData.projectId}
                       onChange={(e) => setFormData({ ...formData, projectId: e.target.value })}
-                      className="w-full h-11 bg-white border border-[#DDD5C5] px-3 text-[#1D1B18] focus:outline-hidden focus:border-[#1A2E25]"
+                      className="w-full h-11 bg-[#111722] border border-[#1E2736] px-3 text-[#F4EFE6] focus:outline-hidden focus:border-[#C8A96E]"
                     >
                       <option value="">-- Select Verified Project or Choose Other --</option>
                       {availableProjects.map((p) => (
@@ -359,29 +359,29 @@ export default function ProventaPricePage() {
                       placeholder="e.g. Aarohi Elegance, Riviera Springs"
                       value={formData.customProjectName}
                       onChange={(e) => setFormData({ ...formData, customProjectName: e.target.value })}
-                      className="w-full h-11 bg-white border border-[#DDD5C5] px-3 text-[#1D1B18] focus:outline-hidden focus:border-[#1A2E25]"
+                      className="w-full h-11 bg-[#111722] border border-[#1E2736] px-3 text-[#F4EFE6] focus:outline-hidden focus:border-[#C8A96E]"
                     />
                   )}
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Specific Address / Tower & Unit *</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Specific Address / Tower & Unit *</label>
                   <textarea
                     rows={2}
                     placeholder="e.g. Flat 602, Tower B, Aarohi Elegance, Near South Bopal Canal Road"
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full bg-white border border-[#DDD5C5] p-3 text-[#1D1B18] focus:outline-hidden focus:border-[#1A2E25]"
+                    className="w-full bg-[#111722] border border-[#1E2736] p-3 text-[#F4EFE6] focus:outline-hidden focus:border-[#C8A96E]"
                   />
                 </div>
 
                 <div className="w-full sm:w-1/2">
-                  <label className="block font-semibold text-[#1D1B18] mb-1">PIN Code</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">PIN Code</label>
                   <input
                     type="text"
                     value={formData.pincode}
                     onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 text-[#1D1B18] font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 text-[#F4EFE6] font-mono"
                   />
                 </div>
               </div>
@@ -391,12 +391,12 @@ export default function ProventaPricePage() {
           {/* STEP 2: PROPERTY TYPE */}
           {step === 2 && (
             <div className="space-y-6">
-              <div className="border-b border-[#DDD5C5] pb-3">
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1D1B18] flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#1A2E25]" />
+              <div className="border-b border-[#1E2736] pb-3">
+                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-[#C8A96E]" />
                   <span>Step 2: Property Classification</span>
                 </h2>
-                <p className="text-xs text-[#615B52] mt-1">
+                <p className="text-xs text-[#C4BCB0] mt-1">
                   Select the structural typology. Valuation models differ across collective multi-family vs individual land formats.
                 </p>
               </div>
@@ -430,17 +430,17 @@ export default function ProventaPricePage() {
                     onClick={() => setFormData({ ...formData, propertyType: item.type })}
                     className={`p-5 text-left border transition-all ${
                       formData.propertyType === item.type
-                        ? 'border-[#1A2E25] bg-[#1D1B18]/5 ring-1 ring-[#1A2E25]'
-                        : 'border-[#DDD5C5] bg-white hover:border-[#615B52]'
+                        ? 'border-[#C8A96E] bg-[#1D1B18]/5 ring-1 ring-[#C8A96E]'
+                        : 'border-[#1E2736] bg-[#111722] hover:border-[#615B52]'
                     }`}
                   >
-                    <div className="font-semibold text-sm text-[#1D1B18] flex items-center justify-between">
+                    <div className="font-semibold text-sm text-[#F4EFE6] flex items-center justify-between">
                       <span>{item.title}</span>
                       {formData.propertyType === item.type && (
-                        <CheckCircle2 className="w-4 h-4 text-[#1A2E25]" />
+                        <CheckCircle2 className="w-4 h-4 text-[#C8A96E]" />
                       )}
                     </div>
-                    <p className="text-xs text-[#615B52] mt-1.5 leading-relaxed">{item.desc}</p>
+                    <p className="text-xs text-[#C4BCB0] mt-1.5 leading-relaxed">{item.desc}</p>
                   </button>
                 ))}
               </div>
@@ -450,19 +450,19 @@ export default function ProventaPricePage() {
           {/* STEP 3: PROPERTY CONFIGURATION */}
           {step === 3 && (
             <div className="space-y-6">
-              <div className="border-b border-[#DDD5C5] pb-3">
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1D1B18] flex items-center gap-2">
-                  <Scale className="w-4 h-4 text-[#1A2E25]" />
+              <div className="border-b border-[#1E2736] pb-3">
+                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-[#C8A96E]" />
                   <span>Step 3: Area Dimensions & Technical Specifications</span>
                 </h2>
-                <p className="text-xs text-[#615B52] mt-1">
+                <p className="text-xs text-[#C4BCB0] mt-1">
                   Valuations are calibrated exclusively on usable <strong>Carpet Area</strong> as mandated by RERA.
                 </p>
               </div>
 
               {/* Notice Banner */}
-              <div className="p-3 bg-[#1A2E25]/10 border border-[#1A2E25]/30 text-xs text-[#1D1B18] flex items-center gap-2">
-                <Compass className="w-4 h-4 text-[#1A2E25] shrink-0" />
+              <div className="p-3 bg-[#C8A96E]/10 border border-[#C8A96E]/30 text-xs text-[#F4EFE6] flex items-center gap-2">
+                <Compass className="w-4 h-4 text-[#C8A96E] shrink-0" />
                 <span>
                   <strong>Strict Non-Conflation Rule:</strong> Never enter Super Built-up area as Carpet area. Carpet area represents the net usable floor area bounded by internal walls.
                 </span>
@@ -470,11 +470,11 @@ export default function ProventaPricePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">BHK Configuration *</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">BHK Configuration *</label>
                   <select
                     value={formData.bhk}
                     onChange={(e) => setFormData({ ...formData, bhk: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   >
                     <option value="1">1 BHK</option>
                     <option value="2">2 BHK</option>
@@ -487,65 +487,65 @@ export default function ProventaPricePage() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">
-                    Carpet Area (Sq.Ft) * <span className="text-[#1A2E25] font-mono">(Legal Baseline)</span>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">
+                    Carpet Area (Sq.Ft) * <span className="text-[#C8A96E] font-mono">(Legal Baseline)</span>
                   </label>
                   <input
                     type="number"
                     value={formData.carpetAreaSqFt}
                     onChange={(e) => setFormData({ ...formData, carpetAreaSqFt: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono font-bold text-[#1D1B18]"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono font-bold text-[#F4EFE6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">
-                    Built-up Area (Sq.Ft) <span className="text-[#615B52] font-normal">(Optional)</span>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">
+                    Built-up Area (Sq.Ft) <span className="text-[#C4BCB0] font-normal">(Optional)</span>
                   </label>
                   <input
                     type="number"
                     placeholder="e.g. 1350"
                     value={formData.builtUpAreaSqFt}
                     onChange={(e) => setFormData({ ...formData, builtUpAreaSqFt: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Floor Number</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Floor Number</label>
                   <input
                     type="number"
                     value={formData.floor}
                     onChange={(e) => setFormData({ ...formData, floor: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Total Floors</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Total Floors</label>
                   <input
                     type="number"
                     value={formData.totalFloors}
                     onChange={(e) => setFormData({ ...formData, totalFloors: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Building Age (Years)</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Building Age (Years)</label>
                   <input
                     type="number"
                     value={formData.propertyAgeYears}
                     onChange={(e) => setFormData({ ...formData, propertyAgeYears: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Dedicated Parking</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Dedicated Parking</label>
                   <select
                     value={formData.parkingSpaces}
                     onChange={(e) => setFormData({ ...formData, parkingSpaces: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   >
                     <option value="0">0 (Open/Visitor only)</option>
                     <option value="1">1 Covered Slot</option>
@@ -557,11 +557,11 @@ export default function ProventaPricePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Physical Condition</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Physical Condition</label>
                   <select
                     value={formData.condition}
                     onChange={(e) => setFormData({ ...formData, condition: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3"
                   >
                     <option value="NEW_CONSTRUCTION">New Construction (Under 1 year)</option>
                     <option value="EXCELLENT">Excellent (Immaculate maintenance)</option>
@@ -572,11 +572,11 @@ export default function ProventaPricePage() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Furnishing Status</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Furnishing Status</label>
                   <select
                     value={formData.furnishingStatus}
                     onChange={(e) => setFormData({ ...formData, furnishingStatus: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3"
                   >
                     <option value="UNFURNISHED">Unfurnished (Bare shell / basic fixtures)</option>
                     <option value="SEMI_FURNISHED">Semi-Furnished (Modular kitchen, wardrobes, A/C)</option>
@@ -590,23 +590,23 @@ export default function ProventaPricePage() {
           {/* STEP 4: TRANSACTION CONTEXT & CLIENT INFO */}
           {step === 4 && (
             <div className="space-y-6">
-              <div className="border-b border-[#DDD5C5] pb-3">
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1D1B18] flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#1A2E25]" />
+              <div className="border-b border-[#1E2736] pb-3">
+                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#C8A96E]" />
                   <span>Step 4: Transaction Context & Delivery Coordinates</span>
                 </h2>
-                <p className="text-xs text-[#615B52] mt-1">
+                <p className="text-xs text-[#C4BCB0] mt-1">
                   Specify your assessment objective to receive targeted negotiation and yield analysis.
                 </p>
               </div>
 
               <div className="space-y-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Assessment Purpose</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Assessment Purpose</label>
                   <select
                     value={formData.transactionContext}
                     onChange={(e) => setFormData({ ...formData, transactionContext: e.target.value })}
-                    className="w-full h-11 bg-white border border-[#DDD5C5] px-3"
+                    className="w-full h-11 bg-[#111722] border border-[#1E2736] px-3"
                   >
                     <option value="BUYING">Prospective Buyer (Negotiation & Offer Validation)</option>
                     <option value="SELLING">Property Owner (Listing Strategy & Reserve Pricing)</option>
@@ -616,8 +616,8 @@ export default function ProventaPricePage() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#1D1B18] mb-1">
-                    Seller Asking Price or Target Offer (₹ Lakhs) <span className="text-[#615B52] font-normal">(Optional)</span>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">
+                    Seller Asking Price or Target Offer (₹ Lakhs) <span className="text-[#C4BCB0] font-normal">(Optional)</span>
                   </label>
                   <input
                     type="number"
@@ -625,26 +625,26 @@ export default function ProventaPricePage() {
                     placeholder="e.g. 72.5"
                     value={formData.askingPriceLakhs}
                     onChange={(e) => setFormData({ ...formData, askingPriceLakhs: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   />
-                  <p className="text-[11px] text-[#615B52] mt-1">
+                  <p className="text-[11px] text-[#C4BCB0] mt-1">
                     If entered, the report calculates an empirical negotiation variance against verified deed prices.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#DDD5C5]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#1E2736]">
                   <div>
-                    <label className="block font-semibold text-[#1D1B18] mb-1">Your Full Name</label>
+                    <label className="block font-semibold text-[#F4EFE6] mb-1">Your Full Name</label>
                     <input
                       type="text"
                       placeholder="e.g. Rajiv Shah"
                       value={formData.contactName || authSession?.user?.name || ''}
                       onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                      className="w-full h-10 bg-white border border-[#DDD5C5] px-3"
+                      className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#1D1B18] mb-1">
+                    <label className="block font-semibold text-[#F4EFE6] mb-1">
                       Email Address {authSession?.user?.email ? '(Account Linked)' : '*'}
                     </label>
                     <input
@@ -653,19 +653,19 @@ export default function ProventaPricePage() {
                       placeholder="e.g. rajiv@shahinvestments.com"
                       value={formData.contactEmail || authSession?.user?.email || ''}
                       onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                      className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                      className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                     />
                   </div>
                 </div>
 
                 <div className="w-full sm:w-1/2">
-                  <label className="block font-semibold text-[#1D1B18] mb-1">Mobile Number (Optional)</label>
+                  <label className="block font-semibold text-[#F4EFE6] mb-1">Mobile Number (Optional)</label>
                   <input
                     type="tel"
                     placeholder="e.g. +91 98250 12345"
                     value={formData.contactPhone}
                     onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                    className="w-full h-10 bg-white border border-[#DDD5C5] px-3 font-mono"
+                    className="w-full h-10 bg-[#111722] border border-[#1E2736] px-3 font-mono"
                   />
                 </div>
               </div>
@@ -675,80 +675,80 @@ export default function ProventaPricePage() {
           {/* STEP 5: REVIEW PARAMETERS */}
           {step === 5 && (
             <div className="space-y-6">
-              <div className="border-b border-[#DDD5C5] pb-3">
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1D1B18] flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#1A2E25]" />
+              <div className="border-b border-[#1E2736] pb-3">
+                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-[#C8A96E]" />
                   <span>Step 5: Review Property Specifications</span>
                 </h2>
-                <p className="text-xs text-[#615B52] mt-1">
+                <p className="text-xs text-[#C4BCB0] mt-1">
                   Confirm accuracy before opening your free evidence coverage preview and valuation report.
                 </p>
               </div>
 
-              <div className="bg-[#EBE4D7] border border-[#DDD5C5] p-5 space-y-4 text-xs font-mono">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-[#DDD5C5] pb-3">
+              <div className="bg-[#0D131D] border border-[#1E2736] p-5 space-y-4 text-xs font-mono">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-[#1E2736] pb-3">
                   <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">Locality</span>
-                    <span className="font-bold text-[#1D1B18] text-sm">{selectedLocality?.name}</span>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">Locality</span>
+                    <span className="font-bold text-[#F4EFE6] text-sm">{selectedLocality?.name}</span>
                   </div>
                   <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">Property Type</span>
-                    <span className="font-bold text-[#1D1B18] text-sm">{formData.propertyType}</span>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">Property Type</span>
+                    <span className="font-bold text-[#F4EFE6] text-sm">{formData.propertyType}</span>
                   </div>
                   <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">BHK Layout</span>
-                    <span className="font-bold text-[#1D1B18] text-sm">{formData.bhk} BHK</span>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">BHK Layout</span>
+                    <span className="font-bold text-[#F4EFE6] text-sm">{formData.bhk} BHK</span>
                   </div>
                   <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">Carpet Area</span>
-                    <span className="font-bold text-[#1A2E25] text-sm">{formData.carpetAreaSqFt} Sq.Ft</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-[#DDD5C5] pb-3">
-                  <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">Floor / Total</span>
-                    <span className="text-[#1D1B18]">{formData.floor} / {formData.totalFloors}</span>
-                  </div>
-                  <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">Age</span>
-                    <span className="text-[#1D1B18]">{formData.propertyAgeYears} Years</span>
-                  </div>
-                  <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">Condition</span>
-                    <span className="text-[#1D1B18]">{formData.condition}</span>
-                  </div>
-                  <div>
-                    <span className="text-[#615B52] block text-[10px] uppercase">Parking</span>
-                    <span className="text-[#1D1B18]">{formData.parkingSpaces} Covered</span>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">Carpet Area</span>
+                    <span className="font-bold text-[#C8A96E] text-sm">{formData.carpetAreaSqFt} Sq.Ft</span>
                   </div>
                 </div>
 
-                <div>
-                  <span className="text-[#615B52] block text-[10px] uppercase">Address</span>
-                  <span className="text-[#1D1B18] font-sans font-medium">{formData.address}</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-[#1E2736] pb-3">
+                  <div>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">Floor / Total</span>
+                    <span className="text-[#F4EFE6]">{formData.floor} / {formData.totalFloors}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">Age</span>
+                    <span className="text-[#F4EFE6]">{formData.propertyAgeYears} Years</span>
+                  </div>
+                  <div>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">Condition</span>
+                    <span className="text-[#F4EFE6]">{formData.condition}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#C4BCB0] block text-[10px] uppercase">Parking</span>
+                    <span className="text-[#F4EFE6]">{formData.parkingSpaces} Covered</span>
+                  </div>
                 </div>
 
                 <div>
-                  <span className="text-[#615B52] block text-[10px] uppercase">Recipient Email</span>
-                  <span className="text-[#1D1B18] font-bold">{formData.contactEmail}</span>
+                  <span className="text-[#C4BCB0] block text-[10px] uppercase">Address</span>
+                  <span className="text-[#F4EFE6] font-sans font-medium">{formData.address}</span>
+                </div>
+
+                <div>
+                  <span className="text-[#C4BCB0] block text-[10px] uppercase">Recipient Email</span>
+                  <span className="text-[#F4EFE6] font-bold">{formData.contactEmail}</span>
                 </div>
               </div>
 
               {/* Free Access Disclosure Notice */}
-              <div className="p-4 bg-white border border-[#DDD5C5] text-xs space-y-2">
-                <div className="flex items-center gap-2 font-bold text-[#1D1B18]">
-                  <Sparkles className="w-4 h-4 text-[#1A2E25]" />
+              <div className="p-4 bg-[#111722] border border-[#1E2736] text-xs space-y-2">
+                <div className="flex items-center gap-2 font-bold text-[#F4EFE6]">
+                  <Sparkles className="w-4 h-4 text-[#C8A96E]" />
                   <span>Free Valuation Report Access (No Payment Required)</span>
                 </div>
-                <p className="text-[#615B52] leading-relaxed">
+                <p className="text-[#C4BCB0] leading-relaxed">
                   Upon submission, you will see a transparent <strong>Report Coverage Preview</strong> outlining the verified registered deed count, active listings, and methodology parameters available for this micro-market.
                 </p>
-                <p className="text-[#615B52] leading-relaxed">
+                <p className="text-[#C4BCB0] leading-relaxed">
                   Valuation reports are currently <strong>free for all signed-in accounts</strong> — generate, inspect, and download your institutional PDF report without payment.
                 </p>
                 {sessionStatus !== 'authenticated' && (
-                  <p className="text-amber-800 font-medium">
+                  <p className="text-amber-300 font-medium">
                     Sign in is required before generating your report (<a href="/login?callbackUrl=/price" className="underline">Sign In here</a>).
                   </p>
                 )}
@@ -757,13 +757,13 @@ export default function ProventaPricePage() {
           )}
 
           {/* Navigation Controls */}
-          <div className="border-t border-[#DDD5C5] pt-6 flex items-center justify-between">
+          <div className="border-t border-[#1E2736] pt-6 flex items-center justify-between">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={handleBack}
                 disabled={loading}
-                className="h-11 px-5 border border-[#DDD5C5] text-xs font-mono uppercase tracking-wider text-[#1D1B18] hover:bg-[#EBE4D7] transition-colors flex items-center gap-2"
+                className="h-11 px-5 border border-[#1E2736] text-xs font-mono uppercase tracking-wider text-[#F4EFE6] hover:bg-[#161E2B] transition-colors flex items-center gap-2"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back</span>
@@ -774,7 +774,7 @@ export default function ProventaPricePage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="h-11 px-6 bg-[#1A2E25] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#13221B] transition-colors flex items-center gap-2 shadow-xs"
+                className="h-11 px-6 bg-[#C8A96E] text-[#0A0E14] text-xs font-mono uppercase tracking-wider hover:bg-[#0D131D] transition-colors flex items-center gap-2 shadow-xs"
               >
                 <span>Continue</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -784,7 +784,7 @@ export default function ProventaPricePage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={loading}
-                className="h-11 px-8 bg-[#1A2E25] text-white text-xs font-mono uppercase tracking-wider font-bold hover:bg-[#1A2E25]/90 transition-colors flex items-center gap-2 shadow-xs disabled:opacity-50"
+                className="h-11 px-8 bg-[#C8A96E] text-[#0A0E14] text-xs font-mono uppercase tracking-wider font-bold hover:bg-[#C8A96E]/90 transition-colors flex items-center gap-2 shadow-xs disabled:opacity-50"
               >
                 {loading ? (
                   <span>Opening Preview...</span>

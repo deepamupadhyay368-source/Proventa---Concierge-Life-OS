@@ -42,24 +42,24 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      {error && <div className="p-3 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[3px] text-sm text-[#B44343]">{error}</div>}
+      {error && <div className="p-3 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[3px] text-sm text-rose-300">{error}</div>}
       <input type="hidden" {...register('token')} />
       <div>
-        <label className="block text-sm font-medium text-[#263238] mb-1.5">New password</label>
+        <label className="block text-sm font-medium text-[#F4EFE6] mb-1.5">New password</label>
         <input type="password" autoComplete="new-password"
-          className="w-full h-10 px-3.5 py-2 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-sm text-[#263238] focus:outline-none focus:border-[#173C32] transition-colors"
+          className="w-full h-10 px-3.5 py-2 bg-[#111722] border border-[#1E2736] rounded-[3px] text-sm text-[#F4EFE6] focus:outline-none focus:border-[#C8A96E] transition-colors"
           {...register('password')} />
-        {errors.password && <p className="mt-1 text-xs text-[#B44343]">{errors.password.message}</p>}
+        {errors.password && <p className="mt-1 text-xs text-rose-300">{errors.password.message}</p>}
       </div>
       <div>
-        <label className="block text-sm font-medium text-[#263238] mb-1.5">Confirm new password</label>
+        <label className="block text-sm font-medium text-[#F4EFE6] mb-1.5">Confirm new password</label>
         <input type="password" autoComplete="new-password"
-          className="w-full h-10 px-3.5 py-2 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-sm text-[#263238] focus:outline-none focus:border-[#173C32] transition-colors"
+          className="w-full h-10 px-3.5 py-2 bg-[#111722] border border-[#1E2736] rounded-[3px] text-sm text-[#F4EFE6] focus:outline-none focus:border-[#C8A96E] transition-colors"
           {...register('confirmPassword')} />
-        {errors.confirmPassword && <p className="mt-1 text-xs text-[#B44343]">{errors.confirmPassword.message}</p>}
+        {errors.confirmPassword && <p className="mt-1 text-xs text-rose-300">{errors.confirmPassword.message}</p>}
       </div>
       <button type="submit" disabled={loading}
-        className="w-full h-10 px-4 bg-[#173C32] hover:bg-[#102B24] text-white rounded-[3px] text-sm font-medium transition-colors disabled:opacity-50">
+        className="w-full h-10 px-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-[3px] text-sm font-medium transition-colors disabled:opacity-50">
         {loading ? 'Saving...' : 'Set new password'}
       </button>
     </form>

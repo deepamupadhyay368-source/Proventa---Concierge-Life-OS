@@ -125,7 +125,7 @@ export default async function AdminSystemHealthPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#23201c]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono tracking-widest text-[#8a7053] uppercase font-semibold">
+            <span className="text-xs font-mono tracking-widest text-[#C8A96E] uppercase font-semibold">
               Telemetry &amp; Infrastructure
             </span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
@@ -243,7 +243,7 @@ export default async function AdminSystemHealthPage() {
                     </span>
                   </td>
                   <td className="py-2.5 px-3">
-                    <span className={`font-mono text-[11px] ${row.humanConcierge ? 'text-[#B59A70]' : 'text-[#736f68]'}`}>
+                    <span className={`font-mono text-[11px] ${row.humanConcierge ? 'text-[#C8A96E]' : 'text-[#736f68]'}`}>
                       {row.humanConcierge ? 'YES' : 'NO'}
                     </span>
                   </td>
@@ -258,7 +258,7 @@ export default async function AdminSystemHealthPage() {
                         row.productionStatus === 'PRODUCTION_LIVE'
                           ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/40'
                           : row.productionStatus === 'HUMAN_CONCIERGE'
-                          ? 'bg-[#B59A70]/15 text-[#7A623E] border border-[#B59A70]/35'
+                          ? 'bg-[#C8A96E]/15 text-[#C8A96E] border border-[#C8A96E]/35'
                           : 'bg-[#1c1916] text-[#736f68] border border-[#2a241e]'
                       }`}
                     >

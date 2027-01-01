@@ -83,16 +83,16 @@ export default function AdminDataResetPage() {
       <div>
         <Link
           href="/admin/overview"
-          className="inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-900 transition-colors mb-2 font-mono"
+          className="inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-[#F4EFE6] transition-colors mb-2 font-mono"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Control Center</span>
         </Link>
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-neutral-900 flex items-center gap-2">
+            <h1 className="text-xl font-bold text-[#F4EFE6] flex items-center gap-2">
               <span>Operational Data Reset</span>
-              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200">
+              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-rose-950/50 text-rose-300 border border-rose-700/50">
                 Founder Only
               </span>
             </h1>
@@ -103,7 +103,7 @@ export default function AdminDataResetPage() {
           <button
             onClick={loadPreview}
             disabled={loading}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-lg text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#161E2B] hover:bg-neutral-200 text-neutral-700 rounded-lg text-xs font-medium transition-colors"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Preview</span>
@@ -112,12 +112,12 @@ export default function AdminDataResetPage() {
       </div>
 
       {result && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2 text-xs text-emerald-900">
-          <div className="flex items-center gap-2 font-bold text-emerald-800">
+        <div className="p-4 bg-emerald-950/40 border border-emerald-700/50 rounded-xl space-y-2 text-xs text-emerald-300">
+          <div className="flex items-center gap-2 font-bold text-emerald-300">
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             <span>{result.message}</span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-emerald-200/60 font-mono text-[11px]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-emerald-700/50/60 font-mono text-[11px]">
             <div>Tasks Deleted: {result.deletedSummary?.tasks}</div>
             <div>Events Deleted: {result.deletedSummary?.taskEvents}</div>
             <div>Test Users Deleted: {result.deletedSummary?.testUsers}</div>
@@ -127,7 +127,7 @@ export default function AdminDataResetPage() {
       )}
 
       {error && (
-        <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-center gap-2">
+        <div className="p-3.5 bg-rose-950/40 border border-rose-700/50 rounded-xl text-xs text-rose-300 flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -136,13 +136,13 @@ export default function AdminDataResetPage() {
       {/* Preview Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Identified for Deletion */}
-        <div className="bg-white border border-rose-200 rounded-xl p-5 space-y-4 shadow-sm">
+        <div className="bg-[#111722] border border-rose-700/50 rounded-xl p-5 space-y-4 shadow-sm">
           <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-            <div className="flex items-center gap-2 text-rose-700 font-bold text-xs">
+            <div className="flex items-center gap-2 text-rose-300 font-bold text-xs">
               <Trash2 className="h-4 w-4" />
               <span>STALE TEST DATA TO BE REMOVED</span>
             </div>
-            <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-rose-50 text-rose-600">
+            <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-rose-950/40 text-rose-600">
               Zero Customer Impact
             </span>
           </div>
@@ -152,41 +152,41 @@ export default function AdminDataResetPage() {
           ) : (
             <div className="space-y-2 text-xs">
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Test Operational Tasks</span>
-                <span className="font-mono font-bold text-neutral-900">{preview?.testTasksCount || 0}</span>
+                <span className="text-[#C4BCB0]">Test Operational Tasks</span>
+                <span className="font-mono font-bold text-[#F4EFE6]">{preview?.testTasksCount || 0}</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Task Timeline & Trace Events</span>
-                <span className="font-mono font-bold text-neutral-900">{preview?.testTaskEventsCount || 0}</span>
+                <span className="text-[#C4BCB0]">Task Timeline & Trace Events</span>
+                <span className="font-mono font-bold text-[#F4EFE6]">{preview?.testTaskEventsCount || 0}</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Agent Run Records</span>
-                <span className="font-mono font-bold text-neutral-900">{preview?.testAgentRunsCount || 0}</span>
+                <span className="text-[#C4BCB0]">Agent Run Records</span>
+                <span className="font-mono font-bold text-[#F4EFE6]">{preview?.testAgentRunsCount || 0}</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Synthetic Bookings</span>
-                <span className="font-mono font-bold text-neutral-900">{preview?.testBookingsCount || 0}</span>
+                <span className="text-[#C4BCB0]">Synthetic Bookings</span>
+                <span className="font-mono font-bold text-[#F4EFE6]">{preview?.testBookingsCount || 0}</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Sandbox Test Payments</span>
-                <span className="font-mono font-bold text-neutral-900">{preview?.testPaymentsCount || 0}</span>
+                <span className="text-[#C4BCB0]">Sandbox Test Payments</span>
+                <span className="font-mono font-bold text-[#F4EFE6]">{preview?.testPaymentsCount || 0}</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-600">Automated Test Customer Accounts</span>
-                <span className="font-mono font-bold text-neutral-900">{preview?.testUsersCount || 0}</span>
+                <span className="text-[#C4BCB0]">Automated Test Customer Accounts</span>
+                <span className="font-mono font-bold text-[#F4EFE6]">{preview?.testUsersCount || 0}</span>
               </div>
             </div>
           )}
         </div>
 
         {/* Protected Infrastructure */}
-        <div className="bg-white border border-emerald-200 rounded-xl p-5 space-y-4 shadow-sm">
+        <div className="bg-[#111722] border border-emerald-700/50 rounded-xl p-5 space-y-4 shadow-sm">
           <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-            <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs">
+            <div className="flex items-center gap-2 text-emerald-300 font-bold text-xs">
               <ShieldCheck className="h-4 w-4" />
               <span>PROTECTED CORE INFRASTRUCTURE</span>
             </div>
-            <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">
+            <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300">
               100% Preserved
             </span>
           </div>
@@ -196,28 +196,28 @@ export default function AdminDataResetPage() {
           ) : (
             <div className="space-y-2 text-xs">
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Founder & Admin Accounts</span>
-                <span className="font-mono font-bold text-emerald-700">✓ {preview?.preservedAdminsCount || 0} Preserved</span>
+                <span className="text-[#C4BCB0]">Founder & Admin Accounts</span>
+                <span className="font-mono font-bold text-emerald-300">✓ {preview?.preservedAdminsCount || 0} Preserved</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Concierge Employee Profiles</span>
-                <span className="font-mono font-bold text-emerald-700">✓ {preview?.preservedEmployeesCount || 0} Preserved</span>
+                <span className="text-[#C4BCB0]">Concierge Employee Profiles</span>
+                <span className="font-mono font-bold text-emerald-300">✓ {preview?.preservedEmployeesCount || 0} Preserved</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Wave 1 Private Beta Invitations</span>
-                <span className="font-mono font-bold text-emerald-700">✓ {preview?.preservedInvitationsCount || 0} Preserved</span>
+                <span className="text-[#C4BCB0]">Wave 1 Private Beta Invitations</span>
+                <span className="font-mono font-bold text-emerald-300">✓ {preview?.preservedInvitationsCount || 0} Preserved</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Service Categories & City Hubs</span>
-                <span className="font-mono font-bold text-emerald-700">✓ {preview?.preservedCategoriesCount || 0} Categories</span>
+                <span className="text-[#C4BCB0]">Service Categories & City Hubs</span>
+                <span className="font-mono font-bold text-emerald-300">✓ {preview?.preservedCategoriesCount || 0} Categories</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-neutral-100">
-                <span className="text-neutral-600">Curated Provider Network</span>
-                <span className="font-mono font-bold text-emerald-700">✓ {preview?.preservedProvidersCount || 0} Providers</span>
+                <span className="text-[#C4BCB0]">Curated Provider Network</span>
+                <span className="font-mono font-bold text-emerald-300">✓ {preview?.preservedProvidersCount || 0} Providers</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-600">System Settings & Feature Flags</span>
-                <span className="font-mono font-bold text-emerald-700">✓ {preview?.preservedSettingsCount || 0} Settings</span>
+                <span className="text-[#C4BCB0]">System Settings & Feature Flags</span>
+                <span className="font-mono font-bold text-emerald-300">✓ {preview?.preservedSettingsCount || 0} Settings</span>
               </div>
             </div>
           )}
@@ -225,39 +225,39 @@ export default function AdminDataResetPage() {
       </div>
 
       {/* Confirmation & Execution Section */}
-      <div className="bg-[#FFFFFF] border border-[#B44343]/40 text-[#263238] rounded-[4px] p-6 md:p-8 space-y-6 shadow-[0_1px_2px_rgba(38,50,56,0.04)]">
-        <div className="space-y-2 border-b border-[#DDE2DB] pb-4">
-          <div className="flex items-center gap-2 text-[#B44343] text-sm font-bold">
+      <div className="bg-[#111722] border border-[#B44343]/40 text-[#F4EFE6] rounded-[4px] p-6 md:p-8 space-y-6 shadow-[0_1px_2px_rgba(38,50,56,0.04)]">
+        <div className="space-y-2 border-b border-[#1E2736] pb-4">
+          <div className="flex items-center gap-2 text-rose-300 text-sm font-bold">
             <Lock className="h-4 w-4" />
             <span>Explicit Founder Authorization Gate</span>
           </div>
-          <p className="text-xs text-[#68736D] leading-relaxed">
+          <p className="text-xs text-[#C4BCB0] leading-relaxed">
             To prevent accidental data loss, executing this operational data reset requires typing the exact phrase below.
           </p>
         </div>
 
         <form onSubmit={handleExecute} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono text-[#68736D] mb-1.5">
-              Type <span className="text-[#263238] font-bold select-all">RESET PRIVATE BETA DATA</span> to confirm:
+            <label className="block text-xs font-mono text-[#C4BCB0] mb-1.5">
+              Type <span className="text-[#F4EFE6] font-bold select-all">RESET PRIVATE BETA DATA</span> to confirm:
             </label>
             <input
               type="text"
               value={confirmInput}
               onChange={(e) => setConfirmInput(e.target.value)}
               placeholder="RESET PRIVATE BETA DATA"
-              className="w-full h-10 px-4 py-2 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs font-mono text-[#263238] focus:outline-none focus:border-[#B44343]"
+              className="w-full h-10 px-4 py-2 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs font-mono text-[#F4EFE6] focus:outline-none focus:border-[#B44343]"
             />
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-            <span className="text-[11px] text-[#68736D]">
+            <span className="text-[11px] text-[#C4BCB0]">
               Audit log will record this action with actor ID and timestamp.
             </span>
             <button
               type="submit"
               disabled={executing || confirmInput !== 'RESET PRIVATE BETA DATA'}
-              className="px-5 py-2.5 bg-[#B44343] hover:bg-[#993636] disabled:bg-[#EEF0EA] disabled:text-[#68736D] text-white rounded-[3px] text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 bg-[#B44343] hover:bg-[#993636] disabled:bg-[#0D131D] disabled:text-[#C4BCB0] text-white rounded-[3px] text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer"
             >
               {executing ? (
                 <>

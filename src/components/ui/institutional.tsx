@@ -46,15 +46,15 @@ export function SectionHeader({
     >
       <div className={cn('space-y-1.5', align === 'center' ? 'max-w-2xl' : 'max-w-3xl')}>
         {eyebrow && (
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9C7A4C]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C8A96E]">
             {eyebrow}
           </p>
         )}
-        <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#1D1B18]">
+        <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#F4EFE6]">
           {title}
         </h2>
         {subtitle && (
-          <p className="text-sm sm:text-base text-[#615B52] leading-relaxed">{subtitle}</p>
+          <p className="text-sm sm:text-base text-[#C4BCB0] leading-relaxed">{subtitle}</p>
         )}
       </div>
       {actions && <div className="shrink-0 flex flex-wrap items-center gap-2.5">{actions}</div>}
@@ -71,8 +71,8 @@ export function InstitutionalCard({
   return (
     <div
       className={cn(
-        'border border-[#DDD5C5] rounded-[2px] shadow-[0_1px_3px_rgba(29,27,24,0.04)]',
-        muted ? 'bg-[#EBE4D7]/60' : 'bg-[#FCFBF7]',
+        'border border-[#1E2736] rounded-[4px] shadow-[0_6px_24px_rgba(0,0,0,0.28)]',
+        muted ? 'bg-[#0D131D]' : 'bg-[#111722]',
         className,
       )}
       {...props}
@@ -90,7 +90,7 @@ export function InstitutionalCardHeader({
   className?: string;
 }) {
   return (
-    <div className={cn('px-5 py-4 border-b border-[#DDD5C5] flex items-center justify-between gap-4', className)}>
+    <div className={cn('px-5 py-4 border-b border-[#1E2736] flex items-center justify-between gap-4', className)}>
       {children}
     </div>
   );
@@ -114,7 +114,7 @@ export function InstitutionalCardFooter({
   className?: string;
 }) {
   return (
-    <div className={cn('px-5 py-3.5 border-t border-[#DDD5C5] bg-[#F5F1E8]/60 flex items-center justify-between gap-3', className)}>
+    <div className={cn('px-5 py-3.5 border-t border-[#1E2736] bg-[#0D131D]/80 flex items-center justify-between gap-3', className)}>
       {children}
     </div>
   );
@@ -123,12 +123,12 @@ export function InstitutionalCardFooter({
 export type StatusTone = 'neutral' | 'primary' | 'accent' | 'success' | 'warning' | 'danger';
 
 const STATUS_STYLES: Record<StatusTone, string> = {
-  neutral: 'bg-[#EBE4D7] text-[#1D1B18] border-[#DDD5C5]',
-  primary: 'bg-[#1A2E25]/10 text-[#1A2E25] border-[#1A2E25]/25',
-  accent: 'bg-[#9C7A4C]/15 text-[#7A623E] border-[#9C7A4C]/35',
-  success: 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/25',
-  warning: 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/25',
-  danger: 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/25',
+  neutral: 'bg-[#161E2B] text-[#F4EFE6] border-[#2B3648]',
+  primary: 'bg-[#C8A96E]/12 text-[#C8A96E] border-[#C8A96E]/35',
+  accent: 'bg-[#C8A96E]/15 text-[#D9BC84] border-[#C8A96E]/40',
+  success: 'bg-emerald-950/50 text-emerald-300 border-emerald-700/50',
+  warning: 'bg-amber-950/50 text-amber-300 border-amber-700/50',
+  danger: 'bg-rose-950/50 text-rose-300 border-rose-700/50',
 };
 
 export function StatusBadge({
@@ -164,17 +164,17 @@ export function RiskIndicator({
 }) {
   const normalized = (level || 'UNVERIFIED').toUpperCase();
   let tone: StatusTone = 'neutral';
-  let dotColor = 'bg-[#615B52]';
+  let dotColor = 'bg-[#8A8374]';
 
   if (normalized === 'LOW' || normalized === 'VERIFIED' || normalized === 'PASS') {
     tone = 'success';
-    dotColor = 'bg-[#28734D]';
+    dotColor = 'bg-emerald-400';
   } else if (normalized === 'MODERATE' || normalized === 'MEDIUM' || normalized === 'FLAGGED') {
     tone = 'warning';
-    dotColor = 'bg-[#A66A20]';
+    dotColor = 'bg-amber-400';
   } else if (normalized === 'ELEVATED' || normalized === 'HIGH' || normalized === 'CRITICAL' || normalized === 'FAIL') {
     tone = 'danger';
-    dotColor = 'bg-[#B44343]';
+    dotColor = 'bg-rose-400';
   }
 
   return (
@@ -208,15 +208,15 @@ export function MetricDisplay({
 }) {
   const accentBorder =
     accent === 'forest'
-      ? 'border-t-2 border-t-[#1A2E25]'
+      ? 'border-t-2 border-t-[#C8A96E]'
       : accent === 'brass'
-      ? 'border-t-2 border-t-[#9C7A4C]'
+      ? 'border-t-2 border-t-[#C8A96E]'
       : accent === 'success'
-      ? 'border-t-2 border-t-[#256347]'
+      ? 'border-t-2 border-t-emerald-500'
       : accent === 'warning'
-      ? 'border-t-2 border-t-[#A66A20]'
+      ? 'border-t-2 border-t-amber-500'
       : accent === 'danger'
-      ? 'border-t-2 border-t-[#9E3B3B]'
+      ? 'border-t-2 border-t-rose-500'
       : '';
 
   const formattedValue =
@@ -228,27 +228,27 @@ export function MetricDisplay({
   return (
     <div
       className={cn(
-        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[2px] p-4 sm:p-5 flex flex-col justify-between gap-2.5 shadow-[0_1px_2px_rgba(29,27,24,0.03)] min-w-0',
+        'bg-[#111722] border border-[#1E2736] rounded-[4px] p-4 sm:p-5 flex flex-col justify-between gap-2.5 shadow-[0_4px_16px_rgba(0,0,0,0.22)] min-w-0',
         accentBorder,
         className,
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#615B52]">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C4BCB0]">
           {label}
         </span>
         {badge}
       </div>
       <div
         className={cn(
-          'tabular-nums font-normal text-[#1D1B18] tracking-tight leading-snug',
+          'tabular-nums font-normal text-[#F4EFE6] tracking-tight leading-snug',
           isEnumLabel ? 'text-base sm:text-lg font-medium' : 'text-xl sm:text-2xl',
         )}
         title={typeof value === 'string' ? value : undefined}
       >
         {formattedValue}
       </div>
-      {subtext && <p className="text-xs text-[#615B52] leading-snug">{subtext}</p>}
+      {subtext && <p className="text-xs text-[#8A8374] leading-snug">{subtext}</p>}
     </div>
   );
 }
@@ -273,30 +273,30 @@ export function ExecutiveBanner({
   return (
     <div
       className={cn(
-        'bg-[#1A2E25] text-[#FCFBF7] border border-[#13221B] rounded-[2px] p-6 sm:p-8 relative overflow-hidden',
+        'bg-[#0D131D] text-[#F4EFE6] border border-[#1E2736] rounded-[4px] p-6 sm:p-8 relative overflow-hidden shadow-[0_12px_36px_rgba(0,0,0,0.35)]',
         className,
       )}
     >
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#C2A373]" aria-hidden="true" />
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#C8A96E]" aria-hidden="true" />
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2.5">
             {eyebrow && (
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C2A373]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8A96E]">
                 {eyebrow}
               </span>
             )}
             {badges && (
-              <div className="flex flex-wrap items-center gap-2 [&>*]:bg-white/10 [&>*]:text-[#FCFBF7] [&>*]:border-white/25">
+              <div className="flex flex-wrap items-center gap-2 [&>*]:bg-[#C8A96E]/12 [&>*]:text-[#D9BC84] [&>*]:border-[#C8A96E]/35">
                 {badges}
               </div>
             )}
           </div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-[#FCFBF7]">
+          <h1 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#F4EFE6]">
             {title}
           </h1>
           {description && (
-            <p className="text-xs sm:text-sm text-[#CFC8BA] leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#C4BCB0] leading-relaxed max-w-2xl">
               {description}
             </p>
           )}
@@ -305,13 +305,13 @@ export function ExecutiveBanner({
       </div>
 
       {metrics && metrics.length > 0 && (
-        <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="mt-6 pt-5 border-t border-[#1E2736] grid grid-cols-2 sm:grid-cols-4 gap-4">
           {metrics.map((m) => (
             <div key={m.label} className="space-y-0.5 min-w-0">
-              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#DDD5C5]/80">
+              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8A8374]">
                 {m.label}
               </div>
-              <div className="text-sm sm:text-lg font-mono font-semibold text-[#FCFBF7] tabular-nums whitespace-nowrap">
+              <div className="text-sm sm:text-lg font-mono font-semibold text-[#F4EFE6] tabular-nums whitespace-nowrap">
                 {m.value}
               </div>
             </div>
@@ -334,7 +334,7 @@ export function UnderlineTabBar<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn('border-b border-[#DDD5C5] overflow-x-auto', className)}>
+    <div className={cn('border-b border-[#1E2736] overflow-x-auto', className)}>
       <div className="flex items-center gap-1 min-w-max">
         {tabs.map((tab) => {
           const active = tab.id === activeId;
@@ -346,8 +346,8 @@ export function UnderlineTabBar<T extends string>({
               className={cn(
                 'px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer inline-flex items-center gap-1.5',
                 active
-                  ? 'border-[#1A2E25] text-[#1A2E25]'
-                  : 'border-transparent text-[#615B52] hover:text-[#1D1B18] hover:border-[#DDD5C5]',
+                  ? 'border-[#C8A96E] text-[#C8A96E]'
+                  : 'border-transparent text-[#C4BCB0] hover:text-[#F4EFE6] hover:border-[#2B3648]',
               )}
             >
               <span>{tab.label}</span>
@@ -355,7 +355,7 @@ export function UnderlineTabBar<T extends string>({
                 <span
                   className={cn(
                     'text-[10px] font-mono px-1.5 py-0.5 rounded-[2px]',
-                    active ? 'bg-[#1A2E25] text-white' : 'bg-[#EBE4D7] text-[#615B52]',
+                    active ? 'bg-[#C8A96E] text-[#0A0E14]' : 'bg-[#161E2B] text-[#C4BCB0]',
                   )}
                 >
                   {tab.count}
@@ -379,18 +379,18 @@ export function DataTable({
   return (
     <div
       className={cn(
-        'w-full bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px]',
+        'w-full bg-[#111722] border border-[#1E2736] rounded-[4px]',
         className,
       )}
     >
       <div
-        className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#615B52] border-b border-[#DDD5C5] text-right"
+        className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8A8374] border-b border-[#1E2736] text-right"
         aria-hidden="true"
       >
         Swipe table &rarr;
       </div>
       <div className="w-full overflow-x-auto">
-        <table className="w-full text-left border-collapse text-sm text-[#1D1B18]">
+        <table className="w-full text-left border-collapse text-sm text-[#F4EFE6]">
           {children}
         </table>
       </div>
@@ -408,12 +408,12 @@ export function LoadingState({
   return (
     <div
       className={cn(
-        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px] p-8 flex flex-col items-center justify-center gap-3 text-center',
+        'bg-[#111722] border border-[#1E2736] rounded-[4px] p-8 flex flex-col items-center justify-center gap-3 text-center',
         className,
       )}
     >
-      <div className="h-5 w-5 border-2 border-[#DDD5C5] border-t-[#1A2E25] rounded-full animate-spin" />
-      <p className="text-sm text-[#615B52] font-medium">{label}</p>
+      <div className="h-5 w-5 border-2 border-[#2B3648] border-t-[#C8A96E] rounded-full animate-spin" />
+      <p className="text-sm text-[#C4BCB0] font-medium">{label}</p>
     </div>
   );
 }
@@ -434,18 +434,18 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px] p-8 sm:p-10 flex flex-col items-center justify-center text-center gap-3',
+        'bg-[#111722] border border-[#1E2736] rounded-[4px] p-8 sm:p-10 flex flex-col items-center justify-center text-center gap-3',
         className,
       )}
     >
       {icon && (
-        <div className="h-10 w-10 rounded-[4px] bg-[#EBE4D7] border border-[#DDD5C5] flex items-center justify-center text-[#1A2E25]">
+        <div className="h-10 w-10 rounded-[4px] bg-[#161E2B] border border-[#C8A96E]/35 flex items-center justify-center text-[#C8A96E]">
           {icon}
         </div>
       )}
       <div className="space-y-1 max-w-md">
-        <h3 className="text-base font-semibold text-[#1D1B18]">{title}</h3>
-        <p className="text-sm text-[#615B52] leading-relaxed">{description}</p>
+        <h3 className="text-base font-semibold text-[#F4EFE6]">{title}</h3>
+        <p className="text-sm text-[#C4BCB0] leading-relaxed">{description}</p>
       </div>
       {action && <div className="pt-2">{action}</div>}
     </div>
@@ -467,15 +467,15 @@ export function ErrorBanner({
     <div
       role="alert"
       className={cn(
-        'bg-[#B44343]/8 border border-[#B44343]/30 rounded-[4px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3',
+        'bg-rose-950/40 border border-rose-700/50 rounded-[4px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3',
         className,
       )}
     >
       <div className="space-y-0.5">
-        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#B44343]">
+        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-rose-300">
           {title}
         </p>
-        <p className="text-sm text-[#1D1B18]">{message}</p>
+        <p className="text-sm text-[#F4EFE6]">{message}</p>
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -502,35 +502,35 @@ export function ModalDialog({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1B18]/40"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-labelledby="institutional-modal-title"
     >
       <div
         className={cn(
-          'w-full bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px] shadow-[0_8px_24px_rgba(38,50,56,0.14)] overflow-hidden flex flex-col max-h-[90vh]',
+          'w-full bg-[#111722] border border-[#1E2736] rounded-[4px] shadow-[0_18px_50px_rgba(0,0,0,0.55)] overflow-hidden flex flex-col max-h-[90vh]',
           maxWidth,
         )}
       >
-        <div className="px-5 py-4 border-b border-[#DDD5C5] flex items-start justify-between gap-4 bg-[#F5F1E8]/70">
+        <div className="px-5 py-4 border-b border-[#1E2736] flex items-start justify-between gap-4 bg-[#0D131D]">
           <div>
-            <h3 id="institutional-modal-title" className="text-base font-semibold text-[#1D1B18]">
+            <h3 id="institutional-modal-title" className="text-base font-semibold text-[#F4EFE6]">
               {title}
             </h3>
-            {subtitle && <p className="text-xs text-[#615B52] mt-0.5">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-[#C4BCB0] mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-medium text-[#615B52] hover:text-[#1D1B18] border border-[#DDD5C5] bg-[#FCFBF7] px-2.5 py-1 rounded-[3px]"
+            className="text-xs font-medium text-[#C4BCB0] hover:text-[#F4EFE6] border border-[#2B3648] bg-[#111722] px-2.5 py-1 rounded-[3px]"
           >
             Close
           </button>
         </div>
         <div className="p-5 overflow-y-auto flex-1">{children}</div>
         {footer && (
-          <div className="px-5 py-3.5 border-t border-[#DDD5C5] bg-[#F5F1E8]/70 flex items-center justify-end gap-2">
+          <div className="px-5 py-3.5 border-t border-[#1E2736] bg-[#0D131D] flex items-center justify-end gap-2">
             {footer}
           </div>
         )}

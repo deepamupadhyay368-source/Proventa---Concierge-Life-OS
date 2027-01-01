@@ -29,21 +29,21 @@ export default async function SignUpPage({
       cardSubtitle="Start building your Personal Property Vault and access verified market intelligence."
       banner={
         params.plan ? (
-          <div className="p-3 bg-[#EEF0EA] border border-[#DDE2DB] rounded-[4px] text-xs text-[#263238] font-medium text-center">
-            Selected Tier: <strong className="uppercase font-mono text-[#173C32]">{params.plan}</strong> ({params.billing || 'monthly'})
+          <div className="p-3 bg-[#0D131D] border border-[#1E2736] rounded-[4px] text-xs text-[#F4EFE6] font-medium text-center">
+            Selected Tier: <strong className="uppercase font-mono text-[#C8A96E]">{params.plan}</strong> ({params.billing || 'monthly'})
           </div>
         ) : undefined
       }
       footerAction={
-        <div className="border border-[#DDE2DB] rounded-[4px] bg-[#FFFFFF] p-4 text-xs text-[#263238] flex items-center justify-between">
-          <span className="text-[#68736D]">Already have an account?</span>
+        <div className="border border-[#1E2736] rounded-[4px] bg-[#111722] p-4 text-xs text-[#F4EFE6] flex items-center justify-between">
+          <span className="text-[#C4BCB0]">Already have an account?</span>
           <Link
             href={
               params.callbackUrl
                 ? `/login?callbackUrl=${encodeURIComponent(params.callbackUrl)}`
                 : '/login'
             }
-            className="text-[#173C32] hover:underline font-semibold"
+            className="text-[#C8A96E] hover:underline font-semibold"
           >
             Sign In &rarr;
           </Link>

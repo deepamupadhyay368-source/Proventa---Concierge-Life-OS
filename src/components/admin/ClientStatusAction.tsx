@@ -45,8 +45,8 @@ export function ClientStatusAction({
         onClick={() => setConfirmOpen(true)}
         className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono transition-colors flex items-center gap-1 cursor-pointer font-medium ${
           isSuspended
-            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-            : 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'
+            ? 'bg-emerald-950/40 text-emerald-300 border-emerald-700/50 hover:bg-emerald-950/50'
+            : 'bg-rose-950/40 text-rose-300 border-rose-700/50 hover:bg-rose-950/50'
         }`}
         title={isSuspended ? 'Reactivate Client Account' : 'Suspend Client Account'}
       >
@@ -66,7 +66,7 @@ export function ClientStatusAction({
       {/* Confirmation Modal */}
       {confirmOpen && (
         <div className="fixed inset-0 bg-[#111820]/60  z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E1E5E8] rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl text-left">
+          <div className="bg-[#111722] border border-[#E1E5E8] rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl text-left">
             <h3 className="text-sm font-semibold text-[#111820]">
               Confirm Account {isSuspended ? 'Reactivation' : 'Suspension'}
             </h3>
@@ -80,7 +80,7 @@ export function ClientStatusAction({
               <button
                 disabled={loading}
                 onClick={() => setConfirmOpen(false)}
-                className="px-3 py-1.5 rounded-xl bg-white border border-[#E1E5E8] text-xs text-[#1F2933] hover:bg-[#F7F7F2] transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-[#111722] border border-[#E1E5E8] text-xs text-[#1F2933] hover:bg-[#161E2B] transition-colors"
               >
                 Cancel
               </button>

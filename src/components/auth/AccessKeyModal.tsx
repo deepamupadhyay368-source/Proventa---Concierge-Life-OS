@@ -37,18 +37,18 @@ export function AccessKeyModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#263238]/40 flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-[#FFFFFF] border border-[#DDE2DB] p-6 sm:p-8 rounded-[4px] shadow-[0_8px_24px_rgba(38,50,56,0.14)] space-y-6 text-[#263238]">
+    <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+      <div className="w-full max-w-lg bg-[#111722] border border-[#1E2736] p-6 sm:p-8 rounded-[4px] shadow-[0_8px_24px_rgba(38,50,56,0.14)] space-y-6 text-[#F4EFE6]">
         {/* Header Icon */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB] flex items-center justify-center rounded-[3px]">
-            <KeyRound className="w-5 h-5 text-[#B59A70]" />
+          <div className="w-10 h-10 bg-[#0D131D] text-[#C8A96E] border border-[#1E2736] flex items-center justify-center rounded-[3px]">
+            <KeyRound className="w-5 h-5 text-[#C8A96E]" />
           </div>
           <div>
-            <h2 className="font-sans font-bold text-lg uppercase tracking-tight text-[#263238]">
+            <h2 className="font-sans font-bold text-lg uppercase tracking-tight text-[#F4EFE6]">
               Your PROVENTA Access Key
             </h2>
-            <p className="text-xs text-[#68736D] mt-0.5">
+            <p className="text-xs text-[#C4BCB0] mt-0.5">
               Unique 128-bit emergency credential for vault recovery &amp; access
             </p>
           </div>
@@ -56,28 +56,28 @@ export function AccessKeyModal() {
 
         {/* Security Warning Alert */}
         <div className="p-3.5 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[3px] flex items-start gap-3">
-          <ShieldAlert className="w-4 h-4 text-[#B44343] shrink-0 mt-0.5" />
-          <div className="text-xs text-[#263238] leading-relaxed">
-            <strong className="text-[#B44343]">CRITICAL SECURITY NOTICE:</strong> This key will only be shown to you once. For zero-knowledge encryption, only a cryptographic hash is stored in our database. Store this key in a secure password manager or physical vault.
+          <ShieldAlert className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" />
+          <div className="text-xs text-[#F4EFE6] leading-relaxed">
+            <strong className="text-rose-300">CRITICAL SECURITY NOTICE:</strong> This key will only be shown to you once. For zero-knowledge encryption, only a cryptographic hash is stored in our database. Store this key in a secure password manager or physical vault.
           </div>
         </div>
 
         {/* Key Display Card */}
-        <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] space-y-3">
-          <div className="font-mono text-[10px] uppercase tracking-widest text-[#68736D]">
+        <div className="p-4 bg-[#0A0E14] border border-[#1E2736] rounded-[4px] space-y-3">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-[#C4BCB0]">
             CONFIDENTIAL CREDENTIAL
           </div>
-          <div className="font-mono font-bold text-lg sm:text-xl tracking-wider text-[#173C32] select-all break-all text-center py-2.5 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px]">
+          <div className="font-mono font-bold text-lg sm:text-xl tracking-wider text-[#C8A96E] select-all break-all text-center py-2.5 bg-[#111722] border border-[#1E2736] rounded-[3px]">
             {accessKey}
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="w-full py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-xs font-mono uppercase tracking-wider text-[#263238] rounded-[3px] transition-colors flex items-center justify-center gap-2"
+            className="w-full py-2.5 bg-[#111722] hover:bg-[#161E2B] border border-[#1E2736] text-xs font-mono uppercase tracking-wider text-[#F4EFE6] rounded-[3px] transition-colors flex items-center justify-center gap-2"
           >
             {copied ? (
               <>
-                <Check className="w-4 h-4 text-[#28734D]" />
+                <Check className="w-4 h-4 text-emerald-300" />
                 <span>Copied to Clipboard</span>
               </>
             ) : (
@@ -98,7 +98,7 @@ export function AccessKeyModal() {
               onChange={(e) => setConfirmed(e.target.checked)}
               className="mt-1 h-4 w-4 accent-[#173C32] rounded-[2px]"
             />
-            <span className="text-xs text-[#68736D] leading-relaxed">
+            <span className="text-xs text-[#C4BCB0] leading-relaxed">
               I confirm that I have safely copied and stored my PROVENTA Access Key. I understand that PROVENTA cannot restore this plaintext key if lost.
             </span>
           </label>
@@ -107,10 +107,10 @@ export function AccessKeyModal() {
             type="button"
             disabled={!confirmed}
             onClick={() => setClosed(true)}
-            className="w-full h-10 bg-[#173C32] text-white hover:bg-[#102B24] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full h-10 bg-[#C8A96E] text-[#0A0E14] hover:bg-[#D9BC84] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <span>Confirm &amp; Enter Workspace</span>
-            <ArrowRight className="w-4 h-4 text-[#B59A70]" />
+            <ArrowRight className="w-4 h-4 text-[#C8A96E]" />
           </button>
         </div>
       </div>

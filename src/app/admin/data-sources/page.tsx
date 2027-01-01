@@ -73,19 +73,19 @@ export default function AdminDataSourcesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E2736] pb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C8A96E] font-bold">
             Official Source Registry & Discovery
           </span>
-          <h1 className="font-editorial text-2xl font-bold text-[#263238]">
+          <h1 className="font-editorial text-2xl font-bold text-[#F4EFE6]">
             Statutory Data Sources & Feeds
           </h1>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="px-3.5 py-2 bg-[#173C32] text-white hover:bg-[#173C32] text-xs font-mono font-semibold flex items-center gap-1.5 transition-colors self-start sm:self-auto"
+          className="px-3.5 py-2 bg-[#C8A96E] text-[#0A0E14] hover:bg-[#C8A96E] text-xs font-mono font-semibold flex items-center gap-1.5 transition-colors self-start sm:self-auto"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Register Official Source</span>
@@ -94,40 +94,40 @@ export default function AdminDataSourcesPage() {
 
       {/* Source Health Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-        <div className="p-3 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] text-[#68736D] uppercase block">Total Registered Sources</span>
-          <span className="text-xl font-bold text-[#263238]">{sources.length}</span>
+        <div className="p-3 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] text-[#C4BCB0] uppercase block">Total Registered Sources</span>
+          <span className="text-xl font-bold text-[#F4EFE6]">{sources.length}</span>
         </div>
-        <div className="p-3 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] text-[#68736D] uppercase block">Health Status</span>
-          <span className="text-base font-bold text-emerald-800 flex items-center gap-1 mt-0.5">
+        <div className="p-3 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] text-[#C4BCB0] uppercase block">Health Status</span>
+          <span className="text-base font-bold text-emerald-300 flex items-center gap-1 mt-0.5">
             <CheckCircle2 className="w-4 h-4" /> 100% Operational
           </span>
         </div>
-        <div className="p-3 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] text-[#68736D] uppercase block">Primary Regulatory Feed</span>
-          <span className="text-xs font-bold text-[#263238] mt-1 block">Gujarat RERA (GujRERA)</span>
+        <div className="p-3 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] text-[#C4BCB0] uppercase block">Primary Regulatory Feed</span>
+          <span className="text-xs font-bold text-[#F4EFE6] mt-1 block">Gujarat RERA (GujRERA)</span>
         </div>
-        <div className="p-3 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] text-[#68736D] uppercase block">Planning Jurisdictions</span>
-          <span className="text-xs font-bold text-[#263238] mt-1 block">AUDA (Ahd) & GUDA (Gnr)</span>
+        <div className="p-3 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] text-[#C4BCB0] uppercase block">Planning Jurisdictions</span>
+          <span className="text-xs font-bold text-[#F4EFE6] mt-1 block">AUDA (Ahd) & GUDA (Gnr)</span>
         </div>
       </div>
 
       {/* Sources Table */}
-      <div className="bg-white border border-[#DDE2DB] overflow-x-auto shadow-xs">
+      <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto shadow-xs">
         {loading ? (
-          <div className="py-12 text-center text-xs font-mono text-[#68736D]">
+          <div className="py-12 text-center text-xs font-mono text-[#C4BCB0]">
             Inspecting statutory source health...
           </div>
         ) : error ? (
-          <div className="p-4 bg-rose-50 text-rose-800 text-xs font-mono">
+          <div className="p-4 bg-rose-950/40 text-rose-300 text-xs font-mono">
             {error}
           </div>
         ) : (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] text-[#263238] font-mono">
+              <tr className="bg-[#0D131D] border-b border-[#1E2736] text-[#F4EFE6] font-mono">
                 <th className="p-3.5 font-bold uppercase tracking-wider">Source Entity</th>
                 <th className="p-3.5 font-bold uppercase tracking-wider font-mono">Code</th>
                 <th className="p-3.5 font-bold uppercase tracking-wider">Category</th>
@@ -137,32 +137,32 @@ export default function AdminDataSourcesPage() {
                 <th className="p-3.5 font-bold uppercase tracking-wider">Health</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB]/50 text-[11px] font-mono">
+            <tbody className="divide-y divide-[#1E2736]/50 text-[11px] font-mono">
               {sources.map((s, idx) => (
-                <tr key={idx} className="hover:bg-[#EEF0EA]/40 transition-colors">
-                  <td className="p-3.5 font-sans font-bold text-[#263238]">
+                <tr key={idx} className="hover:bg-[#161E2B]/40 transition-colors">
+                  <td className="p-3.5 font-sans font-bold text-[#F4EFE6]">
                     <div className="flex flex-col">
                       <span>{s.name}</span>
                       <a
                         href={s.domain.startsWith('http') ? s.domain : `https://${s.domain}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[10px] text-[#173C32] hover:underline flex items-center gap-1 mt-0.5"
+                        className="text-[10px] text-[#C8A96E] hover:underline flex items-center gap-1 mt-0.5"
                       >
                         <span>{s.domain}</span>
                         <ExternalLink className="w-2.5 h-2.5" />
                       </a>
                     </div>
                   </td>
-                  <td className="p-3.5 font-bold text-[#263238]">{s.code}</td>
-                  <td className="p-3.5 font-sans text-[#68736D]">{s.category}</td>
-                  <td className="p-3.5 font-sans text-[#263238]">{s.accessMethod}</td>
-                  <td className="p-3.5 font-sans text-[#173C32] font-semibold">{s.permissionStatus}</td>
-                  <td className="p-3.5 font-bold text-[#263238] tabular-nums">
+                  <td className="p-3.5 font-bold text-[#F4EFE6]">{s.code}</td>
+                  <td className="p-3.5 font-sans text-[#C4BCB0]">{s.category}</td>
+                  <td className="p-3.5 font-sans text-[#F4EFE6]">{s.accessMethod}</td>
+                  <td className="p-3.5 font-sans text-[#C8A96E] font-semibold">{s.permissionStatus}</td>
+                  <td className="p-3.5 font-bold text-[#F4EFE6] tabular-nums">
                     {(s.reliabilityScore * 100).toFixed(0)}%
                   </td>
                   <td className="p-3.5">
-                    <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold text-[10px]">
+                    <span className="px-2 py-0.5 bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 font-bold text-[10px]">
                       {s.healthStatus}
                     </span>
                   </td>
@@ -176,14 +176,14 @@ export default function AdminDataSourcesPage() {
       {/* Add Source Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#DDE2DB] max-w-lg w-full p-6 space-y-4 shadow-xl">
-            <div className="border-b border-[#DDE2DB] pb-3 flex justify-between items-center">
-              <h3 className="font-editorial text-lg font-bold text-[#263238]">
+          <div className="bg-[#111722] border border-[#1E2736] max-w-lg w-full p-6 space-y-4 shadow-xl">
+            <div className="border-b border-[#1E2736] pb-3 flex justify-between items-center">
+              <h3 className="font-editorial text-lg font-bold text-[#F4EFE6]">
                 Register Discovered Official Source
               </h3>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-xs font-mono text-[#68736D] hover:text-[#263238]"
+                className="text-xs font-mono text-[#C4BCB0] hover:text-[#F4EFE6]"
               >
                 ✕ Close
               </button>
@@ -191,86 +191,86 @@ export default function AdminDataSourcesPage() {
 
             <form onSubmit={handleRegisterSource} className="space-y-3 text-xs font-mono">
               <div>
-                <label className="block text-[#68736D] text-[10px] uppercase font-bold mb-1">Source Code</label>
+                <label className="block text-[#C4BCB0] text-[10px] uppercase font-bold mb-1">Source Code</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. GUJRERA_OFFICIAL_API"
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value })}
-                  className="w-full p-2 border border-[#DDE2DB] bg-[#EEF0EA]/50"
+                  className="w-full p-2 border border-[#1E2736] bg-[#0D131D]/50"
                 />
               </div>
 
               <div>
-                <label className="block text-[#68736D] text-[10px] uppercase font-bold mb-1">Source Name</label>
+                <label className="block text-[#C4BCB0] text-[10px] uppercase font-bold mb-1">Source Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Gujarat RERA Portal"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full p-2 border border-[#DDE2DB] bg-[#EEF0EA]/50"
+                  className="w-full p-2 border border-[#1E2736] bg-[#0D131D]/50"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[#68736D] text-[10px] uppercase font-bold mb-1">Official Domain</label>
+                  <label className="block text-[#C4BCB0] text-[10px] uppercase font-bold mb-1">Official Domain</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. gujrera.gujarat.gov.in"
                     value={formData.officialDomain}
                     onChange={(e) => setFormData({ ...formData, officialDomain: e.target.value })}
-                    className="w-full p-2 border border-[#DDE2DB] bg-[#EEF0EA]/50"
+                    className="w-full p-2 border border-[#1E2736] bg-[#0D131D]/50"
                   />
                 </div>
                 <div>
-                  <label className="block text-[#68736D] text-[10px] uppercase font-bold mb-1">Category</label>
+                  <label className="block text-[#C4BCB0] text-[10px] uppercase font-bold mb-1">Category</label>
                   <input
                     type="text"
                     placeholder="e.g. RERA_REGULATORY"
                     value={formData.sourceCategory}
                     onChange={(e) => setFormData({ ...formData, sourceCategory: e.target.value })}
-                    className="w-full p-2 border border-[#DDE2DB] bg-[#EEF0EA]/50"
+                    className="w-full p-2 border border-[#1E2736] bg-[#0D131D]/50"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#68736D] text-[10px] uppercase font-bold mb-1">Access Method</label>
+                <label className="block text-[#C4BCB0] text-[10px] uppercase font-bold mb-1">Access Method</label>
                 <input
                   type="text"
                   placeholder="e.g. STATUTORY_PUBLIC_PORTAL_EXTRACTION"
                   value={formData.accessMethod}
                   onChange={(e) => setFormData({ ...formData, accessMethod: e.target.value })}
-                  className="w-full p-2 border border-[#DDE2DB] bg-[#EEF0EA]/50"
+                  className="w-full p-2 border border-[#1E2736] bg-[#0D131D]/50"
                 />
               </div>
 
               <div>
-                <label className="block text-[#68736D] text-[10px] uppercase font-bold mb-1">Permission Status</label>
+                <label className="block text-[#C4BCB0] text-[10px] uppercase font-bold mb-1">Permission Status</label>
                 <input
                   type="text"
                   placeholder="e.g. PUBLIC_STATUTORY_DISCLOSURE_RERA_ACT"
                   value={formData.permissionStatus}
                   onChange={(e) => setFormData({ ...formData, permissionStatus: e.target.value })}
-                  className="w-full p-2 border border-[#DDE2DB] bg-[#EEF0EA]/50"
+                  className="w-full p-2 border border-[#1E2736] bg-[#0D131D]/50"
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-[#DDE2DB]">
+              <div className="pt-2 flex justify-end gap-2 border-t border-[#1E2736]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3 py-1.5 border border-[#DDE2DB] text-[#68736D]"
+                  className="px-3 py-1.5 border border-[#1E2736] text-[#C4BCB0]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#173C32] text-white font-bold hover:bg-[#173C32]"
+                  className="px-4 py-1.5 bg-[#C8A96E] text-[#0A0E14] font-bold hover:bg-[#C8A96E]"
                 >
                   Register Source
                 </button>

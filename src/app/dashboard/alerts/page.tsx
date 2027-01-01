@@ -35,14 +35,14 @@ export default function MarketAlertsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#DDE2DB] pb-4">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
+      <div className="border-b border-[#1E2736] pb-4">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-[#C8A96E] font-bold">
           Notifications Desk
         </span>
-        <h1 className="font-editorial text-2xl font-normal text-[#263238]">
+        <h1 className="font-editorial text-2xl font-normal text-[#F4EFE6]">
           Property & Market Alerts
         </h1>
-        <p className="text-xs text-[#68736D] mt-1">
+        <p className="text-xs text-[#C4BCB0] mt-1">
           Automated regulatory, pricing, and infrastructure notices for your tracked assets.
         </p>
       </div>
@@ -51,25 +51,25 @@ export default function MarketAlertsPage() {
         {alerts.map((alt) => (
           <div
             key={alt.id}
-            className={`p-5 bg-white border transition-colors ${
-              !alt.read ? 'border-[#263238]' : 'border-[#DDE2DB]'
+            className={`p-5 bg-[#111722] border transition-colors ${
+              !alt.read ? 'border-[#C8A96E]/50' : 'border-[#1E2736]'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 bg-[#173C32]/10 text-[#173C32] font-bold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 bg-[#C8A96E]/10 text-[#C8A96E] font-bold">
                     {alt.type}
                   </span>
-                  <span className="text-xs font-mono text-[#68736D] tabular-nums">{alt.date}</span>
-                  <span className="text-xs font-mono text-[#263238]">• {alt.locality}</span>
+                  <span className="text-xs font-mono text-[#C4BCB0] tabular-nums">{alt.date}</span>
+                  <span className="text-xs font-mono text-[#F4EFE6]">• {alt.locality}</span>
                 </div>
-                <h3 className="font-editorial text-lg font-normal text-[#263238]">{alt.title}</h3>
-                <p className="text-xs text-[#68736D] leading-relaxed max-w-2xl">{alt.summary}</p>
+                <h3 className="font-editorial text-lg font-normal text-[#F4EFE6]">{alt.title}</h3>
+                <p className="text-xs text-[#C4BCB0] leading-relaxed max-w-2xl">{alt.summary}</p>
               </div>
 
               {!alt.read && (
-                <span className="h-2 w-2 rounded-full bg-[#173C32] shrink-0 mt-1" />
+                <span className="h-2 w-2 rounded-full bg-[#C8A96E] shrink-0 mt-1" />
               )}
             </div>
           </div>

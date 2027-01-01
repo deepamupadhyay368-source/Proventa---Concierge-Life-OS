@@ -88,7 +88,7 @@ export default function AdminJantriEditionsPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/admin/transactions"
-              className="inline-flex items-center gap-2 px-3 py-2 text-xs border border-white/15 bg-white/5 hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs border border-white/15 bg-[#111722]/5 hover:bg-[#161E2B]/10 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Registered Deeds
@@ -147,7 +147,7 @@ export default function AdminJantriEditionsPage() {
         ) : (
           <div className="overflow-x-auto border border-white/10 bg-[#11161F]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-white/10 bg-white/5 uppercase tracking-wider text-[10px] text-[#C2A373]">
+              <thead className="border-b border-white/10 bg-[#111722]/5 uppercase tracking-wider text-[10px] text-[#C2A373]">
                 <tr>
                   <th className="px-4 py-3">Edition / Status</th>
                   <th className="px-4 py-3">Locality &amp; Parcel</th>
@@ -161,14 +161,14 @@ export default function AdminJantriEditionsPage() {
                 {items.map((row) => {
                   const isActive = row.expiryDate === null;
                   return (
-                    <tr key={row.id} className="hover:bg-white/[0.03]">
+                    <tr key={row.id} className="hover:bg-[#161E2B]/[0.03]">
                       <td className="px-4 py-3">
                         <div className="font-mono text-[#FCFBF7]">{row.jantriEdition}</div>
                         <span
                           className={`inline-block mt-1 px-1.5 py-0.5 text-[10px] border ${
                             isActive
                               ? 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10'
-                              : 'border-white/15 text-[#9E978B] bg-white/5'
+                              : 'border-white/15 text-[#9E978B] bg-[#111722]/5'
                           }`}
                         >
                           {isActive ? 'ACTIVE' : 'HISTORICAL'}
