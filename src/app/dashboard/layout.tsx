@@ -90,10 +90,10 @@ export default function DashboardLayout({
                 <span className="w-3.5 h-[2px] bg-[#B59A70] mt-0.5" />
               </div>
               <div className="flex flex-col">
-                <span className="text-base font-bold tracking-[0.18em] text-[#263238]">
+                <span className="text-base font-bold tracking-[0.18em] text-[#263238] whitespace-nowrap">
                   PROVENTA
                 </span>
-                <span className="text-[9px] font-mono font-medium tracking-[0.16em] text-[#68736D] uppercase mt-0.5">
+                <span className="hidden sm:block text-[9px] font-mono font-medium tracking-[0.16em] text-[#68736D] uppercase mt-0.5 whitespace-nowrap">
                   Real Estate Intelligence
                 </span>
               </div>

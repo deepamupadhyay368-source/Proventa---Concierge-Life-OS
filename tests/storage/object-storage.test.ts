@@ -22,7 +22,7 @@ import {
   getStorageConfig,
   isStorageConfigured,
   generatePresignedUploadUrl,
-} from '@/lib/storage/s3';
+} from '@/lib/storage/r2';
 import { POST as uploadUrlHandler } from '@/app/api/storage/upload-url/route';
 import { POST as downloadUrlHandler } from '@/app/api/storage/download-url/route';
 import { DELETE as deleteHandler } from '@/app/api/storage/delete/route';
@@ -143,21 +143,32 @@ describe('Phase 3.3: Secure Object Storage Layer Test Suite', () => {
 
   describe('3. Storage Configuration & Safe Fallback', () => {
     it('safely detects unconfigured storage without throwing or leaking secrets', () => {
-      const originalAccessKey = process.env.AWS_ACCESS_KEY_ID;
-      delete process.env.AWS_ACCESS_KEY_ID;
+      const originalAccessKey = process.env.R2_ACCESS_KEY_ID;
+      const originalSecretKey = process.env.R2_SECRET_ACCESS_KEY;
+      const originalAccountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+      delete process.env.R2_ACCESS_KEY_ID;
+      delete process.env.R2_SECRET_ACCESS_KEY;
+      delete process.env.CLOUDFLARE_ACCOUNT_ID;
 
       try {
         const config = getStorageConfig();
         expect(config.isConfigured).toBe(false);
+        expect(config.provider).toBe('r2');
         expect(isStorageConfigured()).toBe(false);
       } finally {
-        if (originalAccessKey) process.env.AWS_ACCESS_KEY_ID = originalAccessKey;
+        if (originalAccessKey) process.env.R2_ACCESS_KEY_ID = originalAccessKey;
+        if (originalSecretKey) process.env.R2_SECRET_ACCESS_KEY = originalSecretKey;
+        if (originalAccountId) process.env.CLOUDFLARE_ACCOUNT_ID = originalAccountId;
       }
     });
 
     it('rejects presigned URL generation when storage credentials are not configured', async () => {
-      const originalAccessKey = process.env.AWS_ACCESS_KEY_ID;
-      delete process.env.AWS_ACCESS_KEY_ID;
+      const originalAccessKey = process.env.R2_ACCESS_KEY_ID;
+      const originalSecretKey = process.env.R2_SECRET_ACCESS_KEY;
+      const originalAccountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+      delete process.env.R2_ACCESS_KEY_ID;
+      delete process.env.R2_SECRET_ACCESS_KEY;
+      delete process.env.CLOUDFLARE_ACCOUNT_ID;
 
       try {
         await expect(
@@ -167,7 +178,9 @@ describe('Phase 3.3: Secure Object Storage Layer Test Suite', () => {
           })
         ).rejects.toThrowError(/Object storage is not configured/);
       } finally {
-        if (originalAccessKey) process.env.AWS_ACCESS_KEY_ID = originalAccessKey;
+        if (originalAccessKey) process.env.R2_ACCESS_KEY_ID = originalAccessKey;
+        if (originalSecretKey) process.env.R2_SECRET_ACCESS_KEY = originalSecretKey;
+        if (originalAccountId) process.env.CLOUDFLARE_ACCOUNT_ID = originalAccountId;
       }
     });
   });

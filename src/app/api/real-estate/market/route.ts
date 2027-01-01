@@ -6,6 +6,7 @@ import {
   AHMEDABAD_GANDHINAGAR_LOCALITIES,
   computeLocalityMarketBenchmark,
 } from '@/lib/real-estate-intelligence/market-engine';
+import { AVM_ELIGIBLE_TRANSACTION_WHERE } from '@/lib/data-intelligence/canonical-foundation';
 import {
   buildRateLimitHeaders,
   checkRateLimitAsync,
@@ -74,21 +75,43 @@ export async function GET(req: NextRequest) {
     const localityFilter = searchParams.get('locality')?.trim() || '';
     const compareParam = searchParams.get('compare')?.trim() || '';
 
-    const [observations, infrastructureAssets] = await Promise.all([
-      db.marketObservation.findMany({
-        where: {
-          segment,
-          ...(localityFilter ? { locality: { equals: localityFilter, mode: 'insensitive' } } : {}),
-        },
-        orderBy: { observationDate: 'desc' },
-        take: 1000,
-      }),
-      db.infrastructureAsset.findMany({
-        where: localityFilter ? { locality: { equals: localityFilter, mode: 'insensitive' } } : {},
-        orderBy: [{ status: 'asc' }, { name: 'asc' }],
-        take: 250,
-      }),
-    ]);
+    const now = new Date();
+    const [observations, infrastructureAssets, canonicalLocalities, eligibleTxGroups, jantriGroups] =
+      await Promise.all([
+        db.marketObservation.findMany({
+          where: {
+            segment,
+            ...(localityFilter ? { locality: { equals: localityFilter, mode: 'insensitive' } } : {}),
+          },
+          orderBy: { observationDate: 'desc' },
+          take: 1000,
+        }),
+        db.infrastructureAsset.findMany({
+          where: localityFilter ? { locality: { equals: localityFilter, mode: 'insensitive' } } : {},
+          orderBy: [{ status: 'asc' }, { name: 'asc' }],
+          take: 250,
+        }),
+        db.locality.findMany({
+          select: { id: true, slug: true, name: true },
+        }),
+        db.propertyTransaction.groupBy({
+          by: ['localityId'],
+          where: AVM_ELIGIBLE_TRANSACTION_WHERE,
+          _count: { _all: true },
+        }),
+        db.jantriBenchmark.groupBy({
+          by: ['localityId'],
+          where: {
+            OR: [{ expiryDate: null }, { expiryDate: { gte: now } }],
+          },
+          _count: { _all: true },
+        }),
+      ]);
+
+    const localityIdBySlug = new Map(canonicalLocalities.map((l) => [l.slug.toLowerCase(), l.id]));
+    const localityIdByName = new Map(canonicalLocalities.map((l) => [l.name.toLowerCase(), l.id]));
+    const txCountByLocId = new Map(eligibleTxGroups.map((g) => [g.localityId, g._count._all]));
+    const jantriCountByLocId = new Map(jantriGroups.map((g) => [g.localityId, g._count._all]));
 
     const localitiesToCompute = localityFilter
       ? AHMEDABAD_GANDHINAGAR_LOCALITIES.filter(
@@ -103,9 +126,29 @@ export async function GET(req: NextRequest) {
       const infra = infrastructureAssets.filter(
         (a) => a.locality.toLowerCase() === loc.name.toLowerCase()
       );
+      const locId =
+        localityIdBySlug.get(loc.slug.toLowerCase()) ??
+        localityIdByName.get(loc.name.toLowerCase()) ??
+        null;
+      const eligibleRegisteredDeeds = locId ? (txCountByLocId.get(locId) ?? 0) : 0;
+      const activeJantriEntries = locId ? (jantriCountByLocId.get(locId) ?? 0) : 0;
       return {
         ...loc,
         benchmark: serializeBenchmark(benchmark),
+        transactionCoverage: {
+          eligibleRegisteredDeeds,
+          status:
+            eligibleRegisteredDeeds >= 3
+              ? 'ELIGIBLE_MINIMUM_MET'
+              : eligibleRegisteredDeeds > 0
+                ? 'BELOW_MINIMUM_3'
+                : 'NO_VERIFIED_RECORDS',
+        },
+        jantriCoverage: {
+          activeStatutoryEntries: activeJantriEntries,
+          separationNote:
+            'Statutory Jantri guidance rates are strictly separated from market transaction prices.',
+        },
         infrastructureSummary: {
           total: infra.length,
           operational: infra.filter((a) => a.status === 'OPERATIONAL').length,

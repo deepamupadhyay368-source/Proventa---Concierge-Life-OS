@@ -2,6 +2,12 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { auth } from '@/lib/auth/config';
 import { sanitizeCallbackPath } from '@/lib/auth/callback-url';
+import {
+  CSP_NONCE_HEADER,
+  applySecurityHeaders,
+  buildContentSecurityPolicy,
+  generateCspNonce,
+} from '@/lib/security/csp';
 
 // Public routes — no auth needed
 const PUBLIC_ROUTES = [
@@ -80,24 +86,49 @@ export default auth(async (req) => {
   const isLoggedIn = !!session?.user?.id;
   const userRoles: string[] = (session?.user as { roles?: string[] } | undefined)?.roles ?? [];
 
+  // Per-request cryptographic CSP nonce propagated to Server Components & response headers
+  const nonce = generateCspNonce();
+  const requestHeaders = new Headers(req.headers);
+  requestHeaders.set(CSP_NONCE_HEADER, nonce);
+  requestHeaders.set('Content-Security-Policy', buildContentSecurityPolicy(nonce));
+
+  const isSensitiveNoStore =
+    pathname.startsWith('/api/') ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/concierge') ||
+    pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/buyer/') ||
+    pathname.startsWith('/supplier/');
+
+  const nextWithSecurity = () =>
+    applySecurityHeaders(
+      NextResponse.next({ request: { headers: requestHeaders } }),
+      nonce,
+      { noStore: isSensitiveNoStore }
+    );
+  const redirectWithSecurity = (url: URL) =>
+    applySecurityHeaders(NextResponse.redirect(url), nonce, { noStore: true });
+  const jsonWithSecurity = (body: unknown, init?: ResponseInit) =>
+    applySecurityHeaders(NextResponse.json(body, init), nonce, { noStore: true });
+
   // Direct route aliases & redirects
   if (pathname === '/onboarding') {
     const search = nextUrl.search;
-    return NextResponse.redirect(new URL(`/onboarding/business${search}`, nextUrl));
+    return redirectWithSecurity(new URL(`/onboarding/business${search}`, nextUrl));
   }
 
   if (pathname === '/register' || pathname === '/sign-up') {
     const search = nextUrl.search;
-    return NextResponse.redirect(new URL(`/signup${search}`, nextUrl));
+    return redirectWithSecurity(new URL(`/signup${search}`, nextUrl));
   }
 
   if (pathname === '/sign-in') {
     const search = nextUrl.search;
-    return NextResponse.redirect(new URL(`/login${search}`, nextUrl));
+    return redirectWithSecurity(new URL(`/login${search}`, nextUrl));
   }
 
   if (pathname === '/register-details') {
-    return NextResponse.redirect(new URL(isLoggedIn ? '/dashboard' : '/login', nextUrl));
+    return redirectWithSecurity(new URL(isLoggedIn ? '/dashboard' : '/login', nextUrl));
   }
 
   const isPublicGetApi =
@@ -164,14 +195,14 @@ export default auth(async (req) => {
     const callbackUrl = nextUrl.searchParams.get('callbackUrl');
     if (callbackUrl) {
       const safePath = sanitizeCallbackPath(callbackUrl, nextUrl.origin);
-      return NextResponse.redirect(new URL(safePath, nextUrl.origin));
+      return redirectWithSecurity(new URL(safePath, nextUrl.origin));
     }
     const defaultDashboard = userRoles.includes('SUPPLIER')
       ? '/supplier/dashboard'
       : userRoles.includes('BUYER')
         ? '/buyer/dashboard'
         : '/dashboard';
-    return NextResponse.redirect(new URL(defaultDashboard, nextUrl));
+    return redirectWithSecurity(new URL(defaultDashboard, nextUrl));
   }
 
   // Concierge employee sign-in page handling
@@ -183,46 +214,46 @@ export default auth(async (req) => {
           ['CONCIERGE', 'SENIOR_CONCIERGE', 'CONCIERGE_MANAGER', 'ADMIN', 'FOUNDER', 'SUPER_ADMIN'].includes(r),
         ))
     ) {
-      return NextResponse.redirect(new URL('/concierge/tasks', nextUrl));
+      return redirectWithSecurity(new URL('/concierge/tasks', nextUrl));
     }
-    return NextResponse.next();
+    return nextWithSecurity();
   }
 
   // Special handling for admin routes
   if (pathname === '/admin/login') {
     if (isLoggedIn && userRoles.some((r) => ['SUPER_ADMIN', 'FOUNDER', 'ADMIN', 'MODERATOR'].includes(r))) {
-      return NextResponse.redirect(new URL('/admin/overview', nextUrl));
+      return redirectWithSecurity(new URL('/admin/overview', nextUrl));
     }
-    return NextResponse.next();
+    return nextWithSecurity();
   }
 
   // Allow public routes
-  if (isPublic) return NextResponse.next();
+  if (isPublic) return nextWithSecurity();
 
   // Admin route protection: strictly for SUPER_ADMIN, FOUNDER, ADMIN, MODERATOR
   if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
     if (!isLoggedIn) {
       if (pathname.startsWith('/api/')) {
-        return NextResponse.json(
+        return jsonWithSecurity(
           { error: 'Admin authentication required', code: 'UNAUTHORIZED' },
           { status: 401 },
         );
       }
       const adminLoginUrl = new URL('/admin/login', nextUrl);
       adminLoginUrl.searchParams.set('callbackUrl', pathname);
-      return NextResponse.redirect(adminLoginUrl);
+      return redirectWithSecurity(adminLoginUrl);
     }
     const isFounderOrAdmin = userRoles.some((r) =>
       ['SUPER_ADMIN', 'FOUNDER', 'ADMIN', 'MODERATOR'].includes(r),
     );
     if (!isFounderOrAdmin) {
       if (pathname.startsWith('/api/')) {
-        return NextResponse.json(
+        return jsonWithSecurity(
           { error: 'Forbidden: Admin / Moderator privileges required', code: 'FORBIDDEN' },
           { status: 403 },
         );
       }
-      return NextResponse.redirect(new URL('/admin/login?error=Unauthorized', nextUrl));
+      return redirectWithSecurity(new URL('/admin/login?error=Unauthorized', nextUrl));
     }
   }
 
@@ -236,41 +267,33 @@ export default auth(async (req) => {
 
     if (!hasConciergeAuth) {
       if (pathname.startsWith('/api/concierge')) {
-        return NextResponse.json(
+        return jsonWithSecurity(
           { error: 'Concierge authentication required. Please sign in to the Concierge Desk.', code: 'UNAUTHORIZED' },
           { status: 401 },
         );
       }
       const conciergeSignInUrl = new URL('/concierge/sign-in', nextUrl);
       conciergeSignInUrl.searchParams.set('callbackUrl', pathname);
-      return NextResponse.redirect(conciergeSignInUrl);
+      return redirectWithSecurity(conciergeSignInUrl);
     }
   }
 
   // Require authentication for other protected routes
   if (!isLoggedIn) {
     if (pathname.startsWith('/api/')) {
-      return NextResponse.json(
+      return jsonWithSecurity(
         { error: 'Authentication required. Please sign in.', code: 'UNAUTHORIZED' },
         { status: 401 },
       );
     }
     const signInUrl = new URL('/login', nextUrl);
     signInUrl.searchParams.set('callbackUrl', pathname);
-    return NextResponse.redirect(signInUrl);
+    return redirectWithSecurity(signInUrl);
   }
 
   // Authenticated users proceed cleanly to their requested route (removed legacy /register-details 404 redirect)
 
-  const response = NextResponse.next();
-  response.headers.set('X-Request-Id', crypto.randomUUID());
-  response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('X-Frame-Options', 'DENY');
-  response.headers.set('X-XSS-Protection', '1; mode=block');
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
-  response.headers.set('Permissions-Policy', 'camera=(), microphone=(self), geolocation=(self)');
-  return response;
+  return nextWithSecurity();
 });
 
 export const config = {

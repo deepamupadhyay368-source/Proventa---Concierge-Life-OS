@@ -101,11 +101,12 @@ describe('Phase 1B — Independent Numerical Expected-vs-Actual Integrity Suite 
     mockDb.valuationRequest.findUnique.mockResolvedValue(makeSubjectReq());
     mockDb.propertyTransaction.findMany.mockResolvedValue([
       makeDeed('d1', 'DEED-101', 8000),
-      makeDeed('d2', 'DEED-102', 9000),
+      makeDeed('d2', 'DEED-102', 8500),
+      makeDeed('d3', 'DEED-103', 9000),
     ]);
     const res = await calculateValuationForRequest('req-num-1', { bypassPaymentCheck: true });
     expect(res.reportStatus).toBe('COMPLETE');
-    // Both comps have equal project/BHK/recency weights -> exact midpoint rate = (8000 + 9000) / 2 = 8500/sq.ft
+    // All 3 comps have equal project/BHK/recency weights -> exact midpoint rate = (8000 + 8500 + 9000) / 3 = 8500/sq.ft
     // 8500 * 1500 sq.ft = 12,750,000 INR = 127.5 Lakhs
     expect(res.valuation.estimatedPricePerSqFtCarpet).toBe(8500);
     expect(res.valuation.estimatedMidpointLakhs).toBe(127.5);
@@ -123,15 +124,16 @@ describe('Phase 1B — Independent Numerical Expected-vs-Actual Integrity Suite 
     mockDb.propertyTransaction.findMany.mockResolvedValue([
       makeDeed('d1', 'DEED-DUP', 8000),
       makeDeed('d2', 'DEED-DUP', 8000), // Duplicate deedId -> excluded
-      makeDeed('d3', 'DEED-103', 8400),
-      makeDeed('d4', 'DEED-OUTLIER', 20000), // >50% above median 8400 -> excluded
+      makeDeed('d3', 'DEED-103', 8200),
+      makeDeed('d4', 'DEED-104', 8400),
+      makeDeed('d5', 'DEED-OUTLIER', 20000), // >50% above median 8200 -> excluded
     ]);
     const res = await calculateValuationForRequest('req-num-1', { bypassPaymentCheck: true });
     const eligible = res.comparableEvidence.registeredTransactions.filter((t) => !t.excluded);
-    expect(eligible).toHaveLength(2);
+    expect(eligible).toHaveLength(3);
     expect(res.comparableEvidence.registeredTransactions.find((t) => t.id === 'd2')?.excluded).toBe(true);
-    expect(res.comparableEvidence.registeredTransactions.find((t) => t.id === 'd4')?.excluded).toBe(true);
-    // Exact average of 8000 and 8400 = 8200/sq.ft -> 8200 * 1500 / 100000 = 123.0 Lakhs
+    expect(res.comparableEvidence.registeredTransactions.find((t) => t.id === 'd5')?.excluded).toBe(true);
+    // Exact average of 8000, 8200, and 8400 = 8200/sq.ft -> 8200 * 1500 / 100000 = 123.0 Lakhs
     expect(res.valuation.estimatedPricePerSqFtCarpet).toBe(8200);
     expect(res.valuation.estimatedMidpointLakhs).toBe(123.0);
   });

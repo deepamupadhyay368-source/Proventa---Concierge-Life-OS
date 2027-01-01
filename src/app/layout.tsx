@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { QueryProvider } from '@/components/providers/query-provider';
 import { SessionProvider } from '@/components/providers/session-provider';
@@ -75,9 +76,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
   },
   manifest: '/site.webmanifest',
 };
@@ -86,27 +87,31 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0A0E14',
+  themeColor: '#FFFFFF',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const headerStore = await headers();
+  const nonce = headerStore.get('x-nonce') ?? undefined;
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
       className={`${sansFont.variable} ${displayFont.variable}`}
     >
-      <body className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] antialiased selection:bg-[#C8A96E] selection:text-[#0A0E14] overflow-x-hidden">
+      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-[#2563EB] selection:text-white">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
+          defaultTheme="light"
+          forcedTheme="light"
           enableSystem={false}
           disableTransitionOnChange
+          nonce={nonce}
         >
           <SessionProvider>
             <QueryProvider>

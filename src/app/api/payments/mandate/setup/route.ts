@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[POST /api/payments/mandate/setup]', error);
     return NextResponse.json(
-      { error: error.message || 'Mandate setup failed' },
+      { error: 'Mandate setup failed' },
       { status: 500 }
     );
   }

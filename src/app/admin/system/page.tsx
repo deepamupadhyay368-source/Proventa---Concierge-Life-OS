@@ -68,7 +68,12 @@ export default async function AdminSystemHealthPage() {
 
   const hasRedis = !!process.env.REDIS_URL;
   const hasGemini = !!process.env.GEMINI_API_KEY;
-  const hasStorage = !!(process.env.AWS_S3_BUCKET || process.env.R2_BUCKET);
+  const hasStorage = Boolean(
+    process.env.R2_BUCKET &&
+      process.env.R2_ACCESS_KEY_ID &&
+      process.env.R2_SECRET_ACCESS_KEY &&
+      (process.env.CLOUDFLARE_ACCOUNT_ID || process.env.R2_ENDPOINT)
+  );
   const hasDirectUrl = !!process.env.DIRECT_URL;
 
   const services = [
@@ -91,23 +96,23 @@ export default async function AdminSystemHealthPage() {
       icon: Sparkles,
     },
     {
-      name: 'BullMQ & Redis Background Worker',
+      name: 'Durable PostgreSQL Job Queue & Worker',
       category: 'Async Job Dispatcher',
-      status: hasRedis ? 'OPERATIONAL' : 'IN_MEMORY_FALLBACK',
+      status: hasRedis ? 'OPERATIONAL' : 'POSTGRES_DURABLE_QUEUE',
       latency: hasRedis ? '4ms' : 'N/A',
       details: hasRedis
-        ? 'Connected to Redis backend for background job queues'
-        : 'Running synchronous in-memory handler for serverless resilience',
+        ? 'PostgreSQL durable job queue active; Redis available for optional rate-limiting'
+        : 'PostgreSQL durable job queue configured (run standalone ops:worker process for background dispatch)',
       icon: Cpu,
     },
     {
-      name: 'Encrypted Object Storage (AWS S3)',
+      name: 'Encrypted Object Storage (Cloudflare R2)',
       category: 'Document & Itinerary Vault',
       status: hasStorage ? 'OPERATIONAL' : 'MOCK_ATTACHMENTS',
       latency: hasStorage ? '45ms' : 'N/A',
       details: hasStorage
         ? 'Presigned encrypted URL generation active with tenant prefix isolation'
-        : 'Simulated attachment uploads active (set AWS_S3_BUCKET for cloud dispatch)',
+        : 'Private Cloudflare R2 storage not configured (set R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, CLOUDFLARE_ACCOUNT_ID)',
       icon: HardDrive,
     },
   ];

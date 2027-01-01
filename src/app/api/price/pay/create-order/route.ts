@@ -161,7 +161,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('Error in create-order route:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Payment initiation failed.' },
+      { success: false, error: 'Payment initiation failed.' },
       { status: 500 }
     );
   }

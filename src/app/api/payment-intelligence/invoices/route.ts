@@ -69,7 +69,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[API payment-intelligence/invoices GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to list invoices' },
+      { success: false, error: 'Failed to list invoices' },
       { status: 500 }
     );
   }
@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[API payment-intelligence/invoices POST]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to create invoice' },
+      { success: false, error: 'Failed to create invoice' },
       { status: 500 }
     );
   }

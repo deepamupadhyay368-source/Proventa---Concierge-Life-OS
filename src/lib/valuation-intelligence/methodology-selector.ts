@@ -107,21 +107,21 @@ export function selectValuationMethodologies(params: {
     const baseRole: MethodSelectionStatus = isPrimary ? 'PRIMARY' : 'SUPPORTING';
 
     if (method === 'SALES_COMPARISON') {
-      const totalComps = evidence.verifiedComparableCount + evidence.listingComparableCount;
-      if (totalComps === 0) {
+      const MIN_VERIFIED_COMPARABLES = 3;
+      if (evidence.verifiedComparableCount < MIN_VERIFIED_COMPARABLES) {
         return {
           method,
           status: 'INSUFFICIENT_EVIDENCE',
-          rationale: 'Sales Comparison is applicable, but zero comparable sales or supplementary market listings are available.',
+          rationale:
+            evidence.verifiedComparableCount === 0
+              ? `Sales Comparison requires at least ${MIN_VERIFIED_COMPARABLES} eligible verified registered transactions (0 found). ${evidence.listingComparableCount} asking listing(s) are retained strictly as supplementary market context and cannot substitute for registered deeds.`
+              : `Sales Comparison requires at least ${MIN_VERIFIED_COMPARABLES} eligible verified registered transactions (${evidence.verifiedComparableCount} found). ${evidence.listingComparableCount} asking listing(s) cannot fill the evidence gap.`,
         };
       }
       return {
         method,
         status: baseRole,
-        rationale:
-          evidence.verifiedComparableCount > 0
-            ? `Selected as ${baseRole} based on ${evidence.verifiedComparableCount} verified transaction(s) and ${evidence.listingComparableCount} supplementary listing(s).`
-            : `Selected as ${baseRole} (reduced confidence) using ${evidence.listingComparableCount} supplementary market listing(s); verified registered transactions are required to elevate confidence.`,
+        rationale: `Selected as ${baseRole} based strictly on ${evidence.verifiedComparableCount} eligible verified registered transaction(s). ${evidence.listingComparableCount} asking listing(s) tracked separately as non-weighted market context.`,
       };
     }
 

@@ -48,6 +48,6 @@ export async function POST(
     return NextResponse.json(result);
   } catch (error: any) {
     console.error('[POST /api/tasks/[id]/reject]', error);
-    return NextResponse.json({ error: error.message || 'Failed to process recommendation cycle' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to process recommendation cycle' }, { status: 500 });
   }
 }

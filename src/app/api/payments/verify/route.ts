@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[POST /api/payments/verify]', error);
     return NextResponse.json(
-      { error: error.message || 'Payment verification failed' },
+      { error: 'Payment verification failed' },
       { status: 500 }
     );
   }

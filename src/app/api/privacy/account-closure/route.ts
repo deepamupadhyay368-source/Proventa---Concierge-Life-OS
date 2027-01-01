@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, message: result.message });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error.message || 'Account closure request failed' },
+      { success: false, error: 'Account closure request failed' },
       { status: 500 },
     );
   }

@@ -1,9 +1,11 @@
 import { db } from '@/lib/db';
+import { AVM_ELIGIBLE_TRANSACTION_WHERE } from '@/lib/data-intelligence/canonical-foundation';
 
 export interface EvidenceEligibilityResult {
   eligible: boolean;
   eligibleCount: number;
   reason?: string;
+  error?: string;
   code?: string;
 }
 
@@ -29,9 +31,9 @@ export async function checkEvidenceEligibility(
   // 2. Query candidates from database
   const transactions = await db.propertyTransaction.findMany({
     where: {
+      ...AVM_ELIGIBLE_TRANSACTION_WHERE,
       localityId,
-      verificationStatus: 'VERIFIED',
-      duplicateOfId: null,
+      locality: { entityKind: { not: 'CITY_MACRO' } },
       flagReason: null,
       deedId: { not: null },
       carpetAreaSqFt: { gt: 0 },
@@ -96,7 +98,7 @@ export async function checkEvidenceEligibility(
         'Paid valuation reports for this locality are temporarily disabled until sufficient verified registered transaction evidence is established.',
       reason:
         'Paid valuation reports for this locality are temporarily disabled until sufficient verified registered transaction evidence is established.',
-    } as any;
+    };
   }
 
   return {

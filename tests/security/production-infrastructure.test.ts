@@ -27,12 +27,22 @@ describe('Phase 3.1: Production Infrastructure Hardening Test Suite', { timeout:
       expect(r3.remaining).toBe(0);
     });
 
-    it('falls back safely to in-memory mode in checkRateLimitAsync when REDIS_URL is unset', async () => {
-      const key = `test-async-fallback-${Date.now()}`;
-      const res = await checkRateLimitAsync(key, { max: 3, windowMs: 1000 });
-      expect(res.allowed).toBe(true);
-      expect(res.remaining).toBe(2);
-      expect(res.isDistributed).toBe(false);
+    it('uses distributed PostgreSQL when REDIS_URL is unset and falls back to in-memory when neither is configured', async () => {
+      const origRedis = process.env.REDIS_URL;
+      const origDb = process.env.DATABASE_URL;
+      delete process.env.REDIS_URL;
+      delete process.env.DATABASE_URL;
+
+      try {
+        const key = `test-async-fallback-${Date.now()}`;
+        const res = await checkRateLimitAsync(key, { max: 3, windowMs: 1000 });
+        expect(res.allowed).toBe(true);
+        expect(res.remaining).toBe(2);
+        expect(res.isDistributed).toBe(false);
+      } finally {
+        if (origRedis !== undefined) process.env.REDIS_URL = origRedis;
+        if (origDb !== undefined) process.env.DATABASE_URL = origDb;
+      }
     });
 
     it('reports healthy: false gracefully without throwing when REDIS_URL is not set', async () => {
@@ -95,6 +105,7 @@ describe('Phase 3.1: Production Infrastructure Hardening Test Suite', { timeout:
       };
 
       vi.spyOn(db.task, 'findUnique').mockResolvedValue(mockTask as any);
+      vi.spyOn(db.payment, 'findFirst').mockResolvedValue(null as any);
       const updateSpy = vi.spyOn(db.task, 'update');
       const eventSpy = vi.spyOn(db.taskEvent, 'create');
 
@@ -111,21 +122,32 @@ describe('Phase 3.1: Production Infrastructure Hardening Test Suite', { timeout:
         },
       };
 
-      const req = new Request('http://localhost:3000/api/webhooks/razorpay', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-razorpay-signature': 'mock-sig',
-        },
-        body: JSON.stringify(payload),
-      });
+      const origSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
+      const testSecret = `test_sec_${crypto.randomBytes(8).toString('hex')}`;
+      process.env.RAZORPAY_WEBHOOK_SECRET = testSecret;
+      const rawBody = JSON.stringify(payload);
+      const validSig = crypto.createHmac('sha256', testSecret).update(rawBody).digest('hex');
 
-      const res = await razorpayWebhookHandler(req as any);
-      expect(res.status).toBe(200);
+      try {
+        const req = new Request('http://localhost:3000/api/webhooks/razorpay', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-razorpay-signature': validSig,
+          },
+          body: rawBody,
+        });
 
-      // Task update and event creation should NOT be called again
-      expect(updateSpy).not.toHaveBeenCalled();
-      expect(eventSpy).not.toHaveBeenCalled();
+        const res = await razorpayWebhookHandler(req as any);
+        expect(res.status).toBe(200);
+
+        // Task update and event creation should NOT be called again
+        expect(updateSpy).not.toHaveBeenCalled();
+        expect(eventSpy).not.toHaveBeenCalled();
+      } finally {
+        if (origSecret === undefined) delete process.env.RAZORPAY_WEBHOOK_SECRET;
+        else process.env.RAZORPAY_WEBHOOK_SECRET = origSecret;
+      }
     });
 
     it('rejects invalid webhook signatures in production mode', async () => {

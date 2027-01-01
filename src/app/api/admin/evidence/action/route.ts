@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('[API admin/evidence/action POST]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Evidence action processing failure' },
+      { success: false, error: 'Evidence action processing failure' },
       { status: 500 }
     );
   }

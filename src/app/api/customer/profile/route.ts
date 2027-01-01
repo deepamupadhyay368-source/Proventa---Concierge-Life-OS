@@ -6,13 +6,14 @@ import { isAppError } from '@/lib/errors';
 import { getOrCreateCustomerProfile, evaluateCustomerEntitlement } from '@/lib/membership/entitlement';
 import { z } from 'zod';
 
-const updateProfileSchema = z.object({
-  name: z.string().min(1).max(100).optional(),
-  phone: z.string().max(20).optional().nullable(),
-  city: z.string().max(100).optional(),
-  preferredComm: z.enum(['IN_APP', 'EMAIL', 'WHATSAPP', 'SMS']).optional(),
-  membershipPlan: z.enum(['SELECT', 'PRIVATE', 'RESERVE', 'select', 'private', 'reserve']).optional(),
-});
+const updateProfileSchema = z
+  .object({
+    name: z.string().min(1).max(100).optional(),
+    phone: z.string().max(20).optional().nullable(),
+    city: z.string().max(100).optional(),
+    preferredComm: z.enum(['IN_APP', 'EMAIL', 'WHATSAPP', 'SMS']).optional(),
+  })
+  .strict();
 
 export async function GET() {
   try {
@@ -110,9 +111,7 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
-    const { name, phone, city, preferredComm, membershipPlan } = parsed.data;
-
-    const normalizedPlan = membershipPlan ? membershipPlan.toUpperCase() : undefined;
+    const { name, phone, city, preferredComm } = parsed.data;
 
     // Update User record
     const updatedUser = await db.user.update({
@@ -130,22 +129,21 @@ export async function PATCH(req: NextRequest) {
       },
     });
 
-    // Update or Upsert CustomerProfile record
+    // Update or Upsert CustomerProfile record (membership plan/status can ONLY change via verified payment)
     let updatedProfile = null;
-    if (city !== undefined || preferredComm !== undefined || normalizedPlan !== undefined) {
+    if (city !== undefined || preferredComm !== undefined) {
       updatedProfile = await db.customerProfile.upsert({
         where: { userId: user.id },
         update: {
           ...(city !== undefined ? { city } : {}),
           ...(preferredComm !== undefined ? { preferredComm } : {}),
-          ...(normalizedPlan !== undefined ? { membershipPlan: normalizedPlan } : {}),
         },
         create: {
           userId: user.id,
           city: city || 'Ahmedabad',
           preferredComm: preferredComm || 'IN_APP',
-          membershipPlan: normalizedPlan || 'SELECT',
-          membershipStatus: 'ACTIVE',
+          membershipPlan: 'SELECT',
+          membershipStatus: 'PENDING',
         },
       });
     } else {
@@ -159,7 +157,7 @@ export async function PATCH(req: NextRequest) {
       action: 'UPDATE',
       resourceType: 'CustomerProfile',
       resourceId: updatedProfile?.id || user.id,
-      after: { name, phone, city, preferredComm, membershipPlan: normalizedPlan },
+      after: { name, phone, city, preferredComm },
     });
 
     return NextResponse.json({

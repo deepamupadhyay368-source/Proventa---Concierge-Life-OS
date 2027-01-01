@@ -82,10 +82,10 @@ export async function POST(
       result,
       message: 'Refund successfully executed.',
     });
-  } catch (error: any) {
-    console.error('[POST /api/admin/payments/[id]/refund]', error);
+  } catch (error: unknown) {
+    console.error('[POST /api/admin/payments/[id]/refund]', error instanceof Error ? error.message : String(error));
     return NextResponse.json(
-      { error: error.message || 'Refund processing failed' },
+      { error: 'Refund processing failed' },
       { status: 500 }
     );
   }

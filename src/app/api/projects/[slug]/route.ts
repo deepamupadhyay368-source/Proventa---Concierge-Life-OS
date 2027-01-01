@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { buildGujReraProjectIndicators } from '@/lib/data-intelligence/gujrera/gujrera-indicators';
 
 export async function GET(
   req: NextRequest,
@@ -41,6 +42,9 @@ export async function GET(
           orderBy: { snapshotDate: 'desc' },
           take: 10,
         },
+        gujreraDisclosures: {
+          orderBy: [{ filingDate: 'desc' }, { versionNumber: 'desc' }],
+        },
         sourceDocuments: {
           include: { source: true },
           orderBy: { createdAt: 'desc' },
@@ -75,9 +79,31 @@ export async function GET(
     }
 
     // Lookup applicable statutory Jantri benchmark for this locality
-    const jantri = await db.jantriBenchmark.findFirst({
-      where: { localityId: project.localityId },
-      orderBy: { effectiveDate: 'desc' },
+    const [jantri, promoterProjectsCount] = await Promise.all([
+      db.jantriBenchmark.findFirst({
+        where: { localityId: project.localityId },
+        orderBy: { effectiveDate: 'desc' },
+      }),
+      project.developerId
+        ? db.project.count({
+            where: {
+              developerId: project.developerId,
+              isPubliclyVisible: true,
+              publicationStatus: 'PUBLISHED',
+            },
+          })
+        : Promise.resolve(0),
+    ]);
+
+    const gujreraIntelligence = buildGujReraProjectIndicators({
+      reraNumber: project.reraNumber,
+      possessionStatus: project.possessionStatus,
+      registrationValidityDate: project.registrationValidityDate,
+      actualCompletionDate: project.actualCompletionDate,
+      disclosures: project.gujreraDisclosures,
+      regulatoryEvents: project.regulatoryEvents,
+      historicalSnapshotsCount: project.historicalSnapshots.length,
+      promoterAssociatedProjectsCount: promoterProjectsCount,
     });
 
     return NextResponse.json({
@@ -85,6 +111,7 @@ export async function GET(
       data: {
         ...project,
         jantriBenchmark: jantri,
+        gujreraIntelligence,
       },
     });
   } catch (error: any) {

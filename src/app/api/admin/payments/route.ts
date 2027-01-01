@@ -115,7 +115,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[GET /api/admin/payments]', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to fetch payment ledger' },
+      { error: 'Failed to fetch payment ledger' },
       { status: error.status || 500 }
     );
   }

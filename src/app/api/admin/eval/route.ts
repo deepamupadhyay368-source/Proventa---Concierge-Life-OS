@@ -19,7 +19,7 @@ export async function GET() {
     });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to execute evaluation suite' },
+      { success: false, error: 'Failed to execute evaluation suite' },
       { status: error?.statusCode || 500 }
     );
   }
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to execute filtered evaluation' },
+      { success: false, error: 'Failed to execute filtered evaluation' },
       { status: error?.statusCode || 500 }
     );
   }

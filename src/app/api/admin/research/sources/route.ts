@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ success: true, ...healthSummary });
   } catch (error: any) {
     console.error('Admin sources API error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }
 
@@ -66,6 +66,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, data: source });
   } catch (error: any) {
     console.error('Admin register source error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

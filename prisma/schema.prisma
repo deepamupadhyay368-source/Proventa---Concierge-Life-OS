@@ -3203,6 +3203,41 @@ enum EvidenceEntityType {
   PROJECT
   LOCALITY
   DEVELOPER
+  SOURCE_DOCUMENT
+  PROJECT_CANDIDATE
+}
+
+enum LocalityEntityKind {
+  LOCALITY
+  INDUSTRIAL_BELT
+  CITY_MACRO
+}
+
+enum CorridorType {
+  ARTERIAL
+  RING_ROAD
+  TRANSIT
+  INDUSTRIAL
+}
+
+enum IdentityResolutionStatus {
+  RESOLVED
+  NEEDS_HUMAN_REVIEW
+  UNRESOLVED
+}
+
+enum TransactionRecordKind {
+  REGISTERED_DEED
+  ASKING_LISTING
+  RENTAL_OBSERVATION
+}
+
+enum JantriLandUseCategory {
+  RESIDENTIAL
+  COMMERCIAL
+  INDUSTRIAL
+  AGRICULTURAL
+  MIXED
 }
 
 enum EvidenceAuditAction {
@@ -3256,13 +3291,22 @@ model Developer {
   totalCompletedProjects Int                        @default(0)
   totalOngoingProjects   Int                        @default(0)
   verificationStatus     EvidenceVerificationStatus @default(VERIFIED)
+  // Stage E.1: GujRERA promoter identity & statewide expansion fields
+  normalizedNameKey      String?
+  promoterType           String?                    // COMPANY, LLP, PARTNERSHIP, INDIVIDUAL, TRUST, SOCIETY, GOVT_BODY
+  publicContactInfo      String?
+  stateCode              String                     @default("GJ")
+  duplicateOfDeveloperId String?
   createdAt              DateTime                   @default(now())
   updatedAt              DateTime                   @updatedAt
 
   projects               Project[]
+  historicalSnapshots    GujReraDeveloperSnapshot[]
 
   @@index([slug])
   @@index([name])
+  @@index([normalizedNameKey])
+  @@index([duplicateOfDeveloperId])
 }
 
 model Locality {
@@ -3287,11 +3331,17 @@ model Locality {
   totalProjects        Int                        @default(0)
   description          String?
   parentLocalityId     String?
+  entityKind           LocalityEntityKind         @default(LOCALITY)
+  district             String?
+  taluka               String?
+  tpSchemeDefault      String?
   createdAt            DateTime                   @default(now())
   updatedAt            DateTime                   @updatedAt
 
   parentLocality       Locality?                  @relation("SubLocalities", fields: [parentLocalityId], references: [id])
   subLocalities        Locality[]                 @relation("SubLocalities")
+  corridorMemberships  LocalityCorridorMembership[]
+  aliases              LocalityAlias[]
   projects             Project[]
   properties           Property[]
   transactions         PropertyTransaction[]
@@ -3306,6 +3356,70 @@ model Locality {
   @@index([city, activeStatus])
   @@index([valuationReady])
   @@index([valuationEligibility])
+  @@index([entityKind])
+}
+
+model Corridor {
+  id           String                       @id @default(cuid())
+  slug         String                       @unique
+  name         String
+  corridorType CorridorType                 @default(ARTERIAL)
+  city         String                       @default("Ahmedabad")
+  state        String                       @default("Gujarat")
+  activeStatus Boolean                      @default(true)
+  description  String?
+  createdAt    DateTime                     @default(now())
+  updatedAt    DateTime                     @updatedAt
+
+  memberships  LocalityCorridorMembership[]
+
+  @@index([slug])
+  @@index([corridorType])
+}
+
+model LocalityCorridorMembership {
+  id                String   @id @default(cuid())
+  localityId        String
+  corridorId        String
+  isPrimaryCorridor Boolean  @default(false)
+  coverageWeight    Float?
+  createdAt         DateTime @default(now())
+
+  locality          Locality @relation(fields: [localityId], references: [id], onDelete: Cascade)
+  corridor          Corridor @relation(fields: [corridorId], references: [id], onDelete: Cascade)
+
+  @@unique([localityId, corridorId])
+  @@index([corridorId])
+}
+
+model LocalityAlias {
+  id           String   @id @default(cuid())
+  localityId   String
+  aliasSlug    String   @unique
+  aliasName    String
+  sourceSystem String?
+  createdAt    DateTime @default(now())
+
+  locality     Locality @relation(fields: [localityId], references: [id], onDelete: Cascade)
+
+  @@index([localityId])
+}
+
+model SroOffice {
+  id              String   @id @default(cuid())
+  sroCode         String   @unique
+  officeName      String
+  normalizedName  String
+  district        String
+  taluka          String?
+  state           String   @default("Gujarat")
+  activeStatus    Boolean  @default(true)
+  sourceReference String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([normalizedName])
+  @@index([district])
 }
 
 model Project {
@@ -3359,6 +3473,18 @@ model Project {
   adminApprovedAt      DateTime?
   adminApprovedBy      String?
 
+  // Stage E.1: GujRERA normalised identity, geography, phase & rights governance
+  normalizedReraKey    String?
+  registeredName       String?
+  projectPhase         String?
+  parentProjectId      String?
+  stateCode            String                     @default("GJ")
+  taluka               String?
+  surveyOrPlotRef      String?
+  actualCompletionDate DateTime?
+  geoResolutionStatus  String                     @default("UNVERIFIED") // RESOLVED, AMBIGUOUS_GEO, UNMAPPED_STATEWIDE, UNVERIFIED
+  rightsClassification DataRightsClassification   @default(UNKNOWN)
+
   createdAt            DateTime                   @default(now())
   updatedAt            DateTime                   @updatedAt
 
@@ -3380,12 +3506,16 @@ model Project {
   regulatoryEvents     ProjectRegulatoryEvent[]
   historicalSnapshots  ProjectHistoricalSnapshot[]
   candidates           ProjectCandidate[]
+  gujreraDisclosures   GujReraProjectDisclosure[]
 
   @@index([localityId])
   @@index([developerId])
   @@index([slug])
   @@index([reraNumber])
+  @@index([normalizedReraKey])
+  @@index([stateCode, district])
   @@index([district])
+  @@index([geoResolutionStatus])
   @@index([valuationEligibility])
   @@index([publicationStatus])
   @@index([isPubliclyVisible])
@@ -3489,6 +3619,10 @@ model SourceDocument {
   fileSize           String?
   mimeType           String?
   checksumSha256     String?
+  retrievedAt        DateTime?
+  retrievalSignature String?                    @unique
+  legacySettingKey   String?                    @unique
+  migrationBatchId   String?
   sourceId           String
   localityId         String?
   projectId          String?
@@ -3497,6 +3631,12 @@ model SourceDocument {
   verifiedByUserId   String?
   verifiedAt         DateTime?
   remarks            String?
+  // Stage E.1: Rights classification, versioning & extraction tracking
+  rightsClassification DataRightsClassification @default(UNKNOWN)
+  publicationDate    DateTime?
+  supersedesDocumentId String?
+  extractionStatus   String                     @default("PENDING") // PENDING, EXTRACTED, FAILED, MANUAL_REVIEW
+  versionNumber      Int                        @default(1)
   createdAt          DateTime                   @default(now())
   updatedAt          DateTime                   @updatedAt
 
@@ -3507,58 +3647,74 @@ model SourceDocument {
   listings           PropertyListing[]
   jantriBenchmarks   JantriBenchmark[]
   constructionProgress ProjectConstructionProgress[]
+  gujreraDisclosures GujReraProjectDisclosure[]
+  regulatoryEvents   ProjectRegulatoryEvent[]
 
   @@index([sourceId])
   @@index([localityId])
   @@index([projectId])
   @@index([documentType])
+  @@index([checksumSha256])
+  @@index([rightsClassification])
 }
 
 model PropertyTransaction {
-  id                   String                     @id @default(cuid())
-  deedId               String?
-  registrationDate     DateTime
-  collectionDate       DateTime                   @default(now())
-  localityId           String
-  projectId            String?
-  propertyId           String?
-  propertyType         RealEstateType             @default(APARTMENT)
-  bhk                  Float
-  carpetAreaSqFt       Float
-  builtUpAreaSqFt      Float?
-  floor                Int?
-  totalFloors          Int?
-  transactedPriceLakhs Float
-  totalPriceRupees     Float                      @default(0)
-  pricePerSqFtCarpet   Float
-  derivedRateSqFt      Float                      @default(0)
-  areaUnit             String                     @default("SQ_FT")
-  sourceReference      String?
-  subRegistrarOffice   String?
-  jantriRateLakhs      Float?
-  sourceId             String
-  sourceDocumentId     String?
-  verificationStatus   EvidenceVerificationStatus @default(PENDING_VERIFICATION)
-  confidenceScore      Float                      @default(1.0)
-  reviewedByUserId     String?
-  reviewedAt           DateTime?
-  rejectionReason      String?
-  flagReason           String?
-  duplicateOfId        String?
-  remarks              String?
-  createdAt            DateTime                   @default(now())
-  updatedAt            DateTime                   @updatedAt
+  id                       String                     @id @default(cuid())
+  deedId                   String?
+  sroCode                  String?
+  deedNumber               String?
+  registrationYear         Int?
+  deedIdentityKey          String?                    @unique
+  identityResolutionStatus IdentityResolutionStatus   @default(NEEDS_HUMAN_REVIEW)
+  recordKind               TransactionRecordKind      @default(REGISTERED_DEED)
+  registrationDate         DateTime
+  collectionDate           DateTime                   @default(now())
+  localityId               String
+  projectId                String?
+  propertyId               String?
+  propertyType             RealEstateType             @default(APARTMENT)
+  bhk                      Float
+  carpetAreaSqFt           Float
+  builtUpAreaSqFt          Float?
+  floor                    Int?
+  totalFloors              Int?
+  transactedPriceLakhs     Float
+  totalPriceRupees         Float                      @default(0)
+  pricePerSqFtCarpet       Float
+  derivedRateSqFt          Float                      @default(0)
+  areaUnit                 String                     @default("SQ_FT")
+  sourceReference          String?
+  subRegistrarOffice       String?
+  jantriRateLakhs          Float?
+  sourceId                 String
+  sourceDocumentId         String?
+  verificationStatus       EvidenceVerificationStatus @default(PENDING_VERIFICATION)
+  confidenceScore          Float                      @default(1.0)
+  reviewedByUserId         String?
+  reviewedAt               DateTime?
+  rejectionReason          String?
+  flagReason               String?
+  duplicateOfId            String?
+  amendedFromId            String?
+  supersededById           String?
+  recordVersion            Int                        @default(1)
+  isLatestVersion          Boolean                    @default(true)
+  remarks                  String?
+  createdAt                DateTime                   @default(now())
+  updatedAt                DateTime                   @updatedAt
 
-  locality             Locality                   @relation(fields: [localityId], references: [id], onDelete: Cascade)
-  project              Project?                   @relation(fields: [projectId], references: [id], onDelete: SetNull)
-  property             Property?                  @relation(fields: [propertyId], references: [id], onDelete: SetNull)
-  source               DataSource                 @relation(fields: [sourceId], references: [id])
-  sourceDocument       SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
-  duplicateOf          PropertyTransaction?       @relation("TransactionDuplicates", fields: [duplicateOfId], references: [id], onDelete: SetNull)
-  duplicates           PropertyTransaction[]      @relation("TransactionDuplicates")
-  auditLogs            EvidenceAuditLog[]
-  evidenceMatches      ValuationEvidence[]
-  comparableMatches    ComparableMatch[]
+  locality                 Locality                   @relation(fields: [localityId], references: [id], onDelete: Cascade)
+  project                  Project?                   @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  property                 Property?                  @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  source                   DataSource                 @relation(fields: [sourceId], references: [id])
+  sourceDocument           SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
+  duplicateOf              PropertyTransaction?       @relation("TransactionDuplicates", fields: [duplicateOfId], references: [id], onDelete: SetNull)
+  duplicates               PropertyTransaction[]      @relation("TransactionDuplicates")
+  amendedFrom              PropertyTransaction?       @relation("TransactionRevisions", fields: [amendedFromId], references: [id], onDelete: SetNull)
+  amendments               PropertyTransaction[]      @relation("TransactionRevisions")
+  auditLogs                EvidenceAuditLog[]
+  evidenceMatches          ValuationEvidence[]
+  comparableMatches        ComparableMatch[]
 
   @@index([localityId])
   @@index([projectId])
@@ -3566,6 +3722,12 @@ model PropertyTransaction {
   @@index([carpetAreaSqFt])
   @@index([verificationStatus])
   @@index([duplicateOfId])
+  @@index([sroCode, registrationYear])
+  @@index([identityResolutionStatus])
+  @@index([recordKind])
+  @@index([isLatestVersion])
+  @@index([amendedFromId])
+  @@index([supersededById])
 }
 
 model PropertyListing {
@@ -3630,6 +3792,10 @@ model JantriBenchmark {
   surveyNumber                 String?
   subDistrict                  String?                    @default("Ahmedabad")
   villageName                  String?
+  zone                         String?
+  landUseCategory              JantriLandUseCategory      @default(RESIDENTIAL)
+  isStatutoryFloorOnly         Boolean                    @default(true)
+  rateUnit                     String                     @default("SQ_M")
   residentialLandRateSqMeter   Float?
   residentialApartmentRateSqFt Float
   commercialShopRateSqFt       Float?
@@ -3653,7 +3819,9 @@ model JantriBenchmark {
   auditLogs                    EvidenceAuditLog[]
 
   @@index([localityId, jantriEdition])
+  @@index([localityId, jantriEdition, effectiveDate])
   @@index([tpSchemeNo, finalPlotNo])
+  @@index([tpSchemeNo, surveyNumber, effectiveDate])
   @@index([verificationStatus])
 }
 
@@ -3669,6 +3837,8 @@ model EvidenceAuditLog {
   performedByUserId String
   performedByEmail  String?
   ipAddress         String?
+  legacySettingKey  String?              @unique
+  migrationBatchId  String?
   createdAt         DateTime             @default(now())
 
   transactionId     String?
@@ -3798,21 +3968,31 @@ model ProjectConstructionProgress {
 }
 
 model ProjectRegulatoryEvent {
-  id                  String   @id @default(cuid())
-  projectId           String
-  eventType           String   // REGISTRATION_GRANTED, EXTENSION_APPROVED, ALTERATION_RECORDED, COMPLAINT_DISPOSED, COMPLETION_CERTIFIED, PENALTY_NOTICE
-  eventDate           DateTime
-  regulatoryAuthority String   @default("GUJRERA")
-  orderNumber         String?
-  description         String
-  orderDocumentUrl    String?
-  impactAssessment    String?
-  createdAt           DateTime @default(now())
+  id                   String                     @id @default(cuid())
+  projectId            String
+  eventType            String                     // REGISTRATION_GRANTED, EXTENSION_APPROVED, ALTERATION_RECORDED, COMPLAINT_DISPOSED, COMPLETION_CERTIFIED, PENALTY_NOTICE, SUSPENSION, REVOCATION, APPEAL_ORDER, REGULATORY_DIRECTION
+  eventDate            DateTime
+  regulatoryAuthority  String                     @default("GUJRERA")
+  orderNumber          String?
+  description          String
+  orderDocumentUrl     String?
+  impactAssessment     String?
+  // Stage E.1: Provenance, rights, penalty & supersession chain
+  sourceDocumentId     String?
+  rightsClassification DataRightsClassification   @default(UNKNOWN)
+  penaltyAmountPaise   BigInt?
+  appealStatus         String?
+  supersedesEventId    String?
+  verificationStatus   EvidenceVerificationStatus @default(PENDING_VERIFICATION)
+  createdAt            DateTime                   @default(now())
 
-  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project              Project                    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sourceDocument       SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
 
   @@index([projectId])
   @@index([eventDate])
+  @@index([sourceDocumentId])
+  @@index([eventType])
   @@map("project_regulatory_events")
 }
 
@@ -3850,6 +4030,8 @@ model ProjectCandidate {
   reviewerNotes        String?
   reviewedByUserId     String?
   reviewedAt           DateTime?
+  legacySettingKey     String?   @unique
+  migrationBatchId     String?
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
 
@@ -3877,6 +4059,8 @@ model CollectionJob {
   errorMessage            String?
   startedAt               DateTime?
   completedAt             DateTime?
+  legacySettingKey        String?   @unique
+  migrationBatchId        String?
   createdAt               DateTime  @default(now())
 
   @@index([jobType])
@@ -5787,4 +5971,398 @@ model RiskAuditTrail {
   @@index([investigationId, createdAt])
   @@map("risk_audit_trails")
 }
+
+// ============================================================
+// STAGE 2D: ATOMIC POSTGRESQL DISTRIBUTED RATE-LIMIT BUCKETS
+// ============================================================
+
+model RateLimitBucket {
+  bucketKey String   @id @map("bucket_key")
+  count     Int      @default(1)
+  resetAtMs BigInt   @map("reset_at_ms")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@index([resetAtMs])
+  @@map("rate_limit_buckets")
+}
+
+// ============================================================
+// STAGE E.1: GUJRERA INTELLIGENCE DATABASE FOUNDATION
+// ============================================================
+
+enum DataRightsClassification {
+  PUBLIC_REFERENCE_ONLY
+  AUTHORISED_IMPORT
+  AUTHORISED_FOR_ANALYTICS
+  AUTHORISED_FOR_ML
+  RESTRICTED
+  UNKNOWN
+}
+
+enum GujReraImportBatchStatus {
+  PREVIEWED
+  PENDING_APPROVAL
+  PROCESSING
+  COMPLETED
+  PARTIAL_FAILURE
+  FAILED
+  ROLLED_BACK
+}
+
+model GujReraSourceRegistry {
+  id                        String                   @id @default(cuid())
+  sourceCode                String                   @unique
+  officialName              String
+  authority                 String                   @default("GUJRERA")
+  stateCode                 String                   @default("GJ")
+  sourceUrl                 String
+  permittedAcquisitionMethod String                  // OFFICIAL_API, AUTHORISED_FEED, OFFICIAL_EXPORT, ADMIN_IMPORT, MANUAL_PORTAL_REFERENCE
+  permittedReuseSummary     String
+  licensingRestrictions     String
+  retrievalFrequencyPolicy  String                   @default("UNVERIFIED_PENDING_PORTAL_TERMS_REVIEW")
+  rightsClassification      DataRightsClassification @default(UNKNOWN)
+  mlRightsStatus            DataRightsClassification @default(UNKNOWN)
+  automationPermitted       Boolean                  @default(false)
+  hasCaptchaOrAuthGate      Boolean                  @default(true)
+  termsReviewedAt           DateTime?
+  termsReviewNotes          String?
+  operationalStatus         String                   @default("MANUAL_IMPORT_ONLY")
+  createdAt                 DateTime                 @default(now())
+  updatedAt                 DateTime                 @updatedAt
+
+  importBatches             GujReraImportBatch[]
+
+  @@index([stateCode])
+  @@index([rightsClassification])
+  @@map("gujrera_source_registry")
+}
+
+model GujReraImportBatch {
+  id                   String                   @id @default(cuid())
+  batchCode            String                   @unique
+  sourceCode           String
+  inputFormat          String                   // CSV, JSON, XLSX_CONVERTED_JSON, DOCUMENT_METADATA, AUTHORISED_API
+  idempotencyKey       String                   @unique
+  payloadSha256        String
+  stateCode            String                   @default("GJ")
+  districtScope        String?
+  status               GujReraImportBatchStatus @default(PREVIEWED)
+  totalRecords         Int                      @default(0)
+  validRecords         Int                      @default(0)
+  duplicateRecords     Int                      @default(0)
+  ambiguousGeoRecords  Int                      @default(0)
+  failedRecords        Int                      @default(0)
+  importedByUserId     String
+  approvedByUserId     String?
+  approvedAt           DateTime?
+  previewJson          Json?
+  failureReportJson    Json?
+  retryCount           Int                      @default(0)
+  lastRetriedAt        DateTime?
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+
+  source               GujReraSourceRegistry    @relation(fields: [sourceCode], references: [sourceCode])
+  items                GujReraImportItem[]
+  disclosures          GujReraProjectDisclosure[]
+  developerSnapshots   GujReraDeveloperSnapshot[]
+
+  @@index([sourceCode])
+  @@index([status])
+  @@index([payloadSha256])
+  @@index([createdAt])
+  @@map("gujrera_import_batches")
+}
+
+model GujReraImportItem {
+  id                   String             @id @default(cuid())
+  batchId              String
+  rowIndex             Int
+  externalDedupeKey    String
+  rawReraNumber        String?
+  normalizedReraNumber String?
+  rawProjectName       String?
+  rawPromoterName      String?
+  rawDistrict          String?
+  rawTaluka            String?
+  rawCity              String?
+  rawLocality          String?
+  rawPinCode           String?
+  rawPayloadJson       Json
+  itemStatus           String             @default("PREVIEW") // PREVIEW, PENDING_REVIEW, AMBIGUOUS_GEO, DUPLICATE_DETECTED, APPROVED_IMPORTED, AMENDED_EXISTING, REJECTED, FAILED
+  validationErrorsJson Json?
+  fieldProvenanceJson  Json?
+  matchedProjectId     String?
+  matchedDeveloperId   String?
+  reviewNotes          String?
+  reviewedByUserId     String?
+  reviewedAt           DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  batch                GujReraImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, externalDedupeKey])
+  @@index([batchId, itemStatus])
+  @@index([normalizedReraNumber])
+  @@index([matchedProjectId])
+  @@map("gujrera_import_items")
+}
+
+model GujReraProjectDisclosure {
+  id                     String                     @id @default(cuid())
+  projectId              String
+  sourceDocumentId       String?
+  batchId                String?
+  disclosureType         String                     // QPR, FORM_1_ARCHITECT, FORM_2_ENGINEER, FORM_3_CA, FORM_5_AUDIT, EXTENSION_APPLICATION, EXTENSION_DECISION, AMENDMENT, APPROVED_PLAN, COMPLETION_CERT
+  reportingPeriod        String?
+  filingDate             DateTime?
+  disclosedProgressPct   Float?
+  certifyingPartyName    String?
+  certifyingPartyRegNo   String?
+  proposedCompletionDate DateTime?
+  revisedCompletionDate  DateTime?
+  actualCompletionDate   DateTime?
+  summaryJson            Json?
+  rightsClassification   DataRightsClassification   @default(UNKNOWN)
+  verificationStatus     EvidenceVerificationStatus @default(PENDING_VERIFICATION)
+  versionNumber          Int                        @default(1)
+  supersedesId           String?
+  isLatest               Boolean                    @default(true)
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
+
+  project                Project                    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sourceDocument         SourceDocument?            @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
+  batch                  GujReraImportBatch?        @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  supersedes             GujReraProjectDisclosure?  @relation("DisclosureSupersession", fields: [supersedesId], references: [id], onDelete: SetNull)
+  supersededBy           GujReraProjectDisclosure[] @relation("DisclosureSupersession")
+
+  @@index([projectId, disclosureType, isLatest])
+  @@index([sourceDocumentId])
+  @@index([batchId])
+  @@index([supersedesId])
+  @@map("gujrera_project_disclosures")
+}
+
+model GujReraDeveloperSnapshot {
+  id               String              @id @default(cuid())
+  developerId      String
+  snapshotDate     DateTime            @default(now())
+  sourceCode       String?
+  batchId          String?
+  changedFields    String[]
+  previousDataJson Json?
+  newDataJson      Json
+  reason           String?
+  createdAt        DateTime            @default(now())
+
+  developer        Developer           @relation(fields: [developerId], references: [id], onDelete: Cascade)
+  batch            GujReraImportBatch? @relation(fields: [batchId], references: [id], onDelete: SetNull)
+
+  @@index([developerId, snapshotDate])
+  @@index([batchId])
+  @@map("gujrera_developer_snapshots")
+}
+
+// ============================================================
+// MASTER PROMPT 3: DURABLE BACKEND OPERATIONS & AUTOMATION
+// ============================================================
+
+enum BackgroundJobStatus {
+  PENDING
+  CLAIMED
+  RUNNING
+  COMPLETED
+  FAILED_RETRYABLE
+  DEAD_LETTER
+  CANCELLED
+}
+
+enum OperationalComponentType {
+  WORKER
+  SCHEDULER
+}
+
+enum OperationalHeartbeatStatus {
+  HEALTHY
+  DEGRADED
+  STOPPING
+  STOPPED
+}
+
+enum BackupRunStatus {
+  STARTED
+  COMPLETED
+  FAILED
+  INTERRUPTED
+  VERIFIED
+  VERIFICATION_FAILED
+}
+
+enum OperationalAlertCategory {
+  WORKER_FAILURE
+  BACKUP_FAILURE
+  DEAD_LETTER
+  HEARTBEAT_MISSED
+  INTEGRATION_READINESS
+  SECURITY
+  SYSTEM
+}
+
+enum OperationalAlertSeverity {
+  INFO
+  WARNING
+  ERROR
+  CRITICAL
+}
+
+enum OperationalAlertStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+  SUPPRESSED
+}
+
+enum AlertDeliveryChannel {
+  LOG
+  EMAIL
+  SLACK
+  PAGERDUTY
+  WEBHOOK
+}
+
+enum AlertDeliveryStatus {
+  PENDING
+  DELIVERED
+  FAILED
+  RETRYING
+  SKIPPED_UNCONFIGURED
+}
+
+model BackgroundJob {
+  id                String              @id @default(cuid())
+  jobType           String              @map("job_type")
+  queueName         String              @default("default") @map("queue_name")
+  status            BackgroundJobStatus @default(PENDING)
+  idempotencyKey    String              @unique @map("idempotency_key")
+  payload           Json
+  result            Json?
+  lastError         String?             @map("last_error")
+  lastErrorCode     String?             @map("last_error_code")
+  ownerUserId       String?             @map("owner_user_id")
+  priority          Int                 @default(100)
+  attempts          Int                 @default(0)
+  maxAttempts       Int                 @default(5) @map("max_attempts")
+  runAfter          DateTime            @default(now()) @map("run_after")
+  lockedAt          DateTime?           @map("locked_at")
+  lockedBy          String?             @map("locked_by")
+  leaseToken        String?             @map("lease_token")
+  leaseExpiresAt    DateTime?           @map("lease_expires_at")
+  completedAt       DateTime?           @map("completed_at")
+  deadLetteredAt    DateTime?           @map("dead_lettered_at")
+  replayedFromJobId String?             @map("replayed_from_job_id")
+  replayCount       Int                 @default(0) @map("replay_count")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @default(now()) @updatedAt @map("updated_at")
+
+  @@index([status, queueName, runAfter, priority])
+  @@index([leaseExpiresAt])
+  @@index([ownerUserId])
+  @@index([jobType, status])
+  @@map("background_jobs")
+}
+
+model OperationalHeartbeat {
+  component          String                     @id
+  componentType      OperationalComponentType   @map("component_type")
+  instanceId         String                     @map("instance_id")
+  status             OperationalHeartbeatStatus @default(HEALTHY)
+  expectedIntervalMs Int                        @default(60000) @map("expected_interval_ms")
+  lastHeartbeatAt    DateTime                   @default(now()) @map("last_heartbeat_at")
+  lastSuccessAt      DateTime?                  @map("last_success_at")
+  lastFailureAt      DateTime?                  @map("last_failure_at")
+  lastError          String?                    @map("last_error")
+  metadata           Json?
+  updatedAt          DateTime                   @default(now()) @updatedAt @map("updated_at")
+
+  @@index([componentType, status])
+  @@index([lastHeartbeatAt])
+  @@map("operational_heartbeats")
+}
+
+model BackupRun {
+  id                 String          @id @default(cuid())
+  runKey             String          @unique @map("run_key")
+  status             BackupRunStatus @default(STARTED)
+  archiveName        String?         @map("archive_name")
+  sizeBytes          BigInt?         @map("size_bytes")
+  sha256Checksum     String?         @map("sha256_checksum")
+  encrypted          Boolean         @default(true)
+  verificationStatus String?         @map("verification_status")
+  tocEntryCount      Int?            @map("toc_entry_count")
+  startedAt          DateTime        @default(now()) @map("started_at")
+  completedAt        DateTime?       @map("completed_at")
+  durationMs         Int?            @map("duration_ms")
+  retentionDays      Int?            @map("retention_days")
+  expiresAt          DateTime?       @map("expires_at")
+  deletedAt          DateTime?       @map("deleted_at")
+  error              String?
+  lockHeldBy         String?         @map("lock_held_by")
+  metadata           Json?
+
+  @@index([status, startedAt])
+  @@index([expiresAt])
+  @@map("backup_runs")
+}
+
+model OperationalAlert {
+  id              String                   @id @default(cuid())
+  fingerprint     String                   @unique
+  category        OperationalAlertCategory
+  severity        OperationalAlertSeverity
+  status          OperationalAlertStatus   @default(OPEN)
+  title           String
+  summary         String
+  source          String
+  occurrenceCount Int                      @default(1) @map("occurrence_count")
+  firstSeenAt     DateTime                 @default(now()) @map("first_seen_at")
+  lastSeenAt      DateTime                 @default(now()) @map("last_seen_at")
+  suppressedUntil DateTime?                @map("suppressed_until")
+  acknowledgedBy  String?                  @map("acknowledged_by")
+  acknowledgedAt  DateTime?                @map("acknowledged_at")
+  resolvedAt      DateTime?                @map("resolved_at")
+  metadata        Json?
+  createdAt       DateTime                 @default(now()) @map("created_at")
+  updatedAt       DateTime                 @default(now()) @updatedAt @map("updated_at")
+
+  deliveries AlertDelivery[]
+
+  @@index([status, severity, lastSeenAt])
+  @@index([category, status])
+  @@map("operational_alerts")
+}
+
+model AlertDelivery {
+  id            String               @id @default(cuid())
+  alertId       String               @map("alert_id")
+  channel       AlertDeliveryChannel
+  status        AlertDeliveryStatus  @default(PENDING)
+  attempts      Int                  @default(0)
+  maxAttempts   Int                  @default(4) @map("max_attempts")
+  nextAttemptAt DateTime             @default(now()) @map("next_attempt_at")
+  lastError     String?              @map("last_error")
+  providerRef   String?              @map("provider_ref")
+  deliveredAt   DateTime?            @map("delivered_at")
+  createdAt     DateTime             @default(now()) @map("created_at")
+  updatedAt     DateTime             @default(now()) @updatedAt @map("updated_at")
+
+  alert OperationalAlert @relation(fields: [alertId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@index([alertId])
+  @@map("alert_deliveries")
+}
+
+
 

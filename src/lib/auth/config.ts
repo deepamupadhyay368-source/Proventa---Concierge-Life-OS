@@ -19,6 +19,11 @@ import {
   resetPassKeyRateLimit,
 } from '@/lib/auth/access-key';
 import bcrypt from 'bcryptjs';
+import {
+  JWT_MAX_AGE_SECONDS,
+  JWT_UPDATE_AGE_SECONDS,
+  isJwtTokenRevoked,
+} from '@/lib/auth/jwt-revocation';
 
 export { sanitizeCallbackPath, sanitizeNextAuthRedirect };
 
@@ -29,9 +34,15 @@ const googleClientSecret =
 
 const PRIVILEGED_ROLES = new Set(['SUPER_ADMIN', 'FOUNDER', 'ADMIN']);
 
+const authDiagLog = (...args: unknown[]) => {
+  if (process.env.NODE_ENV !== 'production') {
+    console.log(...args);
+  }
+};
+
 async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown> | undefined) {
   // [AUTH_DIAGNOSTIC] PROVIDER_INVOKED & CREDENTIAL_RECEIVED
-  console.log('[AUTH_DIAGNOSTIC] PROVIDER_INVOKED', {
+  authDiagLog('[AUTH_DIAGNOSTIC] PROVIDER_INVOKED', {
     hasCredentials: Boolean(credentials),
   });
 
@@ -43,7 +54,7 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
     (typeof credentials?.authKey === 'string' && credentials.authKey) ||
     undefined;
 
-  console.log('[AUTH_DIAGNOSTIC] CREDENTIAL_RECEIVED', {
+  authDiagLog('[AUTH_DIAGNOSTIC] CREDENTIAL_RECEIVED', {
     hasEmail: Boolean(credentials?.email),
     hasPassKey: Boolean(rawPassKey),
     hasPassword: Boolean(credentials?.password),
@@ -52,14 +63,14 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
 
   const parsed = loginSchema.safeParse(credentials);
   if (!parsed.success) {
-    console.log('[AUTH_DIAGNOSTIC] VALIDATION_FAILED', {
+    authDiagLog('[AUTH_DIAGNOSTIC] VALIDATION_FAILED', {
       reason: 'schema_validation_error',
       issues: parsed.error.issues.map((i) => i.path.join('.')),
     });
     return null;
   }
 
-  console.log('[AUTH_DIAGNOSTIC] VALIDATION_PASSED', {
+  authDiagLog('[AUTH_DIAGNOSTIC] VALIDATION_PASSED', {
     hasPassKey: Boolean(parsed.data.passKey),
     hasPassword: Boolean(parsed.data.password),
     canonicalField: parsed.data.passKey ? 'passKey' : parsed.data.password ? 'password' : 'none',
@@ -76,11 +87,11 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
       include: { userRoles: true },
     });
   } catch (dbErr) {
-    console.log('[AUTH_DIAGNOSTIC] DB_ERROR', { reason: 'database_lookup_exception' });
+    authDiagLog('[AUTH_DIAGNOSTIC] DB_ERROR', { reason: 'database_lookup_exception' });
   }
 
   if (!user) {
-    console.log('[AUTH_DIAGNOSTIC] USER_NOT_FOUND', { reason: 'user_not_found' });
+    authDiagLog('[AUTH_DIAGNOSTIC] USER_NOT_FOUND', { reason: 'user_not_found' });
     if (authKey) {
       await verifyPassword(
         'dummy',
@@ -90,14 +101,14 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
     return null;
   }
 
-  console.log('[AUTH_DIAGNOSTIC] USER_FOUND', { userId: user.id });
+  authDiagLog('[AUTH_DIAGNOSTIC] USER_FOUND', { userId: user.id });
 
   // 1. DIRECT PROVENTA ACCESS KEY AUTHENTICATION (Method B)
   if (authKey) {
     // Enforce strict rate limiting on 12-digit numeric pass key attempts (max 5 per 15 mins)
     const rl = checkPassKeyRateLimit(`passkey:${normalizedEmail}`);
     if (!rl.allowed) {
-      console.log('[AUTH_DIAGNOSTIC] RATE_LIMIT_EXCEEDED', { userId: user.id });
+      authDiagLog('[AUTH_DIAGNOSTIC] RATE_LIMIT_EXCEEDED', { userId: user.id });
       void createSecurityEvent('LOGIN_BLOCKED', {
         data: { email: normalizedEmail, reason: 'passkey_rate_limit_exceeded' },
       });
@@ -105,7 +116,7 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
     }
 
     if (!user.securityKeyHash) {
-      console.log('[AUTH_DIAGNOSTIC] HASH_MISSING', {
+      authDiagLog('[AUTH_DIAGNOSTIC] HASH_MISSING', {
         userId: user.id,
         reason: 'missing_security_key_hash',
       });
@@ -123,13 +134,13 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
       user.securityKeyHash.startsWith('$2a$') ||
       user.securityKeyHash.startsWith('$2b$') ||
       user.securityKeyHash.startsWith('$2y$');
-    console.log('[AUTH_DIAGNOSTIC] HASH_FOUND', {
+    authDiagLog('[AUTH_DIAGNOSTIC] HASH_FOUND', {
       userId: user.id,
       isBcryptCompatible: isBcrypt,
     });
 
     if (user.status === 'SUSPENDED') {
-      console.log('[AUTH_DIAGNOSTIC] ACCOUNT_SUSPENDED', { userId: user.id });
+      authDiagLog('[AUTH_DIAGNOSTIC] ACCOUNT_SUSPENDED', { userId: user.id });
       void createSecurityEvent('LOGIN_BLOCKED', {
         userId: user.id,
         data: { reason: 'suspended' },
@@ -139,7 +150,7 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
 
     const isValidKey = await verifyAccessKey(authKey, user.securityKeyHash);
     if (!isValidKey) {
-      console.log('[AUTH_DIAGNOSTIC] BCRYPT_VERIFICATION_FAILED', {
+      authDiagLog('[AUTH_DIAGNOSTIC] BCRYPT_VERIFICATION_FAILED', {
         userId: user.id,
         reason: 'invalid_passkey',
       });
@@ -154,7 +165,7 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
       return null;
     }
 
-    console.log('[AUTH_DIAGNOSTIC] BCRYPT_VERIFICATION_PASSED', { userId: user.id });
+    authDiagLog('[AUTH_DIAGNOSTIC] BCRYPT_VERIFICATION_PASSED', { userId: user.id });
     resetPassKeyRateLimit(`passkey:${normalizedEmail}`);
     void createSecurityEvent('AUTH_KEY_VERIFIED', { userId: user.id });
     void createSecurityEvent('LOGIN_COMPLETED', { userId: user.id });
@@ -237,9 +248,11 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
           resetPassKeyRateLimit(`passkey:${normalizedEmail}`);
           void createSecurityEvent('AUTH_KEY_VERIFIED', { userId: user.id });
         } else if (!user.securityKeyHash && authKey) {
-          const newKeyHash = (await verifyPassword(authKey, '$2b$12$dummy'))
-            ? null
-            : await bcrypt.hash(normalizePassKey(authKey) || authKey, 12);
+          const normalizedNewKey = normalizePassKey(authKey) || authKey.trim();
+          const newKeyHash =
+            normalizedNewKey.length >= 6
+              ? await bcrypt.hash(normalizedNewKey, 12)
+              : null;
           if (newKeyHash) {
             await db.user.update({
               where: { id: user.id },
@@ -282,7 +295,8 @@ async function authorizeCredentialsOrPasskey(credentials: Record<string, unknown
 export const { handlers, signIn, signOut, auth } = NextAuth({
   session: {
     strategy: 'jwt',
-    maxAge: 30 * 24 * 60 * 60, // 30 days
+    maxAge: JWT_MAX_AGE_SECONDS, // 7 days (tightened from 30 days)
+    updateAge: JWT_UPDATE_AGE_SECONDS, // 24 hours
   },
   pages: {
     signIn: '/login',
@@ -407,14 +421,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           }
         } catch (userErr) {
           logger.error(
-            { error: userErr, phone: cleanPhone },
+            { error: userErr, phoneLast4: cleanPhone.slice(-4) },
             '[auth/phone-otp] Error finding/creating user',
           );
         }
 
         if (!user) {
           logger.error(
-            { phone: cleanPhone },
+            { phoneLast4: cleanPhone.slice(-4) },
             '[auth/phone-otp] Failed to find or create database user',
           );
           return null;
@@ -422,7 +436,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         void createSecurityEvent('LOGIN_SUCCESS', { userId: user.id });
         logger.info(
-          { userId: user.id, phone: cleanPhone },
+          { userId: user.id, phoneLast4: cleanPhone.slice(-4) },
           'User logged in via phone OTP',
         );
 
@@ -480,7 +494,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
   callbacks: {
     async signIn({ user, account, profile }) {
-      console.log('[AUTH_DIAGNOSTIC] CALLBACK_SIGNIN_INVOKED', {
+      authDiagLog('[AUTH_DIAGNOSTIC] CALLBACK_SIGNIN_INVOKED', {
         provider: account?.provider,
         type: account?.type,
         userId: user?.id,
@@ -495,7 +509,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         account?.provider === 'phone-otp';
 
       if (isCredentialsProvider) {
-        console.log('[AUTH_DIAGNOSTIC] LOGIN_SUCCESS', {
+        authDiagLog('[AUTH_DIAGNOSTIC] LOGIN_SUCCESS', {
           userId: user?.id,
           provider: account?.provider,
         });
@@ -597,8 +611,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           });
 
           if (!existingUser) {
-            // Generate unique PROVENTA User ID
-            const uniqueUserId = `usr_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+            // Generate cryptographically random PROVENTA User ID
+            const uniqueUserId = `usr_${globalThis.crypto.randomUUID()}`;
 
             // Create a brand new non-admin CUSTOMER account (empty state, pending registration details)
             existingUser = await db.user.create({
@@ -748,11 +762,31 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async jwt({ token, user, trigger }) {
       if (user) {
         token.id = user.id;
+        token.jti = globalThis.crypto.randomUUID();
+        token.issuedAtMs = Date.now();
+        token.revoked = false;
         token.needsRegistration = (user as unknown as { needsRegistration?: boolean }).needsRegistration ?? false;
         token.passKeyVerified = (user as unknown as { passKeyVerified?: boolean }).passKeyVerified ?? false;
         token.roles =
           (user as unknown as { roles?: string[] }).roles ?? ['CUSTOMER'];
+        return token;
       }
+
+      const revocation = await isJwtTokenRevoked({
+        userId: typeof token.id === 'string' ? token.id : null,
+        jti: typeof token.jti === 'string' ? token.jti : null,
+        iatSeconds: typeof token.iat === 'number' ? token.iat : undefined,
+        issuedAtMs: typeof token.issuedAtMs === 'number' ? token.issuedAtMs : undefined,
+        expSeconds: typeof token.exp === 'number' ? token.exp : undefined,
+      });
+
+      if (revocation.revoked) {
+        return {
+          revoked: true,
+          revocationReason: revocation.reason,
+        };
+      }
+
       if (trigger === 'update' && token.id) {
         try {
           const dbUser = await db.user.findUnique({
@@ -783,7 +817,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
 
     async session({ session, token }) {
-      if (token && session.user) {
+      if (!token || token.revoked || !token.id) {
+        return {
+          ...session,
+          user: undefined as unknown as typeof session.user,
+          expires: new Date(0).toISOString(),
+        };
+      }
+      if (session.user) {
         session.user.id = token.id as string;
         (session.user as unknown as { needsRegistration?: boolean }).needsRegistration =
           Boolean(token.needsRegistration);

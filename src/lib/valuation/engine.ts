@@ -1,4 +1,5 @@
 import { db } from '../db';
+import { AVM_ELIGIBLE_TRANSACTION_WHERE } from '../data-intelligence/canonical-foundation';
 import {
   RealEstateType,
   PropertyCondition,
@@ -202,12 +203,12 @@ export async function calculateValuationForRequest(
     maxFloorAdjustmentPerFloorPercent: 0.35,
     maxAgeDepreciationPerYearPercent: 0.75,
     askingPriceNegotiationDiscountPercent: 6.5,
-    minEligibleCompsForValuation: 2,
+    minEligibleCompsForValuation: 3,
   };
 
-  // Preserve minimum 2 verified comparable transactions for Sales Comparison (never lower to 1)
-  if (!params.minEligibleCompsForValuation || params.minEligibleCompsForValuation < 2) {
-    params.minEligibleCompsForValuation = 2;
+  // Preserve minimum 3 verified comparable transactions for Sales Comparison (owner-approved unified policy)
+  if (!params.minEligibleCompsForValuation || params.minEligibleCompsForValuation < 3) {
+    params.minEligibleCompsForValuation = 3;
   }
 
   const subjectCarpet = request.carpetAreaSqFt;
@@ -218,11 +219,11 @@ export async function calculateValuationForRequest(
   // Exclude test artifacts, duplicate transactions, and quarantined/unverified projects
   const registeredCandidates = await db.propertyTransaction.findMany({
     where: {
+      ...AVM_ELIGIBLE_TRANSACTION_WHERE,
       localityId: request.localityId,
+      locality: { entityKind: { not: 'CITY_MACRO' } },
       carpetAreaSqFt: { gte: minCarpet, lte: maxCarpet },
-      verificationStatus: 'VERIFIED',
       flagReason: null,
-      duplicateOfId: null,
       NOT: {
         deedId: { startsWith: 'DEED-ACTION-TEST' },
       },
@@ -641,7 +642,7 @@ export async function calculateValuationForRequest(
         ],
         evidenceMissing: [],
         indicatedMidpointLakhs: midpointLakhs,
-        confidence: eligibleRegistered.length >= 3 && dispersionCoeff <= 14 ? 'HIGH' : 'MODERATE',
+        confidence: eligibleRegistered.length >= 4 && dispersionCoeff <= 14 ? 'HIGH' : 'MODERATE',
         explanation: `Weighted comparable analysis across ${eligibleRegistered.length} verified registered deed(s) at INR ${finalRatePerSqFt?.toLocaleString('en-IN')}/sq.ft carpet.`,
         limitations: matchedRegistered.filter((m) => m.excluded).map((m) => `Excluded ${m.deedOrListingId}: ${m.exclusionReason}`),
       }
@@ -662,7 +663,7 @@ export async function calculateValuationForRequest(
         explanation:
           eligibleRegistered.length === 0
             ? `Zero qualifying verified registered transactions were found in ${request.locality.name}. Asking listings, if any, are never converted into registered transaction prices.`
-            : `Only 1 qualifying verified registered transaction was found in ${request.locality.name}; minimum ${params.minEligibleCompsForValuation} required for defensible Sales Comparison.`,
+            : `Only ${eligibleRegistered.length} qualifying verified registered transaction(s) were found in ${request.locality.name}; minimum ${params.minEligibleCompsForValuation} required for defensible Sales Comparison.`,
         limitations: [
           `Minimum ${params.minEligibleCompsForValuation} verified registered comparables required; Sales Comparison abstained.`,
           ...matchedRegistered.filter((m) => m.excluded).map((m) => `Excluded ${m.deedOrListingId}: ${m.exclusionReason}`),
@@ -749,10 +750,10 @@ export async function calculateValuationForRequest(
       confidenceScore = 58;
       confidenceLevel = 'LIMITED';
       confidenceRationale = `Limited evidence consistency: High price variance (${dispersionCoeff}% CV) across comparable deeds.`;
-    } else if (dispersionCoeff > 14 || eligibleRegistered.length < 3) {
+    } else if (dispersionCoeff > 14 || eligibleRegistered.length < 4) {
       confidenceScore = 72;
       confidenceLevel = 'MODERATE';
-      confidenceRationale = `Moderate evidence density: ${eligibleRegistered.length} registered deeds with moderate price spread (${dispersionCoeff}% CV).`;
+      confidenceRationale = `Moderate evidence density: ${eligibleRegistered.length} registered deeds with ${dispersionCoeff}% CV (HIGH confidence requires >= 4 deeds and <= 14% CV).`;
     }
   } else if (reportStatus === 'PARTIAL') {
     confidenceScore = 48;

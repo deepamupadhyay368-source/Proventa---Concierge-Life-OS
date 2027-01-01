@@ -68,7 +68,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[API payment-intelligence/summary GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to retrieve financial summary' },
+      { success: false, error: 'Failed to retrieve financial summary' },
       { status: 500 }
     );
   }

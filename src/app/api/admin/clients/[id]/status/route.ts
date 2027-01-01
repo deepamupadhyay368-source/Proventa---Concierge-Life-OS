@@ -36,7 +36,7 @@ export async function PATCH(
     return NextResponse.json({ success: true, user: updatedUser });
   } catch (error: any) {
     return NextResponse.json(
-      { error: error.message || 'Unauthorized or failed to update user status' },
+      { error: 'Unauthorized or failed to update user status' },
       { status: 500 }
     );
   }

@@ -128,6 +128,6 @@ export async function POST(request: Request) {
       );
     }
     console.error('[Procurement Projects POST]', error);
-    return NextResponse.json({ success: false, error: error.message || 'Failed to create project' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Failed to create project' }, { status: 500 });
   }
 }

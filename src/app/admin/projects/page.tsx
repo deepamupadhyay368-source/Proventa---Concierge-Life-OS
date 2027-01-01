@@ -13,10 +13,6 @@ export default function AdminProjectsPage() {
   const [isSweeping, setIsSweeping] = useState(false);
   const [sweepMessage, setSweepMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchProjects();
-  }, []);
-
   async function fetchProjects() {
     try {
       setLoading(true);
@@ -33,6 +29,10 @@ export default function AdminProjectsPage() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    void fetchProjects();
+  }, []);
 
   async function triggerMonitoringSweep() {
     try {

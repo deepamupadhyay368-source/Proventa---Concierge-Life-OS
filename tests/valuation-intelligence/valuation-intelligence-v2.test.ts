@@ -71,11 +71,44 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
     expect(warehouseSel.find((m) => m.method === 'LAND_RESIDUAL')?.status).toBe('INAPPLICABLE');
   });
 
-  it('3. Engine 1 (Sales Comparison): removes fixed -7% haircut; separates uncalibrated listings and applies evidence-calibrated negotiation spread when provided', () => {
+  it('3. Engine 1 (Sales Comparison): keeps asking listings strictly separated from verified registered-deed calculations (both uncalibrated and calibrated)', () => {
     const baseComps = [
       {
         id: 'tx-1',
+        deedId: 'DEED-SB-01',
         label: 'Verified Deed 1',
+        assetCategory: 'RESIDENTIAL_APARTMENT' as const,
+        locality: 'South Bopal',
+        transactionDate: '2026-09-01',
+        transactionValueRupees: 9600000,
+        areaSqFt: 1200,
+        areaDefinition: 'CARPET' as const,
+        buildingAgeYears: 3,
+        condition: 'GOOD' as const,
+        evidenceSource: 'IGR Gujarat Index-II',
+        evidenceClassification: 'VERIFIED_TRANSACTION' as const,
+        verificationStatus: 'VERIFIED_REGISTERED' as const,
+      },
+      {
+        id: 'tx-2',
+        deedId: 'DEED-SB-02',
+        label: 'Verified Deed 2',
+        assetCategory: 'RESIDENTIAL_APARTMENT' as const,
+        locality: 'South Bopal',
+        transactionDate: '2026-09-01',
+        transactionValueRupees: 9600000,
+        areaSqFt: 1200,
+        areaDefinition: 'CARPET' as const,
+        buildingAgeYears: 3,
+        condition: 'GOOD' as const,
+        evidenceSource: 'IGR Gujarat Index-II',
+        evidenceClassification: 'VERIFIED_TRANSACTION' as const,
+        verificationStatus: 'VERIFIED_REGISTERED' as const,
+      },
+      {
+        id: 'tx-3',
+        deedId: 'DEED-SB-03',
+        label: 'Verified Deed 3',
         assetCategory: 'RESIDENTIAL_APARTMENT' as const,
         locality: 'South Bopal',
         transactionDate: '2026-09-01',
@@ -129,6 +162,7 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
     expect(uncalibrated.indicativeAskingBenchmarkPaise).not.toBeNull();
 
     // 3B. With evidence-calibrated negotiation study (n >= 3, matching asset + locality)
+    // Calibration applies ONLY to the separate indicative asking benchmark; verified registered-deed pool remains untouched.
     const calibrated = runSalesComparisonEngine({
       subject: {
         assetCategory: 'RESIDENTIAL_APARTMENT',
@@ -155,7 +189,9 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
     const calListing = calibrated.adjustedComparables.find((c) => c.id === 'lst-1')!;
     expect(calListing.askingCalibrationStatus).toBe('EVIDENCE_CALIBRATED');
     expect(calListing.adjustmentsPct.askingNegotiationAdjustmentPct).toBe(-4.5);
-    expect(calListing.includedInVerifiedCalculation).toBe(true);
+    expect(calListing.includedInVerifiedCalculation).toBe(false);
+    expect(calListing.finalContributionWeight).toBe(0);
+    expect(Number(calibrated.indicatedValuePaise) / 100).toBeCloseTo(9600000, 0);
   });
 
   it('4. Engine 2 (Income Capitalisation): computes NOI / Local Cap Rate and separates Gross Yield from Net Cap Rate', () => {
@@ -377,6 +413,7 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
       historicalRecords: [
         {
           id: 'h1',
+          deedId: 'DEED-HIST-01',
           label: 'Past 1',
           assetCategory: 'RESIDENTIAL_APARTMENT',
           city: 'Ahmedabad',
@@ -391,12 +428,28 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
         },
         {
           id: 'h2',
+          deedId: 'DEED-HIST-02',
           label: 'Past 2',
           assetCategory: 'RESIDENTIAL_APARTMENT',
           city: 'Ahmedabad',
           locality: 'Bodakdev',
           transactionDate: '2026-05-15',
           transactionValueRupees: 10400000,
+          areaSqFt: 1000,
+          areaDefinition: 'CARPET',
+          evidenceSource: 'IGR',
+          evidenceClassification: 'VERIFIED_TRANSACTION',
+          verificationStatus: 'VERIFIED_REGISTERED',
+        },
+        {
+          id: 'h3',
+          deedId: 'DEED-HIST-03',
+          label: 'Past 3',
+          assetCategory: 'RESIDENTIAL_APARTMENT',
+          city: 'Ahmedabad',
+          locality: 'Bodakdev',
+          transactionDate: '2026-06-01',
+          transactionValueRupees: 10200000,
           areaSqFt: 1000,
           areaDefinition: 'CARPET',
           evidenceSource: 'IGR',

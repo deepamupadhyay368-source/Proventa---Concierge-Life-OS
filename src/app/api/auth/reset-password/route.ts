@@ -5,6 +5,7 @@ import { hashPassword } from '@/lib/auth/password';
 import { passwordResetSchema } from '@/lib/validation/schemas';
 import { rateLimitMiddleware } from '@/lib/security/rate-limit';
 import { createSecurityEvent } from '@/lib/audit';
+import { recordUserTokenRevocation } from '@/lib/auth/jwt-revocation';
 
 export async function POST(req: NextRequest) {
   const rl = rateLimitMiddleware(req, { max: 5, windowMs: 15 * 60_000, keyPrefix: 'reset-pw' });
@@ -30,10 +31,21 @@ export async function POST(req: NextRequest) {
 
     const newHash = await hashPassword(password);
 
-    await db.$transaction([
-      db.passwordReset.update({ where: { id: reset.id }, data: { usedAt: new Date() } }),
-      db.user.update({ where: { id: reset.userId }, data: { passwordHash: newHash } }),
-    ]);
+    const consumed = await db.$transaction(async (tx) => {
+      const claim = await tx.passwordReset.updateMany({
+        where: { id: reset.id, usedAt: null, expiresAt: { gt: new Date() } },
+        data: { usedAt: new Date() },
+      });
+      if (claim.count === 0) return false;
+      await tx.user.update({ where: { id: reset.userId }, data: { passwordHash: newHash } });
+      return true;
+    });
+
+    if (!consumed) {
+      return NextResponse.json({ error: 'Invalid or expired reset link.' }, { status: 400 });
+    }
+
+    await recordUserTokenRevocation(reset.userId);
 
     void createSecurityEvent('PASSWORD_RESET_COMPLETED', { userId: reset.userId });
 

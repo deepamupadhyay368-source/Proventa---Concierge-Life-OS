@@ -3,12 +3,66 @@ import { logger } from '@/lib/logger';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const FROM = process.env.EMAIL_FROM ?? 'Proventa <hello@proventa.in>';
+const FROM = process.env.EMAIL_FROM ?? 'PROVENTA <hello@proventa.in>';
 const REPLY_TO = process.env.EMAIL_REPLY_TO ?? 'support@proventa.in';
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://proventa.in';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.proventa.in';
 
-// Centralized email dispatcher prioritizing native Gmail SMTP (proventa.in@gmail.com)
-// with Resend fallback.
+export function escapeHtml(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeActionUrl(rawUrl: string): string {
+  const trimmed = String(rawUrl || '').trim();
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('/')) {
+    return escapeHtml(trimmed);
+  }
+  return escapeHtml(APP_URL);
+}
+
+/**
+ * Pure read-only email configuration readiness snapshot (Master 5.1).
+ * Never exposes secret values or triggers outbound SMTP/Resend traffic.
+ */
+export function getEmailConfigurationReadiness(
+  env: Record<string, string | undefined> = process.env
+) {
+  const smtpConfigured = Boolean(env.SMTP_USER?.trim() && env.SMTP_PASS?.trim());
+  const smtpService = (env.SMTP_SERVICE || 'gmail').trim().toLowerCase();
+  const resendApiKeyConfigured = Boolean(env.RESEND_API_KEY?.trim());
+  const fromAddress = (env.EMAIL_FROM || 'PROVENTA <hello@proventa.in>').trim();
+  const usesPersonalGmailFrom = /@gmail\.com\b/i.test(fromAddress);
+  const resendUsable = resendApiKeyConfigured && !usesPersonalGmailFrom;
+  const warnings: string[] = [];
+
+  if (smtpConfigured && smtpService === 'gmail' && env.NODE_ENV === 'production') {
+    warnings.push('Gmail SMTP is active in production; migrate to verified domain Resend (SPF/DKIM/DMARC).');
+  }
+  if (resendApiKeyConfigured && usesPersonalGmailFrom) {
+    warnings.push('RESEND_API_KEY is set but EMAIL_FROM uses @gmail.com; Resend fallback is disabled.');
+  }
+  if (!env.ADMIN_NOTIFICATION_EMAIL?.trim()) {
+    warnings.push('ADMIN_NOTIFICATION_EMAIL is unset; falling back to legacy default address.');
+  }
+
+  return {
+    smtpConfigured,
+    smtpService,
+    resendApiKeyConfigured,
+    resendUsable,
+    fromDomainVerifiedRequired: true,
+    usesPersonalGmailFrom,
+    operational: smtpConfigured || resendUsable,
+    warnings,
+  };
+}
+
+// Centralized email dispatcher prioritizing configured SMTP with Resend fallback.
+// Never uses hardcoded onboarding@resend.dev fallback when sending domain is unverified.
 export async function sendEmail(params: {
   to: string;
   subject: string;
@@ -44,13 +98,13 @@ export async function sendEmail(params: {
     }
   }
 
-  // 2. Secondary: Resend API
-  if (resend) {
+  // 2. Secondary: Resend API (requires verified non-gmail sender domain)
+  if (resend && !FROM.includes('@gmail.com')) {
     try {
       await resend.emails.send({
-        from: FROM.includes('@gmail.com') ? 'Proventa <onboarding@resend.dev>' : FROM,
+        from: FROM,
         to: params.to,
-        reply_to: replyTo,
+        replyTo,
         subject: params.subject,
         html: params.html,
       });
@@ -72,7 +126,7 @@ export async function sendVerificationEmail(params: {
   name: string;
   token: string;
 }) {
-  const url = `${APP_URL}/verify?token=${params.token}`;
+  const url = `${APP_URL}/verify?token=${encodeURIComponent(params.token)}`;
   await dispatchEmail({
     to: params.email,
     subject: 'Verify your Proventa account',
@@ -85,7 +139,7 @@ export async function sendPasswordResetEmail(params: {
   name: string;
   token: string;
 }) {
-  const url = `${APP_URL}/reset-password?token=${params.token}`;
+  const url = `${APP_URL}/reset-password?token=${encodeURIComponent(params.token)}`;
   await dispatchEmail({
     to: params.email,
     subject: 'Reset your Proventa password',
@@ -140,7 +194,7 @@ export async function sendWave1InvitationEmail(params: {
   name: string;
   token: string;
 }) {
-  const url = `${APP_URL}/wave1/accept?token=${params.token}`;
+  const url = `${APP_URL}/wave1/accept?token=${encodeURIComponent(params.token)}`;
   await dispatchEmail({
     to: params.email,
     subject: 'Your invitation to Proventa Cohort 1',
@@ -193,55 +247,62 @@ h2 { font-size: 22px; font-weight: 600; margin: 0 0 20px; letter-spacing: -0.5px
 </head>
 <body>
 <div class="wrapper">
-<div class="header"><div class="logo">PROVENTA<span>Industrial Procurement Platform</span></div></div>
+<div class="header"><div class="logo">PROVENTA<span>Real Estate Value Intelligence</span></div></div>
 ${content}
-<div class="footer"><p>PROVENTA — Industrial Procurement Platform<br>If you did not request this, you can ignore this email safely.</p></div>
+<div class="footer"><p>PROVENTA — Real Estate Value Intelligence<br>Ahmedabad &amp; Gandhinagar, Gujarat · If you did not request this, you can ignore this email safely.</p></div>
 </div>
 </body>
 </html>`;
 }
 
 function buildVerificationEmail({ name, url }: { name: string; url: string }): string {
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(url);
   return emailWrapper(`
 <div class="card">
 <h2>Verify your email address.</h2>
-<p>Hello ${name},</p>
-<p>Please verify your email address to activate your Proventa account.</p>
-<a href="${url}" class="cta">Verify Email Address</a>
-<p style="font-size:13px;color:#928f88;">This link expires in 24 hours. If the button doesn't work, copy and paste this URL:<br>${url}</p>
+<p>Hello ${safeName},</p>
+<p>Please verify your email address to activate your PROVENTA Real Estate Value Intelligence account.</p>
+<a href="${safeUrl}" class="cta">Verify Email Address</a>
+<p style="font-size:13px;color:#928f88;">This link expires in 24 hours. If the button doesn't work, copy and paste this URL:<br>${safeUrl}</p>
 </div>`);
 }
 
 function buildPasswordResetEmail({ name, url }: { name: string; url: string }): string {
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(url);
   return emailWrapper(`
 <div class="card">
 <h2>Reset your password.</h2>
-<p>Hello ${name},</p>
-<p>We received a request to reset your Proventa password. Click below to choose a new password.</p>
-<a href="${url}" class="cta">Reset Password</a>
+<p>Hello ${safeName},</p>
+<p>We received a request to reset your PROVENTA password. Click below to choose a new password.</p>
+<a href="${safeUrl}" class="cta">Reset Password</a>
 <p style="font-size:13px;color:#928f88;">This link expires in 1 hour. If you didn't request this, your password remains unchanged.</p>
 </div>`);
 }
 
 function buildWave1RegistrationEmail({ name }: { name: string }): string {
+  const safeName = escapeHtml(name);
   return emailWrapper(`
 <div class="card">
 <h2>You're on the list.</h2>
-<p>Hello ${name},</p>
-<p>Thank you for joining the Proventa Wave 1 waitlist. We're building something we think you'll find genuinely useful.</p>
-<p>When we're ready to invite you, you'll hear from us directly at this address. We'll keep it brief.</p>
+<p>Hello ${safeName},</p>
+<p>Thank you for registering interest in PROVENTA Real Estate Value Intelligence.</p>
+<p>When your access is ready, we will notify you directly at this address.</p>
 <p>In the meantime, if you have questions, reply to this email.</p>
 </div>`);
 }
 
 function buildWave1InvitationEmail({ name, url }: { name: string; url: string }): string {
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(url);
   return emailWrapper(`
 <div class="card">
-<h2>Your invitation to Proventa.</h2>
-<p>Hello ${name},</p>
-<p>You've been invited to join Proventa Cohort 1.</p>
-<p>Your invitation is ready. Click below to create your account.</p>
-<a href="${url}" class="cta">Accept Invitation</a>
+<h2>Your invitation to PROVENTA.</h2>
+<p>Hello ${safeName},</p>
+<p>You've been invited to access PROVENTA Real Estate Value Intelligence.</p>
+<p>Click below to complete your account setup.</p>
+<a href="${safeUrl}" class="cta">Accept Invitation</a>
 <p style="font-size:13px;color:#928f88;">This invitation expires in 7 days.</p>
 </div>`);
 }
@@ -259,63 +320,63 @@ function buildWave1AdminNotificationEmail(details: Wave1RegistrationDetails): st
   <tbody>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;width:35%;font-weight:500;">Applicant Name</td>
-      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${details.name}</td>
+      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${escapeHtml(details.name)}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Email Address</td>
-      <td style="padding:10px 0;color:#0f172a;"><a href="mailto:${details.email}" style="color:#0284c7;text-decoration:none;">${details.email}</a></td>
+      <td style="padding:10px 0;color:#0f172a;"><a href="mailto:${encodeURIComponent(details.email)}" style="color:#0284c7;text-decoration:none;">${escapeHtml(details.email)}</a></td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Phone Number</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.phone || 'Not provided'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.phone || 'Not provided')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Target City</td>
-      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${details.city}</td>
+      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${escapeHtml(details.city)}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Profession / Role</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.profession || 'Not provided'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.profession || 'Not provided')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Organization / Company</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.company || 'Not provided'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.company || 'Not provided')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Membership Tier Applied</td>
-      <td style="padding:10px 0;color:#854d0e;font-weight:700;">${details.membershipTier || 'PRIVATE_INDIVIDUAL'}</td>
+      <td style="padding:10px 0;color:#854d0e;font-weight:700;">${escapeHtml(details.membershipTier || 'PRIVATE_INDIVIDUAL')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Annual Lifestyle Spend</td>
-      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${details.annualLifestyleSpend || 'Not specified'}</td>
+      <td style="padding:10px 0;color:#0f172a;font-weight:600;">${escapeHtml(details.annualLifestyleSpend || 'Not specified')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Household Coverage</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.householdMembers || 1} Member(s)</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.householdMembers || 1)} Member(s)</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Priorities / Interests</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.primaryInterests && details.primaryInterests.length ? details.primaryInterests.join(', ') : 'None selected'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.primaryInterests && details.primaryInterests.length ? details.primaryInterests.join(', ') : 'None selected')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Dietary / Culinary</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.dietaryPreferences || 'None'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.dietaryPreferences || 'None')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Frequent Destinations</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.frequentDestinations || 'None'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.frequentDestinations || 'None')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Preferred Comm Channel</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.communicationPref || 'EMAIL'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.communicationPref || 'EMAIL')}</td>
     </tr>
     <tr style="border-bottom:1px solid #f1f5f9;">
       <td style="padding:10px 0;color:#64748b;font-weight:500;">Referral Source / Code</td>
-      <td style="padding:10px 0;color:#0f172a;">${details.referralSource || 'Direct'}</td>
+      <td style="padding:10px 0;color:#0f172a;">${escapeHtml(details.referralSource || 'Direct')}</td>
     </tr>
     <tr>
       <td style="padding:12px 0;color:#64748b;vertical-align:top;font-weight:500;">Intended Delegation Use</td>
-      <td style="padding:12px 0;color:#0f172a;line-height:1.6;font-style:italic;">"${details.intendedUse || 'No specific notes entered'}"</td>
+      <td style="padding:12px 0;color:#0f172a;line-height:1.6;font-style:italic;">"${escapeHtml(details.intendedUse || 'No specific notes entered')}"</td>
     </tr>
   </tbody>
 </table>
@@ -442,8 +503,8 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
     .map(
       (r) => `
     <tr style="border-bottom:1px solid #f1f5f9;">
-      <td style="padding:10px 0;color:#64748b;width:35%;font-weight:500;">${r.label}</td>
-      <td style="padding:10px 0;color:${r.isHighlight ? '#047857' : '#0f172a'};font-family:${r.isHighlight ? 'monospace' : 'inherit'};font-weight:${r.isHighlight ? '700' : '600'};">${r.value}</td>
+      <td style="padding:10px 0;color:#64748b;width:35%;font-weight:500;">${escapeHtml(r.label)}</td>
+      <td style="padding:10px 0;color:${r.isHighlight ? '#047857' : '#0f172a'};font-family:${r.isHighlight ? 'monospace' : 'inherit'};font-weight:${r.isHighlight ? '700' : '600'};">${escapeHtml(r.value)}</td>
     </tr>`
     )
     .join('');
@@ -455,8 +516,8 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
       .map(
         (doc) => `
         <li style="margin-bottom:8px;">
-          <a href="${doc.url}" target="_blank" style="color:#6d5941;font-weight:600;text-decoration:underline;">
-            📎 ${doc.name}
+          <a href="${safeActionUrl(doc.url)}" target="_blank" rel="noopener noreferrer" style="color:#6d5941;font-weight:600;text-decoration:underline;">
+            📎 ${escapeHtml(doc.name)}
           </a>
         </li>`
       )
@@ -477,8 +538,8 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
   ${categoryBadge}
 </div>
 <h2>${heading}</h2>
-<p>Hello ${params.name},</p>
-<p>Your lifestyle arrangement has been directly executed and confirmed with the service provider by your Proventa Concierge.</p>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>Your confirmed PROVENTA request has been recorded under the reference below.</p>
 
 <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:14px;text-align:left;">
   <tbody>
@@ -488,7 +549,7 @@ function buildDetailedBookingConfirmationEmail(params: DetailedBookingConfirmati
 
 ${docsHtml}
 
-<a href="${actionUrl}" class="cta">View in PROVENTA</a>
+<a href="${safeActionUrl(actionUrl)}" class="cta">View in PROVENTA</a>
 
 <p style="font-size:13px;color:#928f88;margin-top:24px;">
   Your service is secured under this reference. If you require schedule modifications or additional concierge assistance, reply directly to this email or reach your dedicated desk.
@@ -511,11 +572,11 @@ export async function sendPaymentRequiredEmail(params: {
 <div style="display:inline-block;padding:4px 10px;background:#fef3c7;color:#92400e;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
   PAYMENT AUTHORIZATION REQUIRED
 </div>
-<h2>Payment Required for Dispatch</h2>
-<p>Hello ${params.name},</p>
-<p>Your approved lifestyle arrangement for <strong>${params.title}</strong> is ready for booking dispatch upon payment authorization of <strong>${params.amountFormatted}</strong>.</p>
-<a href="${params.actionUrl}" class="cta">Authorize & Pay via Secure Checkout</a>
-<p style="font-size:13px;color:#928f88;">Payments are securely processed via Razorpay with encrypted UPI & card settlement.</p>
+<h2>Payment Authorization Required</h2>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>Your approved PROVENTA request for <strong>${escapeHtml(params.title)}</strong> is ready to proceed upon payment authorization of <strong>${escapeHtml(params.amountFormatted)}</strong>.</p>
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">Authorize &amp; Pay via Secure Checkout</a>
+<p style="font-size:13px;color:#928f88;">Payments are securely processed via Razorpay with encrypted UPI &amp; card settlement.</p>
 </div>`),
   });
 }
@@ -534,13 +595,13 @@ export async function sendPaymentConfirmedEmail(params: {
     html: emailWrapper(`
 <div class="card">
 <div style="display:inline-block;padding:4px 10px;background:#ecfdf5;color:#047857;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
-  PAYMENT CONFIRMED & CAPTURED
+  PAYMENT CONFIRMED &amp; CAPTURED
 </div>
 <h2>Payment Verified Successfully</h2>
-<p>Hello ${params.name},</p>
-<p>We've received your payment of <strong>${params.amountFormatted}</strong> (Ref #${params.paymentRef}) for <strong>${params.title}</strong>.</p>
-<p>Your provider reservation has been dispatched for authoritative execution.</p>
-<a href="${params.actionUrl}" class="cta">Track Live Execution Status</a>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>We've received your payment of <strong>${escapeHtml(params.amountFormatted)}</strong> (Ref #${escapeHtml(params.paymentRef)}) for <strong>${escapeHtml(params.title)}</strong>.</p>
+<p>Your PROVENTA order has been confirmed and queued for processing.</p>
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">View Status in PROVENTA</a>
 </div>`),
   });
 }
@@ -554,17 +615,17 @@ export async function sendExecutionFailureEmail(params: {
 }) {
   await dispatchEmail({
     to: params.email,
-    subject: `Concierge Desk Update: ${params.title}`,
+    subject: `PROVENTA Request Update: ${params.title}`,
     html: emailWrapper(`
 <div class="card">
 <div style="display:inline-block;padding:4px 10px;background:#fee2e2;color:#991b1b;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
-  CONCIERGE ASSISTANCE INITIATED
+  MANUAL REVIEW INITIATED
 </div>
-<h2>Your Concierge is Handling Your Request</h2>
-<p>Hello ${params.name},</p>
-<p>While processing <strong>${params.title}</strong>, our automated provider gateway encountered a condition requiring direct desk coordination: <em>${params.reason}</em>.</p>
-<p>Your Senior Concierge has claimed this request to complete the reservation directly with the venue.</p>
-<a href="${params.actionUrl}" class="cta">View Live Concierge Updates</a>
+<h2>Our Team Is Reviewing Your Request</h2>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>While processing <strong>${escapeHtml(params.title)}</strong>, our gateway encountered a condition requiring manual review: <em>${escapeHtml(params.reason)}</em>.</p>
+<p>An authorised PROVENTA specialist will follow up directly on your request.</p>
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">View Updates in PROVENTA</a>
 </div>`),
   });
 }
@@ -585,11 +646,11 @@ export async function sendCancellationRefundEmail(params: {
 <div style="display:inline-block;padding:4px 10px;background:#f1f5f9;color:#475569;font-family:monospace;font-size:11px;font-weight:600;border-radius:4px;margin-bottom:16px;">
   CANCELLATION PROCESSED
 </div>
-<h2>Reservation Cancelled</h2>
-<p>Hello ${params.name},</p>
-<p>Your reservation for <strong>${params.title}</strong> has been cancelled under reference <strong>#${params.cancellationRef}</strong>.</p>
-${params.refundAmountFormatted ? `<p>A refund of <strong>${params.refundAmountFormatted}</strong> has been initiated back to your original payment method.</p>` : ''}
-<a href="${params.actionUrl}" class="cta">View Activity in Dashboard</a>
+<h2>Order Cancelled</h2>
+<p>Hello ${escapeHtml(params.name)},</p>
+<p>Your request for <strong>${escapeHtml(params.title)}</strong> has been cancelled under reference <strong>#${escapeHtml(params.cancellationRef)}</strong>.</p>
+${params.refundAmountFormatted ? `<p>A refund of <strong>${escapeHtml(params.refundAmountFormatted)}</strong> has been initiated back to your original payment method.</p>` : ''}
+<a href="${safeActionUrl(params.actionUrl)}" class="cta">View Activity in Dashboard</a>
 </div>`),
   });
 }

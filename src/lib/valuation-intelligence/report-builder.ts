@@ -61,8 +61,20 @@ export function buildValuationIntelligencePdf(input: ValuationPdfReportInput): {
       'Output 3 — Investor-Specific Value (DCF)': formatPaiseInr(outputs.investmentValueOutput.investorAcquisitionValuePaise),
       'DCF Property IRR / Equity IRR': `${outputs.investmentValueOutput.basePropertyIrrPct ?? 'N/A'}% / ${outputs.investmentValueOutput.baseLeveragedEquityIrrPct ?? 'N/A'}%`,
       'Output 4 — Risk Indicators / Critical': `${outputs.riskAdjustedOutput.identifiedRiskIndicators.length} total / ${outputs.riskAdjustedOutput.criticalUnresolvedIssues.length} critical`,
-      '12-Factor Value Driver Composite': `${outputs.twelveFactorSummary.valueDriverCompositeScore} / 100 (Legal Risk Separated)`,
+      '12-Factor Value Driver Composite':
+      outputs.twelveFactorSummary.valueDriverCompositeScore !== null
+        ? `${outputs.twelveFactorSummary.valueDriverCompositeScore} / 100 (${outputs.twelveFactorSummary.assessedDriversCount}/${outputs.twelveFactorSummary.totalValueDriversCount} assessed; Legal Risk Separated)`
+        : 'INSUFFICIENT_DATA (No assessed driver inputs; Legal Risk Separated)',
       'Evidence Confidence': `${conf} (${outputs.evidenceConfidence.compositeEvidenceScore}/100)`,
+      'Verified Registered Deeds Used': `${outputs.evidenceConfidence.verifiedTransactionsCount} deed(s) (eligible, resolved, non-duplicate)`,
+      'Asking Listings (Context Only)': (() => {
+        const sales = input.methodResults.find((m) => m.method === 'SALES_COMPARISON');
+        const listCount = Number(sales?.calculationTrace?.supplementaryListingCount ?? 0);
+        const askInr = sales?.calculationTrace?.indicativeAskingBenchmarkRupees;
+        return listCount > 0
+          ? `${listCount} listing(s) — NOT verified deeds${typeof askInr === 'number' ? ` (indicative asking: INR ${Math.round(askInr).toLocaleString('en-IN')})` : ''}`
+          : '0 listings';
+      })(),
       'Reconciliation Variance': outputs.reconciliation.interMethodVariancePct !== null ? `${outputs.reconciliation.interMethodVariancePct}%` : 'Single Approach',
     },
     assumptions: [
@@ -73,11 +85,30 @@ export function buildValuationIntelligencePdf(input: ValuationPdfReportInput): {
       ...outputs.reconciliation.weights.map(
         (w) => `Reconciliation Weight — ${w.method}: ${w.weightPct}% (${w.rationale})`
       ),
+      ...(outputs.twelveFactorSummary.factors.length > 0
+        ? outputs.twelveFactorSummary.factors.map((f) =>
+            f.status === 'SEPARATED_RISK_GATE'
+              ? `Factor ${f.factorNumber} (${f.factorName}) [SEPARATED_RISK_GATE]: ${f.rationale}`
+              : `Factor ${f.factorNumber} (${f.factorName}) [${f.status}]: ${f.score !== null ? `${f.score}/100` : 'N/A'} — ${f.rationale}`
+          )
+        : []),
+      ...(outputs.marketValueOutput.jantriDisclaimer
+        ? [`Gujarat Jantri Note: ${outputs.marketValueOutput.jantriDisclaimer}`]
+        : []),
     ],
     limitations: [
       ...(outputs.reconciliation.singleApproachNote ? [outputs.reconciliation.singleApproachNote] : []),
       ...(outputs.reconciliation.varianceWarning ? [outputs.reconciliation.varianceWarning] : []),
       outputs.riskAdjustedOutput.qualitativeAssessmentSummary,
+      ...outputs.riskAdjustedOutput.identifiedRiskIndicators
+        .slice(0, 6)
+        .map(
+          (r) =>
+            `Risk [${r.severity} / ${r.category}]: ${r.title}${r.evidenceReference ? ` (Ref: ${r.evidenceReference})` : ''}`
+        ),
+      ...outputs.riskAdjustedOutput.requiredProfessionalVerification
+        .slice(0, 4)
+        .map((v) => `Professional Review Required: ${v}`),
       ...outputs.evidenceConfidence.missingInformation.map((m) => `Missing Evidence: ${m}`),
       ...outputs.evidenceConfidence.limitations.slice(0, 6),
     ],

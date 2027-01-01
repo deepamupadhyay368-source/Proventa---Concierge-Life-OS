@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { logger } from '@/lib/logger';
 import { getRedisClient } from '@/lib/redis';
+import { checkPostgresRateLimit } from '@/lib/real-estate-intelligence/rate-limit';
 
 // In-memory fallback map for development or when Redis is unreachable
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
@@ -53,8 +54,8 @@ export function checkRateLimit(
 }
 
 /**
- * Distributed Redis rate limiter with atomic sliding window counter.
- * Falls back safely to in-memory check if Redis is unavailable or unconfigured.
+ * Distributed rate limiter with atomic Redis or PostgreSQL (`rate_limit_buckets`) backend.
+ * Falls back safely to in-memory check only when neither distributed store is available.
  */
 export async function checkRateLimitAsync(
   key: string,
@@ -62,54 +63,63 @@ export async function checkRateLimitAsync(
 ): Promise<{ allowed: boolean; remaining: number; resetAt: number; isDistributed: boolean }> {
   const windowMs = config.windowMs ?? parseInt(process.env.RATE_LIMIT_WINDOW_MS || '60000');
   const max = config.max ?? parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100');
+  const now = Date.now();
   const client = getRedisClient();
 
-  if (!client) {
-    return { ...checkInMemoryRateLimit(key, config), isDistributed: false };
+  if (client) {
+    const redisKey = `ratelimit:${key}`;
+
+    // Atomic Redis pipeline: INCR and conditional PEXPIRE
+    try {
+      const multi = client.multi();
+      multi.incr(redisKey);
+      multi.pttl(redisKey);
+      const results = await multi.exec();
+
+      if (results && results.length >= 2) {
+        const [errIncr, currentCount] = results[0] as [Error | null, number];
+        const [, pttl] = results[1] as [Error | null, number];
+
+        if (errIncr) {
+          throw errIncr;
+        }
+
+        let resetAt = now + windowMs;
+        if (pttl === -1 || pttl === -2) {
+          await client.pexpire(redisKey, windowMs).catch(() => {});
+        } else if (pttl > 0) {
+          resetAt = now + pttl;
+        }
+
+        const allowed = currentCount <= max;
+        const remaining = Math.max(0, max - currentCount);
+
+        return {
+          allowed,
+          remaining,
+          resetAt,
+          isDistributed: true,
+        };
+      }
+    } catch (err: any) {
+      logger.warn({ err: err.message, key }, '[RateLimit] Redis check failed, trying PostgreSQL fallback');
+    }
   }
 
-  const now = Date.now();
-  const redisKey = `ratelimit:${key}`;
-
-  // Atomic Redis pipeline: INCR and conditional PEXPIRE
-  try {
-    const multi = client.multi();
-    multi.incr(redisKey);
-    multi.pttl(redisKey);
-    const results = await multi.exec();
-
-    if (!results || results.length < 2) {
-      return { ...checkInMemoryRateLimit(key, config), isDistributed: false };
+  // Atomic PostgreSQL distributed fallback (zero extra infrastructure/cost)
+  if (process.env.DATABASE_URL) {
+    const pgRes = await checkPostgresRateLimit(key, max, windowMs, now);
+    if (pgRes) {
+      return {
+        allowed: pgRes.allowed,
+        remaining: pgRes.remaining,
+        resetAt: now + pgRes.resetInMs,
+        isDistributed: true,
+      };
     }
-
-    const [errIncr, currentCount] = results[0] as [Error | null, number];
-    const [errTtl, pttl] = results[1] as [Error | null, number];
-
-    if (errIncr) {
-      throw errIncr;
-    }
-
-    let resetAt = now + windowMs;
-    if (pttl === -1 || pttl === -2) {
-      // Key has no TTL or was just created, set expiration
-      await client.pexpire(redisKey, windowMs).catch(() => {});
-    } else if (pttl > 0) {
-      resetAt = now + pttl;
-    }
-
-    const allowed = currentCount <= max;
-    const remaining = Math.max(0, max - currentCount);
-
-    return {
-      allowed,
-      remaining,
-      resetAt,
-      isDistributed: true,
-    };
-  } catch (err: any) {
-    logger.warn({ err: err.message, key }, '[RateLimit] Redis check failed, falling back to in-memory');
-    return { ...checkInMemoryRateLimit(key, config), isDistributed: false };
   }
+
+  return { ...checkInMemoryRateLimit(key, config), isDistributed: false };
 }
 
 export function rateLimitMiddleware(

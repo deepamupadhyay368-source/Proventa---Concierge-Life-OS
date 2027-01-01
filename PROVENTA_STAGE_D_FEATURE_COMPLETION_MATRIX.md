@@ -1,0 +1,16 @@
+# PROVENTA — STAGE D FEATURE COMPLETION MATRIX
+
+**Branch:** `feat/proventa-master-p1-foundation` · **Date:** 2026-12-29 · **No inflated percentages.**
+
+| Capability Area | Status | Actual Implementation & Verification |
+|---|---|---|
+| **12-Factor Intelligence Framework** | **COMPLETE (Engineering)** / **DATA-LIMITED** | All 12 factors wired via `runExtendedTwelveFactorAnalysis` + `evaluate/route.ts` optional `twelveFactorInputs`; omitted factors stay `INSUFFICIENT_DATA` (`null`); `PROPOSED` infra capped at `50`; Legal & Regulatory strictly `SEPARATED_RISK_GATE`; Factor 11 marked indicative (`verified: false`). Live verified (`factors=12, infraCap=50, legal=SEPARATED_RISK_GATE, macro=null`). |
+| **5 Valuation Methods & Reconciliation** | **COMPLETE** | Sales Comparison, Income Cap, Cost Approach, Land Residual, DCF all live-tested with strict `3`-deed threshold, duplicate/unresolved/superseded/`CITY_MACRO`/asking exclusion, and asking-only abstention (`INSUFFICIENT_EVIDENCE`). |
+| **Valuation Report Generation & Download** | **COMPLETE** | `POST /report` persists `RealEstateReport` with hydrated 12-factor breakdown, Jantri note, risk indicators, and professional-review items; `GET /download` streams verified PDF (`%PDF-`, `14,501` B, `application/pdf`, `SHA-256` match, `403` User B, `401` unauth). |
+| **Property Discovery & Project Compare** | **COMPLETE (Engineering)** / **DATA-LIMITED** | `/api/projects`, `/api/real-estate/projects/compare` enforce `isPubliclyVisible: true` and `'UNSPECIFIED'` fallback (no silent `'Ahmedabad'`). Staging DB currently has `0` public comparison projects. |
+| **Market & Geographic Intelligence** | **COMPLETE (Engineering)** / **DATA-LIMITED** | `/api/real-estate/market` returns benchmarks (`INSUFFICIENT_DATA` when `<3` verified/sourced obs), `infrastructureSummary`, `transactionCoverage` (`AVM_ELIGIBLE_TRANSACTION_WHERE`), and separated `jantriCoverage`. |
+| **Property OS Digital Passport** | **COMPLETE (Uploads Gated)** | Full CRUD (`CREATE_PASSPORT`, `UPDATE_PASSPORT`, soft-delete `PASSPORT`, `ADD/UPDATE/DELETE` expense, lease, maintenance, timeline), `valuationHistory` linked in `GET`, path-traversal check on legacy `documentKey`, owner-isolated `403`. Binary uploads intentionally **BLOCKED (`503`)** pending external AV scanner. |
+| **Admin Evidence & Governance** | **COMPLETE** | `/admin/jantri`, `/admin/transactions`, `/admin/coverage`, `/admin/research-lab` + 5 governance APIs enforce RBAC (`userA=[403×5]`, `admin=[200×5]`). |
+| **Customer Accounts & Membership** | **COMPLETE (Test Mode)** | Auth login verified for User A/B/Admin; `Essential`/`Family`/`Premium` plan validation (`400` invalid plan, `₹699` / `69900` paise Family order); `verify` enforces order existence (`404`), ownership (`403`), signature (`400`), idempotency, transactional capture; `entitlements.ts` bridges active non-expired `CustomerProfile` memberships. Live Razorpay credentials **BLOCKED (External)**. |
+| **Responsive UI (Desktop & Mobile)** | **COMPLETE** | 12 public + auth routes verified on `1280×800` and `390×844` — all `200`, `overflow=false`, `errors=0`. |
+| **Production Data & External Infra** | **BLOCKED (External)** | Licensed Gujarat deed/Jantri data, AV scanner, Cloudflare R2, native `pg_dump`/`pg_restore`, OAuth/email/Razorpay target env, VAPT, legal review. |

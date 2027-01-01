@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[API admin/evidence/export GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Export generation failure' },
+      { success: false, error: 'Export generation failure' },
       { status: 500 }
     );
   }

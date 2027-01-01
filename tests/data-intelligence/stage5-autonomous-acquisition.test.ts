@@ -17,39 +17,62 @@ import {
   parseNhsrclStationsHtml,
 } from '@/lib/data-intelligence/connectors/gujarat-infra-connector';
 
-const { mockSystemSetting, mockPriceObs, mockInfraAsset, mockCostBenchmark, mockAuditEvent } = vi.hoisted(() => ({
-  mockSystemSetting: {
+const { mockDb, mockSystemSetting, mockPriceObs, mockInfraAsset, mockCostBenchmark, mockAuditEvent } = vi.hoisted(() => {
+  const systemSetting = {
     findUnique: vi.fn(),
     findMany: vi.fn(),
     upsert: vi.fn(),
     update: vi.fn(),
-  },
-  mockPriceObs: {
+  };
+  const priceObservation = {
     findFirst: vi.fn(),
     create: vi.fn(),
-  },
-  mockInfraAsset: {
+  };
+  const infrastructureAsset = {
     findFirst: vi.fn(),
     create: vi.fn(),
-  },
-  mockCostBenchmark: {
+  };
+  const valuationCostBenchmark = {
     findFirst: vi.fn(),
     create: vi.fn(),
-  },
-  mockAuditEvent: {
+  };
+  const valuationAuditEvent = {
     findMany: vi.fn(),
     create: vi.fn(),
-  },
-}));
+  };
+  const projectCandidate = {
+    findUnique: vi.fn().mockResolvedValue(null),
+    update: vi.fn().mockResolvedValue({}),
+  };
+  const sourceDocument = {
+    updateMany: vi.fn().mockResolvedValue({ count: 0 }),
+  };
+  const evidenceAuditLog = {
+    create: vi.fn().mockResolvedValue({ id: 'ev-audit-1' }),
+  };
+  const db: Record<string, unknown> = {
+    systemSetting,
+    priceObservation,
+    infrastructureAsset,
+    valuationCostBenchmark,
+    valuationAuditEvent,
+    projectCandidate,
+    sourceDocument,
+    evidenceAuditLog,
+  };
+  db.$transaction = vi.fn(async (cb: (tx: unknown) => Promise<unknown>) => cb(db));
+  return {
+    mockDb: db,
+    mockSystemSetting: systemSetting,
+    mockPriceObs: priceObservation,
+    mockInfraAsset: infrastructureAsset,
+    mockCostBenchmark: valuationCostBenchmark,
+    mockAuditEvent: valuationAuditEvent,
+  };
+});
 
 vi.mock('@/lib/db', () => ({
-  db: {
-    systemSetting: mockSystemSetting,
-    priceObservation: mockPriceObs,
-    infrastructureAsset: mockInfraAsset,
-    valuationCostBenchmark: mockCostBenchmark,
-    valuationAuditEvent: mockAuditEvent,
-  },
+  db: mockDb,
 }));
 
 describe('Stage 5 — Autonomous Acquisition Connectors, Classifiers & Invariants', () => {

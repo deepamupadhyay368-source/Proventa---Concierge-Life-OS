@@ -42,6 +42,6 @@ export async function POST(request: NextRequest) {
     const updated = homeDataStore.assignTechnician(requestId, technicianId);
     return NextResponse.json({ success: true, request: updated });
   } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

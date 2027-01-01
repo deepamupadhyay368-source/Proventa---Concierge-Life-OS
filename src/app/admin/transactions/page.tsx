@@ -92,9 +92,12 @@ export default function AdminTransactionsEvidencePage() {
   } | null>(null);
   const [promptReason, setPromptReason] = useState('');
 
-  // CSV Import State
+  // CSV / Structured JSON Import State
   const [importText, setImportText] = useState('');
-  const [importEntityType, setImportEntityType] = useState<'TRANSACTIONS' | 'LISTINGS' | 'JANTRI'>('TRANSACTIONS');
+  const [importEntityType, setImportEntityType] = useState<
+    'TRANSACTIONS' | 'LISTINGS' | 'JANTRI' | 'GUJARAT_REGISTERED_DEEDS' | 'GUJARAT_JANTRI'
+  >('TRANSACTIONS');
+  const [importSourceId, setImportSourceId] = useState('src_sro_registry');
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState<any>(null);
 
@@ -188,22 +191,38 @@ export default function AdminTransactionsEvidencePage() {
     }
   };
 
-  // Submit CSV Import
+  // Submit CSV or Structured Gujarat JSON Import
   const handleRunImport = async () => {
     if (!importText.trim()) return;
     setImporting(true);
     setImportResult(null);
 
     try {
-      // Default to first data source (Statutory SRO / Government registry code)
+      const isStructuredGujarat =
+        importEntityType === 'GUJARAT_REGISTERED_DEEDS' || importEntityType === 'GUJARAT_JANTRI';
+      let payload: Record<string, unknown>;
+      if (isStructuredGujarat) {
+        const parsed = JSON.parse(importText);
+        if (!Array.isArray(parsed)) {
+          throw new Error('Structured Gujarat import requires a JSON array of items.');
+        }
+        payload = {
+          entityType: importEntityType,
+          sourceId: importSourceId.trim() || 'src_sro_registry',
+          items: parsed,
+        };
+      } else {
+        payload = {
+          entityType: importEntityType,
+          csvText: importText,
+          sourceId: importSourceId.trim() || 'src_sro_registry',
+        };
+      }
+
       const res = await fetch('/api/admin/evidence/import', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          entityType: importEntityType,
-          csvText: importText,
-          sourceId: 'src_sro_registry', // Default system source
-        }),
+        body: JSON.stringify(payload),
       });
 
       const json = await res.json();
@@ -242,7 +261,15 @@ export default function AdminTransactionsEvidencePage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 font-mono">
+        <div className="flex flex-wrap items-center gap-2 font-mono">
+          <Link
+            href="/admin/jantri"
+            className="px-3 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Jantri Editions</span>
+          </Link>
+
           <button
             onClick={handleExportCsv}
             className="px-3 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors"
@@ -266,8 +293,8 @@ export default function AdminTransactionsEvidencePage() {
       </div>
 
       {/* Tabs / Status Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDE2DB] pb-2 text-xs font-mono">
-        <div className="flex items-center gap-1">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#DDE2DB] pb-3 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: 'ALL', label: 'All Records' },
             { id: 'PENDING_VERIFICATION', label: 'Pending Verification', badge: statusCounts['PENDING_VERIFICATION'] },
@@ -284,7 +311,7 @@ export default function AdminTransactionsEvidencePage() {
                   setActiveTab(tab.id);
                   setPage(1);
                 }}
-                className={`px-3 py-1.5 uppercase font-bold tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer ${
+                className={`h-9 px-3 uppercase font-bold tracking-wider transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-[#173C32] text-white shadow-xs'
                     : 'bg-white text-[#68736D] hover:text-[#263238] border border-[#DDE2DB]'
@@ -335,7 +362,14 @@ export default function AdminTransactionsEvidencePage() {
       </div>
 
       {/* Main Evidence Table */}
-      <div className="bg-white border border-[#DDE2DB] overflow-x-auto shadow-xs">
+      <div className="bg-white border border-[#DDE2DB] shadow-xs">
+        <div
+          className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] border-b border-[#DDE2DB] text-right"
+          aria-hidden="true"
+        >
+          Swipe table &rarr;
+        </div>
+        <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
             <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] text-[#263238] font-mono text-[11px]">
@@ -508,6 +542,7 @@ export default function AdminTransactionsEvidencePage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Pagination Footer */}
@@ -557,9 +592,17 @@ export default function AdminTransactionsEvidencePage() {
             </div>
 
             <div className="space-y-4 text-xs font-mono">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[#68736D] uppercase">Evidence Type:</span>
-                {(['TRANSACTIONS', 'LISTINGS', 'JANTRI'] as const).map((t) => (
+                {(
+                  [
+                    'TRANSACTIONS',
+                    'LISTINGS',
+                    'JANTRI',
+                    'GUJARAT_REGISTERED_DEEDS',
+                    'GUJARAT_JANTRI',
+                  ] as const
+                ).map((t) => (
                   <button
                     key={t}
                     type="button"
@@ -575,9 +618,22 @@ export default function AdminTransactionsEvidencePage() {
                 ))}
               </div>
 
-              {/* CSV Header Spec Notice */}
+              <div className="flex items-center gap-2">
+                <label className="text-[10px] uppercase text-[#68736D] whitespace-nowrap">Source ID (Provenance):</label>
+                <input
+                  type="text"
+                  value={importSourceId}
+                  onChange={(e) => setImportSourceId(e.target.value)}
+                  className="flex-1 h-8 px-2 bg-white border border-[#DDE2DB] font-mono text-xs"
+                  placeholder="src_sro_registry"
+                />
+              </div>
+
+              {/* Schema Spec Notice */}
               <div className="p-3 bg-[#EEF0EA] border border-[#DDE2DB] text-[11px] space-y-1">
-                <span className="font-bold text-[#263238] block uppercase text-[10px]">Expected CSV Header Schema:</span>
+                <span className="font-bold text-[#263238] block uppercase text-[10px]">
+                  {importEntityType.startsWith('GUJARAT_') ? 'Expected JSON Array Schema (Canonical Stage 2C.2):' : 'Expected CSV Header Schema:'}
+                </span>
                 {importEntityType === 'TRANSACTIONS' ? (
                   <code className="text-[#173C32] break-all block">
                     registrationDate,localitySlug,projectName,bhk,carpetAreaSqFt,transactedPriceLakhs,floor,totalFloors,subRegistrarOffice,deedId,sourceReference,remarks
@@ -586,9 +642,17 @@ export default function AdminTransactionsEvidencePage() {
                   <code className="text-[#173C32] break-all block">
                     listingDate,localitySlug,projectName,bhk,carpetAreaSqFt,askingPriceLakhs,floor,totalFloors,sellerType,sourceUrl,sourceReference
                   </code>
-                ) : (
+                ) : importEntityType === 'JANTRI' ? (
                   <code className="text-[#173C32] break-all block">
                     jantriEdition,effectiveDate,localitySlug,projectName,tpSchemeNo,finalPlotNo,surveyNumber,residentialApartmentRateSqFt,residentialLandRateSqMeter,commercialShopRateSqFt
+                  </code>
+                ) : importEntityType === 'GUJARAT_REGISTERED_DEEDS' ? (
+                  <code className="text-[#173C32] break-all block">
+                    {`[{"localityId":"...","sroNameOrCode":"Ahmedabad-4 (Paldi)","deedNumber":"1234/2026","registrationDate":"2026-08-14","bhk":3,"carpetAreaSqFt":1380,"transactedPriceLakhs":85,"totalPriceRupees":8500000,"pricePerSqFtCarpet":6159}]`}
+                  </code>
+                ) : (
+                  <code className="text-[#173C32] break-all block">
+                    {`[{"localityId":"...","jantriEdition":"JANTRI-2023-APR","effectiveDate":"2023-04-15","residentialApartmentRateSqFt":4200,"documentTitle":"Gujarat Jantri 2023","documentUrl":"https://garvi.gujarat.gov.in/..."}]`}
                   </code>
                 )}
               </div>
@@ -616,7 +680,11 @@ export default function AdminTransactionsEvidencePage() {
                 >
                   <div className="font-bold flex items-center justify-between">
                     <span>
-                      Import Outcome: {importResult.importedCount} Imported &bull; {importResult.duplicateCount} Flagged Duplicate &bull; {importResult.errorCount} Errors
+                      Import Outcome:{' '}
+                      {importResult.importedCount ?? importResult.resolvedCount ?? importResult.ingestedCount ?? 0} Imported/Resolved
+                      {importResult.needsHumanReviewCount ? ` • ${importResult.needsHumanReviewCount} Needs Human Review` : ''}
+                      {' • '}
+                      {importResult.duplicateCount ?? 0} Flagged Duplicate &bull; {importResult.errorCount ?? 0} Errors
                     </span>
                   </div>
                   {importResult.errors && importResult.errors.length > 0 && (

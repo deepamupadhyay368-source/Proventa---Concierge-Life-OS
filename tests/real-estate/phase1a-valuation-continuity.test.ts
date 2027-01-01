@@ -118,7 +118,7 @@ describe('Phase 1A — Valuation Report Continuity & Security Regression Suite',
     expect(mockDb.valuationReport.upsert).toHaveBeenCalledTimes(1);
   });
 
-  it('2. 1 verified comparable -> Sales Comparison abstains (min 2 preserved) and produces INSUFFICIENT_EVIDENCE report', async () => {
+  it('2. 1 verified comparable -> Sales Comparison abstains (min 3 enforced) and produces INSUFFICIENT_EVIDENCE report', async () => {
     mockDb.valuationRequest.findUnique.mockResolvedValue(baseRequest());
     mockDb.propertyTransaction.findMany.mockResolvedValue([makeTxn('t1')]);
     const res = await calculateValuationForRequest('req-ambli-1', { bypassPaymentCheck: true });
@@ -127,13 +127,31 @@ describe('Phase 1A — Valuation Report Continuity & Security Regression Suite',
     expect(res.methodEvaluations[0].status).toBe('INSUFFICIENT_EVIDENCE');
   });
 
-  it('3. 2 valid comparables -> Sales Comparison permitted and produces COMPLETE report', async () => {
+  it('3. 2 valid comparables -> Sales Comparison abstains under unified 3-deed policy', async () => {
     mockDb.valuationRequest.findUnique.mockResolvedValue(baseRequest());
     mockDb.propertyTransaction.findMany.mockResolvedValue([makeTxn('t1'), makeTxn('t2')]);
+    const res = await calculateValuationForRequest('req-ambli-1', { bypassPaymentCheck: true });
+    expect(res.reportStatus).toBe('INSUFFICIENT_EVIDENCE');
+    expect(res.valuation.estimatedMidpointLakhs).toBeNull();
+    expect(res.methodEvaluations[0].status).toBe('INSUFFICIENT_EVIDENCE');
+  });
+
+  it('3b. 3 valid comparables -> Sales Comparison permitted and produces COMPLETE report (MODERATE confidence)', async () => {
+    mockDb.valuationRequest.findUnique.mockResolvedValue(baseRequest());
+    mockDb.propertyTransaction.findMany.mockResolvedValue([makeTxn('t1'), makeTxn('t2'), makeTxn('t3')]);
     const res = await calculateValuationForRequest('req-ambli-1', { bypassPaymentCheck: true });
     expect(res.reportStatus).toBe('COMPLETE');
     expect(res.valuation.estimatedMidpointLakhs).toBeGreaterThan(0);
     expect(res.methodEvaluations[0].status).toBe('QUALIFIED');
+    expect(res.valuation.confidenceLevel).toBe('MODERATE');
+  });
+
+  it('3c. 4 valid low-dispersion comparables -> HIGH confidence permitted', async () => {
+    mockDb.valuationRequest.findUnique.mockResolvedValue(baseRequest());
+    mockDb.propertyTransaction.findMany.mockResolvedValue([makeTxn('t1'), makeTxn('t2'), makeTxn('t3'), makeTxn('t4')]);
+    const res = await calculateValuationForRequest('req-ambli-1', { bypassPaymentCheck: true });
+    expect(res.reportStatus).toBe('COMPLETE');
+    expect(res.valuation.confidenceLevel).toBe('HIGH');
   });
 
   it('4. 2 records with one stale (> 24 months old) -> rejects stale record and abstains Sales Comparison', async () => {

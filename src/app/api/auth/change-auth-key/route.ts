@@ -7,6 +7,7 @@ import bcrypt from 'bcryptjs';
 import { changeAuthenticationKeySchema } from '@/lib/validation/schemas';
 import { rateLimitMiddleware } from '@/lib/security/rate-limit';
 import { createSecurityEvent, createAuditLog } from '@/lib/audit';
+import { recordUserTokenRevocation } from '@/lib/auth/jwt-revocation';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,6 +69,8 @@ export async function POST(req: NextRequest) {
         data: { revokedAt: new Date() },
       }),
     ]);
+
+    await recordUserTokenRevocation(user.id);
 
     const ipAddress = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || undefined;
     const userAgent = req.headers.get('user-agent') || undefined;

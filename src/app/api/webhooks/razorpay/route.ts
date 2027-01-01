@@ -79,6 +79,11 @@ export async function POST(req: NextRequest) {
           }
 
           // Confirm payment amount & currency
+          const valCurrency = paymentEntity.currency ? String(paymentEntity.currency).toUpperCase() : 'INR';
+          if (valCurrency !== 'INR') {
+            console.error('[Razorpay Webhook] Currency mismatch:', { expected: 'INR', received: valCurrency });
+            return NextResponse.json({ error: 'Currency mismatch' }, { status: 400 });
+          }
           if (valRequest.payment?.amountPaise && amountPaise !== valRequest.payment.amountPaise) {
             console.error('[Razorpay Webhook] Amount mismatch:', {
               expected: valRequest.payment.amountPaise,
@@ -191,18 +196,38 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        // Otherwise, update Concierge payment table record
-        const payment = await db.payment.findFirst({
-          where: {
-            OR: [
-              { providerOrderId: orderId },
-              { providerRef: paymentId },
-              ...(taskId ? [{ taskId }] : []),
-            ],
-          },
-        });
+        // Otherwise, update Concierge / Membership payment table record with amount, currency & order binding checks
+        const lookupClauses = [
+          ...(orderId ? [{ providerOrderId: orderId }] : []),
+          ...(paymentId ? [{ providerRef: paymentId }] : []),
+          ...(!orderId && !paymentId && taskId ? [{ taskId }] : []),
+        ];
+        const payment =
+          lookupClauses.length > 0
+            ? await db.payment.findFirst({ where: { OR: lookupClauses } })
+            : null;
 
-        if (payment && payment.status !== 'CAPTURED') {
+        const receivedCurrency = paymentEntity.currency ? String(paymentEntity.currency).toUpperCase() : 'INR';
+        if (payment && payment.currency && receivedCurrency !== payment.currency.toUpperCase()) {
+          console.error('[Razorpay Webhook] Payment currency mismatch:', {
+            expected: payment.currency,
+            received: receivedCurrency,
+            orderId,
+          });
+          return NextResponse.json({ error: 'Payment currency mismatch' }, { status: 400 });
+        }
+
+        if (payment && typeof amountPaise === 'number' && payment.amount !== amountPaise) {
+          console.error('[Razorpay Webhook] Payment amount mismatch:', {
+            expected: payment.amount,
+            received: amountPaise,
+            orderId,
+          });
+          return NextResponse.json({ error: 'Payment amount mismatch' }, { status: 400 });
+        }
+
+        const wasAlreadyCaptured = payment?.status === 'CAPTURED';
+        if (payment && !wasAlreadyCaptured && payment.status !== 'REFUNDED') {
           await db.payment.update({
             where: { id: payment.id },
             data: {
@@ -212,8 +237,12 @@ export async function POST(req: NextRequest) {
           });
         }
 
-        // Handle Membership Subscription Payment
-        if (notes.type === 'MEMBERSHIP_SUBSCRIPTION' || notes.planId) {
+        // Handle Membership Subscription Payment (idempotent: never double-extend renewal on duplicate webhook)
+        if (
+          !wasAlreadyCaptured &&
+          payment?.status !== 'REFUNDED' &&
+          (notes.type === 'MEMBERSHIP_SUBSCRIPTION' || notes.planId)
+        ) {
           const planName = notes.planName || (notes.planId ? notes.planId.toUpperCase() : 'SELECT');
           const customerId = notes.customerId;
           const userId = notes.userId;
@@ -314,16 +343,16 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        const payment = await db.payment.findFirst({
-          where: {
-            OR: [
-              { providerOrderId: orderId },
-              { providerRef: paymentId },
-            ],
-          },
-        });
+        const failLookupClauses = [
+          ...(orderId ? [{ providerOrderId: orderId }] : []),
+          ...(paymentId ? [{ providerRef: paymentId }] : []),
+        ];
+        const payment =
+          failLookupClauses.length > 0
+            ? await db.payment.findFirst({ where: { OR: failLookupClauses } })
+            : null;
 
-        if (payment) {
+        if (payment && payment.status !== 'CAPTURED' && payment.status !== 'REFUNDED') {
           await db.payment.update({
             where: { id: payment.id },
             data: {
@@ -334,18 +363,24 @@ export async function POST(req: NextRequest) {
         }
 
         if (taskId) {
-          await db.task.update({
+          const existingTask = await db.task.findUnique({
             where: { id: taskId },
-            data: { paymentStatus: 'FAILED' },
+            select: { paymentStatus: true },
           });
+          if (existingTask && existingTask.paymentStatus !== 'CAPTURED' && existingTask.paymentStatus !== 'REFUNDED') {
+            await db.task.update({
+              where: { id: taskId },
+              data: { paymentStatus: 'FAILED' },
+            });
 
-          await appendTaskEvent({
-            taskId,
-            eventType: 'PAYMENT_FAILED',
-            actorRole: 'SYSTEM',
-            message: `Payment attempt failed: ${failureReason}`,
-            data: { paymentId, failureReason },
-          });
+            await appendTaskEvent({
+              taskId,
+              eventType: 'PAYMENT_FAILED',
+              actorRole: 'SYSTEM',
+              message: `Payment attempt failed: ${failureReason}`,
+              data: { paymentId, failureReason },
+            });
+          }
         }
       }
     }
@@ -553,6 +588,21 @@ export async function POST(req: NextRequest) {
         });
 
         if (payment) {
+          // Idempotent refund handling: ignore duplicate refund.processed for already-refunded payment
+          if (payment.status === 'REFUNDED' && payment.refundRef === refundRef) {
+            return NextResponse.json({
+              success: true,
+              alreadyProcessed: true,
+              refundRef,
+            });
+          }
+          if (payment.status === 'REFUNDED') {
+            return NextResponse.json(
+              { error: 'Payment is already refunded.' },
+              { status: 409 }
+            );
+          }
+
           await db.payment.update({
             where: { id: payment.id },
             data: {
@@ -626,6 +676,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ received: true });
   } catch (err: any) {
     console.error('[Razorpay Webhook Error]', err);
-    return NextResponse.json({ error: err.message || 'Webhook processing failed' }, { status: 500 });
+    return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
   }
 }

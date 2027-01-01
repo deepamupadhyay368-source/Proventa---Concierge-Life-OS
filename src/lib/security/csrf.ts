@@ -7,12 +7,33 @@ import { NextRequest, NextResponse } from 'next/server';
  * from legitimate PROVENTA domains, preventing Cross-Site Request Forgery.
  */
 
-const ALLOWED_ORIGINS = new Set([
+const BASE_ALLOWED_ORIGINS = [
   'https://proventa.in',
   'https://www.proventa.in',
+  'https://app.proventa.in',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
-]);
+];
+
+function getAllowedOrigins(): Set<string> {
+  const allowed = new Set(BASE_ALLOWED_ORIGINS);
+  for (const raw of [process.env.NEXTAUTH_URL, process.env.AUTH_URL, process.env.NEXT_PUBLIC_APP_URL]) {
+    if (!raw) continue;
+    try {
+      allowed.add(new URL(raw).origin);
+    } catch {
+      // Ignore malformed env URL
+    }
+  }
+  if (process.env.VERCEL_URL) {
+    try {
+      allowed.add(new URL(`https://${process.env.VERCEL_URL}`).origin);
+    } catch {
+      // Ignore malformed VERCEL_URL
+    }
+  }
+  return allowed;
+}
 
 export function validateOrigin(req: NextRequest): boolean {
   // Safe HTTP read methods are exempt
@@ -28,22 +49,13 @@ export function validateOrigin(req: NextRequest): boolean {
 
   const origin = req.headers.get('origin');
   const referer = req.headers.get('referer');
-
-  // If environment specifies an explicit base URL, add it to allowed origins
-  if (process.env.NEXTAUTH_URL) {
-    try {
-      const parsed = new URL(process.env.NEXTAUTH_URL);
-      ALLOWED_ORIGINS.add(parsed.origin);
-    } catch {
-      // Invalid URL in env ignored
-    }
-  }
+  const allowedOrigins = getAllowedOrigins();
 
   // 1. Origin header check
   if (origin) {
     try {
       const parsedOrigin = new URL(origin).origin;
-      return ALLOWED_ORIGINS.has(parsedOrigin);
+      return allowedOrigins.has(parsedOrigin);
     } catch {
       return false;
     }
@@ -53,7 +65,7 @@ export function validateOrigin(req: NextRequest): boolean {
   if (referer) {
     try {
       const parsedReferer = new URL(referer).origin;
-      return ALLOWED_ORIGINS.has(parsedReferer);
+      return allowedOrigins.has(parsedReferer);
     } catch {
       return false;
     }

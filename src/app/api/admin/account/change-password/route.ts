@@ -5,6 +5,7 @@ import { hashPassword, verifyPassword } from '@/lib/auth/password';
 import { changePasswordSchema } from '@/lib/validation/schemas';
 import { checkRateLimitAsync } from '@/lib/security/rate-limit';
 import { createAuditLog, createSecurityEvent } from '@/lib/audit';
+import { recordUserTokenRevocation } from '@/lib/auth/jwt-revocation';
 
 export const dynamic = 'force-dynamic';
 
@@ -88,11 +89,8 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Invalidate existing sessions
-    await db.session.updateMany({
-      where: { userId: user.id, revokedAt: null },
-      data: { revokedAt: new Date() },
-    });
+    // Invalidate existing DB sessions AND issued JWTs (revocation TTL >= JWT maxAge)
+    await recordUserTokenRevocation(user.id);
 
     // Log the security event and audit trail (NEVER log plaintext passwords or hashes)
     await createAuditLog({

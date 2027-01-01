@@ -64,8 +64,8 @@ export function evaluateFinancialOwnershipCosts(
   findings.push(`Estimated Monthly Society Maintenance Reserve: ₹${estimatedMonthlyMaintenance.toLocaleString('en-IN')} / month (₹${annualMaintenance.toLocaleString('en-IN')} / year).`);
   findings.push(`Total Annual Recurring Ownership Overhead: ₹${annualRecurringOwnershipCost.toLocaleString('en-IN')} / year.`);
 
-  limitations.push('Ownership costs and statutory transfer taxes are separate financial liabilities; they are NOT deducted from fair market value.');
-  limitations.push('Female purchasers qualify for full stamp duty concession (0.00% duty, ₹0 basic stamp duty liability under Gujarat revenue guidelines).');
+  limitations.push('Ownership costs and statutory transfer taxes are indicative separate financial liabilities; they are NOT deducted from fair market value.');
+  limitations.push('Gujarat stamp duty and registration charges (including any female-purchaser concession) must be verified against current official IGR Gujarat notifications before execution.');
 
   const costSummary: OwnershipCostSummary = {
     estimatedFairMarketValueLakhs: estimatedMarketValueLakhs,
@@ -99,18 +99,18 @@ export function evaluateFinancialOwnershipCosts(
     verifiedEvidenceCount: 3,
     sourceReferences: [
       {
-        sourceName: 'Gujarat Stamp Act (Schedule I, Article 20) & Registration Rules',
+        sourceName: 'Gujarat Stamp Act (Schedule I, Article 20) & Registration Rules (Indicative Schedule)',
         sourceType: 'STATUTORY_REVENUE_REGULATION',
-        documentRef: 'GUJ-STAMP-ACT-2026',
+        documentRef: 'GUJ-STAMP-ACT-INDICATIVE',
         retrievalDate: '2026-04-01',
-        verified: true,
+        verified: false,
       },
       {
-        sourceName: 'Ahmedabad Municipal Corporation (AMC) Property Tax Assessment Guidelines',
+        sourceName: 'Ahmedabad Municipal Corporation (AMC) Property Tax Guidelines (Indicative Estimate)',
         sourceType: 'MUNICIPAL_TAX_SCHEDULE',
-        documentRef: 'AMC-TAX-FY2026-27',
+        documentRef: 'AMC-TAX-INDICATIVE',
         retrievalDate: '2026-04-01',
-        verified: true,
+        verified: false,
       },
     ],
     lastVerifiedAt: new Date().toISOString(),

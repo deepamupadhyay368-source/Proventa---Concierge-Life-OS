@@ -185,6 +185,12 @@ export function RiskIndicator({
   );
 }
 
+const ENUM_DISPLAY_LABELS: Record<string, string> = {
+  INSUFFICIENT_DATA: 'Insufficient Data',
+  INSUFFICIENT_EVIDENCE: 'Insufficient Evidence',
+  NOT_AVAILABLE: 'Not Available',
+};
+
 export function MetricDisplay({
   label,
   value,
@@ -213,10 +219,16 @@ export function MetricDisplay({
       ? 'border-t-2 border-t-[#9E3B3B]'
       : '';
 
+  const formattedValue =
+    typeof value === 'string' && ENUM_DISPLAY_LABELS[value]
+      ? ENUM_DISPLAY_LABELS[value]
+      : value;
+  const isEnumLabel = typeof value === 'string' && Boolean(ENUM_DISPLAY_LABELS[value]);
+
   return (
     <div
       className={cn(
-        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[2px] p-4 sm:p-5 flex flex-col justify-between gap-2.5 shadow-[0_1px_2px_rgba(29,27,24,0.03)]',
+        'bg-[#FCFBF7] border border-[#DDD5C5] rounded-[2px] p-4 sm:p-5 flex flex-col justify-between gap-2.5 shadow-[0_1px_2px_rgba(29,27,24,0.03)] min-w-0',
         accentBorder,
         className,
       )}
@@ -227,8 +239,14 @@ export function MetricDisplay({
         </span>
         {badge}
       </div>
-      <div className="font-editorial tabular-nums text-xl sm:text-2xl font-normal text-[#1D1B18] tracking-tight leading-snug break-words">
-        {value}
+      <div
+        className={cn(
+          'tabular-nums font-normal text-[#1D1B18] tracking-tight leading-snug',
+          isEnumLabel ? 'text-base sm:text-lg font-medium' : 'text-xl sm:text-2xl',
+        )}
+        title={typeof value === 'string' ? value : undefined}
+      >
+        {formattedValue}
       </div>
       {subtext && <p className="text-xs text-[#615B52] leading-snug">{subtext}</p>}
     </div>
@@ -289,11 +307,11 @@ export function ExecutiveBanner({
       {metrics && metrics.length > 0 && (
         <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {metrics.map((m) => (
-            <div key={m.label} className="space-y-0.5">
+            <div key={m.label} className="space-y-0.5 min-w-0">
               <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#DDD5C5]/80">
                 {m.label}
               </div>
-              <div className="text-base sm:text-lg font-mono font-semibold text-[#FCFBF7] tabular-nums">
+              <div className="text-sm sm:text-lg font-mono font-semibold text-[#FCFBF7] tabular-nums whitespace-nowrap">
                 {m.value}
               </div>
             </div>
@@ -361,13 +379,21 @@ export function DataTable({
   return (
     <div
       className={cn(
-        'w-full overflow-x-auto bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px]',
+        'w-full bg-[#FCFBF7] border border-[#DDD5C5] rounded-[4px]',
         className,
       )}
     >
-      <table className="w-full text-left border-collapse text-sm text-[#1D1B18]">
-        {children}
-      </table>
+      <div
+        className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#615B52] border-b border-[#DDD5C5] text-right"
+        aria-hidden="true"
+      >
+        Swipe table &rarr;
+      </div>
+      <div className="w-full overflow-x-auto">
+        <table className="w-full text-left border-collapse text-sm text-[#1D1B18]">
+          {children}
+        </table>
+      </div>
     </div>
   );
 }

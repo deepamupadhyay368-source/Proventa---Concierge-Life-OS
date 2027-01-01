@@ -181,6 +181,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: false, error: 'Unrecognized administrative action' }, { status: 400 });
   } catch (error: any) {
     console.error('Admin valuation action error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }

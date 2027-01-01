@@ -1,0 +1,3 @@
+# Enforce POSIX LF line endings for shell scripts and SQL utilities
+*.sh text eol=lf
+*.sql text eol=lf

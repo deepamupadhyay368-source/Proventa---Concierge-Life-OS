@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAuth } from '@/lib/auth/session';
+import { isAppError } from '@/lib/errors';
 import { trackEvent } from '@/lib/analytics';
 
 export async function GET(req: NextRequest) {
@@ -74,7 +75,7 @@ export async function GET(req: NextRequest) {
         generatedAt: new Date().toISOString(),
         proventaVersion: '2.0-wave1',
         regulatoryStandard: 'Digital Personal Data Protection Act (DPDP) 2023',
-        description: 'Complete Personal Data Archive & Audit History for Proventa Concierge Life OS',
+        description: 'Complete Personal Data Archive & Audit History for PROVENTA Real Estate Value Intelligence',
       },
       user: fullUserData,
       requests,
@@ -108,6 +109,9 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Unauthorized' }, { status: 500 });
+    if (isAppError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    }
+    return NextResponse.json({ error: 'Export failed' }, { status: 500 });
   }
 }

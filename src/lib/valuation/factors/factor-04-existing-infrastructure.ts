@@ -71,7 +71,7 @@ export function evaluateExistingInfrastructure(context: ValuationContextInput): 
     valuationImpactType: 'DIRECT_ADJUSTMENT',
     valuationImpact: {
       adjustmentPercent,
-      rationale: `Existing civic and transit infrastructure adds an empirically validated +${adjustmentPercent}% convenience factor.`,
+      rationale: `Indicative contextual infrastructure indicator (${adjustmentPercent}% reference score; not applied as a measured monetary valuation adjustment).`,
     },
     confidenceContribution: 80,
     limitations,

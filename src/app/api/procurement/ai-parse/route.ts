@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error('Error parsing requirement:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to parse requirement' },
+      { success: false, error: 'Failed to parse requirement' },
       { status: 500 }
     );
   }

@@ -16,6 +16,7 @@
  */
 
 import crypto from 'node:crypto';
+import { resolveMalwareScannerConfig } from '@/lib/security/malware-scanner-adapter';
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 const BLOCKED_EXTENSIONS = new Set([
@@ -101,18 +102,35 @@ export async function scanDocumentForMalware(
     }
   }
 
-  // 3. External Antivirus Scanner (ClamAV / ICAP HTTP bridge) — FAIL-CLOSED BY DEFAULT (Phase 1 Gate)
+  // 3. External Antivirus Scanner (ClamAV / ICAP HTTP bridge) — FAIL-CLOSED BY DEFAULT (Phase 1 / Master 5.1)
   // Built-in EICAR + PDF active-content checks are NOT complete antivirus protection.
-  // Unless an operational external AV scanner URL is configured (or explicitly overridden for local testing),
-  // uploaded documents are quarantined fail-closed until an external AV scanner is operational.
+  // Uses the canonical malware-scanner configuration contract (PROVENTA_AV_SCANNER_URL) so route
+  // gates and pipeline scanning can never disagree. Conflicts, invalid URLs, or production bypass
+  // flags always fail closed.
+  const canonicalConfig = resolveMalwareScannerConfig(process.env);
+  if (
+    options?.externalScannerUrl === undefined &&
+    canonicalConfig.configurationErrors.length > 0
+  ) {
+    return {
+      status: 'QUARANTINED_SCANNER_UNAVAILABLE',
+      accessible: false,
+      scannerEngine: 'EXTERNAL_AV_CONFIG_INVALID_FAIL_CLOSED',
+      threatCode: 'EXTERNAL_AV_CONFIG_INVALID',
+    };
+  }
+
   const scannerUrl =
     options?.externalScannerUrl !== undefined
       ? options.externalScannerUrl
-      : process.env.VALUATION_AV_SCANNER_URL || null;
+      : canonicalConfig.scannerUrl;
+  const allowBuiltinOnly =
+    process.env.NODE_ENV !== 'production' &&
+    process.env.VALUATION_ALLOW_BUILTIN_INSPECTOR_ONLY === 'true';
   const requireExternal =
     options?.requireExternalAv !== undefined
       ? options.requireExternalAv
-      : process.env.VALUATION_ALLOW_BUILTIN_INSPECTOR_ONLY !== 'true';
+      : !allowBuiltinOnly;
 
   if (requireExternal && !scannerUrl) {
     return {
@@ -124,6 +142,25 @@ export async function scanDocumentForMalware(
   }
 
   if (scannerUrl) {
+    let parsedScannerUrl: URL;
+    try {
+      parsedScannerUrl = new URL(scannerUrl);
+    } catch {
+      return {
+        status: 'QUARANTINED_SCANNER_UNAVAILABLE',
+        accessible: false,
+        scannerEngine: 'EXTERNAL_AV_BRIDGE',
+        threatCode: 'SCANNER_INVALID_URL_FAIL_CLOSED',
+      };
+    }
+    if (parsedScannerUrl.protocol !== 'https:' || parsedScannerUrl.username || parsedScannerUrl.password) {
+      return {
+        status: 'QUARANTINED_SCANNER_UNAVAILABLE',
+        accessible: false,
+        scannerEngine: 'EXTERNAL_AV_BRIDGE',
+        threatCode: 'SCANNER_INVALID_URL_FAIL_CLOSED',
+      };
+    }
     const fetcher = options?.fetchImpl ?? fetch;
     try {
       const controller = new AbortController();

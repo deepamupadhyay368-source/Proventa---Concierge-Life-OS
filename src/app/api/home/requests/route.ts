@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
     }, { status: 201 });
   } catch (err: any) {
     return NextResponse.json(
-      { success: false, error: err.message || 'Internal server error creating service request.' },
+      { success: false, error: 'Internal server error creating service request.' },
       { status: 500 }
     );
   }

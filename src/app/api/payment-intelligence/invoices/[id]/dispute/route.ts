@@ -39,7 +39,7 @@ export async function POST(
     return NextResponse.json({ success: true, data: dispute }, { status: 201 });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to raise dispute' },
+      { success: false, error: 'Failed to raise dispute' },
       { status: 500 }
     );
   }
@@ -82,7 +82,7 @@ export async function PATCH(
     return NextResponse.json({ success: true, data: resolved });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to resolve dispute' },
+      { success: false, error: 'Failed to resolve dispute' },
       { status: 500 }
     );
   }

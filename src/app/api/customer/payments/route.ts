@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { getOrCreateCustomerProfile } from '@/lib/membership/entitlement';
+import { isAppError } from '@/lib/errors';
 
 export async function GET(req: NextRequest) {
   try {
@@ -82,9 +83,12 @@ export async function GET(req: NextRequest) {
       })),
     });
   } catch (error: any) {
+    if (isAppError(error)) {
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    }
     console.error('[GET /api/customer/payments]', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to fetch customer payments' },
+      { error: 'Failed to fetch customer payments' },
       { status: 500 }
     );
   }

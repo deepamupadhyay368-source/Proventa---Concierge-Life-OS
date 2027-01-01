@@ -27,7 +27,8 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const entityType = searchParams.get('entityType') as any;
     const entityId = searchParams.get('entityId') || undefined;
-    const limit = parseInt(searchParams.get('limit') || '50', 10);
+    const rawLimit = parseInt(searchParams.get('limit') || '50', 10);
+    const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 200) : 50;
 
     const logs = await db.evidenceAuditLog.findMany({
       where: {
@@ -46,7 +47,7 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     console.error('[API admin/evidence/audit-logs GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to list audit logs' },
+      { success: false, error: 'Failed to list audit logs' },
       { status: 500 }
     );
   }

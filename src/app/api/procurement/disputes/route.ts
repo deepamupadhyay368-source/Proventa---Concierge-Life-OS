@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, data: dispute }, { status: 201 });
   } catch (error: any) {
     console.error('[Procurement Disputes POST]', error);
-    return NextResponse.json({ success: false, error: error.message || 'Failed to raise dispute' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Failed to raise dispute' }, { status: 500 });
   }
 }
 
@@ -133,6 +133,6 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     console.error('[Procurement Disputes PATCH]', error);
-    return NextResponse.json({ success: false, error: error.message || 'Failed to update dispute' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Failed to update dispute' }, { status: 500 });
   }
 }

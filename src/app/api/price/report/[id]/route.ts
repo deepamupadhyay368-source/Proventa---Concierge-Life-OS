@@ -385,7 +385,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   } catch (error: any) {
     console.error('Error generating free valuation report:', error);
     return jsonResponse(
-      { success: false, error: error.message || 'Failed to generate valuation report.' },
+      { success: false, error: 'Failed to generate valuation report.' },
       { status: 500 }
     );
   }

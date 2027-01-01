@@ -31,7 +31,7 @@ export async function GET(
   } catch (error: any) {
     console.error('[API payment-intelligence/invoices/[id] GET]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to fetch invoice' },
+      { success: false, error: 'Failed to fetch invoice' },
       { status: 500 }
     );
   }
@@ -82,7 +82,7 @@ export async function PATCH(
   } catch (error: any) {
     console.error('[API payment-intelligence/invoices/[id] PATCH]', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to update invoice' },
+      { success: false, error: 'Failed to update invoice' },
       { status: 500 }
     );
   }

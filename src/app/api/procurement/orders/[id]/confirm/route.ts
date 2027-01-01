@@ -106,7 +106,7 @@ export async function POST(
   } catch (error: any) {
     console.error('Error confirming delivery receipt:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to confirm receipt' },
+      { success: false, error: 'Failed to confirm receipt' },
       { status: 500 }
     );
   }

@@ -136,7 +136,7 @@ export default function InvestmentIntelligencePage() {
               e.preventDefault();
               runModel();
             }}
-            className="rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5 lg:col-span-4"
+            className="min-w-0 rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5 lg:col-span-4"
           >
             <div className="flex items-center gap-2 border-b border-[#DDE2DB] pb-3">
               <Sliders className="h-4 w-4 text-[#173C32]" />
@@ -153,127 +153,127 @@ export default function InvestmentIntelligencePage() {
                   className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
                 />
               </div>
-              <div className="grid grid-cols-3 gap-2">
-                <div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Stamp Duty %</label>
                   <input
                     type="number"
                     step="0.1"
                     value={inputs.stampDutyPercent}
                     onChange={(e) => setInputs({ ...inputs, stampDutyPercent: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Reg. %</label>
                   <input
                     type="number"
                     step="0.1"
                     value={inputs.registrationPercent}
                     onChange={(e) => setInputs({ ...inputs, registrationPercent: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Brokerage %</label>
                   <input
                     type="number"
                     step="0.1"
                     value={inputs.brokeragePercent}
                     onChange={(e) => setInputs({ ...inputs, brokeragePercent: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Monthly Rent (INR)</label>
                   <input
                     type="number"
                     value={inputs.monthlyRentRupees}
                     onChange={(e) => setInputs({ ...inputs, monthlyRentRupees: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Vacancy %</label>
                   <input
                     type="number"
                     step="0.5"
                     value={inputs.vacancyRatePercent}
                     onChange={(e) => setInputs({ ...inputs, vacancyRatePercent: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Annual Maint. (INR)</label>
                   <input
                     type="number"
                     value={inputs.annualMaintenanceRupees}
                     onChange={(e) => setInputs({ ...inputs, annualMaintenanceRupees: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Renovation (INR)</label>
                   <input
                     type="number"
                     value={inputs.renovationCostRupees}
                     onChange={(e) => setInputs({ ...inputs, renovationCostRupees: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-2">
-                <div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="min-w-0">
                   <label className="text-[#68736D]">LTV %</label>
                   <input
                     type="number"
                     value={inputs.loanToValuePercent}
                     onChange={(e) => setInputs({ ...inputs, loanToValuePercent: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Interest %</label>
                   <input
                     type="number"
                     step="0.05"
                     value={inputs.interestRatePercent}
                     onChange={(e) => setInputs({ ...inputs, interestRatePercent: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Tenure (Y)</label>
                   <input
                     type="number"
                     value={inputs.loanTenureYears}
                     onChange={(e) => setInputs({ ...inputs, loanTenureYears: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-2.5 py-2 font-mono text-[#263238]"
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Hold Period (Years)</label>
                   <input
                     type="number"
                     value={inputs.holdingPeriodYears}
                     onChange={(e) => setInputs({ ...inputs, holdingPeriodYears: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="text-[#68736D]">Appreciation %/yr</label>
                   <input
                     type="number"
                     step="0.5"
                     value={inputs.annualAppreciationPercent}
                     onChange={(e) => setInputs({ ...inputs, annualAppreciationPercent: Number(e.target.value) })}
-                    className="mt-1 w-full rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
+                    className="mt-1 w-full min-w-0 rounded border border-[#DDE2DB] bg-[#F7F7F2] px-3 py-2 font-mono text-[#263238]"
                   />
                 </div>
               </div>
@@ -290,7 +290,7 @@ export default function InvestmentIntelligencePage() {
           </form>
 
           {/* Right Output Panel */}
-          <div className="space-y-6 lg:col-span-8">
+          <div className="min-w-0 space-y-6 lg:col-span-8">
             {error && (
               <div className="rounded-xs border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
                 {error}
@@ -340,7 +340,7 @@ export default function InvestmentIntelligencePage() {
                 </div>
 
                 {/* 3-Scenario Matrix */}
-                <div className="rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5">
+                <div className="min-w-0 rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-[#263238]">
                     <TrendingUp className="h-4 w-4 text-[#173C32]" />
                     Conservative / Base / Optimistic Scenarios
@@ -381,7 +381,7 @@ export default function InvestmentIntelligencePage() {
 
                 {/* Sensitivity Matrix + 6-Factor Scorecard */}
                 <div className="grid gap-4 md:grid-cols-2">
-                  <div className="rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5">
+                  <div className="min-w-0 rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5">
                     <h3 className="flex items-center gap-2 text-sm font-semibold text-[#263238]">
                       <BarChart3 className="h-4 w-4 text-[#173C32]" />
                       6-Parameter Sensitivity Matrix
@@ -405,7 +405,7 @@ export default function InvestmentIntelligencePage() {
                     </div>
                   </div>
 
-                  <div className="rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5">
+                  <div className="min-w-0 rounded-xs border border-[#DDE2DB] bg-[#FFFFFF] p-5">
                     <h3 className="flex items-center gap-2 text-sm font-semibold text-[#263238]">
                       <Gauge className="h-4 w-4 text-[#173C32]" />
                       6-Factor Transparent Scorecard
