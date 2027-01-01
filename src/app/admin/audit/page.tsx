@@ -12,22 +12,22 @@ export default function AdminAuditPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#DDE2DB] pb-4">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
+      <div className="border-b border-[#1E2736] pb-4">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-[#C8A96E] font-bold">
           System Integrity
         </span>
-        <h1 className="font-display text-2xl font-bold text-[#263238]">
+        <h1 className="font-display text-2xl font-bold text-[#F4EFE6]">
           System Audit & Verification Trail
         </h1>
-        <p className="text-xs text-[#68736D] mt-1">
+        <p className="text-xs text-[#C4BCB0] mt-1">
           Immutable audit record of all dataset ingestions, valuation calibrations, and administrative modifications.
         </p>
       </div>
 
-      <div className="bg-white border border-[#DDE2DB] overflow-hidden">
+      <div className="bg-[#111722] border border-[#1E2736] overflow-hidden">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] text-[#263238]">
+            <tr className="bg-[#0D131D] border-b border-[#1E2736] text-[#F4EFE6]">
               <th className="p-3.5 font-bold uppercase tracking-wider font-mono">Audit ID</th>
               <th className="p-3.5 font-bold uppercase tracking-wider font-mono">Timestamp</th>
               <th className="p-3.5 font-bold uppercase tracking-wider">Admin User</th>
@@ -36,16 +36,16 @@ export default function AdminAuditPage() {
               <th className="p-3.5 font-bold uppercase tracking-wider">Result</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DDE2DB]/50 font-mono text-[11px]">
+          <tbody className="divide-y divide-[#1E2736]/50 font-mono text-[11px]">
             {auditLogs.map((log) => (
-              <tr key={log.id} className="hover:bg-[#EEF0EA]/40 transition-colors">
-                <td className="p-3.5 font-bold text-[#263238]">{log.id}</td>
-                <td className="p-3.5 text-[#68736D]">{log.timestamp}</td>
-                <td className="p-3.5 font-sans font-medium text-[#263238]">{log.admin}</td>
-                <td className="p-3.5 text-[#173C32] font-bold">{log.action}</td>
-                <td className="p-3.5 font-sans text-[#263238]">{log.target}</td>
+              <tr key={log.id} className="hover:bg-[#161E2B]/40 transition-colors">
+                <td className="p-3.5 font-bold text-[#F4EFE6]">{log.id}</td>
+                <td className="p-3.5 text-[#C4BCB0]">{log.timestamp}</td>
+                <td className="p-3.5 font-sans font-medium text-[#F4EFE6]">{log.admin}</td>
+                <td className="p-3.5 text-[#C8A96E] font-bold">{log.action}</td>
+                <td className="p-3.5 font-sans text-[#F4EFE6]">{log.target}</td>
                 <td className="p-3.5 font-sans">
-                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300 font-mono font-bold text-[10px]">
+                  <span className="px-2 py-0.5 bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 font-mono font-bold text-[10px]">
                     {log.status}
                   </span>
                 </td>

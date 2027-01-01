@@ -43,11 +43,11 @@ export default function FaqPage() {
       
       {/* Header */}
       <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#173C32] bg-[#173C32]/10 px-3 py-1 rounded-[3px] border border-[#173C32]/20">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#C8A96E] bg-[#C8A96E]/10 px-3 py-1 rounded-[3px] border border-[#C8A96E]/20">
           Frequently Asked Questions
         </span>
-        <h1 className="text-4xl font-bold text-[#263238]">Common Questions Answered</h1>
-        <p className="text-stone-600 text-sm">
+        <h1 className="text-4xl font-bold text-[#F4EFE6]">Common Questions Answered</h1>
+        <p className="text-[#C4BCB0] text-sm">
           Everything you need to know about PROVENTA Home memberships, service coverage, and technician standards.
         </p>
       </div>
@@ -55,12 +55,12 @@ export default function FaqPage() {
       {/* FAQ list */}
       <div className="space-y-4">
         {faqs.map((faq, idx) => (
-          <div key={idx} className="bg-white rounded-2xl p-6 sm:p-7 border border-[#DDE2DB] shadow-xs space-y-2.5">
-            <h3 className="font-bold text-base text-[#263238] flex items-start gap-2">
-              <span className="text-[#173C32] font-mono text-sm shrink-0">Q.</span>
+          <div key={idx} className="bg-[#111722] rounded-2xl p-6 sm:p-7 border border-[#1E2736] shadow-xs space-y-2.5">
+            <h3 className="font-bold text-base text-[#F4EFE6] flex items-start gap-2">
+              <span className="text-[#C8A96E] font-mono text-sm shrink-0">Q.</span>
               <span>{faq.q}</span>
             </h3>
-            <p className="text-xs sm:text-sm text-stone-600 pl-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#C4BCB0] pl-6 leading-relaxed">
               {faq.a}
             </p>
           </div>
@@ -68,14 +68,14 @@ export default function FaqPage() {
       </div>
 
       {/* Contact box */}
-      <div className="bg-[#F7F7F2] rounded-2xl p-6 sm:p-8 border border-[#DDE2DB] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-[#0A0E14] rounded-2xl p-6 sm:p-8 border border-[#1E2736] flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h4 className="font-bold text-base text-[#263238]">Still have questions?</h4>
-          <p className="text-xs text-stone-600">Our Ahmedabad support team is available 24/7 to assist you.</p>
+          <h4 className="font-bold text-base text-[#F4EFE6]">Still have questions?</h4>
+          <p className="text-xs text-[#C4BCB0]">Our Ahmedabad support team is available 24/7 to assist you.</p>
         </div>
         <Link
           href="/contact"
-          className="bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
+          className="bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold px-5 py-2.5 rounded-xl transition shadow-xs shrink-0"
         >
           Contact Our Concierge
         </Link>

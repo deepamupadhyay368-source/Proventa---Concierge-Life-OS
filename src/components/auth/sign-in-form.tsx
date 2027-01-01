@@ -189,7 +189,7 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
       {error && (
         <div
           role="alert"
-          className="p-3.5 bg-[#B44343]/10 border border-[#B44343]/30 text-xs text-[#B44343] font-medium rounded-[3px]"
+          className="p-3.5 bg-[#B44343]/10 border border-[#B44343]/30 text-xs text-rose-300 font-medium rounded-[3px]"
         >
           {error}
         </div>
@@ -199,7 +199,7 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
       <form onSubmit={handlePassKeySubmit} className="space-y-4">
         {/* Email Address */}
         <div className="space-y-1.5">
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#F4EFE6] font-semibold">
             Registered Email
           </label>
           <div className="relative">
@@ -211,21 +211,21 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
               required
               name="email"
               autoComplete="email"
-              className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-sm text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
             />
-            <Mail className="w-4 h-4 text-[#68736D] absolute right-3 top-3 pointer-events-none" />
+            <Mail className="w-4 h-4 text-[#C4BCB0] absolute right-3 top-3 pointer-events-none" />
           </div>
         </div>
 
         {/* 12-Digit Numeric Pass Key */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#263238] font-semibold">
+            <label className="block text-[11px] font-mono uppercase tracking-wider text-[#F4EFE6] font-semibold">
               12-Digit PROVENTA Pass Key
             </label>
             <Link
               href="/recover-passkey"
-              className="text-[10px] font-mono uppercase text-[#173C32] hover:underline font-semibold"
+              className="text-[10px] font-mono uppercase text-[#C8A96E] hover:underline font-semibold"
             >
               Forgot Pass Key?
             </Link>
@@ -241,11 +241,11 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
               required
               name="passKey"
               autoComplete="one-time-code"
-              className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none font-mono font-semibold text-sm tracking-widest text-[#263238] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none font-mono font-semibold text-sm tracking-widest text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
             />
-            <KeyRound className="w-4 h-4 text-[#B59A70] absolute right-3 top-3 pointer-events-none" />
+            <KeyRound className="w-4 h-4 text-[#C8A96E] absolute right-3 top-3 pointer-events-none" />
           </div>
-          <p className="text-[10px] font-mono text-[#68736D]">
+          <p className="text-[10px] font-mono text-[#C4BCB0]">
             Enter the 12-digit numeric Pass Key established during registration.
           </p>
         </div>
@@ -254,22 +254,22 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full h-10 bg-[#173C32] text-[#FFFFFF] hover:bg-[#102B24] font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-[3px]"
+          className="w-full h-10 bg-[#C8A96E] text-[#0A0E14] hover:bg-[#D9BC84] font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-[3px]"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
               <span>Sign In</span>
-              <ArrowRight className="h-4 w-4 text-[#B59A70]" />
+              <ArrowRight className="h-4 w-4 text-[#C8A96E]" />
             </>
           )}
         </button>
       </form>
 
       {/* Account Links & Recovery Actions */}
-      <div className="pt-3 border-t border-[#DDE2DB] flex flex-col gap-2.5 text-center text-xs font-mono">
-        <div className="flex items-center justify-between text-[#68736D]">
+      <div className="pt-3 border-t border-[#1E2736] flex flex-col gap-2.5 text-center text-xs font-mono">
+        <div className="flex items-center justify-between text-[#C4BCB0]">
           <span>Need a new account?</span>
           <Link
             href={
@@ -277,40 +277,40 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
                 ? `/sign-up?callbackUrl=${encodeURIComponent(callbackUrl)}`
                 : '/sign-up'
             }
-            className="text-[#173C32] hover:underline font-semibold"
+            className="text-[#C8A96E] hover:underline font-semibold"
           >
             Create Account &rarr;
           </Link>
         </div>
-        <div className="flex items-center justify-between text-[#68736D]">
+        <div className="flex items-center justify-between text-[#C4BCB0]">
           <span>Lost your 12-digit key?</span>
-          <Link href="/recover-passkey" className="text-[#68736D] hover:text-[#173C32] hover:underline">
+          <Link href="/recover-passkey" className="text-[#C4BCB0] hover:text-[#C8A96E] hover:underline">
             Recover Pass Key &rarr;
           </Link>
         </div>
       </div>
 
       {/* Alternative Credentials Collapsible */}
-      <div className="pt-3 border-t border-[#DDE2DB]">
+      <div className="pt-3 border-t border-[#1E2736]">
         <button
           type="button"
           onClick={() => setShowAlternative(!showAlternative)}
-          className="w-full flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#68736D] hover:text-[#263238] py-1"
+          className="w-full flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#C4BCB0] hover:text-[#F4EFE6] py-1"
         >
           <span>Administrative Sign-In (Password / Phone)</span>
           {showAlternative ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
         </button>
 
         {showAlternative && (
-          <div className="mt-3 space-y-4 pt-3 border-t border-[#DDE2DB]">
+          <div className="mt-3 space-y-4 pt-3 border-t border-[#1E2736]">
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => setAltMethod('password')}
                 className={`flex-1 py-1.5 font-mono text-[10px] uppercase tracking-wider border rounded-[3px] ${
                   altMethod === 'password'
-                    ? 'border-[#173C32] text-[#173C32] bg-[#EEF0EA] font-semibold'
-                    : 'border-[#DDE2DB] text-[#68736D]'
+                    ? 'border-[#C8A96E] text-[#C8A96E] bg-[#0D131D] font-semibold'
+                    : 'border-[#1E2736] text-[#C4BCB0]'
                 }`}
               >
                 Password
@@ -320,8 +320,8 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
                 onClick={() => setAltMethod('phone')}
                 className={`flex-1 py-1.5 font-mono text-[10px] uppercase tracking-wider border rounded-[3px] ${
                   altMethod === 'phone'
-                    ? 'border-[#173C32] text-[#173C32] bg-[#EEF0EA] font-semibold'
-                    : 'border-[#DDE2DB] text-[#68736D]'
+                    ? 'border-[#C8A96E] text-[#C8A96E] bg-[#0D131D] font-semibold'
+                    : 'border-[#1E2736] text-[#C4BCB0]'
                 }`}
               >
                 Phone OTP
@@ -336,12 +336,12 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Account Password"
                   required
-                  className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-xs text-[#263238] rounded-[3px]"
+                  className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-xs text-[#F4EFE6] rounded-[3px]"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-10 bg-[#173C32] hover:bg-[#102B24] text-white font-mono text-xs uppercase font-semibold transition-colors rounded-[3px]"
+                  className="w-full h-10 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] font-mono text-xs uppercase font-semibold transition-colors rounded-[3px]"
                 >
                   Sign In with Password
                 </button>
@@ -357,12 +357,12 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-xs text-[#263238] rounded-[3px]"
+                      className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-xs text-[#F4EFE6] rounded-[3px]"
                     />
                     <button
                       type="submit"
                       disabled={phoneLoading}
-                      className="w-full h-10 bg-[#173C32] hover:bg-[#102B24] text-white font-mono text-xs uppercase font-semibold transition-colors rounded-[3px]"
+                      className="w-full h-10 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] font-mono text-xs uppercase font-semibold transition-colors rounded-[3px]"
                     >
                       {phoneLoading ? 'Sending...' : 'Send SMS OTP'}
                     </button>
@@ -375,15 +375,15 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="6-digit OTP"
-                      className="w-full h-10 px-3.5 bg-[#FFFFFF] border border-[#DDE2DB] focus:border-[#173C32] focus:outline-none text-xs text-[#263238] text-center font-mono tracking-widest rounded-[3px]"
+                      className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-xs text-[#F4EFE6] text-center font-mono tracking-widest rounded-[3px]"
                     />
                     {devOtpHint && (
-                      <p className="text-[10px] font-mono text-[#173C32]">Development OTP: {devOtpHint}</p>
+                      <p className="text-[10px] font-mono text-[#C8A96E]">Development OTP: {devOtpHint}</p>
                     )}
                     <button
                       type="submit"
                       disabled={phoneLoading}
-                      className="w-full h-10 bg-[#173C32] hover:bg-[#102B24] text-white font-mono text-xs uppercase font-semibold transition-colors rounded-[3px]"
+                      className="w-full h-10 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] font-mono text-xs uppercase font-semibold transition-colors rounded-[3px]"
                     >
                       Verify OTP
                     </button>

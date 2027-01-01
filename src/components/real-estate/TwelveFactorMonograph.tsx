@@ -118,17 +118,17 @@ export function TwelveFactorMonograph({
   showCta = true,
 }: TwelveFactorMonographProps) {
   return (
-    <section className="bg-[#FAF8F3] border-t border-[#E2DDD3] py-16 lg:py-24">
+    <section className="bg-[#FAF8F3] border-t border-[#1E2736] py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#E2DDD3] pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#1E2736] pb-8">
           <div className="space-y-3 max-w-2xl">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#8C6D46] font-semibold">
               PROVENTA Real Estate Value Intelligence
             </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal tracking-tight text-[#1F2421]">
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal tracking-tight text-[#F4EFE6]">
               Twelve Core Factors Behind Every Property Valuation
             </h2>
-            <p className="text-sm sm:text-base text-[#5C645E] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#C4BCB0] leading-relaxed">
               Every appraisal synthesises physical specifications, Sub-Registrar deeds, statutory title checks,
               ownership costs, rental yield, and macro fundamentals into one evidence-backed valuation and investment dossier.
             </p>
@@ -144,7 +144,7 @@ export function TwelveFactorMonograph({
               </Link>
               <Link
                 href="/methodology"
-                className="px-6 py-3 border border-[#D4CEC2] bg-[#FFFFFF] hover:bg-[#F1EDE4] text-[#1F2421] text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+                className="px-6 py-3 border border-[#D4CEC2] bg-[#111722] hover:bg-[#F1EDE4] text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
               >
                 Full Methodology
               </Link>
@@ -152,11 +152,11 @@ export function TwelveFactorMonograph({
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E2DDD3] bg-[#FFFFFF]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#1E2736] bg-[#111722]">
           {PROVENTA_12_CORE_FACTORS.map((factor) => (
             <article
               key={factor.number}
-              className={`border-r border-b border-[#E2DDD3] ${
+              className={`border-r border-b border-[#1E2736] ${
                 compact ? 'p-6' : 'p-7 sm:p-8'
               } flex flex-col justify-between gap-4 hover:bg-[#FCFBF8] transition-colors`}
             >
@@ -169,10 +169,10 @@ export function TwelveFactorMonograph({
                     Factor {factor.number} &middot; {factor.pillar}
                   </span>
                 </div>
-                <h3 className="font-editorial text-xl text-[#1F2421] leading-snug">
+                <h3 className="font-editorial text-xl text-[#F4EFE6] leading-snug">
                   {factor.title}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#5C645E] leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#C4BCB0] leading-relaxed">
                   {factor.summary}
                 </p>
               </div>

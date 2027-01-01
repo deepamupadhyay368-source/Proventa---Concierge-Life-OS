@@ -181,7 +181,7 @@ export function ConciergeInbox() {
           <button
             onClick={() => fetchQueue(true)}
             disabled={refreshing}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E1E5E8] hover:bg-[#F7F7F2] text-xs font-mono text-[#1F2933] transition-all disabled:opacity-50 shadow-xs"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#111722] border border-[#E1E5E8] hover:bg-[#161E2B] text-xs font-mono text-[#1F2933] transition-all disabled:opacity-50 shadow-xs"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh Queue'}</span>
@@ -221,7 +221,7 @@ export function ConciergeInbox() {
       </div>
 
       {/* Filter and Search Toolbar */}
-      <div className="p-3.5 rounded-xl bg-white border border-[#E1E5E8] flex flex-col md:flex-row items-center justify-between gap-3 text-xs font-mono shadow-xs">
+      <div className="p-3.5 rounded-xl bg-[#111722] border border-[#E1E5E8] flex flex-col md:flex-row items-center justify-between gap-3 text-xs font-mono shadow-xs">
         <div className="relative w-full md:w-80">
           <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-[#A7B0B8]" />
           <input
@@ -229,7 +229,7 @@ export function ConciergeInbox() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search tasks, client name, phone..."
-            className="w-full bg-[#F7F7F2] border border-[#E1E5E8] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#1F2933] placeholder-[#A7B0B8] outline-none focus:border-[#1F2933] focus:bg-white"
+            className="w-full bg-[#0A0E14] border border-[#E1E5E8] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#1F2933] placeholder-[#A7B0B8] outline-none focus:border-[#1F2933] focus:bg-[#111722]"
           />
         </div>
 
@@ -238,7 +238,7 @@ export function ConciergeInbox() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-[#F7F7F2] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
+            className="bg-[#0A0E14] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
           >
             <option value="">All Categories</option>
             <option value="dining">Dining</option>
@@ -254,7 +254,7 @@ export function ConciergeInbox() {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="bg-[#F7F7F2] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
+            className="bg-[#0A0E14] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
           >
             <option value="">All Priorities</option>
             <option value="URGENT">Urgent</option>
@@ -267,7 +267,7 @@ export function ConciergeInbox() {
           <select
             value={assignedFilter}
             onChange={(e) => setAssignedFilter(e.target.value as any)}
-            className="bg-[#F7F7F2] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
+            className="bg-[#0A0E14] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
           >
             <option value="all">All Ownership</option>
             <option value="unassigned">Unassigned</option>
@@ -278,7 +278,7 @@ export function ConciergeInbox() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-[#F7F7F2] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
+            className="bg-[#0A0E14] border border-[#E1E5E8] text-[#1F2933] rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#1F2933]"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -289,11 +289,11 @@ export function ConciergeInbox() {
 
       {/* Task Queue List */}
       {loading ? (
-        <div className="p-12 text-center rounded-2xl bg-white border border-[#E1E5E8] text-xs font-mono text-[#66717C]">
+        <div className="p-12 text-center rounded-2xl bg-[#111722] border border-[#E1E5E8] text-xs font-mono text-[#66717C]">
           Loading concierge work queue...
         </div>
       ) : filteredTasks.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-white border border-[#E1E5E8] space-y-2">
+        <div className="p-12 text-center rounded-2xl bg-[#111722] border border-[#E1E5E8] space-y-2">
           <CheckCircle2 className="w-8 h-8 text-[#A7B0B8] mx-auto" />
           <div className="text-sm font-medium text-[#1F2933]">No requests in this queue</div>
           <p className="text-xs text-[#66717C] max-w-sm mx-auto">
@@ -306,7 +306,7 @@ export function ConciergeInbox() {
             <div
               key={t.id}
               onClick={() => setSelectedTask(t)}
-              className="p-5 rounded-2xl bg-white border border-[#E1E5E8] hover:border-[#1F2933] transition-all cursor-pointer space-y-3.5 group relative shadow-xs"
+              className="p-5 rounded-2xl bg-[#111722] border border-[#E1E5E8] hover:border-[#1F2933] transition-all cursor-pointer space-y-3.5 group relative shadow-xs"
             >
               {/* Card Header */}
               <div className="flex items-center justify-between">
@@ -320,12 +320,12 @@ export function ConciergeInbox() {
                       FREE REQUEST
                     </span>
                   ) : t.customerMembershipStatus === 'ACTIVE' ? (
-                    <span className="text-[9px] font-mono uppercase px-2 py-0.5 rounded font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="text-[9px] font-mono uppercase px-2 py-0.5 rounded font-bold bg-emerald-950/40 text-emerald-300 border border-emerald-700/50">
                       {t.customerPlan || 'MEMBER'}
                     </span>
                   ) : null}
                   {t.priority === 'URGENT' && (
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-950/40 text-rose-300 border border-rose-700/50">
                       URGENT
                     </span>
                   )}
@@ -334,9 +334,9 @@ export function ConciergeInbox() {
                       title={t.executionReason || undefined}
                       className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded font-medium border ${
                         t.executionTier === 'AUTOMATED'
-                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          ? 'bg-emerald-950/40 text-emerald-300 border-emerald-700/50'
                           : t.executionTier === 'ASSISTED'
-                          ? 'bg-blue-50 text-blue-800 border-blue-200'
+                          ? 'bg-[#C8A96E]/10 text-[#C8A96E] border-[#C8A96E]/35'
                           : 'bg-[#F1F3F5] text-[#1F2933] border-[#E1E5E8]'
                       }`}
                     >
@@ -347,11 +347,11 @@ export function ConciergeInbox() {
 
                 <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded font-semibold ${
                   t.status === 'CONFIRMED' || t.status === 'COMPLETED'
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    ? 'bg-emerald-950/40 text-emerald-300 border border-emerald-700/50'
                     : t.status === 'NEEDS_HUMAN' || t.isEscalated
-                    ? 'bg-[#B59A70]/15 text-[#7A623E] border border-[#B59A70]/35'
+                    ? 'bg-[#C8A96E]/15 text-[#C8A96E] border border-[#C8A96E]/35'
                     : t.status === 'AWAITING_APPROVAL'
-                    ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                    ? 'bg-amber-950/40 text-amber-300 border border-amber-700/50'
                     : 'bg-[#F1F3F5] text-[#1F2933] border border-[#E1E5E8]'
                 }`}>
                   {t.status}
@@ -367,7 +367,7 @@ export function ConciergeInbox() {
               </div>
 
               {/* Member & Wait Details */}
-              <div className="p-3 rounded-xl bg-[#F7F7F2] border border-[#E1E5E8] flex items-center justify-between text-xs font-mono">
+              <div className="p-3 rounded-xl bg-[#0A0E14] border border-[#E1E5E8] flex items-center justify-between text-xs font-mono">
                 <div className="flex items-center gap-2 text-[#1F2933]">
                   <User className="w-3.5 h-3.5 text-[#66717C]" />
                   <span>{t.customerName}</span>

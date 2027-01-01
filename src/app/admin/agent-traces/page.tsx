@@ -38,9 +38,9 @@ export default async function AdminAgentTracesPage() {
         <div className="grid gap-4">
           {traces.length === 0 ? (
             <div className="p-12 text-center border border-[#2e2924] rounded-2xl bg-[#1a1714]">
-              <Terminal className="w-8 h-8 text-[#6e6b65] mx-auto mb-3" />
+              <Terminal className="w-8 h-8 text-[#C4BCB0] mx-auto mb-3" />
               <p className="text-sm text-[#928f88]">No agent execution traces recorded yet.</p>
-              <p className="text-xs text-[#6e6b65] mt-1">Traces populate automatically when autonomous plans execute.</p>
+              <p className="text-xs text-[#C4BCB0] mt-1">Traces populate automatically when autonomous plans execute.</p>
             </div>
           ) : (
             traces.map((trace) => (
@@ -53,7 +53,7 @@ export default async function AdminAgentTracesPage() {
                     <span className="text-xs font-mono text-[#928f88]">
                       Task: {trace.task?.publicId || 'N/A'}
                     </span>
-                    <span className="text-xs font-mono text-[#6e6b65] flex items-center gap-1">
+                    <span className="text-xs font-mono text-[#C4BCB0] flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {trace.latencyMs ? trace.latencyMs + 'ms' : 'fast'}
                     </span>
@@ -79,13 +79,13 @@ export default async function AdminAgentTracesPage() {
 
                 <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                   <div className="p-3 rounded-lg bg-[#141312] border border-[#2e2924]">
-                    <div className="text-[#6e6b65] mb-1">Tool Input</div>
+                    <div className="text-[#C4BCB0] mb-1">Tool Input</div>
                     <pre className="text-[#c8b99d] overflow-x-auto whitespace-pre-wrap">
                       {JSON.stringify(trace.inputData, null, 2)}
                     </pre>
                   </div>
                   <div className="p-3 rounded-lg bg-[#141312] border border-[#2e2924]">
-                    <div className="text-[#6e6b65] mb-1">Result Payload</div>
+                    <div className="text-[#C4BCB0] mb-1">Result Payload</div>
                     <pre className="text-emerald-400/90 overflow-x-auto whitespace-pre-wrap">
                       {JSON.stringify(trace.outputData, null, 2)}
                     </pre>

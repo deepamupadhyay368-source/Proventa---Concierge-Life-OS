@@ -128,20 +128,20 @@ export default function AdminPaymentsPage() {
   };
 
   return (
-    <div className="space-y-8 text-[#263238] p-2 sm:p-6">
+    <div className="space-y-8 text-[#F4EFE6] p-2 sm:p-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E2736] pb-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-[3px] text-[10px] font-semibold uppercase tracking-wider bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]">
+            <span className="px-2.5 py-0.5 rounded-[3px] text-[10px] font-semibold uppercase tracking-wider bg-[#0D131D] text-[#C8A96E] border border-[#1E2736]">
               Admin Console
             </span>
-            <span className="text-xs text-[#68736D]">Payment &amp; Reconciliation Ledger</span>
+            <span className="text-xs text-[#C4BCB0]">Payment &amp; Reconciliation Ledger</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#263238] mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#F4EFE6] mt-1">
             Payment Management Center
           </h1>
-          <p className="text-xs text-[#68736D] mt-0.5">
+          <p className="text-xs text-[#C4BCB0] mt-0.5">
             Real-time transaction settlement, UPI mandate tracking, and authoritative refund processing.
           </p>
         </div>
@@ -149,7 +149,7 @@ export default function AdminPaymentsPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchPayments}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-xs font-medium text-[#263238] hover:border-[#173C32] hover:bg-[#EEF0EA] transition-colors"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[3px] bg-[#111722] border border-[#1E2736] text-xs font-medium text-[#F4EFE6] hover:border-[#C8A96E] hover:bg-[#161E2B] transition-colors"
           >
             <RefreshCcw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -161,14 +161,14 @@ export default function AdminPaymentsPage() {
         <div
           className={`p-4 rounded-[4px] text-sm flex items-center gap-3 border ${
             feedback.type === 'success'
-              ? 'bg-[#28734D]/10 border-[#28734D]/25 text-[#28734D]'
-              : 'bg-[#B44343]/10 border-[#B44343]/25 text-[#B44343]'
+              ? 'bg-[#28734D]/10 border-[#28734D]/25 text-emerald-300'
+              : 'bg-[#B44343]/10 border-[#B44343]/25 text-rose-300'
           }`}
         >
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 text-[#28734D] shrink-0" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-300 shrink-0" />
           ) : (
-            <AlertCircle className="h-5 w-5 text-[#B44343] shrink-0" />
+            <AlertCircle className="h-5 w-5 text-rose-300 shrink-0" />
           )}
           <span>{feedback.text}</span>
         </div>
@@ -176,54 +176,54 @@ export default function AdminPaymentsPage() {
 
       {/* KPI Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-[4px] bg-[#FFFFFF] border border-[#DDE2DB]">
-          <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#68736D]">Total Captured Volume</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-[#28734D] mt-1">
+        <div className="p-5 rounded-[4px] bg-[#111722] border border-[#1E2736]">
+          <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#C4BCB0]">Total Captured Volume</div>
+          <div className="text-2xl font-bold font-mono tabular-nums text-emerald-300 mt-1">
             ₹{stats.totalCapturedVolumeRupees.toLocaleString('en-IN')}
           </div>
-          <div className="text-[11px] text-[#68736D] mt-1">Settled across member transactions</div>
+          <div className="text-[11px] text-[#C4BCB0] mt-1">Settled across member transactions</div>
         </div>
 
-        <div className="p-5 rounded-[4px] bg-[#FFFFFF] border border-[#DDE2DB]">
-          <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#68736D]">Total Refunds Processed</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-[#B44343] mt-1">
+        <div className="p-5 rounded-[4px] bg-[#111722] border border-[#1E2736]">
+          <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#C4BCB0]">Total Refunds Processed</div>
+          <div className="text-2xl font-bold font-mono tabular-nums text-rose-300 mt-1">
             ₹{stats.totalRefundVolumeRupees.toLocaleString('en-IN')}
           </div>
-          <div className="text-[11px] text-[#68736D] mt-1">Returned to source accounts</div>
+          <div className="text-[11px] text-[#C4BCB0] mt-1">Returned to source accounts</div>
         </div>
 
-        <div className="p-5 rounded-[4px] bg-[#FFFFFF] border border-[#DDE2DB]">
-          <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#68736D]">Security Architecture</div>
-          <div className="text-sm font-semibold text-[#173C32] flex items-center gap-1.5 mt-1.5">
-            <ShieldCheck className="h-4 w-4 text-[#B59A70]" />
+        <div className="p-5 rounded-[4px] bg-[#111722] border border-[#1E2736]">
+          <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#C4BCB0]">Security Architecture</div>
+          <div className="text-sm font-semibold text-[#C8A96E] flex items-center gap-1.5 mt-1.5">
+            <ShieldCheck className="h-4 w-4 text-[#C8A96E]" />
             <span>Zero Custodial Storage</span>
           </div>
-          <div className="text-[11px] text-[#68736D] mt-1">No UPI PIN / CVV / Card Numbers Persisted</div>
+          <div className="text-[11px] text-[#C4BCB0] mt-1">No UPI PIN / CVV / Card Numbers Persisted</div>
         </div>
       </div>
 
       {/* Search and Filters */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
         <form onSubmit={handleSearchSubmit} className="flex-1 max-w-md relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C4BCB0]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by Payment ID, customer name, email..."
-            className="w-full h-10 pl-9 pr-4 py-2 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
+            className="w-full h-10 pl-9 pr-4 py-2 rounded-[3px] bg-[#111722] border border-[#1E2736] text-xs text-[#F4EFE6] placeholder-[#8A8374]/70 focus:outline-none focus:border-[#C8A96E]"
           />
         </form>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="h-4 w-4 text-[#68736D]" />
+          <Filter className="h-4 w-4 text-[#C4BCB0]" />
           <select
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 px-3 py-2 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-xs text-[#263238] focus:outline-none focus:border-[#173C32]"
+            className="h-10 px-3 py-2 rounded-[3px] bg-[#111722] border border-[#1E2736] text-xs text-[#F4EFE6] focus:outline-none focus:border-[#C8A96E]"
           >
             <option value="ALL">All Statuses</option>
             <option value="CAPTURED">Captured</option>
@@ -235,16 +235,16 @@ export default function AdminPaymentsPage() {
       </div>
 
       {/* Payment Ledger Table */}
-      <div className="p-5 rounded-[4px] bg-[#FFFFFF] border border-[#DDE2DB] space-y-4">
+      <div className="p-5 rounded-[4px] bg-[#111722] border border-[#1E2736] space-y-4">
         {loading ? (
-          <div className="py-12 text-center text-xs text-[#68736D]">Loading payment ledger...</div>
+          <div className="py-12 text-center text-xs text-[#C4BCB0]">Loading payment ledger...</div>
         ) : payments.length === 0 ? (
-          <div className="py-12 text-center text-xs text-[#68736D]">No payment records found matching criteria.</div>
+          <div className="py-12 text-center text-xs text-[#C4BCB0]">No payment records found matching criteria.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="text-[#68736D] border-b border-[#DDE2DB] bg-[#EEF0EA]/70 text-[11px] uppercase tracking-[0.08em]">
+                <tr className="text-[#C4BCB0] border-b border-[#1E2736] bg-[#0D131D]/70 text-[11px] uppercase tracking-[0.08em]">
                   <th className="py-2.5 px-3 font-semibold">Payment Ref</th>
                   <th className="py-2.5 px-3 font-semibold">Customer</th>
                   <th className="py-2.5 px-3 font-semibold">Task Intent</th>
@@ -254,31 +254,31 @@ export default function AdminPaymentsPage() {
                   <th className="py-2.5 px-3 font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE2DB]">
+              <tbody className="divide-y divide-[#1E2736]">
                 {payments.map((p) => (
-                  <tr key={p.id} className="hover:bg-[#F7F7F2] transition-colors">
+                  <tr key={p.id} className="hover:bg-[#161E2B] transition-colors">
                     <td className="py-3.5 px-3">
-                      <div className="font-mono text-[#263238] font-semibold">
+                      <div className="font-mono text-[#F4EFE6] font-semibold">
                         {p.providerRef || p.id.slice(0, 16)}
                       </div>
-                      <div className="text-[10px] text-[#68736D] font-mono">
+                      <div className="text-[10px] text-[#C4BCB0] font-mono">
                         {new Date(p.createdAt).toLocaleDateString('en-IN')}
                       </div>
                     </td>
 
                     <td className="py-3.5 px-3">
-                      <div className="font-medium text-[#263238]">{p.customer?.name || 'Anonymous'}</div>
-                      <div className="text-[11px] text-[#68736D]">{p.customer?.email}</div>
+                      <div className="font-medium text-[#F4EFE6]">{p.customer?.name || 'Anonymous'}</div>
+                      <div className="text-[11px] text-[#C4BCB0]">{p.customer?.email}</div>
                     </td>
 
                     <td className="py-3.5 px-3">
-                      <div className="truncate max-w-[200px] text-[#263238]">
+                      <div className="truncate max-w-[200px] text-[#F4EFE6]">
                         {p.task?.intent || 'Valuation / Advisory Service'}
                       </div>
                       {p.task && (
                         <Link
                           href={`/tasks/${p.task.id}`}
-                          className="text-[10px] text-[#173C32] hover:underline inline-flex items-center gap-0.5 mt-0.5 font-mono"
+                          className="text-[10px] text-[#C8A96E] hover:underline inline-flex items-center gap-0.5 mt-0.5 font-mono"
                         >
                           <span>{p.task.publicId}</span>
                           <ExternalLink className="h-2.5 w-2.5" />
@@ -287,15 +287,15 @@ export default function AdminPaymentsPage() {
                     </td>
 
                     <td className="py-3.5 px-3">
-                      <span className="px-2 py-0.5 rounded-[3px] bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] font-mono text-[10px]">
+                      <span className="px-2 py-0.5 rounded-[3px] bg-[#0D131D] border border-[#1E2736] text-[#F4EFE6] font-mono text-[10px]">
                         {p.method}
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-3 font-mono tabular-nums font-semibold text-[#263238]">
+                    <td className="py-3.5 px-3 font-mono tabular-nums font-semibold text-[#F4EFE6]">
                       ₹{p.amountRupees.toLocaleString('en-IN')}
                       {p.refundStatus === 'COMPLETED' && (
-                        <div className="text-[10px] text-[#B44343] font-normal">
+                        <div className="text-[10px] text-rose-300 font-normal">
                           Refunded ₹{p.refundAmount?.toLocaleString('en-IN')}
                         </div>
                       )}
@@ -305,12 +305,12 @@ export default function AdminPaymentsPage() {
                       <span
                         className={`px-2 py-0.5 rounded-[3px] text-[10px] font-semibold uppercase border ${
                           p.status === 'CAPTURED'
-                            ? 'bg-[#28734D]/10 text-[#28734D] border-[#28734D]/25'
+                            ? 'bg-[#28734D]/10 text-emerald-300 border-[#28734D]/25'
                             : p.status === 'REFUNDED'
-                            ? 'bg-[#B59A70]/15 text-[#7A623E] border-[#B59A70]/35'
+                            ? 'bg-[#C8A96E]/15 text-[#C8A96E] border-[#C8A96E]/35'
                             : p.status === 'FAILED'
-                            ? 'bg-[#B44343]/10 text-[#B44343] border-[#B44343]/25'
-                            : 'bg-[#A66A20]/10 text-[#A66A20] border-[#A66A20]/25'
+                            ? 'bg-[#B44343]/10 text-rose-300 border-[#B44343]/25'
+                            : 'bg-[#A66A20]/10 text-amber-300 border-[#A66A20]/25'
                         }`}
                       >
                         {p.status}
@@ -328,12 +328,12 @@ export default function AdminPaymentsPage() {
                               reason: '',
                             })
                           }
-                          className="px-2.5 py-1 rounded-[3px] bg-[#FFFFFF] hover:bg-[#B44343]/10 text-[#B44343] border border-[#B44343]/30 text-[11px] font-medium transition-colors"
+                          className="px-2.5 py-1 rounded-[3px] bg-[#111722] hover:bg-[#B44343]/10 text-rose-300 border border-[#B44343]/30 text-[11px] font-medium transition-colors"
                         >
                           Issue Refund
                         </button>
                       ) : (
-                        <span className="text-[#68736D] text-xs">—</span>
+                        <span className="text-[#C4BCB0] text-xs">—</span>
                       )}
                     </td>
                   </tr>
@@ -345,22 +345,22 @@ export default function AdminPaymentsPage() {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between pt-4 border-t border-[#DDE2DB]">
-            <span className="text-xs text-[#68736D]">
+          <div className="flex items-center justify-between pt-4 border-t border-[#1E2736]">
+            <span className="text-xs text-[#C4BCB0]">
               Page {page} of {totalPages}
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="p-1.5 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-[#263238] disabled:opacity-30 hover:bg-[#EEF0EA] transition-colors"
+                className="p-1.5 rounded-[3px] bg-[#111722] border border-[#1E2736] text-[#F4EFE6] disabled:opacity-30 hover:bg-[#161E2B] transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="p-1.5 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-[#263238] disabled:opacity-30 hover:bg-[#EEF0EA] transition-colors"
+                className="p-1.5 rounded-[3px] bg-[#111722] border border-[#1E2736] text-[#F4EFE6] disabled:opacity-30 hover:bg-[#161E2B] transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -371,53 +371,53 @@ export default function AdminPaymentsPage() {
 
       {/* Refund Modal */}
       {refundModal.open && refundModal.payment && (
-        <div className="fixed inset-0 z-50 bg-[#263238]/40 flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-[4px] bg-[#FFFFFF] border border-[#DDE2DB] p-6 space-y-5 shadow-[0_8px_24px_rgba(38,50,56,0.14)]">
-            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
-              <div className="flex items-center gap-2 text-[#B44343] font-semibold">
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-[4px] bg-[#111722] border border-[#1E2736] p-6 space-y-5 shadow-[0_8px_24px_rgba(38,50,56,0.14)]">
+            <div className="flex items-center justify-between border-b border-[#1E2736] pb-3">
+              <div className="flex items-center gap-2 text-rose-300 font-semibold">
                 <RotateCcw className="h-4 w-4" />
                 <span>Issue Payment Refund</span>
               </div>
               <button
                 onClick={() => setRefundModal({ open: false, payment: null, amount: 0, reason: '' })}
-                className="text-[#68736D] hover:text-[#263238]"
+                className="text-[#C4BCB0] hover:text-[#F4EFE6]"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-xs text-[#68736D]">
+            <p className="text-xs text-[#C4BCB0]">
               Process authoritative refund to customer account. This will record in audit logs and update task state.
             </p>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs text-[#263238] font-medium mb-1">Refund Amount (₹)</label>
+                <label className="block text-xs text-[#F4EFE6] font-medium mb-1">Refund Amount (₹)</label>
                 <input
                   type="number"
                   value={refundModal.amount}
                   onChange={(e) => setRefundModal({ ...refundModal, amount: Number(e.target.value) })}
-                  className="w-full h-10 px-3 py-2 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-xs text-[#263238] font-mono tabular-nums focus:outline-none focus:border-[#173C32]"
+                  className="w-full h-10 px-3 py-2 rounded-[3px] bg-[#111722] border border-[#1E2736] text-xs text-[#F4EFE6] font-mono tabular-nums focus:outline-none focus:border-[#C8A96E]"
                   max={refundModal.payment.amountRupees}
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-[#263238] font-medium mb-1">Reason for Refund</label>
+                <label className="block text-xs text-[#F4EFE6] font-medium mb-1">Reason for Refund</label>
                 <input
                   type="text"
                   value={refundModal.reason}
                   onChange={(e) => setRefundModal({ ...refundModal, reason: e.target.value })}
                   placeholder="e.g. Member request"
-                  className="w-full h-10 px-3 py-2 rounded-[3px] bg-[#FFFFFF] border border-[#DDE2DB] text-xs text-[#263238] focus:outline-none focus:border-[#173C32]"
+                  className="w-full h-10 px-3 py-2 rounded-[3px] bg-[#111722] border border-[#1E2736] text-xs text-[#F4EFE6] focus:outline-none focus:border-[#C8A96E]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#DDE2DB]">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#1E2736]">
               <button
                 onClick={() => setRefundModal({ open: false, payment: null, amount: 0, reason: '' })}
-                className="px-4 py-2 rounded-[3px] bg-[#EEF0EA] hover:bg-[#DDE2DB] text-[#263238] text-xs font-semibold border border-[#DDE2DB]"
+                className="px-4 py-2 rounded-[3px] bg-[#0D131D] hover:bg-[#DDE2DB] text-[#F4EFE6] text-xs font-semibold border border-[#1E2736]"
               >
                 Cancel
               </button>

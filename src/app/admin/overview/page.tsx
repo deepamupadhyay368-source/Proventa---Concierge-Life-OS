@@ -68,11 +68,11 @@ export default async function AdminOverviewPage() {
                 value={s.value}
                 subtext={s.sub}
                 accent="forest"
-                className="h-full group-hover:border-[#173C32] transition-colors"
+                className="h-full group-hover:border-[#C8A96E] transition-colors"
                 badge={
-                  <div className="flex items-center gap-1 text-[#173C32]">
+                  <div className="flex items-center gap-1 text-[#C8A96E]">
                     <Icon className="h-3.5 w-3.5" />
-                    <ArrowUpRight className="h-3 w-3 text-[#68736D]" />
+                    <ArrowUpRight className="h-3 w-3 text-[#C4BCB0]" />
                   </div>
                 }
               />
@@ -82,25 +82,25 @@ export default async function AdminOverviewPage() {
       </div>
 
       {/* Recent Security & Audit Ledger */}
-      <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#173C32]">
-        <InstitutionalCardHeader className="bg-[#F7F7F2]/60">
+      <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#C8A96E]">
+        <InstitutionalCardHeader className="bg-[#0A0E14]/60">
           <div className="flex items-center gap-2">
-            <Shield className="h-4 w-4 text-[#173C32]" />
-            <h2 className="text-xs font-mono font-bold text-[#263238] uppercase tracking-wider">Recent System Audit Log</h2>
+            <Shield className="h-4 w-4 text-[#C8A96E]" />
+            <h2 className="text-xs font-mono font-bold text-[#F4EFE6] uppercase tracking-wider">Recent System Audit Log</h2>
           </div>
-          <Link href="/admin/audit" className="text-xs text-[#173C32] hover:underline font-semibold font-mono">
+          <Link href="/admin/audit" className="text-xs text-[#C8A96E] hover:underline font-semibold font-mono">
             View full audit trail &rarr;
           </Link>
         </InstitutionalCardHeader>
 
-        <div className="divide-y divide-[#DDE2DB] text-xs px-5">
+        <div className="divide-y divide-[#1E2736] text-xs px-5">
           {recentAudit.map((log) => (
             <div key={log.id} className="py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
                 <StatusBadge tone="neutral">{log.action}</StatusBadge>
-                <span className="text-[#263238] truncate">{log.resourceType || 'System'}</span>
+                <span className="text-[#F4EFE6] truncate">{log.resourceType || 'System'}</span>
               </div>
-              <span className="text-[#68736D] text-[11px] font-mono shrink-0">
+              <span className="text-[#C4BCB0] text-[11px] font-mono shrink-0">
                 {new Date(log.createdAt).toLocaleString()}
               </span>
             </div>

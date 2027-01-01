@@ -120,7 +120,7 @@ function MembershipCheckoutContent() {
           contact: user.phone || '',
         },
         theme: {
-          color: '#263238',
+          color: '#C8A96E',
         },
         handler: async function (response: any) {
           try {
@@ -196,9 +196,9 @@ function MembershipCheckoutContent() {
         });
 
     return (
-      <div className="min-h-screen bg-[#F7F7F2] pt-32 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-        <div className="max-w-xl w-full bg-white border border-[#DDE2DB] rounded-3xl p-8 sm:p-12 shadow-xl text-center space-y-8 animate-fade-in">
-          <div className="w-16 h-16 bg-emerald-50 text-emerald-600 border border-emerald-200 rounded-full flex items-center justify-center mx-auto shadow-xs">
+      <div className="min-h-screen bg-[#0A0E14] pt-32 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+        <div className="max-w-xl w-full bg-[#111722] border border-[#1E2736] rounded-3xl p-8 sm:p-12 shadow-xl text-center space-y-8 animate-fade-in">
+          <div className="w-16 h-16 bg-emerald-950/40 text-emerald-600 border border-emerald-700/50 rounded-full flex items-center justify-center mx-auto shadow-xs">
             <Check className="w-8 h-8 stroke-[2.5]" />
           </div>
 
@@ -206,15 +206,15 @@ function MembershipCheckoutContent() {
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111820]">
               Welcome to Proventa.
             </h1>
-            <p className="text-sm font-medium text-emerald-700 bg-emerald-50 py-1 px-3 rounded-[3px] inline-block border border-emerald-200">
+            <p className="text-sm font-medium text-emerald-300 bg-emerald-950/40 py-1 px-3 rounded-[3px] inline-block border border-emerald-700/50">
               Your membership is now active.
             </p>
           </div>
 
           {/* Membership Confirmation Card */}
-          <div className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-2xl p-6 text-left space-y-4">
-            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
-              <span className="text-xs font-semibold text-[#68736D] uppercase tracking-wider">
+          <div className="bg-[#0A0E14] border border-[#1E2736] rounded-2xl p-6 text-left space-y-4">
+            <div className="flex items-center justify-between border-b border-[#1E2736] pb-3">
+              <span className="text-xs font-semibold text-[#C4BCB0] uppercase tracking-wider">
                 Membership
               </span>
               <span className="text-base font-bold text-[#111820]">
@@ -222,38 +222,38 @@ function MembershipCheckoutContent() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
-              <span className="text-xs font-semibold text-[#68736D] uppercase tracking-wider">
+            <div className="flex items-center justify-between border-b border-[#1E2736] pb-3">
+              <span className="text-xs font-semibold text-[#C4BCB0] uppercase tracking-wider">
                 Monthly Membership
               </span>
               <span className="text-base font-bold text-[#111820]">
                 {plan.formattedPrice}
-                <span className="text-xs font-normal text-[#68736D]">/month</span>
+                <span className="text-xs font-normal text-[#C4BCB0]">/month</span>
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
-              <span className="text-xs font-semibold text-[#68736D] uppercase tracking-wider">
+            <div className="flex items-center justify-between border-b border-[#1E2736] pb-3">
+              <span className="text-xs font-semibold text-[#C4BCB0] uppercase tracking-wider">
                 Status
               </span>
-              <span className="text-xs font-bold font-mono text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+              <span className="text-xs font-bold font-mono text-emerald-300 bg-emerald-950/50 px-2 py-0.5 rounded">
                 ACTIVE
               </span>
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#68736D] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#C4BCB0] uppercase tracking-wider">
                 Next Renewal
               </span>
               <span className="text-xs font-semibold text-[#111820] flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#68736D]" />
+                <Calendar className="w-3.5 h-3.5 text-[#C4BCB0]" />
                 {renewsFormatted}
               </span>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] text-xs text-[#68736D] text-left flex items-start gap-2">
-            <Info className="w-4 h-4 text-[#263238] shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-xl bg-[#0A0E14] border border-[#1E2736] text-xs text-[#C4BCB0] text-left flex items-start gap-2">
+            <Info className="w-4 h-4 text-[#F4EFE6] shrink-0 mt-0.5" />
             <span>{MEMBERSHIP_PAYMENT_DISCLOSURE}</span>
           </div>
 
@@ -261,7 +261,7 @@ function MembershipCheckoutContent() {
           <div className="pt-2">
             <Link
               href="/dashboard"
-              className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold tracking-wider uppercase transition-all shadow-md"
             >
               <span>Go to Proventa</span>
               <ArrowRight className="w-4 h-4" />
@@ -274,7 +274,7 @@ function MembershipCheckoutContent() {
 
   // REVIEW & CHECKOUT SCREEN
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] pt-32 pb-24 px-4 sm:px-6 lg:px-8">
       <Script
         src="https://checkout.razorpay.com/v1/checkout.js"
         strategy="lazyOnload"
@@ -284,14 +284,14 @@ function MembershipCheckoutContent() {
         {/* Back Link */}
         <Link
           href="/membership"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#68736D] hover:text-[#111820] uppercase tracking-wider transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#C4BCB0] hover:text-[#111820] uppercase tracking-wider transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Plans</span>
         </Link>
 
         {/* Tier Selector Pills */}
-        <div className="flex items-center p-1.5 bg-white border border-[#DDE2DB] rounded-2xl shadow-xs">
+        <div className="flex items-center p-1.5 bg-[#111722] border border-[#1E2736] rounded-2xl shadow-xs">
           {MEMBERSHIP_PLANS_LIST.map((p) => (
             <button
               key={p.id}
@@ -303,8 +303,8 @@ function MembershipCheckoutContent() {
               }}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all ${
                 selectedPlanSlug === p.id
-                  ? 'bg-[#173C32] text-white'
-                  : 'text-[#68736D] hover:text-[#111820]'
+                  ? 'bg-[#C8A96E] text-[#0A0E14]'
+                  : 'text-[#C4BCB0] hover:text-[#111820]'
               }`}
             >
               <span>{p.name}</span>
@@ -315,12 +315,12 @@ function MembershipCheckoutContent() {
 
         {/* Error / Payment Failed Notification */}
         {checkoutState === 'FAILED' && (
-          <div className="p-5 bg-red-50 border border-red-200 rounded-2xl text-xs text-red-800 space-y-2 animate-fade-in">
-            <div className="flex items-center gap-2 font-bold text-sm text-red-900">
+          <div className="p-5 bg-rose-950/40 border border-rose-700/50 rounded-2xl text-xs text-rose-300 space-y-2 animate-fade-in">
+            <div className="flex items-center gap-2 font-bold text-sm text-rose-300">
               <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
               <span>Payment was not completed.</span>
             </div>
-            <p className="text-red-700 pl-6">
+            <p className="text-rose-300 pl-6">
               {errorMessage || 'Your transaction could not be processed. No charges were made to your account.'}
             </p>
           </div>
@@ -328,12 +328,12 @@ function MembershipCheckoutContent() {
 
         {/* Duplicate Protection Banner */}
         {isAlreadyActive && (
-          <div className="p-5 bg-blue-50 border border-blue-200 rounded-2xl text-xs text-blue-900 space-y-2">
+          <div className="p-5 bg-[#C8A96E]/10 border border-[#C8A96E]/35 rounded-2xl text-xs text-[#C8A96E] space-y-2">
             <div className="flex items-center gap-2 font-bold text-sm text-blue-950">
-              <Info className="w-4 h-4 text-blue-600 shrink-0" />
+              <Info className="w-4 h-4 text-[#C8A96E] shrink-0" />
               <span>You already have an active Proventa membership.</span>
             </div>
-            <p className="text-blue-800 pl-6">
+            <p className="text-[#C8A96E] pl-6">
               You are currently on the <strong className="uppercase">{plan.name}</strong> plan. You can submit concierge requests from your dashboard or manage your billing details.
             </p>
             <div className="pt-2 pl-6">
@@ -348,21 +348,21 @@ function MembershipCheckoutContent() {
         )}
 
         {/* Review Card */}
-        <div className="bg-white border border-[#DDE2DB] rounded-3xl p-8 sm:p-10 shadow-sm space-y-8">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-3xl p-8 sm:p-10 shadow-sm space-y-8">
           {/* Header */}
-          <div className="border-b border-[#DDE2DB] pb-6 space-y-2">
+          <div className="border-b border-[#1E2736] pb-6 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#68736D]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#C4BCB0]">
                 Membership Review
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-[3px] bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-[3px] bg-[#0D131D] text-[#F4EFE6] border border-[#1E2736]">
                 Monthly Billing
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111820]">
               PROVENTA {plan.name}
             </h1>
-            <p className="text-xs sm:text-sm font-medium text-[#68736D] italic">
+            <p className="text-xs sm:text-sm font-medium text-[#C4BCB0] italic">
               "{plan.positioning}"
             </p>
           </div>
@@ -376,33 +376,33 @@ function MembershipCheckoutContent() {
               {plan.benefits.map((benefit, i) => (
                 <div key={i} className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
-                  <span className="font-medium text-[#263238]">{benefit}</span>
+                  <span className="font-medium text-[#F4EFE6]">{benefit}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Pricing Breakdown Box */}
-          <div className="bg-[#F7F7F2] border border-[#DDE2DB] rounded-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between text-xs text-[#68736D]">
+          <div className="bg-[#0A0E14] border border-[#1E2736] rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between text-xs text-[#C4BCB0]">
               <span>Membership fee</span>
               <span className="font-semibold text-[#111820]">{plan.formattedPrice}</span>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#68736D]">
+            <div className="flex items-center justify-between text-xs text-[#C4BCB0]">
               <span>Billing cadence</span>
               <span className="font-medium text-[#111820]">Monthly (Renews every 30 days)</span>
             </div>
 
-            <div className="border-t border-[#DDE2DB] pt-3 flex items-center justify-between text-sm">
+            <div className="border-t border-[#1E2736] pt-3 flex items-center justify-between text-sm">
               <span className="font-bold text-[#111820]">Total today</span>
               <span className="text-2xl font-bold text-[#111820]">{plan.formattedPrice}</span>
             </div>
           </div>
 
           {/* Mandatory Payment & Third-Party Disclosure */}
-          <div className="p-4 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB] flex items-start gap-3 text-xs text-[#68736D]">
-            <Info className="w-4 h-4 text-[#263238] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-[#0A0E14] border border-[#1E2736] flex items-start gap-3 text-xs text-[#C4BCB0]">
+            <Info className="w-4 h-4 text-[#F4EFE6] shrink-0 mt-0.5" />
             <span className="leading-relaxed">{MEMBERSHIP_PAYMENT_DISCLOSURE}</span>
           </div>
 
@@ -412,7 +412,7 @@ function MembershipCheckoutContent() {
               type="button"
               disabled={checkoutState === 'PROCESSING' || isAlreadyActive}
               onClick={handleProceedToCheckout}
-              className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold tracking-wider uppercase disabled:opacity-50 transition-all shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold tracking-wider uppercase disabled:opacity-50 transition-all shadow-md"
             >
               {checkoutState === 'PROCESSING' ? (
                 <>
@@ -431,14 +431,14 @@ function MembershipCheckoutContent() {
                 </>
               ) : (
                 <>
-                  <Lock className="w-3.5 h-3.5 text-[#68736D]" />
+                  <Lock className="w-3.5 h-3.5 text-[#C4BCB0]" />
                   <span>Continue to Secure Checkout</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
 
-            <div className="flex items-center justify-center gap-4 text-[11px] text-[#68736D] font-mono">
+            <div className="flex items-center justify-center gap-4 text-[11px] text-[#C4BCB0] font-mono">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
                 256-Bit SSL Encrypted
@@ -459,9 +459,9 @@ export default function MembershipCheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F7F7F2] pt-40 text-center">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#263238] mx-auto" />
-          <p className="text-xs text-[#68736D] mt-2 font-mono">Loading membership checkout...</p>
+        <div className="min-h-screen bg-[#0A0E14] pt-40 text-center">
+          <RefreshCw className="w-6 h-6 animate-spin text-[#F4EFE6] mx-auto" />
+          <p className="text-xs text-[#C4BCB0] mt-2 font-mono">Loading membership checkout...</p>
         </div>
       }
     >

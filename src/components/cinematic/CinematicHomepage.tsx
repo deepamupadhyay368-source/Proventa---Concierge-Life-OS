@@ -267,63 +267,55 @@ export function CinematicHomepage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14] via-transparent to-[#0A0E14]/40" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-          <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-3 px-3.5 py-1.5 bg-[#111722]/85 backdrop-blur-md border border-[#C8A96E]/35 text-[11px] uppercase tracking-[0.22em] text-[#C8A96E]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C8A96E]" />
-              <span>PROVENTA &middot; Real Estate Value Intelligence</span>
-            </div>
-
-            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-normal tracking-tight leading-[1.05] text-[#F4EFE6]">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+          <div className="max-w-3xl space-y-7">
+            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] font-normal tracking-tight leading-[1.06] text-[#F4EFE6]">
               Every Property Has a Story. Discover Its True Value.
             </h1>
 
-            <p className="font-editorial italic text-lg sm:text-xl text-[#C8A96E]">
-              Know the Value Behind Every Address.
+            <p className="text-base sm:text-lg text-[#C4BCB0] leading-relaxed max-w-2xl">
+              Independent property intelligence, transparent valuation methodologies and market insights for better real-estate decisions.
             </p>
 
-            <p className="text-sm sm:text-base text-[#C4C9D4] leading-relaxed max-w-2xl">
-              An institutional real-estate valuation, risk, and market intelligence platform uniting Sub-Registrar sale deeds, RERA carpet standards, and 12-factor analytical underwriting across Ahmedabad and Gujarat.
-            </p>
-
-            {/* Quick Property Registry Lookup */}
-            <form
-              action="/property-intelligence"
-              method="GET"
-              className="max-w-xl flex flex-col sm:flex-row gap-2.5 pt-2"
-            >
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#A3A8B2] absolute left-3.5 top-3.5" />
-                <input
-                  type="text"
-                  name="q"
-                  placeholder="Enter Property ID (PV-PROP-...), project, or locality"
-                  className="w-full h-11 pl-10 pr-3 bg-[#111722]/90 border border-[#C8A96E]/35 text-[#F4EFE6] placeholder:text-[#7D838E] text-xs focus:outline-none focus:border-[#C8A96E]"
-                />
-              </div>
-              <button
-                type="submit"
-                className="h-11 px-5 bg-[#161E2B] hover:bg-[#1E2736] border border-[#C8A96E]/40 text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
-              >
-                Lookup Registry
-              </button>
-            </form>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 href="/price"
-                className="px-7 py-3.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2.5 transition-colors shadow-[0_8px_28px_rgba(200,169,110,0.28)]"
+                className="px-7 py-3.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2.5 transition-colors rounded-[3px] shadow-[0_8px_28px_rgba(200,169,110,0.28)]"
               >
                 <span>Analyse Your Property</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/market-intelligence"
-                className="px-6 py-3.5 border border-[#C8A96E]/40 bg-[#111722]/80 hover:bg-[#161E2B] text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+                className="px-6 py-3.5 border border-[#C8A96E]/45 bg-[#111722]/80 hover:bg-[#161E2B] text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] rounded-[3px] transition-colors"
               >
-                Explore Market Intelligence
+                Explore Market Data
               </Link>
             </div>
+
+            {/* Subtle Property Registry Lookup */}
+            <form
+              action="/property-intelligence"
+              method="GET"
+              className="max-w-xl flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-[#1E2736]/80"
+            >
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-[#8A8374] absolute left-3.5 top-3.5" />
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="Lookup Property ID, project, or locality"
+                  className="w-full h-11 pl-10 pr-3 bg-[#111722]/85 border border-[#1E2736] focus:border-[#C8A96E]/70 text-[#F4EFE6] placeholder:text-[#8A8374] text-xs rounded-[3px] focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="h-11 px-5 bg-[#161E2B] hover:bg-[#1E2736] border border-[#2B3648] text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] rounded-[3px] transition-colors whitespace-nowrap"
+              >
+                Search Registry
+              </button>
+            </form>
           </div>
         </div>
       </section>
@@ -336,7 +328,7 @@ export function CinematicHomepage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#1E2736] pb-8">
             <div className="space-y-3 max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96E]">
-                02 &middot; Immersive Property Discovery
+                01 &middot; Immersive Property Discovery
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#F4EFE6]">
                 Architecture, Floor Elevation &amp; Unit Anatomy
@@ -469,7 +461,7 @@ export function CinematicHomepage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96E]">
-                03 &middot; Property Valuation Intelligence
+                02 &middot; Property Valuation Intelligence
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#F4EFE6]">
                 Evidence-Governed Market Value &amp; Confidence
@@ -606,7 +598,7 @@ export function CinematicHomepage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96E]">
-              04 &middot; Location Intelligence
+              03 &middot; Location Intelligence
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#F4EFE6]">
               Corridor Connectivity, Transit &amp; Urban Growth
@@ -687,7 +679,7 @@ export function CinematicHomepage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96E]">
-                05 &middot; Market Intelligence
+                04 &middot; Market Intelligence
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#F4EFE6]">
                 Supply, Demand, Price &amp; Rental Benchmarks
@@ -787,7 +779,7 @@ export function CinematicHomepage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96E]">
-                06 &middot; Investment Intelligence
+                05 &middot; Investment Intelligence
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#F4EFE6]">
                 Rental Yield, Cash-Flow Scenarios &amp; Ownership Costs
@@ -876,7 +868,7 @@ export function CinematicHomepage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8A96E]">
-                07 &middot; Property Risk Intelligence
+                06 &middot; Property Risk Intelligence
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#F4EFE6]">
                 Title, GujRERA, Litigation &amp; Escrow Screening
@@ -959,35 +951,27 @@ export function CinematicHomepage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14] via-[#0A0E14]/85 to-[#0A0E14]/90" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8A96E]">
-            PROVENTA &middot; Real Estate Value Intelligence
-          </p>
+          <div className="w-12 h-px bg-[#C8A96E] mx-auto" aria-hidden="true" />
           <h2 className="font-editorial text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] font-normal text-[#F4EFE6]">
-            Don&apos;t Just Look at Property. Understand Its Value.
+            Make Every Property Decision with Clarity.
           </h2>
-          <p className="text-sm sm:text-base text-[#C4C9D4] max-w-2xl mx-auto leading-relaxed">
-            Generate your complimentary 12-factor valuation dossier, inspect verified comparable deeds, screen RERA &amp; title indicators, and monitor corridors in your Property OS workspace.
+          <p className="text-sm sm:text-base text-[#C4BCB0] max-w-xl mx-auto leading-relaxed">
+            Run a transparent multi-method valuation, review comparable evidence, and save dossiers to your private workspace.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/price"
-              className="px-8 py-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2.5 transition-colors shadow-[0_10px_32px_rgba(200,169,110,0.3)]"
+              className="px-8 py-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2.5 rounded-[3px] transition-colors shadow-[0_10px_32px_rgba(200,169,110,0.3)]"
             >
-              <span>Start Property Analysis</span>
+              <span>Analyse Your Property</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/reports"
-              className="px-6 py-4 border border-[#C8A96E]/40 bg-[#111722]/85 hover:bg-[#161E2B] text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors"
+              className="px-6 py-4 border border-[#C8A96E]/40 bg-[#111722]/85 hover:bg-[#161E2B] text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] rounded-[3px] inline-flex items-center gap-2 transition-colors"
             >
               <FileText className="w-4 h-4 text-[#C8A96E]" />
-              <span>View Intelligence Reports</span>
-            </Link>
-            <Link
-              href="/dashboard/watchlist"
-              className="px-6 py-4 border border-[#1E2736] bg-[#111722]/85 hover:border-[#C8A96E]/40 text-[#A3A8B2] hover:text-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
-            >
-              Watchlists
+              <span>Sample Reports</span>
             </Link>
           </div>
         </div>

@@ -193,9 +193,9 @@ function statusPillClass(status: string): string {
     case 'PENDING_VERIFICATION':
     case 'FLAGGED_FOR_CORRECTION':
     case 'DEGRADED':
-      return 'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]';
+      return 'bg-amber-950/35 border-[#C8A96E]/40 text-amber-300';
     default:
-      return 'bg-[#EEF0EA] border-[#DDE2DB] text-[#4B5563]';
+      return 'bg-[#0D131D] border-[#1E2736] text-[#C4BCB0]';
   }
 }
 
@@ -346,7 +346,7 @@ export default function AdminResearchLabPage() {
             type="button"
             onClick={loadOverview}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-semibold uppercase tracking-wider rounded-[3px] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#111722] hover:bg-[#161E2B] text-[#C8A96E] text-xs font-semibold uppercase tracking-wider rounded-[3px] disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Telemetry</span>
@@ -355,13 +355,13 @@ export default function AdminResearchLabPage() {
       />
 
       {error && (
-        <div className="bg-[#B44343]/10 border border-[#B44343]/30 rounded-[4px] text-[#B44343] p-4 text-xs font-medium">
+        <div className="bg-[#B44343]/10 border border-[#B44343]/30 rounded-[4px] text-rose-300 p-4 text-xs font-medium">
           {error}
         </div>
       )}
 
       {actionMessage && (
-        <div className="bg-[#28734D]/10 border border-[#28734D]/30 rounded-[4px] text-[#28734D] p-4 text-xs font-medium">
+        <div className="bg-[#28734D]/10 border border-[#28734D]/30 rounded-[4px] text-emerald-300 p-4 text-xs font-medium">
           {actionMessage}
         </div>
       )}
@@ -375,21 +375,21 @@ export default function AdminResearchLabPage() {
               value={stage4e?.funnel.retrieved ?? 0}
               subtext={`${stage4e?.funnel.validated ?? 0} validated · ${stage4e?.funnel.ingested ?? 0} approved/ingested`}
               accent="forest"
-              badge={<FileSearch className="w-4 h-4 text-[#173C32]" />}
+              badge={<FileSearch className="w-4 h-4 text-[#C8A96E]" />}
             />
             <MetricDisplay
               label="Verified Transactions (AVM)"
               value={`${data.avmReadiness.verifiedRegisteredTransactions} / ${data.avmReadiness.minimumRequiredTransactions}`}
               subtext={`AVM Mode: ${data.avmReadiness.mode}`}
               accent="brass"
-              badge={<Database className="w-4 h-4 text-[#B59A70]" />}
+              badge={<Database className="w-4 h-4 text-[#C8A96E]" />}
             />
             <MetricDisplay
               label="Construction Benchmarks"
               value={`${data.constructionCatalog.domainsWithPublishedCpwdSchedules ?? 0} / ${data.constructionCatalog.totalDomains}`}
               subtext={`CPWD schedules ingested · ${data.constructionCatalog.domainsWithVerifiedLabData} lab-tested`}
               accent="success"
-              badge={<Layers className="w-4 h-4 text-[#28734D]" />}
+              badge={<Layers className="w-4 h-4 text-emerald-300" />}
             />
             <MetricDisplay
               label="Malware Scanner & Uploads"
@@ -398,9 +398,9 @@ export default function AdminResearchLabPage() {
               accent={data.malwareScanner.scannerOperational ? 'success' : 'warning'}
               badge={
                 data.malwareScanner.scannerOperational ? (
-                  <ShieldCheck className="w-4 h-4 text-[#28734D]" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-300" />
                 ) : (
-                  <ShieldAlert className="w-4 h-4 text-[#A66A20]" />
+                  <ShieldAlert className="w-4 h-4 text-amber-300" />
                 )
               }
             />
@@ -408,9 +408,9 @@ export default function AdminResearchLabPage() {
 
           {/* 7-Stage Extraction & Review Funnel */}
           {stage4e && (
-            <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#173C32]">
-              <InstitutionalCardHeader className="bg-[#F7F7F2]/70">
-                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238]">
+            <InstitutionalCard className="overflow-hidden border-t-2 border-t-[#C8A96E]">
+              <InstitutionalCardHeader className="bg-[#0A0E14]/70">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F4EFE6]">
                   Live 7-Stage Extraction &amp; Human-Review Funnel
                 </h2>
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
@@ -432,12 +432,12 @@ export default function AdminResearchLabPage() {
                   ].map((step) => (
                     <div
                       key={step.label}
-                      className="bg-[#F7F7F2] border border-[#DDE2DB] border-t-2 border-t-[#173C32] rounded-[3px] p-3"
+                      className="bg-[#0A0E14] border border-[#1E2736] border-t-2 border-t-[#C8A96E] rounded-[3px] p-3"
                     >
-                      <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68736D]">
+                      <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#C4BCB0]">
                         {step.label}
                       </p>
-                      <p className="text-xl font-bold font-mono text-[#263238] mt-1 tabular-nums">
+                      <p className="text-xl font-bold font-mono text-[#F4EFE6] mt-1 tabular-nums">
                         {step.value}
                       </p>
                     </div>
@@ -450,12 +450,12 @@ export default function AdminResearchLabPage() {
           {/* Stage 4E/5 Public Connectors Health & Trigger Panel */}
           {stage4e && (
             <InstitutionalCard className="overflow-hidden">
-              <InstitutionalCardHeader className="bg-[#F7F7F2]/70">
+              <InstitutionalCardHeader className="bg-[#0A0E14]/70">
                 <div>
-                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238]">
+                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F4EFE6]">
                     Stage 4E/5 Live Public Extraction Connectors ({stage4e.connectors.length} Categories)
                   </h2>
-                  <p className="text-[11px] text-[#68736D] mt-0.5">
+                  <p className="text-[11px] text-[#C4BCB0] mt-0.5">
                     SSRF + Redirect Allowlist + SHA-256 Enforced
                   </p>
                 </div>
@@ -465,11 +465,11 @@ export default function AdminResearchLabPage() {
                   {stage4e.connectors.map((c) => (
                     <div
                       key={c.connectorId}
-                      className="border border-[#DDE2DB] border-l-2 border-l-[#173C32] bg-[#F7F7F2] rounded-[4px] p-4 flex flex-col justify-between gap-3 overflow-hidden"
+                      className="border border-[#1E2736] border-l-2 border-l-[#C8A96E] bg-[#0A0E14] rounded-[4px] p-4 flex flex-col justify-between gap-3 overflow-hidden"
                     >
                       <div className="space-y-2 min-w-0">
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-xs font-mono font-bold text-[#263238]">
+                          <span className="text-xs font-mono font-bold text-[#F4EFE6]">
                             {c.connectorId}
                           </span>
                           <span
@@ -480,28 +480,28 @@ export default function AdminResearchLabPage() {
                             {c.healthStatus}
                           </span>
                         </div>
-                        <p className="text-xs font-semibold text-[#263238] leading-snug">
+                        <p className="text-xs font-semibold text-[#F4EFE6] leading-snug">
                           {c.displayName}
                         </p>
-                        <p className="text-[10px] font-mono text-[#68736D] break-words">
+                        <p className="text-[10px] font-mono text-[#C4BCB0] break-words">
                           {c.datasetClass}
                         </p>
-                        <div className="grid grid-cols-4 gap-1.5 text-[10px] font-mono text-[#68736D] pt-2 border-t border-[#DDE2DB]">
+                        <div className="grid grid-cols-4 gap-1.5 text-[10px] font-mono text-[#C4BCB0] pt-2 border-t border-[#1E2736]">
                           <div>
-                            Docs: <strong className="text-[#263238]">{c.documentsRetrieved}</strong>
+                            Docs: <strong className="text-[#F4EFE6]">{c.documentsRetrieved}</strong>
                           </div>
                           <div>
-                            Review: <strong className="text-[#263238]">{c.humanReviewCount}</strong>
+                            Review: <strong className="text-[#F4EFE6]">{c.humanReviewCount}</strong>
                           </div>
                           <div>
-                            Ingested: <strong className="text-[#28734D]">{c.ingestedCount}</strong>
+                            Ingested: <strong className="text-emerald-300">{c.ingestedCount}</strong>
                           </div>
                           <div>
-                            DLQ: <strong className="text-[#263238]">{c.deadLetterCount}</strong>
+                            DLQ: <strong className="text-[#F4EFE6]">{c.deadLetterCount}</strong>
                           </div>
                         </div>
                         {c.blockerReason && (
-                          <div className="text-[10px] font-mono text-[#B44343] bg-[#B44343]/10 border border-[#B44343]/25 rounded-[3px] p-2 leading-relaxed break-words overflow-hidden">
+                          <div className="text-[10px] font-mono text-rose-300 bg-[#B44343]/10 border border-[#B44343]/25 rounded-[3px] p-2 leading-relaxed break-words overflow-hidden">
                             {c.blockerReason}
                           </div>
                         )}
@@ -510,7 +510,7 @@ export default function AdminResearchLabPage() {
                         type="button"
                         onClick={() => handleRunConnector(c.connectorId)}
                         disabled={runningConnector !== null}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#173C32] text-[#FFFFFF] text-[11px] font-semibold uppercase tracking-wider rounded-[3px] hover:bg-[#102B24] disabled:opacity-50 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#C8A96E] text-[#0A0E14] text-[11px] font-semibold uppercase tracking-wider rounded-[3px] hover:bg-[#D9BC84] disabled:opacity-50 cursor-pointer"
                       >
                         <Play className="w-3 h-3" />
                         <span>{runningConnector === c.connectorId ? 'Running...' : 'Run Live'}</span>
@@ -524,13 +524,13 @@ export default function AdminResearchLabPage() {
 
           {/* Human-Review & Ingested Observations Queue */}
           {stage4e && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] overflow-x-auto">
-              <div className="p-4 border-b border-[#DDE2DB] flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
+              <div className="p-4 border-b border-[#1E2736] flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-[#F4EFE6]">
                     Human-Review &amp; Ingested Observations Queue ({filteredQueue.length})
                   </h2>
-                  <p className="text-[11px] text-[#68736D]">
+                  <p className="text-[11px] text-[#C4BCB0]">
                     Every extracted record enters HUMAN_REVIEW first. Admin approval creates an immutable audit trail.
                   </p>
                 </div>
@@ -542,8 +542,8 @@ export default function AdminResearchLabPage() {
                       onClick={() => setStatusFilter(st)}
                       className={`px-2.5 py-1 border font-mono text-[10px] ${
                         statusFilter === st
-                          ? 'bg-[#173C32] text-[#FFFFFF] border-[#173C32]'
-                          : 'bg-[#F7F7F2] text-[#4B5563] border-[#DDE2DB]'
+                          ? 'bg-[#C8A96E] text-[#0A0E14] border-[#C8A96E]'
+                          : 'bg-[#0A0E14] text-[#C4BCB0] border-[#1E2736]'
                       }`}
                     >
                       {st}
@@ -552,12 +552,12 @@ export default function AdminResearchLabPage() {
                 </div>
               </div>
               {filteredQueue.length === 0 ? (
-                <p className="p-6 text-xs text-[#68736D]">
+                <p className="p-6 text-xs text-[#C4BCB0]">
                   No observations currently in this queue state (genuine count: 0).
                 </p>
               ) : (
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F7F7F2] text-[#68736D] uppercase text-[10px] tracking-wider border-b border-[#DDE2DB]">
+                  <thead className="bg-[#0A0E14] text-[#C4BCB0] uppercase text-[10px] tracking-wider border-b border-[#1E2736]">
                     <tr>
                       <th className="py-2.5 px-4">Connector</th>
                       <th className="py-2.5 px-4">Extracted Observation</th>
@@ -566,30 +566,30 @@ export default function AdminResearchLabPage() {
                       <th className="py-2.5 px-4">Admin Review Controls</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DDE2DB]">
+                  <tbody className="divide-y divide-[#1E2736]">
                     {filteredQueue.map((item) => (
                       <React.Fragment key={item.id}>
-                        <tr className="hover:bg-[#F7F7F2]">
-                          <td className="py-2.5 px-4 font-mono text-[11px] font-semibold text-[#173C32]">
+                        <tr className="hover:bg-[#161E2B]">
+                          <td className="py-2.5 px-4 font-mono text-[11px] font-semibold text-[#C8A96E]">
                             {item.connectorId}
-                            <div className="text-[10px] font-normal text-[#68736D]">v{item.versionCount}</div>
+                            <div className="text-[10px] font-normal text-[#C4BCB0]">v{item.versionCount}</div>
                           </td>
                           <td className="py-2.5 px-4">
                             <button
                               type="button"
                               onClick={() => setExpandedId(expandedId === item.id ? null : item.id)}
-                              className="text-left font-semibold text-[#263238] hover:underline"
+                              className="text-left font-semibold text-[#F4EFE6] hover:underline"
                             >
                               {item.title}
                             </button>
-                            <div className="text-[11px] text-[#68736D]">
+                            <div className="text-[11px] text-[#C4BCB0]">
                               {item.localityOrRegion || '—'} · {item.districtOrState || '—'}
                             </div>
-                            <span className="inline-block mt-1 font-mono text-[9px] px-1.5 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] text-[#173C32]">
+                            <span className="inline-block mt-1 font-mono text-[9px] px-1.5 py-0.5 bg-[#0D131D] border border-[#1E2736] text-[#C8A96E]">
                               {boundaryWarningPill(item)}
                             </span>
                           </td>
-                          <td className="py-2.5 px-4 font-mono text-[10px] text-[#4B5563]">
+                          <td className="py-2.5 px-4 font-mono text-[10px] text-[#C4BCB0]">
                             {item.documentSha256 ? `${item.documentSha256.slice(0, 16)}...` : '—'}
                             {item.sourceDocumentUrl && (
                               <div>
@@ -597,7 +597,7 @@ export default function AdminResearchLabPage() {
                                   href={item.sourceDocumentUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1 text-[#173C32] hover:underline"
+                                  className="inline-flex items-center gap-1 text-[#C8A96E] hover:underline"
                                 >
                                   <span>Source</span>
                                   <ExternalLink className="w-3 h-3" />
@@ -610,7 +610,7 @@ export default function AdminResearchLabPage() {
                               {item.reviewStatus}
                             </span>
                             {item.reviewerNotes && (
-                              <p className="text-[10px] text-[#68736D] mt-1 max-w-[200px] truncate">{item.reviewerNotes}</p>
+                              <p className="text-[10px] text-[#C4BCB0] mt-1 max-w-[200px] truncate">{item.reviewerNotes}</p>
                             )}
                           </td>
                           <td className="py-2.5 px-4">
@@ -622,7 +622,7 @@ export default function AdminResearchLabPage() {
                                   setReviewNotesById((prev) => ({ ...prev, [item.id]: e.target.value }))
                                 }
                                 placeholder="Reviewer rationale (optional)..."
-                                className="w-full min-w-[160px] px-2 py-1 text-[10px] border border-[#DDE2DB] bg-[#FFFFFF] text-[#263238]"
+                                className="w-full min-w-[160px] px-2 py-1 text-[10px] border border-[#1E2736] bg-[#111722] text-[#F4EFE6]"
                               />
                               <div className="flex flex-wrap items-center gap-1.5">
                               {item.reviewStatus !== 'INGESTED' && (
@@ -641,7 +641,7 @@ export default function AdminResearchLabPage() {
                                   type="button"
                                   disabled={reviewingId === item.id}
                                   onClick={() => handleReviewDecision(item.id, 'FLAG_FOR_CORRECTION')}
-                                  className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-semibold bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] hover:bg-[#FEF3C7]"
+                                  className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-semibold bg-amber-950/35 border border-[#C8A96E]/40 text-amber-300 hover:bg-[#FEF3C7]"
                                 >
                                   <Flag className="w-3 h-3" />
                                   <span>Flag</span>
@@ -663,9 +663,9 @@ export default function AdminResearchLabPage() {
                           </td>
                         </tr>
                         {expandedId === item.id && (
-                          <tr className="bg-[#F7F7F2]">
+                          <tr className="bg-[#0A0E14]">
                             <td colSpan={5} className="p-4">
-                              <pre className="text-[11px] font-mono bg-[#FFFFFF] border border-[#DDE2DB] p-3 overflow-x-auto text-[#263238]">
+                              <pre className="text-[11px] font-mono bg-[#111722] border border-[#1E2736] p-3 overflow-x-auto text-[#F4EFE6]">
                                 {JSON.stringify(item.observation, null, 2)}
                               </pre>
                             </td>
@@ -682,26 +682,26 @@ export default function AdminResearchLabPage() {
           {/* Retrieved Source Documents & Immutable Audit Trail */}
           {stage4e && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 space-y-3">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+              <div className="bg-[#111722] border border-[#1E2736] p-4 space-y-3">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[#F4EFE6]">
                   Retrieved Source Documents ({stage4e.recentDocuments.length})
                 </h2>
                 {stage4e.recentDocuments.length === 0 ? (
-                  <p className="text-xs text-[#68736D]">No documents retrieved yet (count: 0).</p>
+                  <p className="text-xs text-[#C4BCB0]">No documents retrieved yet (count: 0).</p>
                 ) : (
                   <div className="space-y-2 max-h-72 overflow-y-auto text-xs">
                     {stage4e.recentDocuments.map((doc) => (
-                      <div key={doc.id} className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] space-y-1">
+                      <div key={doc.id} className="p-2.5 bg-[#0A0E14] border border-[#1E2736] space-y-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[#263238] truncate">{doc.title}</span>
+                          <span className="font-semibold text-[#F4EFE6] truncate">{doc.title}</span>
                           <span className={`font-mono text-[10px] px-1.5 py-0.5 border ${statusPillClass(doc.verifiedStatus)}`}>
                             {doc.verifiedStatus}
                           </span>
                         </div>
-                        <p className="font-mono text-[10px] text-[#4B5563] break-all">
+                        <p className="font-mono text-[10px] text-[#C4BCB0] break-all">
                           SHA-256: {doc.checksumSha256 || '—'}
                         </p>
-                        <p className="text-[10px] text-[#68736D] truncate">
+                        <p className="text-[10px] text-[#C4BCB0] truncate">
                           {doc.mimeType || 'unknown'} · {doc.fileSize || '0 bytes'} · {doc.fileUrl}
                         </p>
                       </div>
@@ -710,8 +710,8 @@ export default function AdminResearchLabPage() {
                 )}
               </div>
 
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 space-y-3">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+              <div className="bg-[#111722] border border-[#1E2736] p-4 space-y-3">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[#F4EFE6]">
                   Immutable Audit Trail &amp; Dead-Letter Queue ({stage4e.recentAuditTrail.length})
                 </h2>
                 {stage4e.deadLetters.length > 0 && (
@@ -725,17 +725,17 @@ export default function AdminResearchLabPage() {
                   </div>
                 )}
                 {stage4e.recentAuditTrail.length === 0 ? (
-                  <p className="text-xs text-[#68736D]">No Stage 4E audit records yet (count: 0).</p>
+                  <p className="text-xs text-[#C4BCB0]">No Stage 4E audit records yet (count: 0).</p>
                 ) : (
                   <div className="space-y-2 max-h-72 overflow-y-auto text-xs">
                     {stage4e.recentAuditTrail.map((a) => (
-                      <div key={a.id} className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] space-y-0.5">
+                      <div key={a.id} className="p-2.5 bg-[#0A0E14] border border-[#1E2736] space-y-0.5">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-[10px] font-semibold text-[#173C32]">{a.action}</span>
-                          <span className="text-[10px] text-[#68736D]">{a.createdAtIso}</span>
+                          <span className="font-mono text-[10px] font-semibold text-[#C8A96E]">{a.action}</span>
+                          <span className="text-[10px] text-[#C4BCB0]">{a.createdAtIso}</span>
                         </div>
-                        <p className="text-[11px] text-[#263238]">{a.changeSummary}</p>
-                        {a.reason && <p className="text-[10px] text-[#68736D]">Reason: {a.reason}</p>}
+                        <p className="text-[11px] text-[#F4EFE6]">{a.changeSummary}</p>
+                        {a.reason && <p className="text-[10px] text-[#C4BCB0]">Reason: {a.reason}</p>}
                       </div>
                     ))}
                   </div>
@@ -745,40 +745,40 @@ export default function AdminResearchLabPage() {
           )}
 
           {/* Bounded Research Agent Diagnostics */}
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 space-y-4">
+          <div className="bg-[#111722] border border-[#1E2736] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#173C32]" />
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+                <Activity className="w-4 h-4 text-[#C8A96E]" />
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[#F4EFE6]">
                   Bounded Research Agent Diagnostics ({data.researchAgent.agentVersion})
                 </h2>
               </div>
-              <span className="text-[10px] font-semibold px-2 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] text-[#173C32]">
+              <span className="text-[10px] font-semibold px-2 py-0.5 bg-[#0D131D] border border-[#1E2736] text-[#C8A96E]">
                 SELF-APPROVAL PERMANENTLY DISABLED
               </span>
             </div>
-            <p className="text-xs text-[#4B5563]">{data.researchAgent.traceableSummary}</p>
+            <p className="text-xs text-[#C4BCB0]">{data.researchAgent.traceableSummary}</p>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-              <div className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] space-y-1.5">
-                <p className="font-semibold text-[#263238] flex items-center gap-1.5">
-                  <AlertTriangle className="w-3.5 h-3.5 text-[#B59A70]" />
+              <div className="p-3 bg-[#0A0E14] border border-[#1E2736] space-y-1.5">
+                <p className="font-semibold text-[#F4EFE6] flex items-center gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-[#C8A96E]" />
                   <span>Identified Knowledge Gaps</span>
                 </p>
-                <ul className="list-disc pl-4 space-y-1 text-[#4B5563]">
+                <ul className="list-disc pl-4 space-y-1 text-[#C4BCB0]">
                   {data.researchAgent.identifiedKnowledgeGaps.map((g, i) => (
                     <li key={i}>{g}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="p-3 bg-[#F7F7F2] border border-[#DDE2DB] space-y-1.5">
-                <p className="font-semibold text-[#263238]">Proposed Lawful Connectors (Policy Review Queue)</p>
-                <ul className="space-y-1.5 text-[#4B5563]">
+              <div className="p-3 bg-[#0A0E14] border border-[#1E2736] space-y-1.5">
+                <p className="font-semibold text-[#F4EFE6]">Proposed Lawful Connectors (Policy Review Queue)</p>
+                <ul className="space-y-1.5 text-[#C4BCB0]">
                   {data.researchAgent.connectorProposals.map((p) => (
                     <li key={p.proposalId} className="flex items-center justify-between gap-2">
                       <span>{p.title}</span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E]">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 bg-amber-950/35 border border-[#C8A96E]/40 text-amber-300">
                         {p.status}
                       </span>
                     </li>
@@ -789,15 +789,15 @@ export default function AdminResearchLabPage() {
           </div>
 
           {/* Source Registry & Access-Policy Matrix */}
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] overflow-x-auto">
-            <div className="p-4 border-b border-[#DDE2DB] flex items-center justify-between">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+          <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
+            <div className="p-4 border-b border-[#1E2736] flex items-center justify-between">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-[#F4EFE6]">
                 Public Source Discovery &amp; Access-Policy Matrix ({data.sources.length} Sources)
               </h2>
-              <span className="text-[11px] text-[#68736D]">{data.dbTelemetryNote}</span>
+              <span className="text-[11px] text-[#C4BCB0]">{data.dbTelemetryNote}</span>
             </div>
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F7F2] text-[#68736D] uppercase text-[10px] tracking-wider border-b border-[#DDE2DB]">
+              <thead className="bg-[#0A0E14] text-[#C4BCB0] uppercase text-[10px] tracking-wider border-b border-[#1E2736]">
                 <tr>
                   <th className="py-2.5 px-4">Source</th>
                   <th className="py-2.5 px-4">Category</th>
@@ -806,26 +806,26 @@ export default function AdminResearchLabPage() {
                   <th className="py-2.5 px-4">Governance Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE2DB]">
+              <tbody className="divide-y divide-[#1E2736]">
                 {data.sources.map((s) => (
-                  <tr key={s.sourceId} className="hover:bg-[#F7F7F2]">
-                    <td className="py-2.5 px-4 font-semibold text-[#263238]">{s.name}</td>
-                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#4B5563]">{s.category}</td>
-                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#4B5563]">{s.accessClass}</td>
+                  <tr key={s.sourceId} className="hover:bg-[#161E2B]">
+                    <td className="py-2.5 px-4 font-semibold text-[#F4EFE6]">{s.name}</td>
+                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#C4BCB0]">{s.category}</td>
+                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#C4BCB0]">{s.accessClass}</td>
                     <td className="py-2.5 px-4">
                       <span
                         className={`inline-block font-mono text-[10px] px-2 py-0.5 border ${
                           s.policy.decision === 'PERMITTED_COLLECTION'
                             ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]'
                             : s.policy.decision === 'REVIEW_REQUIRED'
-                              ? 'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]'
+                              ? 'bg-amber-950/35 border-[#C8A96E]/40 text-amber-300'
                               : 'bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]'
                         }`}
                       >
                         {s.policy.decision}
                       </span>
                     </td>
-                    <td className="py-2.5 px-4 text-[#4B5563] max-w-md">{s.policy.reason}</td>
+                    <td className="py-2.5 px-4 text-[#C4BCB0] max-w-md">{s.policy.reason}</td>
                   </tr>
                 ))}
               </tbody>

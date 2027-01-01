@@ -115,8 +115,8 @@ export default function AdminValuationsPage() {
 
   if (loading) {
     return (
-      <div className="p-8 text-center font-mono text-xs text-[#68736D] flex items-center justify-center gap-2">
-        <RefreshCw className="w-4 h-4 animate-spin text-[#173C32]" />
+      <div className="p-8 text-center font-mono text-xs text-[#C4BCB0] flex items-center justify-center gap-2">
+        <RefreshCw className="w-4 h-4 animate-spin text-[#C8A96E]" />
         <span>Loading Administrative Operations...</span>
       </div>
     );
@@ -129,22 +129,22 @@ export default function AdminValuationsPage() {
     <div className="space-y-8 font-sans">
       
       {/* Header */}
-      <div className="border-b border-[#DDE2DB] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-[#1E2736] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C8A96E] font-bold">
             PROVENTA Operations &bull; Valuation Desk
           </span>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#263238]">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#F4EFE6]">
             Valuation Engine & Requests Console
           </h1>
-          <p className="text-xs text-[#68736D] mt-1">
+          <p className="text-xs text-[#C4BCB0] mt-1">
             Real-time audit trail of client valuation requests, payment capture verification, evidence ledger matches, and pricing controls.
           </p>
         </div>
 
         <button
           onClick={fetchData}
-          className="h-9 px-4 border border-[#DDE2DB] text-xs font-mono uppercase tracking-wider text-[#263238] hover:bg-[#EEF0EA] flex items-center gap-2"
+          className="h-9 px-4 border border-[#1E2736] text-xs font-mono uppercase tracking-wider text-[#F4EFE6] hover:bg-[#161E2B] flex items-center gap-2"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Refresh</span>
@@ -153,65 +153,65 @@ export default function AdminValuationsPage() {
 
       {/* KPI Stats Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-        <div className="p-4 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] uppercase text-[#68736D] block">Total Valuation Requests</span>
-          <span className="font-editorial text-2xl font-bold text-[#263238] mt-1 block">
+        <div className="p-4 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] uppercase text-[#C4BCB0] block">Total Valuation Requests</span>
+          <span className="font-editorial text-2xl font-bold text-[#F4EFE6] mt-1 block">
             {stats.totalRequests || 0}
           </span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] uppercase text-[#68736D] block">Paid / Captured</span>
-          <span className="font-editorial text-2xl font-bold text-[#173C32] mt-1 block">
+        <div className="p-4 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] uppercase text-[#C4BCB0] block">Paid / Captured</span>
+          <span className="font-editorial text-2xl font-bold text-[#C8A96E] mt-1 block">
             {stats.paidRequests || 0}
           </span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] uppercase text-[#68736D] block">Manual Review Queue</span>
-          <span className="font-editorial text-2xl font-bold text-amber-700 mt-1 block">
+        <div className="p-4 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] uppercase text-[#C4BCB0] block">Manual Review Queue</span>
+          <span className="font-editorial text-2xl font-bold text-amber-300 mt-1 block">
             {stats.manualReviewQueue || 0}
           </span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB]">
-          <span className="text-[10px] uppercase text-[#68736D] block">Registered Deeds Indexed</span>
-          <span className="font-editorial text-2xl font-bold text-[#263238] mt-1 block">
+        <div className="p-4 bg-[#111722] border border-[#1E2736]">
+          <span className="text-[10px] uppercase text-[#C4BCB0] block">Registered Deeds Indexed</span>
+          <span className="font-editorial text-2xl font-bold text-[#F4EFE6] mt-1 block">
             {stats.totalTransactions || 0}
           </span>
         </div>
       </div>
 
       {/* Central Pricing Control Panel */}
-      <div className="bg-white border border-[#DDE2DB] p-6 space-y-4">
-        <div className="border-b border-[#DDE2DB] pb-3 flex items-center justify-between">
+      <div className="bg-[#111722] border border-[#1E2736] p-6 space-y-4">
+        <div className="border-b border-[#1E2736] pb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <DollarSign className="w-4 h-4 text-[#173C32]" />
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238]">
+            <DollarSign className="w-4 h-4 text-[#C8A96E]" />
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F4EFE6]">
               Centrally Configured Report Pricing
             </h2>
           </div>
-          <span className="text-[10px] font-mono text-[#173C32] font-bold">Database Backed</span>
+          <span className="text-[10px] font-mono text-[#C8A96E] font-bold">Database Backed</span>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
           <div>
-            <span className="text-[#68736D] block text-[10px] uppercase">Plan Specification</span>
-            <span className="font-bold text-[#263238] text-sm">{currentPricing.name || 'RESIDENTIAL_STANDARD'}</span>
+            <span className="text-[#C4BCB0] block text-[10px] uppercase">Plan Specification</span>
+            <span className="font-bold text-[#F4EFE6] text-sm">{currentPricing.name || 'RESIDENTIAL_STANDARD'}</span>
           </div>
 
           <div className="flex items-center gap-3">
             <div className="flex items-baseline gap-1">
-              <span className="text-[#68736D] text-xs">Official Price:</span>
+              <span className="text-[#C4BCB0] text-xs">Official Price:</span>
               {editingPrice ? (
                 <input
                   type="number"
                   value={newPrice}
                   onChange={(e) => setNewPrice(e.target.value)}
-                  className="w-24 h-8 px-2 border border-[#173C32] font-bold text-sm"
+                  className="w-24 h-8 px-2 border border-[#C8A96E] font-bold text-sm"
                 />
               ) : (
-                <span className="font-editorial text-2xl font-bold text-[#263238]">
+                <span className="font-editorial text-2xl font-bold text-[#F4EFE6]">
                   ₹{currentPricing.priceRupees}
                 </span>
               )}
@@ -222,13 +222,13 @@ export default function AdminValuationsPage() {
                 <button
                   onClick={handleUpdatePrice}
                   disabled={actionLoading}
-                  className="h-8 px-3 bg-[#173C32] text-white text-[11px] font-bold uppercase hover:bg-[#173C32]/90"
+                  className="h-8 px-3 bg-[#C8A96E] text-[#0A0E14] text-[11px] font-bold uppercase hover:bg-[#C8A96E]/90"
                 >
                   Save
                 </button>
                 <button
                   onClick={() => setEditingPrice(false)}
-                  className="h-8 px-3 border border-[#DDE2DB] text-[11px] uppercase hover:bg-[#EEF0EA]"
+                  className="h-8 px-3 border border-[#1E2736] text-[11px] uppercase hover:bg-[#161E2B]"
                 >
                   Cancel
                 </button>
@@ -236,7 +236,7 @@ export default function AdminValuationsPage() {
             ) : (
               <button
                 onClick={() => setEditingPrice(true)}
-                className="h-8 px-3 border border-[#DDE2DB] text-[11px] uppercase text-[#263238] hover:bg-[#EEF0EA]"
+                className="h-8 px-3 border border-[#1E2736] text-[11px] uppercase text-[#F4EFE6] hover:bg-[#161E2B]"
               >
                 Edit Price
               </button>
@@ -246,18 +246,18 @@ export default function AdminValuationsPage() {
       </div>
 
       {/* Valuation Requests Table */}
-      <div className="bg-white border border-[#DDE2DB] space-y-4 p-6">
-        <div className="border-b border-[#DDE2DB] pb-3 flex items-center justify-between">
-          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#263238] flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#173C32]" />
+      <div className="bg-[#111722] border border-[#1E2736] space-y-4 p-6">
+        <div className="border-b border-[#1E2736] pb-3 flex items-center justify-between">
+          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F4EFE6] flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#C8A96E]" />
             <span>Valuation Requests Ledger</span>
           </h2>
-          <span className="text-[10px] font-mono text-[#68736D]">Showing latest 50 submissions</span>
+          <span className="text-[10px] font-mono text-[#C4BCB0]">Showing latest 50 submissions</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
-            <thead className="bg-[#EEF0EA] border-b border-[#DDE2DB] text-[#263238] text-[10px] uppercase">
+            <thead className="bg-[#0D131D] border-b border-[#1E2736] text-[#F4EFE6] text-[10px] uppercase">
               <tr>
                 <th className="p-3">Reference</th>
                 <th className="p-3">Client</th>
@@ -269,31 +269,31 @@ export default function AdminValuationsPage() {
                 <th className="p-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB]">
+            <tbody className="divide-y divide-[#1E2736]">
               {requests.map((req: any) => (
-                <tr key={req.id} className="hover:bg-[#EEF0EA]/40 transition-colors">
-                  <td className="p-3 font-bold text-[#263238]">{req.referenceNo}</td>
-                  <td className="p-3 text-[#68736D] font-sans">
-                    <span className="block text-[#263238] font-medium">{req.user?.name || 'Client'}</span>
-                    <span className="text-[10px] text-[#68736D]">{req.user?.email}</span>
+                <tr key={req.id} className="hover:bg-[#161E2B]/40 transition-colors">
+                  <td className="p-3 font-bold text-[#F4EFE6]">{req.referenceNo}</td>
+                  <td className="p-3 text-[#C4BCB0] font-sans">
+                    <span className="block text-[#F4EFE6] font-medium">{req.user?.name || 'Client'}</span>
+                    <span className="text-[10px] text-[#C4BCB0]">{req.user?.email}</span>
                   </td>
                   <td className="p-3 font-sans">
-                    <span className="text-[#263238] font-medium block">
+                    <span className="text-[#F4EFE6] font-medium block">
                       {req.bhk} BHK &bull; {req.locality?.name}
                     </span>
-                    <span className="text-[10px] text-[#68736D] truncate block max-w-xs">{req.address}</span>
+                    <span className="text-[10px] text-[#C4BCB0] truncate block max-w-xs">{req.address}</span>
                   </td>
                   <td className="p-3 font-bold">{req.carpetAreaSqFt} sq.ft</td>
                   <td className="p-3">
                     <span
                       className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                         req.status === 'COMPLETED'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-emerald-950/50 text-emerald-300'
                           : req.status === 'MANUAL_REVIEW'
-                          ? 'bg-amber-100 text-amber-800'
+                          ? 'bg-amber-950/50 text-amber-300'
                           : req.status === 'PAID'
-                          ? 'bg-blue-100 text-blue-800'
-                          : 'bg-gray-100 text-gray-700'
+                          ? 'bg-[#C8A96E]/15 text-[#C8A96E]'
+                          : 'bg-[#161E2B] text-[#C4BCB0]'
                       }`}
                     >
                       {req.status}
@@ -302,13 +302,13 @@ export default function AdminValuationsPage() {
                   <td className="p-3">
                     <span
                       className={`text-[10px] font-bold uppercase ${
-                        req.payment?.status === 'CAPTURED' ? 'text-[#173C32]' : 'text-[#68736D]'
+                        req.payment?.status === 'CAPTURED' ? 'text-[#C8A96E]' : 'text-[#C4BCB0]'
                       }`}
                     >
                       {req.payment?.status || 'PENDING'}
                     </span>
                   </td>
-                  <td className="p-3 text-right font-bold text-[#263238]">
+                  <td className="p-3 text-right font-bold text-[#F4EFE6]">
                     {req.valuation?.estimatedMidpointLakhs ? `₹${req.valuation.estimatedMidpointLakhs}L` : '—'}
                   </td>
                   <td className="p-3 text-right space-x-2">
@@ -316,7 +316,7 @@ export default function AdminValuationsPage() {
                       <Link
                         href={`/price/report/${req.id}`}
                         target="_blank"
-                        className="inline-block px-2.5 py-1 bg-[#173C32] text-white text-[10px] uppercase hover:bg-[#102B24]"
+                        className="inline-block px-2.5 py-1 bg-[#C8A96E] text-[#0A0E14] text-[10px] uppercase hover:bg-[#D9BC84]"
                       >
                         Inspect
                       </Link>
@@ -324,7 +324,7 @@ export default function AdminValuationsPage() {
                       <Link
                         href={`/price/preview/${req.id}`}
                         target="_blank"
-                        className="inline-block px-2.5 py-1 border border-[#DDE2DB] text-[10px] uppercase hover:bg-[#EEF0EA]"
+                        className="inline-block px-2.5 py-1 border border-[#1E2736] text-[10px] uppercase hover:bg-[#161E2B]"
                       >
                         Preview
                       </Link>
@@ -344,7 +344,7 @@ export default function AdminValuationsPage() {
                       <button
                         onClick={() => handleRefund(req.id)}
                         disabled={actionLoading}
-                        className="px-2 py-1 border border-red-300 text-red-700 text-[10px] uppercase hover:bg-red-50"
+                        className="px-2 py-1 border border-rose-700/50 text-rose-300 text-[10px] uppercase hover:bg-rose-950/40"
                       >
                         Refund
                       </button>

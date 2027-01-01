@@ -98,21 +98,21 @@ export default function AdminGujReraPage() {
 
   return (
     <div className="space-y-6 p-4 md:p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E2736] pb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#173C32] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C8A96E] font-bold">
             Stage E.1 · Statewide-Ready Gujarat Regulatory Intelligence
           </span>
-          <h1 className="font-editorial text-2xl font-bold text-[#263238]">
+          <h1 className="font-editorial text-2xl font-bold text-[#F4EFE6]">
             GujRERA Intelligence Database Governance
           </h1>
-          <p className="text-xs text-[#68736D] mt-1">
+          <p className="text-xs text-[#C4BCB0] mt-1">
             Ahmedabad &amp; Gandhinagar first · Rights-enforced imports · Human review required before publication · Zero automated CAPTCHA bypass.
           </p>
         </div>
         <button
           onClick={() => void loadAll()}
-          className="px-3.5 py-2 bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-mono font-semibold flex items-center gap-1.5"
+          className="px-3.5 py-2 bg-[#0D131D] border border-[#1E2736] text-[#F4EFE6] text-xs font-mono font-semibold flex items-center gap-1.5"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -120,26 +120,26 @@ export default function AdminGujReraPage() {
       </div>
 
       {notice && (
-        <div className="p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-mono flex items-center gap-2">
+        <div className="p-3 bg-emerald-950/40 border border-emerald-700/50 text-emerald-300 text-xs font-mono flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{notice}</span>
         </div>
       )}
       {error && (
-        <div className="p-3 bg-rose-50 border border-rose-300 text-rose-900 text-xs font-mono flex items-center gap-2">
+        <div className="p-3 bg-rose-950/40 border border-rose-700/50 text-rose-300 text-xs font-mono flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#DDE2DB] pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-[#1E2736] pb-2">
         {(['OVERVIEW', 'SOURCES', 'IMPORTS', 'REVIEW', 'PROMOTERS', 'AUDIT'] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={`px-3 py-1.5 text-[11px] font-mono font-semibold border ${
-              tab === t ? 'bg-[#173C32] text-white border-[#173C32]' : 'bg-white text-[#68736D] border-[#DDE2DB]'
+              tab === t ? 'bg-[#C8A96E] text-[#0A0E14] border-[#C8A96E]' : 'bg-[#111722] text-[#C4BCB0] border-[#1E2736]'
             }`}
           >
             {t}
@@ -162,20 +162,20 @@ export default function AdminGujReraPage() {
               ['Pending Review Items', cov.pendingReviewItems],
               ['Failed Import Batches', cov.failedBatches],
             ].map(([label, val]) => (
-              <div key={String(label)} className="bg-white border border-[#DDE2DB] p-4">
-                <div className="text-[10px] font-mono uppercase text-[#68736D]">{label}</div>
-                <div className="text-xl font-bold font-mono text-[#263238] mt-1">{val}</div>
+              <div key={String(label)} className="bg-[#111722] border border-[#1E2736] p-4">
+                <div className="text-[10px] font-mono uppercase text-[#C4BCB0]">{label}</div>
+                <div className="text-xl font-bold font-mono text-[#F4EFE6] mt-1">{val}</div>
               </div>
             ))}
           </div>
 
-          <div className="bg-white border border-[#DDE2DB] overflow-x-auto">
-            <div className="px-4 py-2.5 bg-[#EEF0EA] border-b border-[#DDE2DB] text-xs font-mono font-bold text-[#263238]">
+          <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
+            <div className="px-4 py-2.5 bg-[#0D131D] border-b border-[#1E2736] text-xs font-mono font-bold text-[#F4EFE6]">
               Recent GujRERA Project Records
             </div>
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#DDE2DB] font-mono text-[#68736D]">
+                <tr className="border-b border-[#1E2736] font-mono text-[#C4BCB0]">
                   <th className="p-3">Project</th>
                   <th className="p-3">RERA No</th>
                   <th className="p-3">District / Geo</th>
@@ -183,17 +183,17 @@ export default function AdminGujReraPage() {
                   <th className="p-3">Publication</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE2DB]/60">
+              <tbody className="divide-y divide-[#1E2736]/60">
                 {(overview?.recentProjects || []).length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="p-6 text-center text-[#68736D] font-mono">
+                    <td colSpan={5} className="p-6 text-center text-[#C4BCB0] font-mono">
                       No GujRERA project records imported yet. Use the IMPORTS tab for authorised CSV/JSON preview.
                     </td>
                   </tr>
                 ) : (
                   overview.recentProjects.map((p: any) => (
                     <tr key={p.id}>
-                      <td className="p-3 font-semibold text-[#263238]">{p.name}</td>
+                      <td className="p-3 font-semibold text-[#F4EFE6]">{p.name}</td>
                       <td className="p-3 font-mono">{p.reraNumber || '—'}</td>
                       <td className="p-3 font-mono">{p.district || 'UNSPECIFIED'} ({p.geoResolutionStatus})</td>
                       <td className="p-3 font-mono text-[10px]">{p.rightsClassification}</td>
@@ -208,10 +208,10 @@ export default function AdminGujReraPage() {
       )}
 
       {tab === 'SOURCES' && (
-        <div className="bg-white border border-[#DDE2DB] overflow-x-auto">
+        <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono">
+              <tr className="bg-[#0D131D] border-b border-[#1E2736] font-mono">
                 <th className="p-3">Source Code</th>
                 <th className="p-3">Method</th>
                 <th className="p-3">Rights</th>
@@ -220,10 +220,10 @@ export default function AdminGujReraPage() {
                 <th className="p-3">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB]/60">
+            <tbody className="divide-y divide-[#1E2736]/60">
               {(overview?.sources || []).map((s: any) => (
                 <tr key={s.id}>
-                  <td className="p-3 font-mono font-semibold text-[#263238]">{s.sourceCode}</td>
+                  <td className="p-3 font-mono font-semibold text-[#F4EFE6]">{s.sourceCode}</td>
                   <td className="p-3 font-mono">{s.permittedAcquisitionMethod}</td>
                   <td className="p-3 font-mono">{s.rightsClassification}</td>
                   <td className="p-3 font-mono">{s.mlRightsStatus}</td>
@@ -238,18 +238,18 @@ export default function AdminGujReraPage() {
 
       {tab === 'IMPORTS' && (
         <div className="space-y-4">
-          <div className="bg-white border border-[#DDE2DB] p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#263238]">
-              <FileSpreadsheet className="w-4 h-4 text-[#173C32]" />
+          <div className="bg-[#111722] border border-[#1E2736] p-4 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#F4EFE6]">
+              <FileSpreadsheet className="w-4 h-4 text-[#C8A96E]" />
               Admin-Assisted Authorised Import Preview
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select value={sourceCode} onChange={(e) => setSourceCode(e.target.value)} className="border border-[#DDE2DB] p-2 text-xs font-mono">
+              <select value={sourceCode} onChange={(e) => setSourceCode(e.target.value)} className="border border-[#1E2736] p-2 text-xs font-mono">
                 <option value="GUJRERA_ADMIN_DOCUMENT_IMPORT">GUJRERA_ADMIN_DOCUMENT_IMPORT</option>
                 <option value="GUJRERA_PORTAL_PUBLIC">GUJRERA_PORTAL_PUBLIC</option>
                 <option value="GUJRERA_LICENSED_PARTNER_FEED">GUJRERA_LICENSED_PARTNER_FEED (Blocked UNKNOWN)</option>
               </select>
-              <select value={importFormat} onChange={(e) => setImportFormat(e.target.value as 'CSV' | 'JSON')} className="border border-[#DDE2DB] p-2 text-xs font-mono">
+              <select value={importFormat} onChange={(e) => setImportFormat(e.target.value as 'CSV' | 'JSON')} className="border border-[#1E2736] p-2 text-xs font-mono">
                 <option value="JSON">JSON</option>
                 <option value="CSV">CSV</option>
               </select>
@@ -258,17 +258,17 @@ export default function AdminGujReraPage() {
               value={rawContent}
               onChange={(e) => setRawContent(e.target.value)}
               rows={5}
-              className="w-full border border-[#DDE2DB] p-2 text-xs font-mono"
+              className="w-full border border-[#1E2736] p-2 text-xs font-mono"
             />
-            <button onClick={() => void handlePreviewImport()} className="px-4 py-2 bg-[#173C32] text-white text-xs font-mono font-semibold">
+            <button onClick={() => void handlePreviewImport()} className="px-4 py-2 bg-[#C8A96E] text-[#0A0E14] text-xs font-mono font-semibold">
               Preview Import Batch
             </button>
           </div>
 
-          <div className="bg-white border border-[#DDE2DB] overflow-x-auto">
+          <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono">
+                <tr className="bg-[#0D131D] border-b border-[#1E2736] font-mono">
                   <th className="p-3">Batch Code</th>
                   <th className="p-3">Source</th>
                   <th className="p-3">Status</th>
@@ -276,9 +276,9 @@ export default function AdminGujReraPage() {
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE2DB]/60">
+              <tbody className="divide-y divide-[#1E2736]/60">
                 {batches.length === 0 ? (
-                  <tr><td colSpan={5} className="p-6 text-center text-[#68736D] font-mono">No import batches recorded yet.</td></tr>
+                  <tr><td colSpan={5} className="p-6 text-center text-[#C4BCB0] font-mono">No import batches recorded yet.</td></tr>
                 ) : (
                   batches.map((b) => (
                     <tr key={b.id}>
@@ -288,7 +288,7 @@ export default function AdminGujReraPage() {
                       <td className="p-3 font-mono">{b.validRecords}/{b.duplicateRecords}/{b.ambiguousGeoRecords}/{b.failedRecords}</td>
                       <td className="p-3 text-right space-x-2">
                         {b.status === 'PREVIEWED' && (
-                          <button onClick={() => void handleCommitBatch(b.id)} className="px-2.5 py-1 bg-[#173C32] text-white text-[10px] font-mono">Approve &amp; Commit</button>
+                          <button onClick={() => void handleCommitBatch(b.id)} className="px-2.5 py-1 bg-[#C8A96E] text-[#0A0E14] text-[10px] font-mono">Approve &amp; Commit</button>
                         )}
                         {(b.status === 'FAILED' || b.status === 'PARTIAL_FAILURE') && (
                           <button onClick={() => void handleCommitBatch(b.id, true)} className="px-2.5 py-1 bg-amber-700 text-white text-[10px] font-mono">Retry Failed</button>
@@ -304,10 +304,10 @@ export default function AdminGujReraPage() {
       )}
 
       {tab === 'REVIEW' && (
-        <div className="bg-white border border-[#DDE2DB] overflow-x-auto">
+        <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono">
+              <tr className="bg-[#0D131D] border-b border-[#1E2736] font-mono">
                 <th className="p-3">RERA No</th>
                 <th className="p-3">Project</th>
                 <th className="p-3">District / Locality</th>
@@ -315,9 +315,9 @@ export default function AdminGujReraPage() {
                 <th className="p-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB]/60">
+            <tbody className="divide-y divide-[#1E2736]/60">
               {(review?.items || []).length === 0 ? (
-                <tr><td colSpan={5} className="p-6 text-center text-[#68736D] font-mono">Review queue is empty.</td></tr>
+                <tr><td colSpan={5} className="p-6 text-center text-[#C4BCB0] font-mono">Review queue is empty.</td></tr>
               ) : (
                 review.items.map((it: any) => (
                   <tr key={it.id}>
@@ -326,7 +326,7 @@ export default function AdminGujReraPage() {
                     <td className="p-3 font-mono">{it.rawDistrict || 'UNSPECIFIED'} / {it.rawLocality || '—'}</td>
                     <td className="p-3 font-mono">{it.itemStatus}</td>
                     <td className="p-3 text-right space-x-2">
-                      <button onClick={() => void handleResolveItem(it.id, 'APPROVE_FOR_COMMIT')} className="px-2 py-1 bg-[#173C32] text-white text-[10px] font-mono">Mark Ready</button>
+                      <button onClick={() => void handleResolveItem(it.id, 'APPROVE_FOR_COMMIT')} className="px-2 py-1 bg-[#C8A96E] text-[#0A0E14] text-[10px] font-mono">Mark Ready</button>
                       <button onClick={() => void handleResolveItem(it.id, 'REJECT')} className="px-2 py-1 bg-rose-700 text-white text-[10px] font-mono">Reject</button>
                     </td>
                   </tr>
@@ -338,10 +338,10 @@ export default function AdminGujReraPage() {
       )}
 
       {tab === 'PROMOTERS' && (
-        <div className="bg-white border border-[#DDE2DB] overflow-x-auto">
+        <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono">
+              <tr className="bg-[#0D131D] border-b border-[#1E2736] font-mono">
                 <th className="p-3">Promoter / Legal Entity</th>
                 <th className="p-3">Normalized Key</th>
                 <th className="p-3">Projects</th>
@@ -349,9 +349,9 @@ export default function AdminGujReraPage() {
                 <th className="p-3">Verification</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB]/60">
+            <tbody className="divide-y divide-[#1E2736]/60">
               {(overview?.recentDevelopers || []).length === 0 ? (
-                <tr><td colSpan={5} className="p-6 text-center text-[#68736D] font-mono">No promoter records yet.</td></tr>
+                <tr><td colSpan={5} className="p-6 text-center text-[#C4BCB0] font-mono">No promoter records yet.</td></tr>
               ) : (
                 overview.recentDevelopers.map((d: any) => (
                   <tr key={d.id}>
@@ -369,19 +369,19 @@ export default function AdminGujReraPage() {
       )}
 
       {tab === 'AUDIT' && (
-        <div className="bg-white border border-[#DDE2DB] overflow-x-auto">
+        <div className="bg-[#111722] border border-[#1E2736] overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono">
+              <tr className="bg-[#0D131D] border-b border-[#1E2736] font-mono">
                 <th className="p-3">Time</th>
                 <th className="p-3">Entity</th>
                 <th className="p-3">Action</th>
                 <th className="p-3">Actor</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DB]/60">
+            <tbody className="divide-y divide-[#1E2736]/60">
               {(overview?.recentAuditLogs || []).length === 0 ? (
-                <tr><td colSpan={4} className="p-6 text-center text-[#68736D] font-mono">No GujRERA audit events yet.</td></tr>
+                <tr><td colSpan={4} className="p-6 text-center text-[#C4BCB0] font-mono">No GujRERA audit events yet.</td></tr>
               ) : (
                 overview.recentAuditLogs.map((a: any) => (
                   <tr key={a.id}>
@@ -397,8 +397,8 @@ export default function AdminGujReraPage() {
         </div>
       )}
 
-      <div className="p-3 bg-[#EEF0EA]/60 border border-[#DDE2DB] text-[11px] font-mono text-[#68736D] flex items-center gap-2">
-        <ShieldCheck className="w-4 h-4 text-[#173C32] shrink-0" />
+      <div className="p-3 bg-[#0D131D]/60 border border-[#1E2736] text-[11px] font-mono text-[#C4BCB0] flex items-center gap-2">
+        <ShieldCheck className="w-4 h-4 text-[#C8A96E] shrink-0" />
         <span>
           GujRERA disclosures never replace verified registered sale deeds, never assert live escrow balances, and never auto-infer promoter fraud or distress. Binary uploads remain fail-closed (HTTP 503).
         </span>

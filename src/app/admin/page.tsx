@@ -73,14 +73,14 @@ export default async function AdminOverviewPage() {
           <>
             <Link
               href="/admin/properties"
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] hover:bg-[#EEF0EA] text-[#173C32] text-xs font-bold uppercase tracking-wider h-10 px-4 rounded-[3px] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#111722] hover:bg-[#161E2B] text-[#C8A96E] text-xs font-bold uppercase tracking-wider h-10 px-4 rounded-[3px] transition-colors"
             >
               <span>Moderate Registry ({pendingRegistryProperties} pending)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/admin/research-lab"
-              className="inline-flex items-center gap-2 border border-white/30 hover:bg-white/10 text-[#FFFFFF] text-xs font-bold uppercase tracking-wider h-10 px-4 rounded-[3px] transition-colors"
+              className="inline-flex items-center gap-2 border border-white/30 hover:bg-[#161E2B]/10 text-[#FFFFFF] text-xs font-bold uppercase tracking-wider h-10 px-4 rounded-[3px] transition-colors"
             >
               <span>Open Research Lab</span>
             </Link>
@@ -95,28 +95,28 @@ export default async function AdminOverviewPage() {
           value={`${AHMEDABAD_GANDHINAGAR_LOCALITIES.length} Corridors`}
           subtext={`${totalInfraAssets} infrastructure assets tracked`}
           accent="forest"
-          badge={<MapPin className="w-4 h-4 text-[#173C32]" />}
+          badge={<MapPin className="w-4 h-4 text-[#C8A96E]" />}
         />
         <MetricDisplay
           label="Sourced Market Observations"
           value={sourcedMarketObservations > 0 ? sourcedMarketObservations.toLocaleString('en-IN') : 'INSUFFICIENT_DATA'}
           subtext={`Excludes ${unverifiedMarketObservations} unverified / synthetic rows`}
           accent="brass"
-          badge={<Database className="w-4 h-4 text-[#B59A70]" />}
+          badge={<Database className="w-4 h-4 text-[#C8A96E]" />}
         />
         <MetricDisplay
           label="Living Property Registry"
           value={totalRegistryProperties.toLocaleString('en-IN')}
           subtext={`${verifiedRegistryProperties} VERIFIED · ${pendingRegistryProperties} USER_SUBMITTED`}
           accent="success"
-          badge={<ShieldCheck className="w-4 h-4 text-[#28734D]" />}
+          badge={<ShieldCheck className="w-4 h-4 text-emerald-300" />}
         />
         <MetricDisplay
           label="RERA Project Records"
           value={totalProjects.toLocaleString('en-IN')}
           subtext="Live Prisma Project table"
           accent="forest"
-          badge={<Building className="w-4 h-4 text-[#173C32]" />}
+          badge={<Building className="w-4 h-4 text-[#C8A96E]" />}
         />
       </div>
 
@@ -127,21 +127,21 @@ export default async function AdminOverviewPage() {
           value={totalPassports}
           subtext="Aggregate count only; owner dossiers remain strictly isolated."
           accent="none"
-          badge={<Lock className="w-4 h-4 text-[#173C32]" />}
+          badge={<Lock className="w-4 h-4 text-[#C8A96E]" />}
         />
         <MetricDisplay
           label="Persisted PDF Reports"
           value={totalReports}
           subtext="Server-generated SHA-256 PDFs in PostgreSQL."
           accent="none"
-          badge={<FileText className="w-4 h-4 text-[#173C32]" />}
+          badge={<FileText className="w-4 h-4 text-[#C8A96E]" />}
         />
         <MetricDisplay
           label="Active User Watchlists"
           value={totalWatchlists}
           subtext="Monitored properties, projects & corridors."
           accent="none"
-          badge={<Bell className="w-4 h-4 text-[#173C32]" />}
+          badge={<Bell className="w-4 h-4 text-[#C8A96E]" />}
         />
       </div>
 
@@ -165,12 +165,12 @@ export default async function AdminOverviewPage() {
           },
         ].map((nav) => (
           <Link key={nav.href} href={nav.href} className="group block">
-            <InstitutionalCard className="p-5 h-full border-t-2 border-t-[#173C32] group-hover:border-[#173C32] flex items-center justify-between gap-4 transition-colors">
+            <InstitutionalCard className="p-5 h-full border-t-2 border-t-[#C8A96E] group-hover:border-[#C8A96E] flex items-center justify-between gap-4 transition-colors">
               <div className="space-y-1">
-                <p className="text-sm font-bold text-[#263238] group-hover:text-[#173C32]">{nav.title}</p>
-                <p className="text-xs text-[#68736D]">{nav.desc}</p>
+                <p className="text-sm font-bold text-[#F4EFE6] group-hover:text-[#C8A96E]">{nav.title}</p>
+                <p className="text-xs text-[#C4BCB0]">{nav.desc}</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#173C32] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#C8A96E] shrink-0 group-hover:translate-x-0.5 transition-transform" />
             </InstitutionalCard>
           </Link>
         ))}

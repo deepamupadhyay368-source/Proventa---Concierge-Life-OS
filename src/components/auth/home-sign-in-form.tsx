@@ -110,7 +110,7 @@ export function HomeSignInForm({
   return (
     <div className="space-y-4">
       {error && (
-        <div className="p-3 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[3px] text-xs text-[#B44343] font-medium">
+        <div className="p-3 bg-[#B44343]/10 border border-[#B44343]/30 rounded-[3px] text-xs text-rose-300 font-medium">
           {error}
         </div>
       )}
@@ -120,10 +120,10 @@ export function HomeSignInForm({
         type="button"
         onClick={handleGoogleSignIn}
         disabled={oauthLoading || loading}
-        className="w-full h-10 flex items-center justify-center gap-3 px-4 border border-[#DDE2DB] bg-[#FFFFFF] hover:bg-[#EEF0EA] rounded-[3px] text-xs font-semibold uppercase tracking-wider text-[#263238] transition-colors disabled:opacity-60"
+        className="w-full h-10 flex items-center justify-center gap-3 px-4 border border-[#1E2736] bg-[#111722] hover:bg-[#161E2B] rounded-[3px] text-xs font-semibold uppercase tracking-wider text-[#F4EFE6] transition-colors disabled:opacity-60"
       >
         {oauthLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin text-[#173C32]" />
+          <Loader2 className="h-4 w-4 animate-spin text-[#C8A96E]" />
         ) : (
           <svg className="h-4 w-4" viewBox="0 0 24 24">
             <path
@@ -149,22 +149,22 @@ export function HomeSignInForm({
 
       <div className="relative my-4">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#DDE2DB]" />
+          <div className="w-full border-t border-[#1E2736]" />
         </div>
         <div className="relative flex justify-center text-[10px] uppercase font-mono tracking-wider">
-          <span className="bg-[#FFFFFF] px-2 text-[#68736D]">Or sign in with credentials</span>
+          <span className="bg-[#111722] px-2 text-[#C4BCB0]">Or sign in with credentials</span>
         </div>
       </div>
 
       {/* Mode Switcher: Email & Password vs 12-Digit PROVENTA Pass Key */}
-      <div className="grid grid-cols-2 border border-[#DDE2DB] bg-[#EEF0EA] p-0.5 rounded-[3px] text-[11px] font-semibold">
+      <div className="grid grid-cols-2 border border-[#1E2736] bg-[#0D131D] p-0.5 rounded-[3px] text-[11px] font-semibold">
         <button
           type="button"
           onClick={() => { setMode('password'); setError(null); }}
           className={`py-1.5 rounded-[2px] transition-colors ${
             mode === 'password'
-              ? 'bg-[#FFFFFF] text-[#173C32] border border-[#DDE2DB]'
-              : 'text-[#68736D] hover:text-[#263238]'
+              ? 'bg-[#111722] text-[#C8A96E] border border-[#1E2736]'
+              : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
           }`}
         >
           Email &amp; Password
@@ -174,8 +174,8 @@ export function HomeSignInForm({
           onClick={() => { setMode('passkey'); setError(null); }}
           className={`py-1.5 rounded-[2px] transition-colors ${
             mode === 'passkey'
-              ? 'bg-[#FFFFFF] text-[#173C32] border border-[#DDE2DB]'
-              : 'text-[#68736D] hover:text-[#263238]'
+              ? 'bg-[#111722] text-[#C8A96E] border border-[#1E2736]'
+              : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
           }`}
         >
           PROVENTA Pass Key
@@ -184,18 +184,18 @@ export function HomeSignInForm({
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-[#263238] mb-1">
+          <label className="block text-xs font-semibold text-[#F4EFE6] mb-1">
             Email Address
           </label>
           <div className="relative">
-            <Mail className="absolute left-3 top-3 h-4 w-4 text-[#68736D]" />
+            <Mail className="absolute left-3 top-3 h-4 w-4 text-[#C4BCB0]" />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@domain.com"
               required
-              className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
+              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
             />
           </div>
         </div>
@@ -203,43 +203,43 @@ export function HomeSignInForm({
         {mode === 'password' ? (
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-semibold text-[#263238]">
+              <label className="block text-xs font-semibold text-[#F4EFE6]">
                 Password
               </label>
               <Link
                 href="/forgot-password"
-                className="text-[11px] text-[#173C32] hover:underline"
+                className="text-[11px] text-[#C8A96E] hover:underline"
               >
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="absolute left-3 top-3 h-4 w-4 text-[#68736D]" />
+              <Lock className="absolute left-3 top-3 h-4 w-4 text-[#C4BCB0]" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
+                className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
               />
             </div>
           </div>
         ) : (
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-semibold text-[#263238]">
+              <label className="block text-xs font-semibold text-[#F4EFE6]">
                 12-Digit PROVENTA Pass Key
               </label>
               <Link
                 href="/recover-passkey"
-                className="text-[11px] text-[#173C32] hover:underline"
+                className="text-[11px] text-[#C8A96E] hover:underline"
               >
                 Recover pass key?
               </Link>
             </div>
             <div className="relative">
-              <KeyRound className="absolute left-3 top-3 h-4 w-4 text-[#68736D]" />
+              <KeyRound className="absolute left-3 top-3 h-4 w-4 text-[#C4BCB0]" />
               <input
                 type="password"
                 inputMode="numeric"
@@ -247,7 +247,7 @@ export function HomeSignInForm({
                 onChange={(e) => setPassKey(e.target.value)}
                 placeholder="XXXX-XXXX-XXXX"
                 required
-                className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs font-mono text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32]"
+                className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs font-mono text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
               />
             </div>
           </div>
@@ -256,14 +256,14 @@ export function HomeSignInForm({
         <button
           type="submit"
           disabled={loading || oauthLoading}
-          className="w-full h-10 px-4 bg-[#173C32] text-white text-xs font-semibold uppercase tracking-wider rounded-[3px] hover:bg-[#102B24] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+          className="w-full h-10 px-4 bg-[#C8A96E] text-[#0A0E14] text-xs font-semibold uppercase tracking-wider rounded-[3px] hover:bg-[#D9BC84] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
               <span>Sign In to PROVENTA</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#B59A70]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#C8A96E]" />
             </>
           )}
         </button>

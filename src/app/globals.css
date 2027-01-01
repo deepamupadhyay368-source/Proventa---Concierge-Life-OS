@@ -4,92 +4,98 @@
 
 @layer base {
   :root {
-    /* PROVENTA — LIGHT ENTERPRISE & PROFESSIONAL BLUE DESIGN SYSTEM */
-    --bg-canvas: #FFFFFF;
-    --bg-subtle: #F8FAFC;
-    --bg-surface: #F1F5F9;
-    --bg-elevated: #FFFFFF;
+    /* PROVENTA — CINEMATIC LUXURY REAL ESTATE INTELLIGENCE DESIGN SYSTEM */
+    --bg-canvas: #0A0E14;          /* Midnight */
+    --bg-subtle: #0D131D;          /* Secondary Midnight */
+    --bg-surface: #111722;         /* Surface Panel */
+    --bg-elevated: #161E2B;        /* Elevated Card / Popover */
 
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #64748B;
-    --text-inverse: #FFFFFF;
+    --text-primary: #F4EFE6;       /* Warm Ivory */
+    --text-secondary: #C4BCB0;     /* Soft Warm Ivory */
+    --text-muted: #8A8374;         /* Muted Champagne Slate */
+    --text-inverse: #0A0E14;       /* Midnight on Gold CTAs */
 
-    --brand-navy: #173B68;
-    --brand-navy-hover: #102A4B;
-    --brand-blue: #2563EB;
-    --brand-blue-hover: #1D4ED8;
-    --brand-blue-soft: #EFF6FF;
+    --brand-gold: #C8A96E;         /* Champagne Gold */
+    --brand-gold-hover: #D9BC84;   /* Bright Gold Hover */
+    --brand-gold-muted: #A68952;   /* Antique Gold */
+    --brand-gold-soft: rgba(200, 169, 110, 0.12);
 
-    --border-default: #E2E8F0;
-    --border-strong: #CBD5E1;
-    --ring-focus: #2563EB;
+    /* Semantic brand aliases kept compatible across existing components */
+    --brand-navy: #C8A96E;
+    --brand-navy-hover: #D9BC84;
+    --brand-blue: #C8A96E;
+    --brand-blue-hover: #D9BC84;
+    --brand-blue-soft: rgba(200, 169, 110, 0.12);
 
-    --status-success: #047857;
-    --status-success-bg: #ECFDF5;
-    --status-warning: #92400E;
-    --status-warning-bg: #FFFBEB;
-    --status-danger: #B91C1C;
-    --status-danger-bg: #FEF2F2;
-    --status-info: #1D4ED8;
-    --status-info-bg: #EFF6FF;
+    --border-default: #1E2736;
+    --border-strong: #2B3648;
+    --border-gold: rgba(200, 169, 110, 0.35);
+    --ring-focus: #C8A96E;
+
+    --status-success: #6EE7B7;
+    --status-success-bg: rgba(16, 185, 129, 0.12);
+    --status-warning: #FCD34D;
+    --status-warning-bg: rgba(245, 158, 11, 0.12);
+    --status-danger: #FCA5A5;
+    --status-danger-bg: rgba(239, 68, 68, 0.12);
+    --status-info: #93C5FD;
+    --status-info-bg: rgba(59, 130, 246, 0.12);
 
     /* Backward-compatible semantic aliases */
     --bg-app: var(--bg-canvas);
-    --color-primary: var(--brand-blue);
+    --color-primary: var(--brand-gold);
     --color-text: var(--text-primary);
     --color-text-secondary: var(--text-secondary);
     --color-border: var(--border-default);
-    --color-accent: var(--brand-blue-soft);
+    --color-accent: var(--brand-gold-soft);
     --color-surface: var(--bg-surface);
     --color-success: var(--status-success);
     --color-warning: var(--status-warning);
     --color-danger: var(--status-danger);
     --color-muted: var(--bg-subtle);
 
-    /* Tailwind / Shadcn HSL semantic variables */
-    --background: 0 0% 100%;           /* #FFFFFF */
-    --foreground: 222 47% 11%;         /* #0F172A */
+    /* Tailwind / Shadcn HSL semantic variables (Midnight + Gold + Ivory) */
+    --background: 216 33% 6%;           /* #0A0E14 */
+    --foreground: 38 41% 93%;           /* #F4EFE6 */
 
-    --card: 0 0% 100%;                 /* #FFFFFF */
-    --card-foreground: 222 47% 11%;    /* #0F172A */
+    --card: 219 33% 10%;                /* #111722 */
+    --card-foreground: 38 41% 93%;      /* #F4EFE6 */
 
-    --popover: 0 0% 100%;              /* #FFFFFF */
-    --popover-foreground: 222 47% 11%; /* #0F172A */
+    --popover: 217 32% 13%;             /* #161E2B */
+    --popover-foreground: 38 41% 93%;   /* #F4EFE6 */
 
-    /* Professional Blue Primary: #2563EB */
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
+    /* Champagne Gold Primary: #C8A96E */
+    --primary: 39 45% 61%;
+    --primary-foreground: 216 33% 6%;
 
-    /* Surface Secondary: #F1F5F9 */
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    /* Secondary Surface: #161E2B */
+    --secondary: 217 32% 13%;
+    --secondary-foreground: 38 41% 93%;
 
-    /* Muted Surface: #F1F5F9 / Muted Text: #64748B */
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    /* Muted Surface / Text */
+    --muted: 218 33% 11%;
+    --muted-foreground: 38 14% 70%;
 
-    /* Soft Blue Accent: #EFF6FF / Brand Navy Foreground: #173B68 */
-    --accent: 214 100% 97%;
-    --accent-foreground: 213 64% 25%;
+    /* Soft Gold Accent */
+    --accent: 39 45% 20%;
+    --accent-foreground: 38 41% 93%;
 
-    /* Legacy alias kept neutral to avoid introducing gold accent */
-    --gold: 213 64% 25%;
+    --gold: 39 45% 61%;
 
-    /* Danger: #B91C1C */
-    --destructive: 0 74% 42%;
-    --destructive-foreground: 0 0% 100%;
+    /* Danger */
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 38 41% 93%;
 
-    /* Border / Input: #E2E8F0, Focus Ring: #2563EB */
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    /* Borders / Ring */
+    --border: 217 28% 16%;
+    --input: 217 28% 18%;
+    --ring: 39 45% 61%;
 
-    --radius: 6px;
+    --radius: 4px;
 
-    /* Enterprise Sans-Serif Typography (zero-network system stack) */
+    /* Zero-Network Luxury Typography Stack (100% CSP Compliant) */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --font-serif: var(--font-sans);
+    --font-serif: 'Cormorant Garamond', 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
     --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Menlo', 'Consolas', monospace;
   }
 }
@@ -105,6 +111,7 @@
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
   }
 
   body {
@@ -112,11 +119,11 @@
     color: var(--text-primary);
     font-family: var(--font-sans);
     min-height: 100vh;
-    letter-spacing: -0.008em;
+    letter-spacing: -0.005em;
   }
 
   ::selection {
-    background-color: var(--brand-blue);
+    background-color: var(--brand-gold);
     color: var(--text-inverse);
   }
 
@@ -145,31 +152,44 @@
 
 @layer utilities {
   .font-editorial {
-    font-family: var(--font-sans);
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
   }
 
   .font-display {
-    font-family: var(--font-sans);
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
   }
 
   .editorial-rule {
     height: 1px;
-    background-color: var(--border-default);
+    background: linear-gradient(90deg, rgba(200, 169, 110, 0.45), rgba(30, 39, 54, 0.6), transparent);
     width: 100%;
   }
 
   .editorial-rule-subtle {
     height: 1px;
-    background-color: var(--bg-surface);
+    background-color: var(--border-default);
     width: 100%;
+  }
+
+  .luxury-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    transition: border-color 220ms ease, background-color 220ms ease;
+  }
+
+  .luxury-card:hover {
+    border-color: var(--border-gold);
   }
 }
 
+/* Preserve executive crisp white paper layout for printed / PDF reports */
 @media print {
+  html,
   body {
     background-color: #FFFFFF !important;
-    color: #0F172A !important;
+    color: #0A0E14 !important;
+    color-scheme: light !important;
   }
 }

@@ -248,15 +248,15 @@ export default function AdminTransactionsEvidencePage() {
     <div className="space-y-6 font-sans">
       
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E2736] pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#173C32] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A96E] font-bold">
             Evidence Ingestion &bull; Sub-Registrar Deeds
           </span>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#263238] tracking-tight mt-1">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#F4EFE6] tracking-tight mt-1">
             Registered Transaction Evidence Ledger
           </h1>
-          <p className="text-xs text-[#68736D] mt-1 max-w-2xl">
+          <p className="text-xs text-[#C4BCB0] mt-1 max-w-2xl">
             Audit and verify legal property sale deeds recorded across Ahmedabad and Gandhinagar. Imported records default strictly to <strong>Pending Verification</strong> until authenticated.
           </p>
         </div>
@@ -264,7 +264,7 @@ export default function AdminTransactionsEvidencePage() {
         <div className="flex flex-wrap items-center gap-2 font-mono">
           <Link
             href="/admin/jantri"
-            className="px-3 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors"
+            className="px-3 py-2 bg-[#111722] border border-[#1E2736] text-[#F4EFE6] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#161E2B] transition-colors"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Jantri Editions</span>
@@ -272,7 +272,7 @@ export default function AdminTransactionsEvidencePage() {
 
           <button
             onClick={handleExportCsv}
-            className="px-3 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors"
+            className="px-3 py-2 bg-[#111722] border border-[#1E2736] text-[#F4EFE6] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#161E2B] transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Approved CSV</span>
@@ -284,7 +284,7 @@ export default function AdminTransactionsEvidencePage() {
               setImportResult(null);
               setImportText('');
             }}
-            className="px-3.5 py-2 bg-[#173C32] text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-[#102B24] shadow-xs"
+            className="px-3.5 py-2 bg-[#C8A96E] text-[#0A0E14] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#D9BC84] shadow-xs"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Import Evidence CSV</span>
@@ -293,7 +293,7 @@ export default function AdminTransactionsEvidencePage() {
       </div>
 
       {/* Tabs / Status Navigation */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#DDE2DB] pb-3 text-xs font-mono">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#1E2736] pb-3 text-xs font-mono">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: 'ALL', label: 'All Records' },
@@ -313,15 +313,15 @@ export default function AdminTransactionsEvidencePage() {
                 }}
                 className={`h-9 px-3 uppercase font-bold tracking-wider transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-[#173C32] text-white shadow-xs'
-                    : 'bg-white text-[#68736D] hover:text-[#263238] border border-[#DDE2DB]'
+                    ? 'bg-[#C8A96E] text-[#0A0E14] shadow-xs'
+                    : 'bg-[#111722] text-[#C4BCB0] hover:text-[#F4EFE6] border border-[#1E2736]'
                 }`}
               >
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && tab.badge > 0 && (
                   <span
                     className={`px-1.5 py-0.2 text-[9px] ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-[#DDE2DB] text-[#263238]'
+                      isActive ? 'bg-[#111722]/20 text-white' : 'bg-[#DDE2DB] text-[#F4EFE6]'
                     }`}
                   >
                     {tab.badge}
@@ -335,25 +335,25 @@ export default function AdminTransactionsEvidencePage() {
         {/* Search & Refresh */}
         <form onSubmit={handleSearch} className="flex items-center gap-2">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[#68736D]" />
+            <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[#C4BCB0]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search deed, project, SRO..."
-              className="h-8 pl-8 pr-3 bg-white border border-[#DDE2DB] text-xs font-mono placeholder:text-[#68736D] focus:outline-hidden focus:border-[#173C32]"
+              className="h-8 pl-8 pr-3 bg-[#111722] border border-[#1E2736] text-xs font-mono placeholder:text-[#C4BCB0] focus:outline-hidden focus:border-[#C8A96E]"
             />
           </div>
           <button
             type="submit"
-            className="h-8 px-3 bg-[#173C32] text-white text-xs font-bold font-mono uppercase"
+            className="h-8 px-3 bg-[#C8A96E] text-[#0A0E14] text-xs font-bold font-mono uppercase"
           >
             Filter
           </button>
           <button
             type="button"
             onClick={fetchTransactions}
-            className="h-8 w-8 bg-white border border-[#DDE2DB] flex items-center justify-center text-[#68736D] hover:text-[#263238]"
+            className="h-8 w-8 bg-[#111722] border border-[#1E2736] flex items-center justify-center text-[#C4BCB0] hover:text-[#F4EFE6]"
             title="Refresh Table"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -362,9 +362,9 @@ export default function AdminTransactionsEvidencePage() {
       </div>
 
       {/* Main Evidence Table */}
-      <div className="bg-white border border-[#DDE2DB] shadow-xs">
+      <div className="bg-[#111722] border border-[#1E2736] shadow-xs">
         <div
-          className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] border-b border-[#DDE2DB] text-right"
+          className="lg:hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] border-b border-[#1E2736] text-right"
           aria-hidden="true"
         >
           Swipe table &rarr;
@@ -372,7 +372,7 @@ export default function AdminTransactionsEvidencePage() {
         <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] text-[#263238] font-mono text-[11px]">
+            <tr className="bg-[#0D131D] border-b border-[#1E2736] text-[#F4EFE6] font-mono text-[11px]">
               <th className="p-3.5 font-bold uppercase tracking-wider">Deed ID / Date</th>
               <th className="p-3.5 font-bold uppercase tracking-wider">Locality &amp; Project</th>
               <th className="p-3.5 font-bold uppercase tracking-wider tabular-nums">Carpet Area</th>
@@ -383,22 +383,22 @@ export default function AdminTransactionsEvidencePage() {
               <th className="p-3.5 font-bold uppercase tracking-wider text-right">Verification Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DDE2DB] font-mono">
+          <tbody className="divide-y divide-[#1E2736] font-mono">
             {transactions.length === 0 ? (
               <tr>
-                <td colSpan={8} className="p-12 text-center text-[#68736D] space-y-2">
+                <td colSpan={8} className="p-12 text-center text-[#C4BCB0] space-y-2">
                   <Database className="w-8 h-8 mx-auto text-[#DDE2DB]" />
                   <p className="text-xs uppercase font-mono tracking-wider">No evidence records found matching criteria.</p>
-                  <p className="text-[11px] text-[#68736D]">Use &quot;Import Evidence CSV&quot; to ingest verified deeds.</p>
+                  <p className="text-[11px] text-[#C4BCB0]">Use &quot;Import Evidence CSV&quot; to ingest verified deeds.</p>
                 </td>
               </tr>
             ) : (
               transactions.map((tx) => (
-                <tr key={tx.id} className="hover:bg-[#EEF0EA]/40 transition-colors">
+                <tr key={tx.id} className="hover:bg-[#161E2B]/40 transition-colors">
                   {/* Deed ID & Date */}
                   <td className="p-3.5">
-                    <div className="font-bold text-[#263238]">{tx.deedId || 'NO-DEED-ID'}</div>
-                    <div className="text-[10px] text-[#68736D]">
+                    <div className="font-bold text-[#F4EFE6]">{tx.deedId || 'NO-DEED-ID'}</div>
+                    <div className="text-[10px] text-[#C4BCB0]">
                       {new Date(tx.registrationDate).toLocaleDateString('en-IN', {
                         day: '2-digit',
                         month: 'short',
@@ -409,44 +409,44 @@ export default function AdminTransactionsEvidencePage() {
 
                   {/* Locality & Project */}
                   <td className="p-3.5 font-sans">
-                    <div className="font-bold text-[#263238]">{tx.project?.name || 'Independent Residence'}</div>
-                    <div className="text-[11px] text-[#173C32]">{tx.locality.name}</div>
+                    <div className="font-bold text-[#F4EFE6]">{tx.project?.name || 'Independent Residence'}</div>
+                    <div className="text-[11px] text-[#C8A96E]">{tx.locality.name}</div>
                   </td>
 
                   {/* Carpet Area */}
                   <td className="p-3.5 tabular-nums">
-                    <div className="font-bold text-[#263238]">{tx.carpetAreaSqFt} sq ft</div>
-                    <div className="text-[10px] text-[#68736D]">
+                    <div className="font-bold text-[#F4EFE6]">{tx.carpetAreaSqFt} sq ft</div>
+                    <div className="text-[10px] text-[#C4BCB0]">
                       {tx.bhk} BHK {tx.floor !== null ? `&bull; Fl ${tx.floor}` : ''}
                     </div>
                   </td>
 
                   {/* Transacted Price */}
                   <td className="p-3.5 tabular-nums">
-                    <div className="font-bold text-[#263238]">₹{tx.transactedPriceLakhs} L</div>
-                    <div className="text-[10px] text-[#68736D]">₹{(tx.totalPriceRupees).toLocaleString('en-IN')}</div>
+                    <div className="font-bold text-[#F4EFE6]">₹{tx.transactedPriceLakhs} L</div>
+                    <div className="text-[10px] text-[#C4BCB0]">₹{(tx.totalPriceRupees).toLocaleString('en-IN')}</div>
                   </td>
 
                   {/* Derived Rate */}
                   <td className="p-3.5 tabular-nums">
-                    <div className="font-bold text-[#173C32]">₹{tx.derivedRateSqFt.toLocaleString('en-IN')}/sq ft</div>
-                    <div className="text-[9px] text-[#68736D]">Usable Carpet</div>
+                    <div className="font-bold text-[#C8A96E]">₹{tx.derivedRateSqFt.toLocaleString('en-IN')}/sq ft</div>
+                    <div className="text-[9px] text-[#C4BCB0]">Usable Carpet</div>
                   </td>
 
                   {/* Sub-Registrar / Provenance */}
                   <td className="p-3.5 font-sans text-xs">
-                    <div className="text-[#263238] truncate max-w-[140px]">{tx.subRegistrarOffice || 'Gujarat SRO'}</div>
-                    <div className="text-[10px] font-mono text-[#68736D]">{tx.source.name}</div>
+                    <div className="text-[#F4EFE6] truncate max-w-[140px]">{tx.subRegistrarOffice || 'Gujarat SRO'}</div>
+                    <div className="text-[10px] font-mono text-[#C4BCB0]">{tx.source.name}</div>
                   </td>
 
                   {/* Status Badge */}
                   <td className="p-3.5 font-sans">
                     {tx.verificationStatus === 'VERIFIED' ? (
-                      <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 text-[10px] font-mono font-bold">
                         VERIFIED
                       </span>
                     ) : tx.verificationStatus === 'PENDING_VERIFICATION' ? (
-                      <span className="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-300 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 bg-amber-950/40 text-amber-300 border border-amber-700/50 text-[10px] font-mono font-bold">
                         PENDING
                       </span>
                     ) : tx.verificationStatus === 'FLAGGED' ? (
@@ -454,11 +454,11 @@ export default function AdminTransactionsEvidencePage() {
                         FLAGGED
                       </span>
                     ) : tx.verificationStatus === 'DUPLICATE' ? (
-                      <span className="px-2 py-0.5 bg-[#B59A70]/15 text-[#7A623E] border border-[#B59A70]/35 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 bg-[#C8A96E]/15 text-[#C8A96E] border border-[#C8A96E]/35 text-[10px] font-mono font-bold">
                         DUPLICATE
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 bg-red-50 text-red-800 border border-red-300 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 bg-rose-950/40 text-rose-300 border border-rose-700/50 text-[10px] font-mono font-bold">
                         REJECTED
                       </span>
                     )}
@@ -470,7 +470,7 @@ export default function AdminTransactionsEvidencePage() {
                       {tx.verificationStatus !== 'VERIFIED' && (
                         <button
                           onClick={() => handleProcessAction(tx.id, 'APPROVE')}
-                          className="p-1.5 text-emerald-700 hover:bg-emerald-50 border border-emerald-300 text-[11px] font-bold"
+                          className="p-1.5 text-emerald-300 hover:bg-emerald-950/40 border border-emerald-700/50 text-[11px] font-bold"
                           title="Approve / Certify Record"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
@@ -486,7 +486,7 @@ export default function AdminTransactionsEvidencePage() {
                               title: `Flag Record ${tx.deedId || tx.id}`,
                             })
                           }
-                          className="p-1.5 text-amber-700 hover:bg-amber-50 border border-amber-300 text-[11px]"
+                          className="p-1.5 text-amber-300 hover:bg-amber-950/40 border border-amber-700/50 text-[11px]"
                           title="Flag Discrepancy"
                         >
                           <Flag className="w-3.5 h-3.5" />
@@ -502,7 +502,7 @@ export default function AdminTransactionsEvidencePage() {
                               title: `Reject Record ${tx.deedId || tx.id}`,
                             })
                           }
-                          className="p-1.5 text-red-700 hover:bg-red-50 border border-red-300 text-[11px]"
+                          className="p-1.5 text-rose-300 hover:bg-rose-950/40 border border-rose-700/50 text-[11px]"
                           title="Reject Record"
                         >
                           <XCircle className="w-3.5 h-3.5" />
@@ -522,7 +522,7 @@ export default function AdminTransactionsEvidencePage() {
                             remarks: tx.remarks || '',
                           });
                         }}
-                        className="p-1.5 text-[#263238] hover:bg-[#EEF0EA] border border-[#DDE2DB]"
+                        className="p-1.5 text-[#F4EFE6] hover:bg-[#161E2B] border border-[#1E2736]"
                         title="Correct Record"
                       >
                         <Edit className="w-3.5 h-3.5" />
@@ -530,7 +530,7 @@ export default function AdminTransactionsEvidencePage() {
 
                       <button
                         onClick={() => handleOpenAudit(tx.id)}
-                        className="p-1.5 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] border border-[#DDE2DB]"
+                        className="p-1.5 text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#161E2B] border border-[#1E2736]"
                         title="Audit History"
                       >
                         <History className="w-3.5 h-3.5" />
@@ -546,7 +546,7 @@ export default function AdminTransactionsEvidencePage() {
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex items-center justify-between text-xs font-mono text-[#68736D]">
+      <div className="flex items-center justify-between text-xs font-mono text-[#C4BCB0]">
         <div>
           Displaying {transactions.length} of {totalCount} Records &bull; Page {page}
         </div>
@@ -554,14 +554,14 @@ export default function AdminTransactionsEvidencePage() {
           <button
             onClick={() => setPage((p) => Math.max(p - 1, 1))}
             disabled={page === 1}
-            className="px-3 py-1 bg-white border border-[#DDE2DB] disabled:opacity-40"
+            className="px-3 py-1 bg-[#111722] border border-[#1E2736] disabled:opacity-40"
           >
             Previous
           </button>
           <button
             onClick={() => setPage((p) => p + 1)}
             disabled={transactions.length < 50}
-            className="px-3 py-1 bg-white border border-[#DDE2DB] disabled:opacity-40"
+            className="px-3 py-1 bg-[#111722] border border-[#1E2736] disabled:opacity-40"
           >
             Next
           </button>
@@ -573,19 +573,19 @@ export default function AdminTransactionsEvidencePage() {
       {/* ========================================================================= */}
       {showImportModal && (
         <div className="fixed inset-0 z-50 bg-black/60  flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#173C32] max-w-2xl w-full p-6 space-y-5 shadow-2xl">
-            <div className="flex items-start justify-between border-b border-[#DDE2DB] pb-3">
+          <div className="bg-[#111722] border-2 border-[#C8A96E] max-w-2xl w-full p-6 space-y-5 shadow-2xl">
+            <div className="flex items-start justify-between border-b border-[#1E2736] pb-3">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#173C32]">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C8A96E]">
                   Evidence Ingestion Gateway
                 </span>
-                <h3 className="font-editorial text-xl font-bold text-[#263238] mt-0.5">
+                <h3 className="font-editorial text-xl font-bold text-[#F4EFE6] mt-0.5">
                   Batch Import Evidence CSV
                 </h3>
               </div>
               <button
                 onClick={() => setShowImportModal(false)}
-                className="text-[#68736D] hover:text-[#263238] text-sm font-bold font-mono"
+                className="text-[#C4BCB0] hover:text-[#F4EFE6] text-sm font-bold font-mono"
               >
                 ✕
               </button>
@@ -593,7 +593,7 @@ export default function AdminTransactionsEvidencePage() {
 
             <div className="space-y-4 text-xs font-mono">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[#68736D] uppercase">Evidence Type:</span>
+                <span className="text-[#C4BCB0] uppercase">Evidence Type:</span>
                 {(
                   [
                     'TRANSACTIONS',
@@ -609,8 +609,8 @@ export default function AdminTransactionsEvidencePage() {
                     onClick={() => setImportEntityType(t)}
                     className={`px-3 py-1 border text-xs font-bold ${
                       importEntityType === t
-                        ? 'bg-[#173C32] text-white border-[#173C32]'
-                        : 'bg-[#EEF0EA] text-[#68736D] border-[#DDE2DB]'
+                        ? 'bg-[#C8A96E] text-[#0A0E14] border-[#C8A96E]'
+                        : 'bg-[#0D131D] text-[#C4BCB0] border-[#1E2736]'
                     }`}
                   >
                     {t}
@@ -619,39 +619,39 @@ export default function AdminTransactionsEvidencePage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <label className="text-[10px] uppercase text-[#68736D] whitespace-nowrap">Source ID (Provenance):</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] whitespace-nowrap">Source ID (Provenance):</label>
                 <input
                   type="text"
                   value={importSourceId}
                   onChange={(e) => setImportSourceId(e.target.value)}
-                  className="flex-1 h-8 px-2 bg-white border border-[#DDE2DB] font-mono text-xs"
+                  className="flex-1 h-8 px-2 bg-[#111722] border border-[#1E2736] font-mono text-xs"
                   placeholder="src_sro_registry"
                 />
               </div>
 
               {/* Schema Spec Notice */}
-              <div className="p-3 bg-[#EEF0EA] border border-[#DDE2DB] text-[11px] space-y-1">
-                <span className="font-bold text-[#263238] block uppercase text-[10px]">
+              <div className="p-3 bg-[#0D131D] border border-[#1E2736] text-[11px] space-y-1">
+                <span className="font-bold text-[#F4EFE6] block uppercase text-[10px]">
                   {importEntityType.startsWith('GUJARAT_') ? 'Expected JSON Array Schema (Canonical Stage 2C.2):' : 'Expected CSV Header Schema:'}
                 </span>
                 {importEntityType === 'TRANSACTIONS' ? (
-                  <code className="text-[#173C32] break-all block">
+                  <code className="text-[#C8A96E] break-all block">
                     registrationDate,localitySlug,projectName,bhk,carpetAreaSqFt,transactedPriceLakhs,floor,totalFloors,subRegistrarOffice,deedId,sourceReference,remarks
                   </code>
                 ) : importEntityType === 'LISTINGS' ? (
-                  <code className="text-[#173C32] break-all block">
+                  <code className="text-[#C8A96E] break-all block">
                     listingDate,localitySlug,projectName,bhk,carpetAreaSqFt,askingPriceLakhs,floor,totalFloors,sellerType,sourceUrl,sourceReference
                   </code>
                 ) : importEntityType === 'JANTRI' ? (
-                  <code className="text-[#173C32] break-all block">
+                  <code className="text-[#C8A96E] break-all block">
                     jantriEdition,effectiveDate,localitySlug,projectName,tpSchemeNo,finalPlotNo,surveyNumber,residentialApartmentRateSqFt,residentialLandRateSqMeter,commercialShopRateSqFt
                   </code>
                 ) : importEntityType === 'GUJARAT_REGISTERED_DEEDS' ? (
-                  <code className="text-[#173C32] break-all block">
+                  <code className="text-[#C8A96E] break-all block">
                     {`[{"localityId":"...","sroNameOrCode":"Ahmedabad-4 (Paldi)","deedNumber":"1234/2026","registrationDate":"2026-08-14","bhk":3,"carpetAreaSqFt":1380,"transactedPriceLakhs":85,"totalPriceRupees":8500000,"pricePerSqFtCarpet":6159}]`}
                   </code>
                 ) : (
-                  <code className="text-[#173C32] break-all block">
+                  <code className="text-[#C8A96E] break-all block">
                     {`[{"localityId":"...","jantriEdition":"JANTRI-2023-APR","effectiveDate":"2023-04-15","residentialApartmentRateSqFt":4200,"documentTitle":"Gujarat Jantri 2023","documentUrl":"https://garvi.gujarat.gov.in/..."}]`}
                   </code>
                 )}
@@ -659,7 +659,7 @@ export default function AdminTransactionsEvidencePage() {
 
               {/* CSV Textarea */}
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-[#68736D] block">
+                <label className="text-[10px] font-bold uppercase text-[#C4BCB0] block">
                   Paste CSV Payload (Header + Rows):
                 </label>
                 <textarea
@@ -667,7 +667,7 @@ export default function AdminTransactionsEvidencePage() {
                   value={importText}
                   onChange={(e) => setImportText(e.target.value)}
                   placeholder={`registrationDate,localitySlug,projectName,bhk,carpetAreaSqFt,transactedPriceLakhs,floor,totalFloors,subRegistrarOffice,deedId,sourceReference,remarks\n2026-08-14,shela,Shilp Revanta,3,1380,82.5,11,14,Sanand SRO,DEED-SN-9021,VOL-84/PG-12,Arm-length sale`}
-                  className="w-full p-3 bg-white border border-[#DDE2DB] font-mono text-[11px] text-[#263238] focus:outline-hidden focus:border-[#173C32]"
+                  className="w-full p-3 bg-[#111722] border border-[#1E2736] font-mono text-[11px] text-[#F4EFE6] focus:outline-hidden focus:border-[#C8A96E]"
                 />
               </div>
 
@@ -675,7 +675,7 @@ export default function AdminTransactionsEvidencePage() {
               {importResult && (
                 <div
                   className={`p-3 border text-xs space-y-1 ${
-                    importResult.success ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-red-50 border-red-300 text-red-900'
+                    importResult.success ? 'bg-emerald-950/40 border-emerald-700/50 text-emerald-300' : 'bg-rose-950/40 border-rose-700/50 text-rose-300'
                   }`}
                 >
                   <div className="font-bold flex items-center justify-between">
@@ -699,15 +699,15 @@ export default function AdminTransactionsEvidencePage() {
                 </div>
               )}
 
-              <div className="pt-2 border-t border-[#DDE2DB] flex items-center justify-between">
-                <span className="text-[10px] text-[#68736D]">
+              <div className="pt-2 border-t border-[#1E2736] flex items-center justify-between">
+                <span className="text-[10px] text-[#C4BCB0]">
                   Imported records default strictly to <strong>PENDING_VERIFICATION</strong>.
                 </span>
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={() => setShowImportModal(false)}
-                    className="px-4 py-2 border border-[#DDE2DB] text-xs font-bold"
+                    className="px-4 py-2 border border-[#1E2736] text-xs font-bold"
                   >
                     Cancel
                   </button>
@@ -715,7 +715,7 @@ export default function AdminTransactionsEvidencePage() {
                     type="button"
                     onClick={handleRunImport}
                     disabled={importing || !importText.trim()}
-                    className="px-5 py-2 bg-[#173C32] text-white text-xs font-bold uppercase disabled:opacity-50 flex items-center gap-1.5"
+                    className="px-5 py-2 bg-[#C8A96E] text-[#0A0E14] text-xs font-bold uppercase disabled:opacity-50 flex items-center gap-1.5"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>{importing ? 'Validating & Ingesting...' : 'Run Import Validation'}</span>
@@ -732,19 +732,19 @@ export default function AdminTransactionsEvidencePage() {
       {/* ========================================================================= */}
       {correctingTx && (
         <div className="fixed inset-0 z-50 bg-black/60  flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#173C32] max-w-lg w-full p-6 space-y-4 shadow-xl">
-            <div className="flex items-start justify-between border-b border-[#DDE2DB] pb-3">
+          <div className="bg-[#111722] border-2 border-[#C8A96E] max-w-lg w-full p-6 space-y-4 shadow-xl">
+            <div className="flex items-start justify-between border-b border-[#1E2736] pb-3">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#173C32]">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C8A96E]">
                   Data Correction &bull; Audit Logged
                 </span>
-                <h3 className="font-editorial text-lg font-bold text-[#263238]">
+                <h3 className="font-editorial text-lg font-bold text-[#F4EFE6]">
                   Correct Transaction Record {correctingTx.deedId || correctingTx.id}
                 </h3>
               </div>
               <button
                 onClick={() => setCorrectingTx(null)}
-                className="text-[#68736D] hover:text-[#263238] font-bold font-mono"
+                className="text-[#C4BCB0] hover:text-[#F4EFE6] font-bold font-mono"
               >
                 ✕
               </button>
@@ -752,84 +752,84 @@ export default function AdminTransactionsEvidencePage() {
 
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
               <div>
-                <label className="text-[10px] uppercase text-[#68736D] block">Carpet Area (Sq Ft)</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] block">Carpet Area (Sq Ft)</label>
                 <input
                   type="number"
                   value={correctionForm.carpetAreaSqFt}
                   onChange={(e) => setCorrectionForm({ ...correctionForm, carpetAreaSqFt: e.target.value })}
-                  className="w-full h-8 px-2 bg-white border border-[#DDE2DB]"
+                  className="w-full h-8 px-2 bg-[#111722] border border-[#1E2736]"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] uppercase text-[#68736D] block">Transacted Price (Lakhs)</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] block">Transacted Price (Lakhs)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={correctionForm.transactedPriceLakhs}
                   onChange={(e) => setCorrectionForm({ ...correctionForm, transactedPriceLakhs: e.target.value })}
-                  className="w-full h-8 px-2 bg-white border border-[#DDE2DB]"
+                  className="w-full h-8 px-2 bg-[#111722] border border-[#1E2736]"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] uppercase text-[#68736D] block">BHK</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] block">BHK</label>
                 <input
                   type="number"
                   step="0.5"
                   value={correctionForm.bhk}
                   onChange={(e) => setCorrectionForm({ ...correctionForm, bhk: e.target.value })}
-                  className="w-full h-8 px-2 bg-white border border-[#DDE2DB]"
+                  className="w-full h-8 px-2 bg-[#111722] border border-[#1E2736]"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] uppercase text-[#68736D] block">Floor Level</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] block">Floor Level</label>
                 <input
                   type="number"
                   value={correctionForm.floor}
                   onChange={(e) => setCorrectionForm({ ...correctionForm, floor: e.target.value })}
-                  className="w-full h-8 px-2 bg-white border border-[#DDE2DB]"
+                  className="w-full h-8 px-2 bg-[#111722] border border-[#1E2736]"
                 />
               </div>
 
               <div className="col-span-2">
-                <label className="text-[10px] uppercase text-[#68736D] block">Deed ID</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] block">Deed ID</label>
                 <input
                   type="text"
                   value={correctionForm.deedId}
                   onChange={(e) => setCorrectionForm({ ...correctionForm, deedId: e.target.value })}
-                  className="w-full h-8 px-2 bg-white border border-[#DDE2DB]"
+                  className="w-full h-8 px-2 bg-[#111722] border border-[#1E2736]"
                 />
               </div>
 
               <div className="col-span-2">
-                <label className="text-[10px] uppercase text-[#68736D] block">Sub-Registrar Office</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] block">Sub-Registrar Office</label>
                 <input
                   type="text"
                   value={correctionForm.subRegistrarOffice}
                   onChange={(e) => setCorrectionForm({ ...correctionForm, subRegistrarOffice: e.target.value })}
-                  className="w-full h-8 px-2 bg-white border border-[#DDE2DB]"
+                  className="w-full h-8 px-2 bg-[#111722] border border-[#1E2736]"
                 />
               </div>
 
               <div className="col-span-2">
-                <label className="text-[10px] uppercase text-[#68736D] block">Correction Notes / Reason</label>
+                <label className="text-[10px] uppercase text-[#C4BCB0] block">Correction Notes / Reason</label>
                 <input
                   type="text"
                   value={correctionForm.remarks}
                   onChange={(e) => setCorrectionForm({ ...correctionForm, remarks: e.target.value })}
                   placeholder="e.g. Corrected carpet area based on physical deed scan"
-                  className="w-full h-8 px-2 bg-white border border-[#DDE2DB]"
+                  className="w-full h-8 px-2 bg-[#111722] border border-[#1E2736]"
                 />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#DDE2DB] flex justify-end gap-2 text-xs font-mono">
+            <div className="pt-3 border-t border-[#1E2736] flex justify-end gap-2 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setCorrectingTx(null)}
-                className="px-4 py-2 border border-[#DDE2DB] font-bold"
+                className="px-4 py-2 border border-[#1E2736] font-bold"
               >
                 Cancel
               </button>
@@ -843,7 +843,7 @@ export default function AdminTransactionsEvidencePage() {
                     correctionForm
                   )
                 }
-                className="px-4 py-2 bg-[#173C32] text-white font-bold uppercase"
+                className="px-4 py-2 bg-[#C8A96E] text-[#0A0E14] font-bold uppercase"
               >
                 Save Correction
               </button>
@@ -857,12 +857,12 @@ export default function AdminTransactionsEvidencePage() {
       {/* ========================================================================= */}
       {actionPrompt && (
         <div className="fixed inset-0 z-50 bg-black/60  flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#173C32] max-w-md w-full p-6 space-y-4 shadow-xl">
-            <h3 className="font-editorial text-lg font-bold text-[#263238] border-b border-[#DDE2DB] pb-2">
+          <div className="bg-[#111722] border-2 border-[#C8A96E] max-w-md w-full p-6 space-y-4 shadow-xl">
+            <h3 className="font-editorial text-lg font-bold text-[#F4EFE6] border-b border-[#1E2736] pb-2">
               {actionPrompt.title}
             </h3>
             <div className="space-y-2 text-xs font-mono">
-              <label className="text-[10px] uppercase text-[#68736D] block">
+              <label className="text-[10px] uppercase text-[#C4BCB0] block">
                 Audit Reason for {actionPrompt.action}:
               </label>
               <textarea
@@ -870,13 +870,13 @@ export default function AdminTransactionsEvidencePage() {
                 value={promptReason}
                 onChange={(e) => setPromptReason(e.target.value)}
                 placeholder="e.g. Suspected non-arms-length transfer or unverified index reference"
-                className="w-full p-2.5 bg-white border border-[#DDE2DB]"
+                className="w-full p-2.5 bg-[#111722] border border-[#1E2736]"
               />
             </div>
             <div className="flex justify-end gap-2 text-xs font-mono pt-2">
               <button
                 onClick={() => setActionPrompt(null)}
-                className="px-3 py-1.5 border border-[#DDE2DB] font-bold"
+                className="px-3 py-1.5 border border-[#1E2736] font-bold"
               >
                 Cancel
               </button>
@@ -885,7 +885,7 @@ export default function AdminTransactionsEvidencePage() {
                   handleProcessAction(actionPrompt.txId, actionPrompt.action, promptReason)
                 }
                 disabled={!promptReason.trim()}
-                className="px-4 py-1.5 bg-[#173C32] text-white font-bold uppercase disabled:opacity-50"
+                className="px-4 py-1.5 bg-[#C8A96E] text-[#0A0E14] font-bold uppercase disabled:opacity-50"
               >
                 Confirm {actionPrompt.action}
               </button>
@@ -899,19 +899,19 @@ export default function AdminTransactionsEvidencePage() {
       {/* ========================================================================= */}
       {showAuditModal && (
         <div className="fixed inset-0 z-50 bg-black/60  flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#173C32] max-w-xl w-full p-6 space-y-4 shadow-xl">
-            <div className="flex items-start justify-between border-b border-[#DDE2DB] pb-3">
+          <div className="bg-[#111722] border-2 border-[#C8A96E] max-w-xl w-full p-6 space-y-4 shadow-xl">
+            <div className="flex items-start justify-between border-b border-[#1E2736] pb-3">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#173C32]">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C8A96E]">
                   Immutable Provenance Trail
                 </span>
-                <h3 className="font-editorial text-lg font-bold text-[#263238]">
+                <h3 className="font-editorial text-lg font-bold text-[#F4EFE6]">
                   Evidence Audit History &bull; {selectedAuditTxId}
                 </h3>
               </div>
               <button
                 onClick={() => setShowAuditModal(false)}
-                className="text-[#68736D] hover:text-[#263238] font-bold font-mono"
+                className="text-[#C4BCB0] hover:text-[#F4EFE6] font-bold font-mono"
               >
                 ✕
               </button>
@@ -919,23 +919,23 @@ export default function AdminTransactionsEvidencePage() {
 
             <div className="max-h-80 overflow-y-auto space-y-3 font-mono text-xs">
               {auditLoading ? (
-                <div className="p-8 text-center text-[#68736D]">Loading audit trail...</div>
+                <div className="p-8 text-center text-[#C4BCB0]">Loading audit trail...</div>
               ) : auditLogs.length === 0 ? (
-                <div className="p-8 text-center text-[#68736D]">No audit history logged for this record.</div>
+                <div className="p-8 text-center text-[#C4BCB0]">No audit history logged for this record.</div>
               ) : (
                 auditLogs.map((log) => (
-                  <div key={log.id} className="p-3 bg-[#EEF0EA] border border-[#DDE2DB]/60 space-y-1">
+                  <div key={log.id} className="p-3 bg-[#0D131D] border border-[#1E2736]/60 space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-[#263238]">{log.action}</span>
-                      <span className="text-[#68736D]">
+                      <span className="font-bold text-[#F4EFE6]">{log.action}</span>
+                      <span className="text-[#C4BCB0]">
                         {new Date(log.createdAt).toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <p className="text-[#263238]">{log.changeSummary}</p>
+                    <p className="text-[#F4EFE6]">{log.changeSummary}</p>
                     {log.reason && (
-                      <p className="text-[11px] text-[#173C32]">Reason: {log.reason}</p>
+                      <p className="text-[11px] text-[#C8A96E]">Reason: {log.reason}</p>
                     )}
-                    <div className="text-[10px] text-[#68736D]">
+                    <div className="text-[10px] text-[#C4BCB0]">
                       Actor: {log.performedByEmail || log.performedByUserId} &bull; IP: {log.ipAddress || 'Internal'}
                     </div>
                   </div>
@@ -943,10 +943,10 @@ export default function AdminTransactionsEvidencePage() {
               )}
             </div>
 
-            <div className="pt-2 border-t border-[#DDE2DB] text-right font-mono">
+            <div className="pt-2 border-t border-[#1E2736] text-right font-mono">
               <button
                 onClick={() => setShowAuditModal(false)}
-                className="px-4 py-1.5 bg-[#173C32] text-white text-xs font-bold uppercase"
+                className="px-4 py-1.5 bg-[#C8A96E] text-[#0A0E14] text-xs font-bold uppercase"
               >
                 Close Audit Trail
               </button>

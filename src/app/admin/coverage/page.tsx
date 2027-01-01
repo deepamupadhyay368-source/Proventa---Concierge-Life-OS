@@ -102,15 +102,15 @@ export default function AdminCoverageDashboardPage() {
   return (
     <div className="space-y-8 font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E2736] pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#173C32] font-bold">
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A96E] font-bold">
             PROVENTA Intelligence &bull; Evidence Quality Governance
           </span>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#263238] tracking-tight mt-1">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#F4EFE6] tracking-tight mt-1">
             Data Coverage & Valuation Eligibility Dashboard
           </h1>
-          <p className="text-xs text-[#68736D] mt-1 max-w-3xl leading-relaxed">
+          <p className="text-xs text-[#C4BCB0] mt-1 max-w-3xl leading-relaxed">
             Deterministic valuation readiness determined strictly by empirical evidence criteria (minimum 3 verified deeds, recent 180-day market observations, and statutory Jantri anchor). No arbitrary percentage confidence scores.
           </p>
         </div>
@@ -119,14 +119,14 @@ export default function AdminCoverageDashboardPage() {
           <button
             onClick={loadCoverage}
             disabled={loading}
-            className="px-3.5 py-2 bg-white border border-[#DDE2DB] text-[#263238] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#EEF0EA] transition-colors font-mono cursor-pointer"
+            className="px-3.5 py-2 bg-[#111722] border border-[#1E2736] text-[#F4EFE6] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#161E2B] transition-colors font-mono cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Audit</span>
           </button>
           <Link
             href="/admin/transactions"
-            className="px-3.5 py-2 bg-[#173C32] text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-[#102B24] font-mono"
+            className="px-3.5 py-2 bg-[#C8A96E] text-[#0A0E14] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#D9BC84] font-mono"
           >
             <Database className="w-3.5 h-3.5" />
             <span>Manage Evidence Ledger</span>
@@ -136,53 +136,53 @@ export default function AdminCoverageDashboardPage() {
 
       {/* Aggregate Metric Tiles */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono">
-        <div className="p-4 bg-white border border-[#DDE2DB] shadow-xs">
-          <span className="text-[10px] font-bold text-[#68736D] uppercase block">Total Evidence</span>
-          <span className="text-2xl font-bold text-[#263238] mt-1 block">{aggregateStats.totalRecords}</span>
-          <span className="text-[10px] text-[#68736D]">Transactions &amp; Comps</span>
+        <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
+          <span className="text-[10px] font-bold text-[#C4BCB0] uppercase block">Total Evidence</span>
+          <span className="text-2xl font-bold text-[#F4EFE6] mt-1 block">{aggregateStats.totalRecords}</span>
+          <span className="text-[10px] text-[#C4BCB0]">Transactions &amp; Comps</span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB] shadow-xs">
-          <span className="text-[10px] font-bold text-emerald-700 uppercase block">Verified Deeds</span>
-          <span className="text-2xl font-bold text-emerald-800 mt-1 block">{aggregateStats.verifiedTransactions}</span>
+        <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
+          <span className="text-[10px] font-bold text-emerald-300 uppercase block">Verified Deeds</span>
+          <span className="text-2xl font-bold text-emerald-300 mt-1 block">{aggregateStats.verifiedTransactions}</span>
           <span className="text-[10px] text-emerald-600">Audit approved</span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB] shadow-xs">
-          <span className="text-[10px] font-bold text-amber-700 uppercase block">Pending Queue</span>
-          <span className="text-2xl font-bold text-amber-800 mt-1 block">{aggregateStats.pendingTransactions}</span>
+        <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
+          <span className="text-[10px] font-bold text-amber-300 uppercase block">Pending Queue</span>
+          <span className="text-2xl font-bold text-amber-300 mt-1 block">{aggregateStats.pendingTransactions}</span>
           <span className="text-[10px] text-amber-600">Awaiting verification</span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB] shadow-xs">
-          <span className="text-[10px] font-bold text-[#263238] uppercase block">Valuation Ready</span>
-          <span className="text-2xl font-bold text-emerald-800 mt-1 block">{aggregateStats.eligibleCount}</span>
-          <span className="text-[10px] text-[#68736D]">Fully certified corridors</span>
+        <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
+          <span className="text-[10px] font-bold text-[#F4EFE6] uppercase block">Valuation Ready</span>
+          <span className="text-2xl font-bold text-emerald-300 mt-1 block">{aggregateStats.eligibleCount}</span>
+          <span className="text-[10px] text-[#C4BCB0]">Fully certified corridors</span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB] shadow-xs">
-          <span className="text-[10px] font-bold text-[#263238] uppercase block">Calibration Stage</span>
-          <span className="text-2xl font-bold text-amber-800 mt-1 block">{aggregateStats.calibrationCount}</span>
-          <span className="text-[10px] text-[#68736D]">Partial coverage</span>
+        <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
+          <span className="text-[10px] font-bold text-[#F4EFE6] uppercase block">Calibration Stage</span>
+          <span className="text-2xl font-bold text-amber-300 mt-1 block">{aggregateStats.calibrationCount}</span>
+          <span className="text-[10px] text-[#C4BCB0]">Partial coverage</span>
         </div>
 
-        <div className="p-4 bg-white border border-[#DDE2DB] shadow-xs">
-          <span className="text-[10px] font-bold text-[#263238] uppercase block">Insufficient Data</span>
-          <span className="text-2xl font-bold text-stone-600 mt-1 block">{aggregateStats.insufficientCount}</span>
-          <span className="text-[10px] text-[#68736D]">Blocked from valuation</span>
+        <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
+          <span className="text-[10px] font-bold text-[#F4EFE6] uppercase block">Insufficient Data</span>
+          <span className="text-2xl font-bold text-[#C4BCB0] mt-1 block">{aggregateStats.insufficientCount}</span>
+          <span className="text-[10px] text-[#C4BCB0]">Blocked from valuation</span>
         </div>
       </div>
 
       {/* Filter and Scope Controls */}
-      <div className="bg-white border border-[#DDE2DB] p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div className="bg-[#111722] border border-[#1E2736] p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-3">
-          <span className="font-mono font-bold uppercase text-[11px] text-[#263238]">Geographic Focus:</span>
+          <span className="font-mono font-bold uppercase text-[11px] text-[#F4EFE6]">Geographic Focus:</span>
           <button
             onClick={() => setFilterScope('PRIORITY')}
             className={`px-3 py-1 font-mono text-xs uppercase font-bold tracking-wider cursor-pointer ${
               filterScope === 'PRIORITY'
-                ? 'bg-[#173C32] text-white'
-                : 'bg-[#EEF0EA] text-[#68736D] hover:text-[#263238]'
+                ? 'bg-[#C8A96E] text-[#0A0E14]'
+                : 'bg-[#0D131D] text-[#C4BCB0] hover:text-[#F4EFE6]'
             }`}
           >
             Phase 1 Scope (Bopal, Shela, Gota, Science City)
@@ -191,8 +191,8 @@ export default function AdminCoverageDashboardPage() {
             onClick={() => setFilterScope('ALL')}
             className={`px-3 py-1 font-mono text-xs uppercase font-bold tracking-wider cursor-pointer ${
               filterScope === 'ALL'
-                ? 'bg-[#173C32] text-white'
-                : 'bg-[#EEF0EA] text-[#68736D] hover:text-[#263238]'
+                ? 'bg-[#C8A96E] text-[#0A0E14]'
+                : 'bg-[#0D131D] text-[#C4BCB0] hover:text-[#F4EFE6]'
             }`}
           >
             All Ahmedabad &amp; Gandhinagar ({coverageData.length})
@@ -200,11 +200,11 @@ export default function AdminCoverageDashboardPage() {
         </div>
 
         <div className="flex items-center gap-2 font-mono">
-          <span className="text-[#68736D] text-[11px] uppercase">Eligibility Filter:</span>
+          <span className="text-[#C4BCB0] text-[11px] uppercase">Eligibility Filter:</span>
           <select
             value={filterEligibility}
             onChange={(e) => setFilterEligibility(e.target.value)}
-            className="h-8 px-2 bg-[#EEF0EA] border border-[#DDE2DB] text-xs font-mono text-[#263238]"
+            className="h-8 px-2 bg-[#0D131D] border border-[#1E2736] text-xs font-mono text-[#F4EFE6]"
           >
             <option value="ALL">All Statuses</option>
             <option value="VERIFIED_VALUATION_ELIGIBLE">Verified Eligible</option>
@@ -223,49 +223,49 @@ export default function AdminCoverageDashboardPage() {
           return (
             <div
               key={loc.id}
-              className={`bg-white border p-6 transition-all shadow-xs space-y-4 ${
+              className={`bg-[#111722] border p-6 transition-all shadow-xs space-y-4 ${
                 loc.valuationEligibility === 'VERIFIED_VALUATION_ELIGIBLE'
                   ? 'border-emerald-400 border-l-4 border-l-emerald-600'
                   : loc.valuationEligibility === 'PRELIMINARY_CALIBRATION'
-                  ? 'border-amber-300 border-l-4 border-l-amber-500'
-                  : 'border-[#DDE2DB] border-l-4 border-l-stone-400'
+                  ? 'border-amber-700/50 border-l-4 border-l-amber-500'
+                  : 'border-[#1E2736] border-l-4 border-l-stone-400'
               }`}
             >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#DDE2DB] pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#1E2736] pb-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-editorial text-xl sm:text-2xl font-bold text-[#263238]">
+                    <span className="font-editorial text-xl sm:text-2xl font-bold text-[#F4EFE6]">
                       {loc.name}
                     </span>
                     {isPriority && (
-                      <span className="px-2 py-0.5 bg-[#173C32]/10 text-[#173C32] border border-[#173C32]/30 font-mono text-[9px] font-bold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 bg-[#C8A96E]/10 text-[#C8A96E] border border-[#C8A96E]/30 font-mono text-[9px] font-bold uppercase tracking-wider">
                         Initial Focus Scope
                       </span>
                     )}
-                    <span className="text-[10px] font-mono text-[#68736D]">
+                    <span className="text-[10px] font-mono text-[#C4BCB0]">
                       {loc.city} &bull; {loc.zone || 'Zone TBD'}
                     </span>
                   </div>
-                  <div className="text-xs text-[#68736D]">
-                    Slug: <code className="font-mono text-[#263238]">{loc.slug}</code> &bull; Projects Tracked: {loc.totalProjects}
+                  <div className="text-xs text-[#C4BCB0]">
+                    Slug: <code className="font-mono text-[#F4EFE6]">{loc.slug}</code> &bull; Projects Tracked: {loc.totalProjects}
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   {/* Status Badge */}
                   {loc.valuationEligibility === 'VERIFIED_VALUATION_ELIGIBLE' ? (
-                    <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-mono font-bold flex items-center gap-1.5">
+                    <span className="px-3 py-1 bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 text-xs font-mono font-bold flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       <span>VALUATION ELIGIBLE</span>
                     </span>
                   ) : loc.valuationEligibility === 'PRELIMINARY_CALIBRATION' ? (
-                    <span className="px-3 py-1 bg-amber-50 text-amber-800 border border-amber-300 text-xs font-mono font-bold flex items-center gap-1.5">
+                    <span className="px-3 py-1 bg-amber-950/40 text-amber-300 border border-amber-700/50 text-xs font-mono font-bold flex items-center gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                       <span>CALIBRATION STAGING</span>
                     </span>
                   ) : (
-                    <span className="px-3 py-1 bg-stone-100 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1.5">
-                      <AlertCircle className="w-3.5 h-3.5 text-stone-500" />
+                    <span className="px-3 py-1 bg-[#161E2B] text-[#C4BCB0] border border-[#1E2736] text-xs font-mono font-bold flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 text-[#8A8374]" />
                       <span>INSUFFICIENT DATA</span>
                     </span>
                   )}
@@ -273,7 +273,7 @@ export default function AdminCoverageDashboardPage() {
                   <button
                     onClick={() => handleReassess(loc.id)}
                     disabled={isReassessing}
-                    className="p-1.5 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-xs transition-colors"
+                    className="p-1.5 text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#161E2B] border border-[#1E2736] text-xs transition-colors"
                     title="Re-run deterministic rules"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isReassessing ? 'animate-spin' : ''}`} />
@@ -282,63 +282,63 @@ export default function AdminCoverageDashboardPage() {
               </div>
 
               {/* Evidence Dimensions Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs bg-[#EEF0EA] p-4 border border-[#DDE2DB]/50">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs bg-[#0D131D] p-4 border border-[#1E2736]/50">
                 <div>
-                  <span className="text-[10px] text-[#68736D] uppercase block">Verified Deeds (Rule: &ge;3)</span>
+                  <span className="text-[10px] text-[#C4BCB0] uppercase block">Verified Deeds (Rule: &ge;3)</span>
                   <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span className="text-lg font-bold text-[#263238]">{loc.verifiedTransactionsCount}</span>
-                    <span className="text-[10px] text-[#68736D]">/ 3 required</span>
+                    <span className="text-lg font-bold text-[#F4EFE6]">{loc.verifiedTransactionsCount}</span>
+                    <span className="text-[10px] text-[#C4BCB0]">/ 3 required</span>
                   </div>
                   {loc.pendingTransactionsCount > 0 && (
-                    <span className="text-[10px] text-amber-700 block">+{loc.pendingTransactionsCount} in pending queue</span>
+                    <span className="text-[10px] text-amber-300 block">+{loc.pendingTransactionsCount} in pending queue</span>
                   )}
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-[#68736D] uppercase block">Asking Comps (Rule: &ge;1)</span>
+                  <span className="text-[10px] text-[#C4BCB0] uppercase block">Asking Comps (Rule: &ge;1)</span>
                   <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span className="text-lg font-bold text-[#263238]">{loc.verifiedListingsCount}</span>
-                    <span className="text-[10px] text-[#68736D]">verified</span>
+                    <span className="text-lg font-bold text-[#F4EFE6]">{loc.verifiedListingsCount}</span>
+                    <span className="text-[10px] text-[#C4BCB0]">verified</span>
                   </div>
                   {loc.pendingListingsCount > 0 && (
-                    <span className="text-[10px] text-amber-700 block">+{loc.pendingListingsCount} pending</span>
+                    <span className="text-[10px] text-amber-300 block">+{loc.pendingListingsCount} pending</span>
                   )}
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-[#68736D] uppercase block">Govt Jantri Baseline (Rule: &ge;1)</span>
+                  <span className="text-[10px] text-[#C4BCB0] uppercase block">Govt Jantri Baseline (Rule: &ge;1)</span>
                   <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span className="text-lg font-bold text-[#263238]">{loc.verifiedJantriCount}</span>
-                    <span className="text-[10px] text-[#68736D]">official rates</span>
+                    <span className="text-lg font-bold text-[#F4EFE6]">{loc.verifiedJantriCount}</span>
+                    <span className="text-[10px] text-[#C4BCB0]">official rates</span>
                   </div>
-                  <span className="text-[10px] text-[#173C32] block">Statutory circle anchor</span>
+                  <span className="text-[10px] text-[#C8A96E] block">Statutory circle anchor</span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-[#68736D] uppercase block">Total Repository Density</span>
+                  <span className="text-[10px] text-[#C4BCB0] uppercase block">Total Repository Density</span>
                   <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span className="text-lg font-bold text-[#263238]">{loc.totalRecords}</span>
-                    <span className="text-[10px] text-[#68736D]">records</span>
+                    <span className="text-lg font-bold text-[#F4EFE6]">{loc.totalRecords}</span>
+                    <span className="text-[10px] text-[#C4BCB0]">records</span>
                   </div>
-                  <span className="text-[10px] text-[#68736D] block">Last audit: {new Date(loc.updatedAt).toLocaleDateString('en-IN')}</span>
+                  <span className="text-[10px] text-[#C4BCB0] block">Last audit: {new Date(loc.updatedAt).toLocaleDateString('en-IN')}</span>
                 </div>
               </div>
 
               {/* Explicit Evidence Gaps Breakdown */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase text-[#263238] block">
+                <span className="text-[10px] font-mono font-bold uppercase text-[#F4EFE6] block">
                   Deterministic Quality Audit &amp; Evidence Gaps:
                 </span>
                 {loc.evidenceGaps.length === 0 ? (
-                  <div className="p-2.5 bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+                  <div className="p-2.5 bg-emerald-950/40 border border-emerald-700/50 text-xs text-emerald-300 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>All validation criteria fulfilled. This micro-market is certified for automated valuation calculation.</span>
                   </div>
                 ) : (
                   <div className="space-y-1">
                     {loc.evidenceGaps.map((gap, gIdx) => (
-                      <div key={gIdx} className="p-2 bg-stone-50 border border-stone-200 text-xs text-stone-700 flex items-center gap-2 font-mono">
-                        <AlertCircle className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                      <div key={gIdx} className="p-2 bg-[#0D131D] border border-[#1E2736] text-xs text-[#C4BCB0] flex items-center gap-2 font-mono">
+                        <AlertCircle className="w-3.5 h-3.5 text-[#8A8374] shrink-0" />
                         <span>{gap}</span>
                       </div>
                     ))}
@@ -347,19 +347,19 @@ export default function AdminCoverageDashboardPage() {
               </div>
 
               {/* Action Links */}
-              <div className="pt-2 border-t border-[#DDE2DB] flex items-center justify-between text-xs font-mono">
+              <div className="pt-2 border-t border-[#1E2736] flex items-center justify-between text-xs font-mono">
                 <Link
                   href={`/admin/transactions?localityId=${loc.id}`}
-                  className="text-[#263238] hover:text-[#173C32] font-bold flex items-center gap-1.5"
+                  className="text-[#F4EFE6] hover:text-[#C8A96E] font-bold flex items-center gap-1.5"
                 >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#173C32]" />
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#C8A96E]" />
                   <span>Inspect Transactions ({loc.verifiedTransactionsCount + loc.pendingTransactionsCount})</span>
                 </Link>
 
                 <Link
                   href={`/location-intelligence?locality=${loc.slug}`}
                   target="_blank"
-                  className="text-[#68736D] hover:text-[#263238] flex items-center gap-1 text-[11px]"
+                  className="text-[#C4BCB0] hover:text-[#F4EFE6] flex items-center gap-1 text-[11px]"
                 >
                   <span>Preview Public Intelligence</span>
                   <ExternalLink className="w-3 h-3" />

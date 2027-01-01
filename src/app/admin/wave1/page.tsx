@@ -173,11 +173,11 @@ export default function AdminWave1Page() {
   return (
     <div className="space-y-6">
       {/* Header & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E2736] pb-5">
         <div>
-          <h1 className="text-xl font-bold text-neutral-900 flex items-center gap-2">
+          <h1 className="text-xl font-bold text-[#F4EFE6] flex items-center gap-2">
             <span>Wave 1 Private Beta Invitations</span>
-            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
+            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-950/50 text-amber-300 border border-amber-700/50">
               Founder Control
             </span>
           </h1>
@@ -194,13 +194,13 @@ export default function AdminWave1Page() {
               placeholder="Search by name, email, phone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-8 pr-3 py-1.5 border border-neutral-200 rounded-lg text-xs bg-white focus:outline-none w-56"
+              className="pl-8 pr-3 py-1.5 border border-[#1E2736] rounded-lg text-xs bg-[#111722] focus:outline-none w-56"
             />
           </div>
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#173C32] hover:bg-[#102B24] text-white rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Create Invitation</span>
@@ -210,27 +210,27 @@ export default function AdminWave1Page() {
 
       {/* Metrics Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 bg-white border border-neutral-200 rounded-xl shadow-sm">
+        <div className="p-4 bg-[#111722] border border-[#1E2736] rounded-xl shadow-sm">
           <div className="text-[11px] font-medium text-neutral-500">Waitlist Candidates</div>
-          <div className="text-xl font-bold text-neutral-900 mt-1">{stats.waitlisted || 0}</div>
+          <div className="text-xl font-bold text-[#F4EFE6] mt-1">{stats.waitlisted || 0}</div>
         </div>
-        <div className="p-4 bg-white border border-neutral-200 rounded-xl shadow-sm">
-          <div className="text-[11px] font-medium text-blue-600">Invitations Dispatched</div>
-          <div className="text-xl font-bold text-blue-900 mt-1">{stats.invited || 0}</div>
+        <div className="p-4 bg-[#111722] border border-[#1E2736] rounded-xl shadow-sm">
+          <div className="text-[11px] font-medium text-[#C8A96E]">Invitations Dispatched</div>
+          <div className="text-xl font-bold text-[#C8A96E] mt-1">{stats.invited || 0}</div>
         </div>
-        <div className="p-4 bg-white border border-neutral-200 rounded-xl shadow-sm">
+        <div className="p-4 bg-[#111722] border border-[#1E2736] rounded-xl shadow-sm">
           <div className="text-[11px] font-medium text-emerald-600">Active Beta Members</div>
-          <div className="text-xl font-bold text-emerald-900 mt-1">{stats.registered || 0}</div>
+          <div className="text-xl font-bold text-emerald-300 mt-1">{stats.registered || 0}</div>
         </div>
-        <div className="p-4 bg-white border border-neutral-200 rounded-xl shadow-sm">
+        <div className="p-4 bg-[#111722] border border-[#1E2736] rounded-xl shadow-sm">
           <div className="text-[11px] font-medium text-neutral-500">Active Unused Tokens</div>
-          <div className="text-xl font-bold text-neutral-900 mt-1">{stats.activeInvitations || 0}</div>
+          <div className="text-xl font-bold text-[#F4EFE6] mt-1">{stats.activeInvitations || 0}</div>
         </div>
       </div>
 
       {/* Action Notification Message */}
       {actionMessage && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center justify-between">
+        <div className="p-3.5 bg-emerald-950/40 border border-emerald-700/50 rounded-xl text-xs text-emerald-300 flex items-center justify-between">
           <span>{actionMessage}</span>
           <button onClick={() => setActionMessage(null)} className="text-emerald-600 font-bold hover:underline">
             Dismiss
@@ -240,33 +240,33 @@ export default function AdminWave1Page() {
 
       {/* Generated Invite Link Banner */}
       {inviteUrl && (
-        <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs space-y-2 shadow-sm">
+        <div className="p-4 bg-amber-950/40 border border-amber-700/50 rounded-xl text-xs space-y-2 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-amber-900">
+            <span className="font-semibold text-amber-300">
               ✓ Invitation Link Ready for {inviteUrl.name} ({inviteUrl.email})
             </span>
             <button
               onClick={() => copyToClipboard(inviteUrl.url)}
-              className="flex items-center gap-1 text-[11px] font-semibold text-amber-900 bg-amber-200/70 hover:bg-amber-300/70 px-2.5 py-1 rounded-md transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-[11px] font-semibold text-amber-300 bg-amber-200/70 hover:bg-amber-300/70 px-2.5 py-1 rounded-md transition-colors cursor-pointer"
             >
-              {copied ? <Check className="h-3 w-3 text-emerald-700" /> : <Copy className="h-3 w-3" />}
+              {copied ? <Check className="h-3 w-3 text-emerald-300" /> : <Copy className="h-3 w-3" />}
               <span>{copied ? 'Copied to Clipboard!' : 'Copy Link'}</span>
             </button>
           </div>
-          <div className="p-2.5 bg-white border border-amber-200 rounded-lg font-mono text-[11px] text-neutral-800 break-all select-all">
+          <div className="p-2.5 bg-[#111722] border border-amber-700/50 rounded-lg font-mono text-[11px] text-neutral-800 break-all select-all">
             {inviteUrl.url}
           </div>
         </div>
       )}
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-1 border-b border-neutral-200 pb-2 text-xs">
+      <div className="flex items-center gap-1 border-b border-[#1E2736] pb-2 text-xs">
         {(['ALL', 'WAITLISTED', 'INVITED', 'REGISTERED'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
             className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
-              filter === tab ? 'bg-[#173C32] text-white' : 'text-neutral-600 hover:text-neutral-900'
+              filter === tab ? 'bg-[#C8A96E] text-[#0A0E14]' : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
             }`}
           >
             {tab}
@@ -275,7 +275,7 @@ export default function AdminWave1Page() {
       </div>
 
       {/* Registrations List */}
-      <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-[#111722] border border-[#1E2736] rounded-xl overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-12 text-center text-xs text-neutral-400">Loading Wave 1 candidates...</div>
         ) : filtered.length === 0 ? (
@@ -288,14 +288,14 @@ export default function AdminWave1Page() {
               const isRegistered = r.status === 'REGISTERED';
 
               return (
-                <div key={r.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-neutral-50/50 transition-colors">
+                <div key={r.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#0D131D]/50 transition-colors">
                   <div className="space-y-1 max-w-xl">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-neutral-900">{r.name}</span>
+                      <span className="text-xs font-semibold text-[#F4EFE6]">{r.name}</span>
                       <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                        isRegistered ? 'bg-emerald-100 text-emerald-800' :
-                        isInvited ? 'bg-blue-100 text-blue-800' :
-                        'bg-neutral-100 text-neutral-700'
+                        isRegistered ? 'bg-emerald-950/50 text-emerald-300' :
+                        isInvited ? 'bg-[#C8A96E]/15 text-[#C8A96E]' :
+                        'bg-[#161E2B] text-neutral-700'
                       }`}>
                         {r.status}
                       </span>
@@ -320,7 +320,7 @@ export default function AdminWave1Page() {
                       <button
                         onClick={() => handleInviteRegistration(r.id)}
                         disabled={invitingId === r.id}
-                        className="px-3 py-1.5 bg-[#173C32] hover:bg-[#102B24] text-white rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                        className="px-3 py-1.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                       >
                         {invitingId === r.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                         <span>Send Invite</span>
@@ -331,7 +331,7 @@ export default function AdminWave1Page() {
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => handleResend(latestInv.id)}
-                          className="px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-md text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 bg-[#161E2B] hover:bg-neutral-200 text-neutral-700 rounded-md text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
                           title="Generate fresh link and resend"
                         >
                           <RefreshCw className="h-3 w-3" />
@@ -339,7 +339,7 @@ export default function AdminWave1Page() {
                         </button>
                         <button
                           onClick={() => handleRevoke(latestInv.id)}
-                          className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-md text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 bg-rose-950/40 hover:bg-rose-950/50 text-rose-300 rounded-md text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
                           title="Revoke invitation"
                         >
                           <Ban className="h-3 w-3" />
@@ -349,7 +349,7 @@ export default function AdminWave1Page() {
                     )}
 
                     {isRegistered && (
-                      <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                      <span className="flex items-center gap-1 text-xs font-semibold text-emerald-300 bg-emerald-950/40 px-2.5 py-1 rounded-lg border border-emerald-700/50">
                         <Check className="h-3.5 w-3.5" />
                         <span>Active Founding Member</span>
                       </span>
@@ -365,15 +365,15 @@ export default function AdminWave1Page() {
       {/* Direct Invitation Modal */}
       {createModalOpen && (
         <div className="fixed inset-0 bg-black/50  z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
+          <div className="bg-[#111722] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-              <h2 className="text-base font-bold text-neutral-900 flex items-center gap-2">
+              <h2 className="text-base font-bold text-[#F4EFE6] flex items-center gap-2">
                 <UserPlus className="h-4 w-4 text-amber-600" />
                 <span>Create Wave 1 Private Beta Invitation</span>
               </h2>
               <button
                 onClick={() => setCreateModalOpen(false)}
-                className="text-neutral-400 hover:text-neutral-600 text-sm font-bold"
+                className="text-neutral-400 hover:text-[#C4BCB0] text-sm font-bold"
               >
                 ✕
               </button>
@@ -388,7 +388,7 @@ export default function AdminWave1Page() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Arjun Mehta"
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                  className="w-full px-3 py-2 border border-[#1E2736] rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
 
@@ -400,7 +400,7 @@ export default function AdminWave1Page() {
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="arjun.mehta@example.com"
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900 font-mono"
+                  className="w-full px-3 py-2 border border-[#1E2736] rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900 font-mono"
                 />
               </div>
 
@@ -412,7 +412,7 @@ export default function AdminWave1Page() {
                     value={newPhone}
                     onChange={(e) => setNewPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900 font-mono"
+                    className="w-full px-3 py-2 border border-[#1E2736] rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900 font-mono"
                   />
                 </div>
                 <div>
@@ -421,7 +421,7 @@ export default function AdminWave1Page() {
                     type="text"
                     value={newCity}
                     onChange={(e) => setNewCity(e.target.value)}
-                    className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                    className="w-full px-3 py-2 border border-[#1E2736] rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   />
                 </div>
               </div>
@@ -433,7 +433,7 @@ export default function AdminWave1Page() {
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
                   placeholder="Founding cohort invitee"
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                  className="w-full px-3 py-2 border border-[#1E2736] rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
 
@@ -441,14 +441,14 @@ export default function AdminWave1Page() {
                 <button
                   type="button"
                   onClick={() => setCreateModalOpen(false)}
-                  className="px-3.5 py-2 border border-neutral-200 rounded-lg font-medium text-neutral-700 hover:bg-neutral-50"
+                  className="px-3.5 py-2 border border-[#1E2736] rounded-lg font-medium text-neutral-700 hover:bg-[#0D131D]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-white rounded-lg font-semibold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shadow-md"
+                  className="px-4 py-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-lg font-semibold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shadow-md"
                 >
                   {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                   <span>Generate Invitation</span>

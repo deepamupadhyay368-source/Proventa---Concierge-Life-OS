@@ -12,19 +12,19 @@ export const metadata: Metadata = {
 
 export default function PrivateBetaTermsPage() {
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#141312] pt-24 pb-20 font-sans">
+    <div className="min-h-screen bg-[#0D131D] text-[#F4EFE6] pt-24 pb-20 font-sans">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
           <aside className="hidden lg:block lg:col-span-1 space-y-4">
-            <div className="sticky top-28 p-4 bg-white rounded-2xl border border-[#ded7cc] shadow-xs space-y-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#8a7053]">
+            <div className="sticky top-28 p-4 bg-[#111722] rounded-2xl border border-[#1E2736] shadow-xs space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#C8A96E]">
                 Legal &amp; Trust Index
               </p>
               <LegalNav />
             </div>
           </aside>
 
-          <main className="lg:col-span-3 bg-white p-8 sm:p-12 rounded-3xl border border-[#ded7cc] shadow-sm space-y-10">
+          <main className="lg:col-span-3 bg-[#111722] p-8 sm:p-12 rounded-3xl border border-[#1E2736] shadow-sm space-y-10">
             <LegalHeader
               title="Private Beta Terms"
               subtitle="Private Beta provides selected customers with early access to Proventa's Concierge Life OS and its evolving service capabilities."
@@ -32,20 +32,20 @@ export default function PrivateBetaTermsPage() {
               effectiveDate={POLICY_EFFECTIVE_DATES.privateBeta}
             />
 
-            <div className="space-y-10 text-sm text-[#3b3834] leading-relaxed">
+            <div className="space-y-10 text-sm text-[#C4BCB0] leading-relaxed">
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   1. Early Access Program Scope
                 </h2>
                 <p>
                   Proventa is operating a controlled Private Beta (commencing with Wave 1 Cohort) to deliver tailored concierge coordination to founding members while continuously refining our technology platform, agent platform, and verified partner network.
                 </p>
-                <div className="p-4 rounded-2xl bg-[#faf8f5] border border-[#ded7cc] space-y-2">
-                  <div className="flex items-center gap-2 font-semibold text-[#141312] text-xs">
-                    <Sparkles className="w-4 h-4 text-[#8a7053]" />
+                <div className="p-4 rounded-2xl bg-[#0D131D] border border-[#1E2736] space-y-2">
+                  <div className="flex items-center gap-2 font-semibold text-[#F4EFE6] text-xs">
+                    <Sparkles className="w-4 h-4 text-[#C8A96E]" />
                     <span>Founding Member Principles:</span>
                   </div>
-                  <ul className="list-disc list-inside text-xs text-[#6e6b65] space-y-1 pl-1">
+                  <ul className="list-disc list-inside text-xs text-[#C4BCB0] space-y-1 pl-1">
                     <li>Access to Private Beta is by personalized cryptographic invitation or early-access approval.</li>
                     <li>Members experience direct, high-touch support from our Senior Concierge Desk.</li>
                     <li>Feature capabilities, UI workflows, and service integrations evolve proactively.</li>
@@ -55,7 +55,7 @@ export default function PrivateBetaTermsPage() {
               </section>
 
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   2. Hybrid AI &amp; Senior Concierge Support
                 </h2>
                 <p>
@@ -67,7 +67,7 @@ export default function PrivateBetaTermsPage() {
               </section>
 
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   3. Real-World Execution &amp; Provider Availability
                 </h2>
                 <p>
@@ -79,7 +79,7 @@ export default function PrivateBetaTermsPage() {
               </section>
 
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   4. Feedback &amp; Confidentiality
                 </h2>
                 <p>
@@ -88,11 +88,11 @@ export default function PrivateBetaTermsPage() {
               </section>
 
               <section className="space-y-3">
-                <h2 className="text-lg font-serif font-semibold text-[#141312] tracking-tight">
+                <h2 className="text-lg font-serif font-semibold text-[#F4EFE6] tracking-tight">
                   5. Cohort Inquiries &amp; Support
                 </h2>
                 <p>
-                  For assistance regarding Wave 1 access or Private Beta membership, reach our Concierge Desk at <a href="mailto:concierge@proventa.in" className="text-[#8a7053] underline font-medium">concierge@proventa.in</a> or visit <Link href="/wave1" className="text-[#8a7053] underline font-medium">Wave 1 Membership</Link>.
+                  For assistance regarding Wave 1 access or Private Beta membership, reach our Concierge Desk at <a href="mailto:concierge@proventa.in" className="text-[#C8A96E] underline font-medium">concierge@proventa.in</a> or visit <Link href="/wave1" className="text-[#C8A96E] underline font-medium">Wave 1 Membership</Link>.
                 </p>
               </section>
             </div>

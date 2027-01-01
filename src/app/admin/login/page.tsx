@@ -71,15 +71,15 @@ function AdminLoginForm() {
     >
       <div className="space-y-5">
         {error && (
-          <div className="p-3.5 rounded-[4px] bg-[#B44343]/10 border border-[#B44343]/30 text-[#B44343] text-xs flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-[#B44343] shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-[4px] bg-[#B44343]/10 border border-[#B44343]/30 text-rose-300 text-xs flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" />
             <div className="flex-1 leading-relaxed">{error}</div>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono text-[#263238] tracking-wide uppercase font-semibold">
+            <label className="block text-xs font-mono text-[#F4EFE6] tracking-wide uppercase font-semibold">
               Admin Identifier / Email
             </label>
             <div className="relative">
@@ -90,15 +90,15 @@ function AdminLoginForm() {
                 placeholder="admin@proventa.dev"
                 required
                 autoComplete="username"
-                className="w-full h-10 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32] font-mono"
+                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E] font-mono"
               />
-              <Mail className="w-4 h-4 text-[#68736D] absolute left-3.5 top-3" />
+              <Mail className="w-4 h-4 text-[#C4BCB0] absolute left-3.5 top-3" />
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-mono text-[#263238] tracking-wide uppercase font-semibold">
+              <label className="block text-xs font-mono text-[#F4EFE6] tracking-wide uppercase font-semibold">
                 Password
               </label>
             </div>
@@ -110,16 +110,16 @@ function AdminLoginForm() {
                 placeholder="••••••••••••"
                 required
                 autoComplete="current-password"
-                className="w-full h-10 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32] font-mono"
+                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E] font-mono"
               />
-              <Lock className="w-4 h-4 text-[#68736D] absolute left-3.5 top-3" />
+              <Lock className="w-4 h-4 text-[#C4BCB0] absolute left-3.5 top-3" />
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-mono text-[#68736D] tracking-wide uppercase font-medium">
-                Authentication Key <span className="text-[10px] text-[#68736D] normal-case">(if configured)</span>
+              <label className="block text-xs font-mono text-[#C4BCB0] tracking-wide uppercase font-medium">
+                Authentication Key <span className="text-[10px] text-[#C4BCB0] normal-case">(if configured)</span>
               </label>
             </div>
             <div className="relative">
@@ -129,16 +129,16 @@ function AdminLoginForm() {
                 onChange={(e) => setAuthenticationKey(e.target.value)}
                 placeholder="Optional authentication key"
                 autoComplete="off"
-                className="w-full h-10 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#263238] placeholder-[#68736D]/70 focus:outline-none focus:border-[#173C32] font-mono"
+                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E] font-mono"
               />
-              <KeyRound className="w-4 h-4 text-[#B59A70] absolute left-3.5 top-3" />
+              <KeyRound className="w-4 h-4 text-[#C8A96E] absolute left-3.5 top-3" />
             </div>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-10 mt-2 bg-[#173C32] hover:bg-[#102B24] text-white font-semibold px-4 rounded-[3px] text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full h-10 mt-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] font-semibold px-4 rounded-[3px] text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {loading ? (
               <>
@@ -148,15 +148,15 @@ function AdminLoginForm() {
             ) : (
               <>
                 <span>Authenticate Session</span>
-                <ArrowRight className="w-4 h-4 text-[#B59A70]" />
+                <ArrowRight className="w-4 h-4 text-[#C8A96E]" />
               </>
             )}
           </button>
         </form>
 
-        <div className="pt-4 border-t border-[#DDE2DB] flex items-center justify-between text-[11px] text-[#68736D] font-mono">
+        <div className="pt-4 border-t border-[#1E2736] flex items-center justify-between text-[11px] text-[#C4BCB0] font-mono">
           <span className="flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-[#B59A70]" />
+            <Sparkles className="w-3 h-3 text-[#C8A96E]" />
             Secure Cryptographic Session
           </span>
           <span>AES-256 GCM</span>
@@ -168,7 +168,7 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F7F2] flex items-center justify-center text-xs font-mono text-[#173C32]">Loading Secure Portal...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0A0E14] flex items-center justify-center text-xs font-mono text-[#C8A96E]">Loading Secure Portal...</div>}>
       <AdminLoginForm />
     </Suspense>
   );
