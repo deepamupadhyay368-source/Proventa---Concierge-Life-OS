@@ -66,7 +66,9 @@ export function runCostApproachEngine(params: {
     !Number.isFinite(input.buildingBuiltUpAreaSqFt) ||
     input.buildingBuiltUpAreaSqFt < 0 ||
     !Number.isFinite(input.buildingAgeYears) ||
-    input.buildingAgeYears < 0
+    input.buildingAgeYears < 0 ||
+    (input.replacementCostPerSqFtRupees != null &&
+      (!Number.isFinite(input.replacementCostPerSqFtRupees) || input.replacementCostPerSqFtRupees <= 0))
   ) {
     return {
       method: 'COST_APPROACH',
@@ -120,7 +122,7 @@ export function runCostApproachEngine(params: {
   );
   const plantSeparationConfirmed =
     input.plantAndMachineryExcludesBuildingAndLand === true &&
-    input.plantAndMachineryIncludesEmbeddedMep !== true;
+    input.plantAndMachineryIncludesEmbeddedMep === false;
   const hasSupportedPlantMachinery = hasPlantInput && hasPlantSource && plantSeparationConfirmed;
 
   const plantAndMachineryRupees = hasSupportedPlantMachinery ? input.plantAndMachineryValueRupees! : 0;

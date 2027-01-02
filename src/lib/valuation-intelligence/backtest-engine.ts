@@ -72,9 +72,33 @@ export function runWalkForwardBacktest(params: {
   historicalRecords: BacktestSampleRecord[];
   dataOrigin?: BacktestDataOrigin;
 }): BacktestResultSummary {
-  const cutoffMs = params.asOfCutoffDate.getTime();
+  const cutoffMs = params.asOfCutoffDate instanceof Date ? params.asOfCutoffDate.getTime() : NaN;
   const sector = classifyValuationSector(params.assetCategory);
   const dataOrigin: BacktestDataOrigin = params.dataOrigin ?? 'CALLER_SUPPLIED';
+
+  if (!Number.isFinite(cutoffMs)) {
+    return {
+      status: 'INSUFFICIENT_DATA',
+      sector,
+      dataOrigin,
+      assetCategory: params.assetCategory,
+      city: params.city,
+      methodology: 'SALES_COMPARISON',
+      asOfCutoffDateIso: 'INVALID_DATE',
+      sampleCount: 0,
+      excludedAskingOrInvalidTargetsCount: 0,
+      mdapePct: 0,
+      mapePct: null,
+      maePaise: rupeesToPaise(0),
+      intervalCoverage80Pct: 0,
+      intervalCoverage90Pct: 0,
+      antiLeakageVerified: false,
+      outliers: [],
+      limitations: ['INSUFFICIENT_DATA: Invalid asOfCutoffDate supplied to walk-forward backtest.'],
+      segmentedMetrics: { byLocality: {}, byPriceSegment: {} },
+      sampleResults: [],
+    };
+  }
 
   const matchesScope = (r: BacktestSampleRecord) =>
     r.assetCategory === params.assetCategory &&
@@ -84,6 +108,8 @@ export function runWalkForwardBacktest(params: {
     const txMs = new Date(r.transactionDate).getTime();
     if (!Number.isFinite(txMs)) return false;
     if (isAskingComparable(r)) return false;
+    if (r.verificationStatus !== 'VERIFIED_REGISTERED') return false;
+    if (!r.deedId || !r.deedId.trim()) return false;
     if (r.duplicateOfId || r.supersededById) return false;
     if (r.isLatestVersion === false) return false;
     if (r.identityResolutionStatus === 'NEEDS_HUMAN_REVIEW' || r.identityResolutionStatus === 'UNRESOLVED') {
@@ -204,7 +230,9 @@ export function runWalkForwardBacktest(params: {
     limitations.push('SYNTHETIC_FIXTURE: Software verification run only — MUST NOT be represented as real-world empirical valuation accuracy.');
   }
   if (excludedAskingOrInvalidTargetsCount > 0) {
-    limitations.push(`${excludedAskingOrInvalidTargetsCount} post-cutoff asking listing(s), duplicate(s), or superseded record(s) were excluded from accuracy targets.`);
+    limitations.push(
+      `${excludedAskingOrInvalidTargetsCount} post-cutoff asking listing(s), unverified/non-registered record(s), missing-deedId record(s), duplicate(s), or superseded record(s) were excluded from accuracy targets.`
+    );
   }
   if (outliers.length > 0) {
     limitations.push(`${outliers.length} outlier prediction(s) exceeded 25% absolute percentage error.`);
@@ -237,7 +265,7 @@ export function runWalkForwardBacktest(params: {
       sampleResults.length > 0 ? Number(((in80Count / sampleResults.length) * 100).toFixed(1)) : 0,
     intervalCoverage90Pct:
       sampleResults.length > 0 ? Number(((in90Count / sampleResults.length) * 100).toFixed(1)) : 0,
-    antiLeakageVerified: true,
+    antiLeakageVerified: status === 'EVALUATED',
     outliers,
     limitations,
     segmentedMetrics: { byLocality, byPriceSegment },

@@ -91,6 +91,16 @@ export function runIncomeCapitalisationEngine(params: {
   }
 
   const effectiveMonthlyRent = input.monthlyContractualRentRupees ?? input.monthlyMarketRentRupees ?? 0;
+  const hasInvalidOpexComponent = [
+    input.operatingExpensesAnnualRupees,
+    input.maintenanceAnnualRupees,
+    input.insuranceAnnualRupees,
+    input.propertyTaxAnnualRupees,
+    input.otherRecurringCostsAnnualRupees,
+  ].some((v) => v != null && (!Number.isFinite(v) || v < 0));
+  const hasInvalidOccupancy =
+    input.occupancyRatePct != null &&
+    (!Number.isFinite(input.occupancyRatePct) || input.occupancyRatePct < 0 || input.occupancyRatePct > 100);
   if (
     !Number.isFinite(effectiveMonthlyRent) ||
     effectiveMonthlyRent <= 0 ||
@@ -100,7 +110,8 @@ export function runIncomeCapitalisationEngine(params: {
     !Number.isFinite(input.vacancyRatePct) ||
     input.vacancyRatePct < 0 ||
     input.vacancyRatePct >= 100 ||
-    (input.operatingExpensesAnnualRupees != null && input.operatingExpensesAnnualRupees < 0)
+    hasInvalidOpexComponent ||
+    hasInvalidOccupancy
   ) {
     return {
       method: 'INCOME_CAPITALISATION',
@@ -140,14 +151,20 @@ export function runIncomeCapitalisationEngine(params: {
     isTripleNet &&
     input.rentEvidenceSource === 'VERIFIED_LEASE' &&
     input.leaseExpenseResponsibilityConfirmed === true;
-  const unconfirmedTripleNet = isTripleNet && !tripleNetOpexConfirmed && itemisedOpex === 0 && input.operatingExpensesAnnualRupees == null;
+  const unitemisedOpex = itemisedOpex === 0 && input.operatingExpensesAnnualRupees == null;
+  const explicitZeroOpex = itemisedOpex === 0 && input.operatingExpensesAnnualRupees === 0;
+  const unconfirmedZeroOpex =
+    (unitemisedOpex && isTripleNet && !tripleNetOpexConfirmed) ||
+    (explicitZeroOpex && !tripleNetOpexConfirmed);
 
   const totalOpexRupees =
     itemisedOpex > 0
       ? itemisedOpex
-      : input.operatingExpensesAnnualRupees !== undefined && input.operatingExpensesAnnualRupees !== null
+      : input.operatingExpensesAnnualRupees !== undefined &&
+          input.operatingExpensesAnnualRupees !== null &&
+          input.operatingExpensesAnnualRupees > 0
         ? input.operatingExpensesAnnualRupees
-        : tripleNetOpexConfirmed
+        : (unitemisedOpex || explicitZeroOpex) && tripleNetOpexConfirmed
           ? 0 // Permitted ONLY when VERIFIED_LEASE + explicit confirmation of tenant opex responsibility
           : egiRupees * 0.15; // Conservative 15% benchmark opex allowance whenever responsibility is unconfirmed/unitemised
 
@@ -182,7 +199,11 @@ export function runIncomeCapitalisationEngine(params: {
       : input.rentEvidenceSource === 'MARKET_RENTAL_COMPS'
         ? 76
         : 52;
-  const evidenceScore = unconfirmedTripleNet ? Math.min(baseEvidenceScore, 60) : baseEvidenceScore;
+  const evidenceScore = unconfirmedZeroOpex ? Math.min(baseEvidenceScore, 60) : baseEvidenceScore;
+  const occupancyVacancyMismatch =
+    input.occupancyRatePct != null &&
+    Number.isFinite(input.occupancyRatePct) &&
+    Math.abs(input.occupancyRatePct + input.vacancyRatePct - 100) > 1;
 
   const limitations: string[] = [];
   if (input.rentEvidenceSource === 'ASKING_RENT_ONLY') {
@@ -190,12 +211,19 @@ export function runIncomeCapitalisationEngine(params: {
       'Rental input is derived from advertised asking rent only and NOT verified contractual lease income; actual net collections may differ.'
     );
   }
-  if (itemisedOpex === 0 && input.operatingExpensesAnnualRupees == null) {
+  if (occupancyVacancyMismatch) {
+    limitations.push(
+      `HUMAN_REVIEW_REQUIRED: Reported occupancy (${input.occupancyRatePct}%) and vacancy allowance (${input.vacancyRatePct}%) do not reconcile to 100% — verify active lease roll before relying on NOI.`
+    );
+  }
+  if (unitemisedOpex || explicitZeroOpex) {
     limitations.push(
       tripleNetOpexConfirmed
         ? `TRIPLE_NET (NNN) confirmed via VERIFIED_LEASE${input.leaseTermsEvidenceNote ? ` (${input.leaseTermsEvidenceNote})` : ''}; INR 0 landlord operating-expense allowance applied (verify structural capex & CAM recoveries).`
-        : unconfirmedTripleNet
-          ? 'HUMAN_REVIEW_REQUIRED: TRIPLE_NET claimed without VERIFIED_LEASE and confirmed expense-responsibility clause; conservative 15% EGI operating-expense allowance applied to avoid overstating NOI or capital value.'
+        : unconfirmedZeroOpex
+          ? explicitZeroOpex
+            ? 'HUMAN_REVIEW_REQUIRED: Zero landlord operating expenses rejected because VERIFIED_LEASE TRIPLE_NET expense responsibility was not confirmed; conservative 15% EGI operating-expense allowance applied to avoid overstating NOI or capital value.'
+            : 'HUMAN_REVIEW_REQUIRED: TRIPLE_NET claimed without VERIFIED_LEASE and confirmed expense-responsibility clause; conservative 15% EGI operating-expense allowance applied to avoid overstating NOI or capital value.'
           : 'Operating expenses were not itemised; a 15% EGI operating-expense allowance was applied.'
     );
   }
@@ -216,7 +244,7 @@ export function runIncomeCapitalisationEngine(params: {
     unitRateBasis: 'INR per sq.ft',
     evidenceScore,
     assumptions: [
-      `Monthly rent basis: INR ${effectiveMonthlyRent.toLocaleString('en-IN')} (${input.monthlyContractualRentRupees ? 'Contractual Lease' : 'Market Estimate'}).`,
+      `Monthly rent basis: INR ${effectiveMonthlyRent.toLocaleString('en-IN')} (${input.monthlyContractualRentRupees && input.rentEvidenceSource === 'VERIFIED_LEASE' ? 'Contractual Lease (Verified)' : input.monthlyContractualRentRupees ? 'Claimed Contractual Rent (Unverified Source)' : 'Market Estimate'}).`,
       `Vacancy allowance: ${input.vacancyRatePct}%.`,
       ...(input.occupancyRatePct != null ? [`Reported occupancy rate: ${input.occupancyRatePct}%.`] : []),
       ...(input.leaseStructure ? [`Lease structure: ${input.leaseStructure}.`] : []),
@@ -236,8 +264,12 @@ export function runIncomeCapitalisationEngine(params: {
       localCapRatePct: input.localCapRatePct,
       grossYieldPct,
       leaseStructure: input.leaseStructure ?? null,
-      opexResponsibilityVerified: itemisedOpex > 0 || input.operatingExpensesAnnualRupees != null || tripleNetOpexConfirmed,
+      opexResponsibilityVerified:
+        itemisedOpex > 0 ||
+        (input.operatingExpensesAnnualRupees != null && input.operatingExpensesAnnualRupees > 0) ||
+        tripleNetOpexConfirmed,
       occupancyRatePct: input.occupancyRatePct ?? null,
+      occupancyVacancyMismatch,
       remainingLeaseTermYears: input.remainingLeaseTermYears ?? null,
       annualEscalationPct: input.annualEscalationPct ?? null,
     },

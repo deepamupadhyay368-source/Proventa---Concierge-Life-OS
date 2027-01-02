@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { NextRequest } from 'next/server';
 import {
   SECTOR_TRACK_PROFILES,
   classifyValuationSector,
@@ -602,6 +603,286 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
     expect(res.status).toBe('INSUFFICIENT_DATA');
     expect(res.sampleCount).toBe(0);
     expect(res.excludedAskingOrInvalidTargetsCount).toBe(1);
-    expect(res.antiLeakageVerified).toBe(true);
+    expect(res.antiLeakageVerified).toBe(false);
+  });
+
+  it('14. Master 5.15B-H1: Plant & Machinery fails closed when embedded-MEP flag is omitted/null and rejects invalid RCN override', () => {
+    const omittedMepFlag = runCostApproachEngine({
+      input: {
+        assetCategory: 'INDUSTRIAL_BUILDING',
+        city: 'Ahmedabad',
+        landAreaSqFt: 10000,
+        landRatePerSqFtRupees: 2000,
+        landEvidenceSource: 'GIDC Benchmark',
+        buildingBuiltUpAreaSqFt: 5000,
+        constructionGrade: 'COLD_STORAGE',
+        buildingAgeYears: 0,
+        plantAndMachineryValueRupees: 6_000_000,
+        plantAndMachineryEvidenceSource: 'Schedule PM-2026',
+        plantAndMachineryExcludesBuildingAndLand: true,
+        // plantAndMachineryIncludesEmbeddedMep intentionally omitted (undefined)
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Omitted MEP flag fail-closed test',
+    });
+    expect(omittedMepFlag.calculationTrace.plantAndMachineryIncludedRupees).toBe(0);
+    expect(omittedMepFlag.calculationTrace.plantAndMachineryExcludedForSafety).toBe(true);
+
+    const nullMepFlag = runCostApproachEngine({
+      input: {
+        assetCategory: 'INDUSTRIAL_BUILDING',
+        city: 'Ahmedabad',
+        landAreaSqFt: 10000,
+        landRatePerSqFtRupees: 2000,
+        landEvidenceSource: 'GIDC Benchmark',
+        buildingBuiltUpAreaSqFt: 5000,
+        constructionGrade: 'GRADE_A_INDUSTRIAL',
+        buildingAgeYears: 0,
+        plantAndMachineryValueRupees: 6_000_000,
+        plantAndMachineryEvidenceSource: 'Schedule PM-2026',
+        plantAndMachineryExcludesBuildingAndLand: true,
+        plantAndMachineryIncludesEmbeddedMep: null,
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Null MEP flag fail-closed test',
+    });
+    expect(nullMepFlag.calculationTrace.plantAndMachineryIncludedRupees).toBe(0);
+    expect(nullMepFlag.calculationTrace.plantAndMachineryExcludedForSafety).toBe(true);
+
+    const badRcn = runCostApproachEngine({
+      input: {
+        assetCategory: 'INDUSTRIAL_BUILDING',
+        city: 'Ahmedabad',
+        landAreaSqFt: 10000,
+        landRatePerSqFtRupees: 2000,
+        landEvidenceSource: 'GIDC Benchmark',
+        buildingBuiltUpAreaSqFt: 5000,
+        constructionGrade: 'GRADE_A_INDUSTRIAL',
+        replacementCostPerSqFtRupees: 0,
+        buildingAgeYears: 0,
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Zero RCN override guard',
+    });
+    expect(badRcn.indicatedValuePaise).toBeNull();
+  });
+
+  it('15. Master 5.15B-H2: blocks explicit operatingExpensesAnnualRupees=0 bypass unless VERIFIED_LEASE TRIPLE_NET is confirmed', () => {
+    for (const leaseStructure of ['GROSS', 'MODIFIED_GROSS', 'TRIPLE_NET'] as const) {
+      const blocked = runIncomeCapitalisationEngine({
+        input: {
+          areaSqFt: 5000,
+          monthlyMarketRentRupees: 200_000,
+          rentEvidenceSource: 'ASKING_RENT_ONLY',
+          vacancyRatePct: 0,
+          operatingExpensesAnnualRupees: 0,
+          localCapRatePct: 8,
+          localCapRateEvidenceNote: 'Ahmedabad benchmark',
+          leaseStructure,
+        },
+        selectionStatus: 'PRIMARY',
+        selectionRationale: `Zero opex bypass test (${leaseStructure})`,
+      });
+      // Annual rent 24L -> conservative 15% opex = 3.6L
+      expect(Number(blocked.totalOpexPaise) / 100).toBeCloseTo(360_000, 0);
+      expect(blocked.evidenceScore).toBeLessThanOrEqual(60);
+      expect(blocked.calculationTrace.opexResponsibilityVerified).toBe(false);
+      expect(blocked.limitations.some((l) => l.includes('HUMAN_REVIEW_REQUIRED'))).toBe(true);
+    }
+
+    const allowedConfirmed = runIncomeCapitalisationEngine({
+      input: {
+        areaSqFt: 5000,
+        monthlyContractualRentRupees: 200_000,
+        rentEvidenceSource: 'VERIFIED_LEASE',
+        vacancyRatePct: 0,
+        operatingExpensesAnnualRupees: 0,
+        localCapRatePct: 8,
+        localCapRateEvidenceNote: 'Ahmedabad benchmark',
+        leaseStructure: 'TRIPLE_NET',
+        leaseExpenseResponsibilityConfirmed: true,
+        leaseTermsEvidenceNote: 'Registered NNN Clause 8',
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Confirmed NNN explicit zero opex',
+    });
+    expect(Number(allowedConfirmed.totalOpexPaise)).toBe(0);
+    expect(allowedConfirmed.calculationTrace.opexResponsibilityVerified).toBe(true);
+    expect(allowedConfirmed.limitations.some((l) => l.includes('TRIPLE_NET (NNN) confirmed'))).toBe(true);
+  });
+
+  it('16. Master 5.15B-M5: flags occupancy/vacancy contradiction, validates itemised opex components, and labels unverified rent honestly', () => {
+    const mismatch = runIncomeCapitalisationEngine({
+      input: {
+        areaSqFt: 4000,
+        monthlyContractualRentRupees: 100_000,
+        rentEvidenceSource: 'MARKET_RENTAL_COMPS',
+        vacancyRatePct: 0,
+        occupancyRatePct: 80,
+        operatingExpensesAnnualRupees: 180_000,
+        localCapRatePct: 7.5,
+        localCapRateEvidenceNote: 'Commercial comp note',
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Occupancy/vacancy mismatch test',
+    });
+    expect(mismatch.calculationTrace.occupancyVacancyMismatch).toBe(true);
+    expect(mismatch.limitations.some((l) => l.includes('HUMAN_REVIEW_REQUIRED') && l.includes('do not reconcile to 100%'))).toBe(true);
+    expect(mismatch.assumptions.some((a) => a.includes('Claimed Contractual Rent (Unverified Source)'))).toBe(true);
+
+    const negativeItemised = runIncomeCapitalisationEngine({
+      input: {
+        areaSqFt: 4000,
+        monthlyMarketRentRupees: 100_000,
+        rentEvidenceSource: 'MARKET_RENTAL_COMPS',
+        vacancyRatePct: 5,
+        maintenanceAnnualRupees: -5000,
+        localCapRatePct: 7.5,
+        localCapRateEvidenceNote: 'Commercial comp note',
+      },
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Negative itemised opex guard',
+    });
+    expect(negativeItemised.indicatedValuePaise).toBeNull();
+  });
+
+  it('17. Master 5.15B-H4: backtest enforces VERIFIED_REGISTERED + non-empty deedId for targets and handles invalid cutoff date', () => {
+    const invalidCutoff = runWalkForwardBacktest({
+      assetCategory: 'RESIDENTIAL_APARTMENT',
+      city: 'Ahmedabad',
+      asOfCutoffDate: new Date('not-a-valid-date'),
+      historicalRecords: [],
+    });
+    expect(invalidCutoff.status).toBe('INSUFFICIENT_DATA');
+    expect(invalidCutoff.asOfCutoffDateIso).toBe('INVALID_DATE');
+    expect(invalidCutoff.antiLeakageVerified).toBe(false);
+
+    const records: BacktestSampleRecord[] = [
+      { ...makeDeed({ id: 'r1', deedId: 'DR-1', transactionDate: '2026-01-10' }), city: 'Ahmedabad' },
+      { ...makeDeed({ id: 'r2', deedId: 'DR-2', transactionDate: '2026-02-10' }), city: 'Ahmedabad' },
+      { ...makeDeed({ id: 'r3', deedId: 'DR-3', transactionDate: '2026-03-10' }), city: 'Ahmedabad' },
+      // Post-cutoff non-registered targets MUST be excluded
+      { ...makeDeed({ id: 't-user-doc', deedId: 'DU-1', transactionDate: '2026-08-01', verificationStatus: 'USER_DOCUMENT' }), city: 'Ahmedabad' },
+      { ...makeDeed({ id: 't-prof', deedId: 'DP-1', transactionDate: '2026-08-10', verificationStatus: 'VERIFIED_PROFESSIONAL' }), city: 'Ahmedabad' },
+      // Post-cutoff VERIFIED_REGISTERED missing deedId MUST be excluded
+      { ...makeDeed({ id: 't-no-deed', deedId: '   ', transactionDate: '2026-08-20', verificationStatus: 'VERIFIED_REGISTERED' }), city: 'Ahmedabad' },
+    ];
+    const res = runWalkForwardBacktest({
+      assetCategory: 'RESIDENTIAL_APARTMENT',
+      city: 'Ahmedabad',
+      asOfCutoffDate: new Date('2026-06-01'),
+      historicalRecords: records,
+      dataOrigin: 'SYNTHETIC_FIXTURE',
+    });
+    expect(res.status).toBe('INSUFFICIENT_DATA');
+    expect(res.sampleCount).toBe(0);
+    expect(res.excludedAskingOrInvalidTargetsCount).toBe(3);
+    expect(res.antiLeakageVerified).toBe(false);
+  });
+
+  it('18. Master 5.15B-H3: backtest API route validates cutoff date, preserves deedId fields, and returns 422 without persisting INSUFFICIENT_DATA', async () => {
+    vi.resetModules();
+    const createBacktestRun = vi.fn();
+    const createAuditEvent = vi.fn();
+    vi.doMock('@/lib/auth/session', () => ({
+      getSession: vi.fn().mockResolvedValue({ user: { id: 'user-m515b' } }),
+    }));
+    vi.doMock('@/lib/real-estate-intelligence/rate-limit', () => ({
+      checkRateLimitAsync: vi.fn().mockResolvedValue({ allowed: true, remaining: 9, resetAt: Date.now() + 60_000 }),
+      buildRateLimitHeaders: vi.fn().mockReturnValue({}),
+      getClientIpFromHeaders: vi.fn().mockReturnValue('127.0.0.1'),
+    }));
+    vi.doMock('@/lib/db', () => ({
+      db: {
+        valuationBacktestRun: { create: createBacktestRun },
+        valuationAuditEvent: { create: createAuditEvent },
+      },
+    }));
+
+    const { POST } = await import('@/app/api/real-estate/valuation/backtest/route');
+
+    // Invalid cutoff date -> 400 (never 500 RangeError)
+    const badDateReq = new NextRequest('http://localhost/api/real-estate/valuation/backtest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        assetCategory: 'RESIDENTIAL_APARTMENT',
+        city: 'Ahmedabad',
+        asOfCutoffDate: 'not-a-date',
+        historicalRecords: [
+          { ...makeDeed({ id: 'a1', deedId: 'DA-1' }), city: 'Ahmedabad' },
+          { ...makeDeed({ id: 'a2', deedId: 'DA-2' }), city: 'Ahmedabad' },
+        ],
+      }),
+    });
+    const badDateRes = await POST(badDateReq);
+    expect(badDateRes.status).toBe(400);
+    expect(createBacktestRun).not.toHaveBeenCalled();
+
+    // Insufficient data -> 422 without persisting misleading mdapePct=0 row
+    const insuffReq = new NextRequest('http://localhost/api/real-estate/valuation/backtest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        assetCategory: 'RESIDENTIAL_APARTMENT',
+        city: 'Ahmedabad',
+        asOfCutoffDate: '2026-06-01',
+        historicalRecords: [
+          { ...makeDeed({ id: 'i1', deedId: 'DI-1', transactionDate: '2026-01-10' }), city: 'Ahmedabad' },
+          { ...makeDeed({ id: 'i2', deedId: 'DI-2', transactionDate: '2026-08-10' }), city: 'Ahmedabad' },
+        ],
+      }),
+    });
+    const insuffRes = await POST(insuffReq);
+    expect(insuffRes.status).toBe(422);
+    expect(createBacktestRun).not.toHaveBeenCalled();
+
+    // Valid records WITH deedId preserved -> 201 and persisted with sampleCount=1
+    createBacktestRun.mockResolvedValueOnce({ id: 'bt-run-1', sampleCount: 1 });
+    createAuditEvent.mockResolvedValueOnce({ id: 'aud-1' });
+    const okReq = new NextRequest('http://localhost/api/real-estate/valuation/backtest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        assetCategory: 'RESIDENTIAL_APARTMENT',
+        city: 'Ahmedabad',
+        asOfCutoffDate: '2026-06-01',
+        historicalRecords: [
+          { ...makeDeed({ id: 'p1', deedId: 'DP-1', transactionDate: '2026-01-10' }), city: 'Ahmedabad' },
+          { ...makeDeed({ id: 'p2', deedId: 'DP-2', transactionDate: '2026-02-10' }), city: 'Ahmedabad' },
+          { ...makeDeed({ id: 'p3', deedId: 'DP-3', transactionDate: '2026-03-10' }), city: 'Ahmedabad' },
+          { ...makeDeed({ id: 't1', deedId: 'DT-1', transactionDate: '2026-08-10', transactionValueRupees: 9_700_000 }), city: 'Ahmedabad' },
+        ],
+      }),
+    });
+    const okRes = await POST(okReq);
+    expect(okRes.status).toBe(201);
+    const okJson = await okRes.json();
+    expect(okJson.details.sampleCount).toBe(1);
+    expect(okJson.details.dataOrigin).toBe('CALLER_SUPPLIED');
+    expect(okJson.details.antiLeakageVerified).toBe(true);
+    expect(createBacktestRun).toHaveBeenCalledTimes(1);
+    vi.doUnmock('@/lib/auth/session');
+    vi.doUnmock('@/lib/real-estate-intelligence/rate-limit');
+    vi.doUnmock('@/lib/db');
+  });
+
+  it('19. Master 5.15B-M6: sales-comparison explicitly discloses heuristic uncalibrated adjustment factors', () => {
+    const res = runSalesComparisonEngine({
+      subject: {
+        assetCategory: 'RESIDENTIAL_APARTMENT',
+        locality: 'South Bopal',
+        areaSqFt: 1200,
+        areaDefinition: 'CARPET',
+      },
+      comparables: [
+        makeDeed({ id: 'h1', deedId: 'DH-1' }),
+        makeDeed({ id: 'h2', deedId: 'DH-2' }),
+        makeDeed({ id: 'h3', deedId: 'DH-3' }),
+      ],
+      selectionStatus: 'PRIMARY',
+      selectionRationale: 'Heuristic disclosure check',
+    });
+    expect(res.assumptions.some((a) => a.includes('heuristic rule-based assumptions') && a.includes('NOT yet empirically calibrated'))).toBe(true);
   });
 });

@@ -380,9 +380,6 @@ export function runSalesComparisonEngine(params: {
     const cappedPhysicalSumPct = Number(
       Math.max(-MAX_TOTAL_NET_PHYSICAL_ADJUSTMENT_PCT, Math.min(MAX_TOTAL_NET_PHYSICAL_ADJUSTMENT_PCT, rawPhysicalSumPct)).toFixed(2)
     );
-    if (physicalCapApplied && includedInVerifiedCalculation) {
-      exclusionReason = null;
-    }
     const totalNetAdjustmentPct = Number((cappedPhysicalSumPct + askingNegotiationAdjustmentPct).toFixed(2));
     const adjustedRate = Number((originalRate * (1 + totalNetAdjustmentPct / 100)).toFixed(2));
     const rawWeight = Math.max(0.05, (relevanceScore / 100) * reliabilityWeight);
@@ -446,6 +443,7 @@ export function runSalesComparisonEngine(params: {
   const assumptions: string[] = [
     `Strict area-definition matching enforced (${subject.areaDefinition}).`,
     'Correlated age and condition adjustments combined with a 40% dampening guard and +/-12% cap to prevent double counting.',
+    'Physical and sector-attribute adjustment factors (area scale, age, condition, floor/ground-level, quality, frontage, road width, clear height) are heuristic rule-based assumptions — NOT yet empirically calibrated against verified Gujarat deed samples.',
     'Asking listings are strictly separated as indicative asking-market context (0% weight in verified registered-deed calculations).',
   ];
   const limitations: string[] = [

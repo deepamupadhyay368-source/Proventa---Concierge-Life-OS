@@ -458,6 +458,7 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
         },
         {
           id: 't1',
+          deedId: 'DEED-TEST-01',
           label: 'Future Test Target',
           assetCategory: 'RESIDENTIAL_APARTMENT',
           city: 'Ahmedabad',
