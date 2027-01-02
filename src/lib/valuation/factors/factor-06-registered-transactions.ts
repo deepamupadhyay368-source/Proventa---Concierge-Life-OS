@@ -111,7 +111,7 @@ export function evaluateRegisteredTransactions(
   }
 
   return {
-    factorId: 'FACTOR_06_REGISTERED_TRANSACTIONS',
+    factorId: 'FACTOR_05_COMPARABLE_TRANSACTIONS',
     factorName: 'Registered Transaction Intelligence',
     implementationStatus: 'IMPLEMENTED',
     assessmentStatus,

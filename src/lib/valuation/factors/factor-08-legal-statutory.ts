@@ -50,7 +50,7 @@ export function evaluateLegalStatutory(
   findings.push('Statutory minimum guideline rate benchmark: Gujarat Government Jantri circle rate serves as statutory base.');
 
   return {
-    factorId: 'FACTOR_08_LEGAL_STATUTORY',
+    factorId: 'FACTOR_07_LEGAL_REGULATORY',
     factorName: 'Legal & Statutory Factors',
     implementationStatus: 'IMPLEMENTED',
     assessmentStatus,
@@ -65,9 +65,9 @@ export function evaluateLegalStatutory(
     valuationImpactType: 'RISK_GATE',
     valuationImpact: {
       gateAction,
-      adjustmentPercent: gateAction === 'RESTRICT' ? -10.0 : 0.0,
+      adjustmentPercent: 0.0,
       rationale: gateAction === 'RESTRICT'
-        ? 'Valuation restricted due to unresolved municipal Building Use (BU) or regulatory compliance flags.'
+        ? 'Valuation restricted due to unresolved municipal Building Use (BU) or regulatory compliance flags; no arbitrary numeric discount applied — requires specialist legal resolution.'
         : 'Statutory compliance gates passed; no blocking regulatory defects detected.',
     },
     confidenceContribution: assessmentStatus === 'VERIFIED' ? 85 : 40,

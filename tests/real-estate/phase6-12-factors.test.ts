@@ -142,58 +142,61 @@ describe('PROVENTA Phase 6: 12-Factor Residential Valuation Intelligence Framewo
       expect(res.limitations.some((l) => l.includes('0.0%'))).toBe(true);
     });
 
-    it('Factor 06: analyzes registered sale deed instruments and arm-length transactions', () => {
+    it('Factor 05: analyzes registered sale deed instruments and arm-length transactions', () => {
       const res = evaluateRegisteredTransactions(sampleProperty, sampleContext);
-      expect(res.factorId).toBe('FACTOR_06_REGISTERED_TRANSACTIONS');
+      expect(res.factorId).toBe('FACTOR_05_COMPARABLE_TRANSACTIONS');
       expect(res.assessmentStatus).toBe('PARTIALLY_VERIFIED');
       expect(res.verifiedEvidenceCount).toBe(2);
       expect(res.comparables.some((c) => c.deedId === 'SAN2/2025/004312')).toBe(true);
     });
 
-    it('Factor 07: benchmarks market supply and active resale asking quotes with negotiation haircut', () => {
+    it('Factor 06: benchmarks market supply and active resale asking quotes with negotiation haircut', () => {
       const res = evaluateMarketSupplyDemand(sampleContext);
-      expect(res.factorId).toBe('FACTOR_07_MARKET_SUPPLY_DEMAND');
+      expect(res.factorId).toBe('FACTOR_06_MARKET_SUPPLY_DEMAND');
       expect(res.valuationImpactType).toBe('CONTEXTUAL_ONLY');
       expect(res.findings.some((f) => f.includes('negotiation discount'))).toBe(true);
     });
 
-    it('Factor 08: verifies statutory approvals and legal encumbrance risk gates', () => {
+    it('Factor 07: verifies statutory approvals and legal encumbrance risk gates', () => {
       const res = evaluateLegalStatutory(sampleContext, sampleProject.reraNumber);
-      expect(res.factorId).toBe('FACTOR_08_LEGAL_STATUTORY');
+      expect(res.factorId).toBe('FACTOR_07_LEGAL_REGULATORY');
       expect(res.valuationImpactType).toBe('RISK_GATE');
       expect(res.valuationImpact.gateAction).toBe('ALLOW');
       expect(res.findings.some((f) => f.includes('Building Use (BU) Permission'))).toBe(true);
     });
 
-    it('Factor 08 (Risk Gate): restricts valuation if statutory BU permission is revoked', () => {
+    it('Factor 07 (Risk Gate): restricts valuation if statutory BU permission is revoked', () => {
       const restrictedContext: ValuationContextInput = {
         ...sampleContext,
         buildingUsePermissionStatus: 'REVOKED',
       };
       const res = evaluateLegalStatutory(restrictedContext, sampleProject.reraNumber);
+      expect(res.factorId).toBe('FACTOR_07_LEGAL_REGULATORY');
+      expect(res.valuationImpactType).toBe('RISK_GATE');
       expect(res.valuationImpact.gateAction).toBe('RESTRICT');
+      expect(res.valuationImpact.adjustmentPercent ?? 0).toBe(0);
       expect(res.riskFlags.some((rf) => rf.includes('Building Use (BU) permission'))).toBe(true);
     });
 
-    it('Factor 09: evaluates superstructure condition and maintenance standards', () => {
+    it('Factor 08: evaluates superstructure condition and maintenance standards', () => {
       const res = evaluateBuildingCondition(sampleProperty, sampleContext);
-      expect(res.factorId).toBe('FACTOR_09_BUILDING_CONDITION');
+      expect(res.factorId).toBe('FACTOR_08_BUILDING_CONDITION');
       expect(res.assessmentStatus).toBe('PARTIALLY_VERIFIED');
       expect(res.valuationImpactType).toBe('DIRECT_ADJUSTMENT');
     });
 
-    it('Factor 10: evaluates monsoon waterlogging, drainage, and industrial buffer risks', () => {
+    it('Factor 09: evaluates monsoon waterlogging, drainage, and industrial buffer risks', () => {
       const res = evaluateEnvironmentalRisks(sampleContext);
-      expect(res.factorId).toBe('FACTOR_10_ENVIRONMENTAL_RISKS');
+      expect(res.factorId).toBe('FACTOR_09_ENVIRONMENTAL_RISKS');
       expect(res.assessmentStatus).toBe('VERIFIED');
       expect(res.valuationImpactType).toBe('DIRECT_ADJUSTMENT');
       expect(res.findings.some((f) => f.includes('Stormwater Drainage'))).toBe(true);
     });
 
-    it('Factor 11: computes Gujarat stamp duty, registration, and recurring ownership costs strictly segregated from asset valuation', () => {
+    it('Factor 10: computes Gujarat stamp duty, registration, and recurring ownership costs strictly segregated from asset valuation', () => {
       const evaluatedMidpointLakhs = 90.0;
       const res = evaluateFinancialOwnershipCosts(sampleProperty, sampleContext, evaluatedMidpointLakhs);
-      expect(res.factorId).toBe('FACTOR_11_FINANCIAL_OWNERSHIP_COSTS');
+      expect(res.factorId).toBe('FACTOR_10_OWNERSHIP_COSTS');
       expect(res.valuationImpactType).toBe('OWNERSHIP_COST');
       expect(res.valuationImpact.adjustmentPercent).toBe(0.0); // Never inflates property value
 
@@ -227,20 +230,27 @@ describe('PROVENTA Phase 6: 12-Factor Residential Valuation Intelligence Framewo
       expect(result.costSummary).toBeDefined();
       expect(result.costSummary.statutoryCosts.stampDutyRupees).toBe(441000);
 
-      // Verify all 12 canonical factor IDs are present in sequence
+      // Verify all 12 canonical factor IDs are present in exact sequence (no duplicate FACTOR_11 IDs)
       const factorIds = result.factors.map((f) => f.factorId);
-      expect(factorIds).toContain('FACTOR_01_PROPERTY_CHARACTERISTICS');
-      expect(factorIds).toContain('FACTOR_02_PROJECT_DEVELOPER_QUALITY');
-      expect(factorIds).toContain('FACTOR_03_LOCATION_MICRO_MARKET');
-      expect(factorIds).toContain('FACTOR_04_INFRASTRUCTURE_FUTURE_DEVELOPMENT');
-      expect(factorIds).toContain('FACTOR_06_REGISTERED_TRANSACTIONS');
-      expect(factorIds).toContain('FACTOR_07_MARKET_SUPPLY_DEMAND');
-      expect(factorIds).toContain('FACTOR_08_LEGAL_STATUTORY');
-      expect(factorIds).toContain('FACTOR_09_BUILDING_CONDITION');
-      expect(factorIds).toContain('FACTOR_10_ENVIRONMENTAL_RISKS');
-      expect(factorIds).toContain('FACTOR_11_FINANCIAL_OWNERSHIP_COSTS');
-      expect(factorIds).toContain('FACTOR_11_RENTAL_INCOME_POTENTIAL');
-      expect(factorIds).toContain('FACTOR_12_ECONOMIC_MARKET_TRENDS');
+      expect(factorIds).toEqual([
+        'FACTOR_01_PROPERTY_CHARACTERISTICS',
+        'FACTOR_02_PROJECT_DEVELOPER_QUALITY',
+        'FACTOR_03_LOCATION_MICRO_MARKET',
+        'FACTOR_04_INFRASTRUCTURE_FUTURE_DEVELOPMENT',
+        'FACTOR_05_COMPARABLE_TRANSACTIONS',
+        'FACTOR_06_MARKET_SUPPLY_DEMAND',
+        'FACTOR_07_LEGAL_REGULATORY',
+        'FACTOR_08_BUILDING_CONDITION',
+        'FACTOR_09_ENVIRONMENTAL_RISKS',
+        'FACTOR_10_OWNERSHIP_COSTS',
+        'FACTOR_11_RENTAL_INCOME_POTENTIAL',
+        'FACTOR_12_ECONOMIC_MARKET_TRENDS',
+      ]);
+      // Factor 7 is strictly separated as a RISK_GATE; Factor 10 is strictly OWNERSHIP_COST (0% FMV adjustment)
+      expect(result.factors[6].valuationImpactType).toBe('RISK_GATE');
+      expect(result.factors[6].valuationImpact.adjustmentPercent ?? 0).toBe(0);
+      expect(result.factors[9].valuationImpactType).toBe('OWNERSHIP_COST');
+      expect(result.factors[9].valuationImpact.adjustmentPercent).toBe(0);
     });
 
     it('Factor 04 & Factor 11: evaluates combined infrastructure & rental income potential with abstention on missing rentals', () => {

@@ -32,7 +32,7 @@ export function evaluateBuildingCondition(
   limitations.push('Structural safety should be verified by a licensed structural engineer registered with the local municipal corporation.');
 
   return {
-    factorId: 'FACTOR_09_BUILDING_CONDITION',
+    factorId: 'FACTOR_08_BUILDING_CONDITION',
     factorName: 'Building Condition & Construction Quality',
     implementationStatus: 'IMPLEMENTED',
     assessmentStatus,
