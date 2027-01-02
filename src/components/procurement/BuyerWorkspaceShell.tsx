@@ -79,8 +79,8 @@ export function BuyerWorkspaceShell({
         href={item.href}
         className={`flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-[3px] transition-colors ${
           active
-            ? 'bg-[#173C32] text-white font-semibold'
-            : 'text-[#68736D] hover:bg-[#EEF0EA] hover:text-[#263238]'
+            ? 'bg-[#C8A96E] text-[#0A0E14] font-semibold'
+            : 'text-[#C4BCB0] hover:bg-[#161E2B] hover:text-[#F4EFE6]'
         }`}
       >
         <Icon className="w-4 h-4 shrink-0" />
@@ -90,16 +90,16 @@ export function BuyerWorkspaceShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans flex">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] font-sans flex">
       {/* Left Institutional Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 bg-[#FFFFFF] text-[#263238] shrink-0 border-r border-[#DDE2DB]">
-        <div className="h-16 px-5 flex items-center gap-3 border-b border-[#DDE2DB]">
-          <div className="w-7 h-7 bg-[#173C32] flex items-center justify-center rounded-[3px]">
-            <Building2 className="w-4 h-4 text-[#B59A70]" />
+      <aside className="hidden lg:flex lg:flex-col w-64 bg-[#111722] text-[#F4EFE6] shrink-0 border-r border-[#1E2736]">
+        <div className="h-16 px-5 flex items-center gap-3 border-b border-[#1E2736]">
+          <div className="w-7 h-7 bg-[#C8A96E] flex items-center justify-center rounded-[3px]">
+            <Building2 className="w-4 h-4 text-[#C8A96E]" />
           </div>
           <Link href="/" className="leading-none">
-            <span className="block text-sm font-bold tracking-[0.14em] text-[#173C32]">PROVENTA</span>
-            <span className="block text-[9px] font-mono uppercase tracking-[0.16em] text-[#B59A70] font-semibold mt-0.5">
+            <span className="block text-sm font-bold tracking-[0.14em] text-[#C8A96E]">PROVENTA</span>
+            <span className="block text-[9px] font-mono uppercase tracking-[0.16em] text-[#C8A96E] font-semibold mt-0.5">
               Procurement Intelligence
             </span>
           </Link>
@@ -108,32 +108,32 @@ export function BuyerWorkspaceShell({
         <nav className="flex-1 py-4 px-3 space-y-4 overflow-y-auto" aria-label="Buyer Workspace">
           <div className="space-y-0.5">{CORE_NAV_ITEMS.map(renderLink)}</div>
 
-          <div className="space-y-1 pt-2 border-t border-[#DDE2DB]">
-            <div className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#B59A70] font-semibold">
+          <div className="space-y-1 pt-2 border-t border-[#1E2736]">
+            <div className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#C8A96E] font-semibold">
               Procurement Intelligence
             </div>
             <div className="space-y-0.5">{INTELLIGENCE_NAV_ITEMS.map(renderLink)}</div>
           </div>
 
-          <div className="space-y-1 pt-2 border-t border-[#DDE2DB]">
-            <div className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#68736D] font-semibold">
+          <div className="space-y-1 pt-2 border-t border-[#1E2736]">
+            <div className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#C4BCB0] font-semibold">
               Execution &amp; Control
             </div>
             <div className="space-y-0.5">{EXECUTION_NAV_ITEMS.map(renderLink)}</div>
           </div>
         </nav>
 
-        <div className="p-4 border-t border-[#DDE2DB] space-y-2">
+        <div className="p-4 border-t border-[#1E2736] space-y-2">
           <Link
             href="/pilot/pacifica"
-            className="flex items-center gap-2 px-3 py-2 bg-[#EEF0EA] hover:bg-[#DDE2DB] border border-[#DDE2DB] text-[11px] font-mono text-[#173C32] font-semibold rounded-[3px]"
+            className="flex items-center gap-2 px-3 py-2 bg-[#161E2B] hover:bg-[#DDE2DB] border border-[#1E2736] text-[11px] font-mono text-[#C8A96E] font-semibold rounded-[3px]"
           >
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#B59A70]" />
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#C8A96E]" />
             <span>Pacifica Pilot Mode</span>
           </Link>
           <Link
             href="/supplier/dashboard"
-            className="block text-center text-[11px] text-[#68736D] hover:text-[#173C32] py-1"
+            className="block text-center text-[11px] text-[#C4BCB0] hover:text-[#C8A96E] py-1"
           >
             Switch to Supplier Workspace &rarr;
           </Link>
@@ -142,11 +142,11 @@ export function BuyerWorkspaceShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="bg-[#FFFFFF] border-b border-[#DDE2DB] px-6 py-5">
+        <header className="bg-[#111722] border-b border-[#1E2736] px-6 py-5">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-[#263238] tracking-tight">{title}</h1>
-              <p className="text-xs text-[#68736D] mt-1">{subtitle}</p>
+              <h1 className="text-xl sm:text-2xl font-bold text-[#F4EFE6] tracking-tight">{title}</h1>
+              <p className="text-xs text-[#C4BCB0] mt-1">{subtitle}</p>
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
           </div>

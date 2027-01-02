@@ -152,7 +152,7 @@ export function WealthAppShell({ children }: { children: React.ReactNode }) {
     .toUpperCase() || 'P';
 
   return (
-    <div className="min-h-screen bg-[#090B10] text-[#F4F6FA] font-sans flex flex-col selection:bg-[#2457FF] selection:text-white">
+    <div className="min-h-screen bg-[#090B10] text-[#F4F6FA] font-sans flex flex-col selection:bg-[#2457FF] selection:text-[#0A0E14]">
       <AccessKeyModal />
       {/* 1. TOP COMMAND BAR */}
       <header className="h-16 border-b border-[#252C38] bg-[#171C26] px-4 sm:px-6 flex items-center justify-between z-40 shrink-0">

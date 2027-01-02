@@ -171,20 +171,20 @@ export default function TaskWorkspacePage() {
     return (
       <div className="p-16 text-center space-y-3">
         <RefreshCw className="h-8 w-8 animate-spin text-amber-500 mx-auto" />
-        <div className="text-sm font-medium text-[#263238]">Loading Human Concierge Workspace...</div>
+        <div className="text-sm font-medium text-[#F4EFE6]">Loading Human Concierge Workspace...</div>
       </div>
     );
   }
 
   if (error || !workspace) {
     return (
-      <div className="p-8 max-w-xl mx-auto bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl text-center space-y-4">
+      <div className="p-8 max-w-xl mx-auto bg-[#111722] border border-[#1E2736] rounded-2xl text-center space-y-4">
         <AlertTriangle className="h-10 w-10 text-rose-500 mx-auto" />
-        <div className="text-base font-bold text-[#263238]">Workspace Error</div>
-        <p className="text-xs text-[#68736D]">{error || 'Task not found'}</p>
+        <div className="text-base font-bold text-[#F4EFE6]">Workspace Error</div>
+        <p className="text-xs text-[#C4BCB0]">{error || 'Task not found'}</p>
         <Link
           href="/concierge/tasks"
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#EEF0EA] hover:bg-[#DDE2DB] text-xs font-semibold text-[#263238] border border-[#DDE2DB] rounded-lg"
+          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#161E2B] hover:bg-[#DDE2DB] text-xs font-semibold text-[#F4EFE6] border border-[#1E2736] rounded-lg"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Return to Queue</span>
@@ -200,16 +200,16 @@ export default function TaskWorkspacePage() {
   return (
     <div className="space-y-6">
       {/* Top Breadcrumb & Task Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#FFFFFF] border border-[#DDE2DB] p-5 rounded-2xl shadow-xl">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#111722] border border-[#1E2736] p-5 rounded-2xl shadow-xl">
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <Link
               href="/concierge/tasks"
-              className="p-1.5 text-[#68736D] hover:text-[#173C32] rounded-md hover:bg-[#EEF0EA] transition-colors"
+              className="p-1.5 text-[#C4BCB0] hover:text-[#C8A96E] rounded-md hover:bg-[#161E2B] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <span className="font-mono text-sm font-bold text-[#263238]">{workspace.publicId}</span>
+            <span className="font-mono text-sm font-bold text-[#F4EFE6]">{workspace.publicId}</span>
             <span className="text-neutral-600">•</span>
             <span className="text-xs font-medium text-[#A66A20]">{workspace.category}</span>
             <span
@@ -217,10 +217,10 @@ export default function TaskWorkspacePage() {
                 workspace.status === 'APPROVED'
                   ? 'bg-emerald-500/20 text-[#28734D] border border-emerald-500/30'
                   : workspace.status === 'EXECUTING'
-                  ? 'bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]'
+                  ? 'bg-[#161E2B] text-[#C8A96E] border border-[#1E2736]'
                   : workspace.status === 'NEEDS_INFORMATION'
-                  ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
-                  : 'bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]'
+                  ? 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
+                  : 'bg-[#161E2B] text-[#F4EFE6] border border-[#1E2736]'
               }`}
             >
               {workspace.status}
@@ -231,7 +231,7 @@ export default function TaskWorkspacePage() {
               </span>
             )}
           </div>
-          <h1 className="text-lg lg:text-xl font-bold text-[#263238]">{workspace.originalRequest}</h1>
+          <h1 className="text-lg lg:text-xl font-bold text-[#F4EFE6]">{workspace.originalRequest}</h1>
         </div>
 
         {/* Action Header Controls */}
@@ -240,14 +240,14 @@ export default function TaskWorkspacePage() {
             <button
               onClick={() => handleAction('CLAIM')}
               disabled={actionLoading}
-              className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-bold rounded-lg shadow-lg shadow-sm transition-all"
+              className="px-4 py-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-bold rounded-lg shadow-lg shadow-sm transition-all"
             >
               Claim Task
             </button>
           ) : (
-            <div className="flex items-center gap-2 bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-1.5 rounded-lg text-xs">
-              <span className="text-[#68736D]">Operator:</span>
-              <span className="font-semibold text-[#263238]">{workspace.assignedOperator}</span>
+            <div className="flex items-center gap-2 bg-[#0A0E14] border border-[#1E2736] px-3 py-1.5 rounded-lg text-xs">
+              <span className="text-[#C4BCB0]">Operator:</span>
+              <span className="font-semibold text-[#F4EFE6]">{workspace.assignedOperator}</span>
               {isClaimedByMe && <span className="text-[10px] font-mono text-[#28734D]">(You)</span>}
             </div>
           )}
@@ -256,7 +256,7 @@ export default function TaskWorkspacePage() {
             <button
               onClick={() => handleAction('START_WORK')}
               disabled={actionLoading}
-              className="px-3.5 py-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold rounded-lg shadow transition-colors"
+              className="px-3.5 py-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold rounded-lg shadow transition-colors"
             >
               Start Execution
             </button>
@@ -272,7 +272,7 @@ export default function TaskWorkspacePage() {
 
           <button
             onClick={() => setEscalateModalOpen(true)}
-            className="px-3 py-2 bg-[#EEF0EA] hover:bg-[#B44343]/10 hover:text-[#B44343] text-[#68736D] text-xs font-medium border border-[#DDE2DB] rounded-lg transition-colors"
+            className="px-3 py-2 bg-[#161E2B] hover:bg-[#B44343]/10 hover:text-[#B44343] text-[#C4BCB0] text-xs font-medium border border-[#1E2736] rounded-lg transition-colors"
           >
             Escalate
           </button>
@@ -284,13 +284,13 @@ export default function TaskWorkspacePage() {
         {/* Left Column (2 Cols wide) - Operational Workspace */}
         <div className="lg:col-span-2 space-y-6">
           {/* Navigation Tabs */}
-          <div className="flex items-center gap-2 border-b border-[#DDE2DB] pb-2">
+          <div className="flex items-center gap-2 border-b border-[#1E2736] pb-2">
             <button
               onClick={() => setActiveTab('workspace')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 activeTab === 'workspace'
-                  ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
-                  : 'text-[#68736D] hover:text-[#173C32]'
+                  ? 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
+                  : 'text-[#C4BCB0] hover:text-[#C8A96E]'
               }`}
             >
               Execution Overview
@@ -299,8 +299,8 @@ export default function TaskWorkspacePage() {
               onClick={() => setActiveTab('notes')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
                 activeTab === 'notes'
-                  ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
-                  : 'text-[#68736D] hover:text-[#173C32]'
+                  ? 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
+                  : 'text-[#C4BCB0] hover:text-[#C8A96E]'
               }`}
             >
               <Lock className="h-3 w-3" />
@@ -310,8 +310,8 @@ export default function TaskWorkspacePage() {
               onClick={() => setActiveTab('comms')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
                 activeTab === 'comms'
-                  ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
-                  : 'text-[#68736D] hover:text-[#173C32]'
+                  ? 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
+                  : 'text-[#C4BCB0] hover:text-[#C8A96E]'
               }`}
             >
               <MessageSquare className="h-3 w-3" />
@@ -321,8 +321,8 @@ export default function TaskWorkspacePage() {
               onClick={() => setActiveTab('copilot')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
                 activeTab === 'copilot'
-                  ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
-                  : 'text-[#68736D] hover:text-[#173C32]'
+                  ? 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
+                  : 'text-[#C4BCB0] hover:text-[#C8A96E]'
               }`}
             >
               <Sparkles className="h-3 w-3 text-[#A66A20]" />
@@ -332,8 +332,8 @@ export default function TaskWorkspacePage() {
               onClick={() => setActiveTab('timeline')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 activeTab === 'timeline'
-                  ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
-                  : 'text-[#68736D] hover:text-[#173C32]'
+                  ? 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
+                  : 'text-[#C4BCB0] hover:text-[#C8A96E]'
               }`}
             >
               Audit Timeline
@@ -345,36 +345,36 @@ export default function TaskWorkspacePage() {
             <div className="space-y-6">
               {/* Required Action Directive Banner */}
               {workspace.mandate?.requiredAction && (
-                <div className="bg-gradient-to-r from-amber-950/40 via-neutral-900 to-neutral-900 border border-[#B59A70]/35 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="bg-gradient-to-r from-amber-950/40 via-neutral-900 to-neutral-900 border border-[#C8A96E]/35 rounded-2xl p-5 space-y-3 shadow-lg">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35 flex items-center justify-center font-bold text-xs">
+                      <div className="w-7 h-7 rounded-lg bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35 flex items-center justify-center font-bold text-xs">
                         ⚡
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-[#263238] tracking-wide uppercase font-mono">
+                        <h3 className="text-sm font-bold text-[#F4EFE6] tracking-wide uppercase font-mono">
                           Operator Directive: {workspace.mandate.requiredAction.title}
                         </h3>
                         <p className="text-xs text-amber-200/90">{workspace.mandate.requiredAction.summary}</p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35 uppercase font-semibold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35 uppercase font-semibold">
                       Action Required
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 text-xs">
-                    <div className="p-2.5 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                      <div className="text-[10px] font-mono text-[#68736D] font-semibold uppercase">Step 1: Contact Provider</div>
-                      <div className="text-[#263238] text-[11px] leading-relaxed">{workspace.mandate.requiredAction.step1}</div>
+                    <div className="p-2.5 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                      <div className="text-[10px] font-mono text-[#C4BCB0] font-semibold uppercase">Step 1: Contact Provider</div>
+                      <div className="text-[#F4EFE6] text-[11px] leading-relaxed">{workspace.mandate.requiredAction.step1}</div>
                     </div>
-                    <div className="p-2.5 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                      <div className="text-[10px] font-mono text-[#68736D] font-semibold uppercase">Step 2: State Mandate & Lock</div>
-                      <div className="text-[#263238] text-[11px] leading-relaxed">{workspace.mandate.requiredAction.step2}</div>
+                    <div className="p-2.5 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                      <div className="text-[10px] font-mono text-[#C4BCB0] font-semibold uppercase">Step 2: State Mandate & Lock</div>
+                      <div className="text-[#F4EFE6] text-[11px] leading-relaxed">{workspace.mandate.requiredAction.step2}</div>
                     </div>
-                    <div className="p-2.5 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                      <div className="text-[10px] font-mono text-[#68736D] font-semibold uppercase">Step 3: Record Real Ref</div>
-                      <div className="text-[#263238] text-[11px] leading-relaxed">{workspace.mandate.requiredAction.step3}</div>
+                    <div className="p-2.5 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                      <div className="text-[10px] font-mono text-[#C4BCB0] font-semibold uppercase">Step 3: Record Real Ref</div>
+                      <div className="text-[#F4EFE6] text-[11px] leading-relaxed">{workspace.mandate.requiredAction.step3}</div>
                     </div>
                   </div>
                 </div>
@@ -390,71 +390,71 @@ export default function TaskWorkspacePage() {
                         AI Context Handoff Summary
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35 uppercase font-semibold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35 uppercase font-semibold">
                       Hybrid AI + Human Desk
                     </span>
                   </div>
-                  <pre className="p-3.5 bg-black/60 rounded-xl border border-[#DDE2DB] text-xs font-mono text-[#263238] whitespace-pre-wrap leading-relaxed">
+                  <pre className="p-3.5 bg-black/60 rounded-xl border border-[#1E2736] text-xs font-mono text-[#F4EFE6] whitespace-pre-wrap leading-relaxed">
                     {workspace.aiHandoffSummary}
                   </pre>
                 </div>
               )}
 
               {/* Customer Mandate & Operational Constraints Matrix */}
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-4">
+              <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <h3 className="text-sm font-semibold text-[#263238]">Complete Customer Mandate & Constraints</h3>
+                    <h3 className="text-sm font-semibold text-[#F4EFE6]">Complete Customer Mandate & Constraints</h3>
                   </div>
-                  <span className="text-[10px] font-mono uppercase bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB] px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-mono uppercase bg-[#161E2B] text-[#F4EFE6] border border-[#1E2736] px-2 py-0.5 rounded">
                     Zero Interpretation Required
                   </span>
                 </div>
 
-                <div className="p-3.5 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-2">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#68736D] font-semibold">
+                <div className="p-3.5 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-2">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#C4BCB0] font-semibold">
                     Original Customer Request
                   </div>
-                  <div className="text-sm text-[#263238] font-medium leading-relaxed">
+                  <div className="text-sm text-[#F4EFE6] font-medium leading-relaxed">
                     "{workspace.originalRequest}"
                   </div>
                 </div>
 
                 {/* Constraints Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="p-3 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                    <div className="text-[#68736D] font-mono text-[10px] uppercase">Target Schedule</div>
-                    <div className="text-[#263238] font-bold">
+                  <div className="p-3 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                    <div className="text-[#C4BCB0] font-mono text-[10px] uppercase">Target Schedule</div>
+                    <div className="text-[#F4EFE6] font-bold">
                       {workspace.mandate?.constraints?.targetDateTime || brief?.targetDateTime || 'Requested Date/Time'}
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                    <div className="text-[#68736D] font-mono text-[10px] uppercase">Party / Guest Count</div>
-                    <div className="text-[#263238] font-bold">
+                  <div className="p-3 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                    <div className="text-[#C4BCB0] font-mono text-[10px] uppercase">Party / Guest Count</div>
+                    <div className="text-[#F4EFE6] font-bold">
                       {workspace.mandate?.constraints?.partySize || brief?.partySize || 2} Guests
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                    <div className="text-[#68736D] font-mono text-[10px] uppercase">Seating Preference</div>
-                    <div className="text-[#263238] font-bold truncate">
+                  <div className="p-3 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                    <div className="text-[#C4BCB0] font-mono text-[10px] uppercase">Seating Preference</div>
+                    <div className="text-[#F4EFE6] font-bold truncate">
                       {workspace.mandate?.constraints?.seatingPreference || 'Quiet / Prime Table'}
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                    <div className="text-[#68736D] font-mono text-[10px] uppercase">Payment Status</div>
+                  <div className="p-3 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                    <div className="text-[#C4BCB0] font-mono text-[10px] uppercase">Payment Status</div>
                     <div className="flex items-center gap-1.5 font-mono font-bold">
                       <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] ${
                         workspace.mandate?.payment?.isPrePaid || workspace.mandate?.payment?.status === 'CAPTURED'
                           ? 'bg-emerald-500/20 text-[#28734D] border border-emerald-500/30'
-                          : 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
+                          : 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
                       }`}>
                         {workspace.mandate?.payment?.status || 'CAPTURED'}
                       </span>
-                      <span className="text-[#263238] text-[11px]">
+                      <span className="text-[#F4EFE6] text-[11px]">
                         {workspace.mandate?.payment?.amountFormatted || `₹${workspace.budgetAmount || 0}`}
                       </span>
                     </div>
@@ -474,11 +474,11 @@ export default function TaskWorkspacePage() {
               </div>
 
               {/* Approved Option Card (Target of Execution) */}
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-4">
+              <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <h3 className="text-sm font-semibold text-[#263238]">Customer-Approved Target Option</h3>
+                    <h3 className="text-sm font-semibold text-[#F4EFE6]">Customer-Approved Target Option</h3>
                   </div>
                   <span className="text-[10px] font-mono uppercase bg-emerald-500/10 text-[#28734D] border border-emerald-500/20 px-2 py-0.5 rounded">
                     Execution Mandate
@@ -486,10 +486,10 @@ export default function TaskWorkspacePage() {
                 </div>
 
                 {approvalHistory?.approvedOption ? (
-                  <div className="bg-[#F7F7F2] border border-[#DDE2DB] p-4 rounded-xl space-y-3">
+                  <div className="bg-[#0A0E14] border border-[#1E2736] p-4 rounded-xl space-y-3">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <div className="text-base font-bold text-[#263238]">
+                        <div className="text-base font-bold text-[#F4EFE6]">
                           {approvalHistory.approvedOption.title || approvalHistory.approvedOption.name}
                         </div>
                         <div className="text-xs text-[#A66A20] font-medium mt-0.5">
@@ -498,49 +498,49 @@ export default function TaskWorkspacePage() {
                       </div>
                       {approvalHistory.approvedOption.price && (
                         <div className="text-right">
-                          <div className="text-sm font-mono font-bold text-[#263238]">
+                          <div className="text-sm font-mono font-bold text-[#F4EFE6]">
                             ₹{approvalHistory.approvedOption.price}
                           </div>
-                          <div className="text-[10px] text-[#68736D]">Approved budget</div>
+                          <div className="text-[10px] text-[#C4BCB0]">Approved budget</div>
                         </div>
                       )}
                     </div>
-                    <p className="text-xs text-[#263238] leading-relaxed">
+                    <p className="text-xs text-[#F4EFE6] leading-relaxed">
                       {approvalHistory.approvedOption.description}
                     </p>
                   </div>
                 ) : (
-                  <div className="p-4 bg-[#F7F7F2] rounded-xl text-xs text-[#68736D]">
+                  <div className="p-4 bg-[#0A0E14] rounded-xl text-xs text-[#C4BCB0]">
                     Task is in intake/research phase. No specific option approved yet. Proceed with standard intake protocols.
                   </div>
                 )}
 
                 {/* Quick Action Button Strip */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DDE2DB]">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#1E2736]">
                   <button
                     onClick={() => setLogContactModalOpen(true)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#EEF0EA] hover:bg-[#DDE2DB] text-[#263238] text-xs font-medium rounded-lg border border-[#DDE2DB] transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#161E2B] hover:bg-[#DDE2DB] text-[#F4EFE6] text-xs font-medium rounded-lg border border-[#1E2736] transition-colors"
                   >
                     <Phone className="h-3.5 w-3.5 text-[#A66A20]" />
                     <span>Log Provider Call</span>
                   </button>
                   <button
                     onClick={() => handleAction('AWAITING_PROVIDER')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#EEF0EA] hover:bg-[#DDE2DB] text-[#263238] text-xs font-medium rounded-lg border border-[#DDE2DB] transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#161E2B] hover:bg-[#DDE2DB] text-[#F4EFE6] text-xs font-medium rounded-lg border border-[#1E2736] transition-colors"
                   >
-                    <Clock className="h-3.5 w-3.5 text-[#173C32]" />
+                    <Clock className="h-3.5 w-3.5 text-[#C8A96E]" />
                     <span>Mark Awaiting Desk</span>
                   </button>
                   <button
                     onClick={() => setReqInfoModalOpen(true)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#EEF0EA] hover:bg-[#DDE2DB] text-[#263238] text-xs font-medium rounded-lg border border-[#DDE2DB] transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#161E2B] hover:bg-[#DDE2DB] text-[#F4EFE6] text-xs font-medium rounded-lg border border-[#1E2736] transition-colors"
                   >
                     <Info className="h-3.5 w-3.5 text-[#A66A20]" />
                     <span>Request Member Info</span>
                   </button>
                   <button
                     onClick={() => setSendMsgModalOpen(true)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#EEF0EA] hover:bg-[#DDE2DB] text-[#263238] text-xs font-medium rounded-lg border border-[#DDE2DB] transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#161E2B] hover:bg-[#DDE2DB] text-[#F4EFE6] text-xs font-medium rounded-lg border border-[#1E2736] transition-colors"
                   >
                     <MessageSquare className="h-3.5 w-3.5 text-[#28734D]" />
                     <span>Message Member</span>
@@ -549,9 +549,9 @@ export default function TaskWorkspacePage() {
               </div>
 
               {/* Pre-Call Brief & Context */}
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-4">
+              <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-[#263238] flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-[#F4EFE6] flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-[#A66A20]" />
                     <span>AI Pre-Call Concierge Brief</span>
                   </h3>
@@ -564,18 +564,18 @@ export default function TaskWorkspacePage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                    <div className="text-[#68736D] font-mono text-[10px] uppercase">Reason for Human Desk</div>
-                    <div className="text-[#263238] font-medium">{brief?.handoffReason || 'Direct venue verification required'}</div>
+                  <div className="p-3 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                    <div className="text-[#C4BCB0] font-mono text-[10px] uppercase">Reason for Human Desk</div>
+                    <div className="text-[#F4EFE6] font-medium">{brief?.handoffReason || 'Direct venue verification required'}</div>
                   </div>
-                  <div className="p-3 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-                    <div className="text-[#68736D] font-mono text-[10px] uppercase">Recommended Action</div>
-                    <div className="text-[#263238] font-medium">{brief?.recommendedNextAction || 'Call provider reservations'}</div>
+                  <div className="p-3 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+                    <div className="text-[#C4BCB0] font-mono text-[10px] uppercase">Recommended Action</div>
+                    <div className="text-[#F4EFE6] font-medium">{brief?.recommendedNextAction || 'Call provider reservations'}</div>
                   </div>
                 </div>
 
                 {brief?.callScriptDraft && (
-                  <div className="p-4 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-2">
+                  <div className="p-4 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="text-xs font-semibold text-[#A66A20]">Suggested Phone Call Script</div>
                       <button
@@ -583,13 +583,13 @@ export default function TaskWorkspacePage() {
                           navigator.clipboard.writeText(brief.callScriptDraft);
                           alert('Script copied to clipboard');
                         }}
-                        className="text-[11px] text-[#68736D] hover:text-[#173C32] flex items-center gap-1"
+                        className="text-[11px] text-[#C4BCB0] hover:text-[#C8A96E] flex items-center gap-1"
                       >
                         <Copy className="h-3 w-3" />
                         <span>Copy</span>
                       </button>
                     </div>
-                    <p className="text-xs text-[#263238] whitespace-pre-wrap leading-relaxed">
+                    <p className="text-xs text-[#F4EFE6] whitespace-pre-wrap leading-relaxed">
                       {brief.callScriptDraft}
                     </p>
                   </div>
@@ -600,14 +600,14 @@ export default function TaskWorkspacePage() {
 
           {/* TAB 2: INTERNAL NOTES */}
           {activeTab === 'notes' && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-5">
+            <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#263238] flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-[#F4EFE6] flex items-center gap-2">
                     <Lock className="h-4 w-4 text-[#A66A20]" />
                     <span>Staff-Only Internal Notes</span>
                   </h3>
-                  <p className="text-xs text-[#68736D]">Strictly private to Proventa concierge employees. Never shown to member.</p>
+                  <p className="text-xs text-[#C4BCB0]">Strictly private to Proventa concierge employees. Never shown to member.</p>
                 </div>
               </div>
 
@@ -617,7 +617,7 @@ export default function TaskWorkspacePage() {
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder="Record provider desk notes, call outcomes, special arrangements, or shift handover context..."
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-xl p-3 text-xs text-[#263238] placeholder-neutral-500 focus:outline-none focus:border-amber-500/50 min-h-[80px]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-xl p-3 text-xs text-[#F4EFE6] placeholder-neutral-500 focus:outline-none focus:border-amber-500/50 min-h-[80px]"
                 />
                 <div className="flex justify-end">
                   <button
@@ -627,7 +627,7 @@ export default function TaskWorkspacePage() {
                       if (ok) setNewNote('');
                     }}
                     disabled={!newNote.trim() || actionLoading}
-                    className="px-3.5 py-1.5 bg-[#EEF0EA] hover:bg-[#DDE2DB] text-[#263238] border border-[#DDE2DB] text-xs font-semibold rounded-lg transition-colors"
+                    className="px-3.5 py-1.5 bg-[#161E2B] hover:bg-[#DDE2DB] text-[#F4EFE6] border border-[#1E2736] text-xs font-semibold rounded-lg transition-colors"
                   >
                     Save Note
                   </button>
@@ -637,12 +637,12 @@ export default function TaskWorkspacePage() {
               {/* Notes list */}
               <div className="space-y-3">
                 {(internalNotes || []).map((note: any) => (
-                  <div key={note.id} className="p-3.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-xl space-y-1">
+                  <div key={note.id} className="p-3.5 bg-[#0A0E14] border border-[#1E2736] rounded-xl space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-semibold text-[#A66A20]">{note.author}</span>
-                      <span className="text-[#68736D] font-mono">{new Date(note.createdAt).toLocaleString()}</span>
+                      <span className="text-[#C4BCB0] font-mono">{new Date(note.createdAt).toLocaleString()}</span>
                     </div>
-                    <p className="text-xs text-[#263238] whitespace-pre-wrap">{note.content}</p>
+                    <p className="text-xs text-[#F4EFE6] whitespace-pre-wrap">{note.content}</p>
                   </div>
                 ))}
               </div>
@@ -651,14 +651,14 @@ export default function TaskWorkspacePage() {
 
           {/* TAB 3: MEMBER COMMUNICATIONS */}
           {activeTab === 'comms' && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-5">
+            <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#263238] flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-[#F4EFE6] flex items-center gap-2">
                     <MessageSquare className="h-4 w-4 text-[#28734D]" />
                     <span>Member Communication Feed</span>
                   </h3>
-                  <p className="text-xs text-[#68736D]">Direct notifications and messages sent to {customer.name}</p>
+                  <p className="text-xs text-[#C4BCB0]">Direct notifications and messages sent to {customer.name}</p>
                 </div>
                 <button
                   onClick={() => setSendMsgModalOpen(true)}
@@ -670,17 +670,17 @@ export default function TaskWorkspacePage() {
 
               <div className="space-y-3">
                 {(communications || []).length === 0 ? (
-                  <div className="p-8 text-center text-xs text-[#68736D]">No member communications sent yet.</div>
+                  <div className="p-8 text-center text-xs text-[#C4BCB0]">No member communications sent yet.</div>
                 ) : (
                   communications.map((comm: any) => (
-                    <div key={comm.id} className="p-3.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-xl space-y-1">
+                    <div key={comm.id} className="p-3.5 bg-[#0A0E14] border border-[#1E2736] rounded-xl space-y-1">
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-semibold text-[#263238]">
+                        <span className="font-semibold text-[#F4EFE6]">
                           {comm.channel === 'WHATSAPP' ? '📱 WhatsApp' : '✉️ Email / App Notice'}
                         </span>
-                        <span className="text-[#68736D] font-mono">{new Date(comm.createdAt).toLocaleString()}</span>
+                        <span className="text-[#C4BCB0] font-mono">{new Date(comm.createdAt).toLocaleString()}</span>
                       </div>
-                      <p className="text-xs text-[#263238]">{comm.message}</p>
+                      <p className="text-xs text-[#F4EFE6]">{comm.message}</p>
                     </div>
                   ))
                 )}
@@ -690,59 +690,59 @@ export default function TaskWorkspacePage() {
 
           {/* TAB 4: AI COPILOT */}
           {activeTab === 'copilot' && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-5">
+            <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-5">
               <div>
-                <h3 className="text-sm font-semibold text-[#263238] flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-[#F4EFE6] flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-[#A66A20]" />
                   <span>Proventa AI Copilot for Human Operators</span>
                 </h3>
-                <p className="text-xs text-[#68736D]">Instant assistance for call scripts, dietary constraints, and member messaging</p>
+                <p className="text-xs text-[#C4BCB0]">Instant assistance for call scripts, dietary constraints, and member messaging</p>
               </div>
 
               {/* 1-Click Quick Copilot Actions */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
                   onClick={() => runCopilot('DRAFT_CALL_SCRIPT')}
-                  className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#B59A70]/35 rounded-xl text-left text-xs text-[#263238] hover:text-[#173C32] transition-colors"
+                  className="p-2.5 bg-[#0A0E14] border border-[#1E2736] hover:border-[#C8A96E]/35 rounded-xl text-left text-xs text-[#F4EFE6] hover:text-[#C8A96E] transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#A66A20] mb-1.5" />
                   <div className="font-semibold">Draft Call Script</div>
-                  <div className="text-[10px] text-[#68736D]">Venue phone script</div>
+                  <div className="text-[10px] text-[#C4BCB0]">Venue phone script</div>
                 </button>
                 <button
                   onClick={() => runCopilot('CHECK_CONSTRAINTS')}
-                  className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#B59A70]/35 rounded-xl text-left text-xs text-[#263238] hover:text-[#173C32] transition-colors"
+                  className="p-2.5 bg-[#0A0E14] border border-[#1E2736] hover:border-[#C8A96E]/35 rounded-xl text-left text-xs text-[#F4EFE6] hover:text-[#C8A96E] transition-colors"
                 >
                   <ShieldCheck className="h-3.5 w-3.5 text-[#28734D] mb-1.5" />
                   <div className="font-semibold">Check Constraints</div>
-                  <div className="text-[10px] text-[#68736D]">Dietary & timing rules</div>
+                  <div className="text-[10px] text-[#C4BCB0]">Dietary & timing rules</div>
                 </button>
                 <button
                   onClick={() => runCopilot('DRAFT_CUSTOMER_MESSAGE')}
-                  className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#B59A70]/35 rounded-xl text-left text-xs text-[#263238] hover:text-[#173C32] transition-colors"
+                  className="p-2.5 bg-[#0A0E14] border border-[#1E2736] hover:border-[#C8A96E]/35 rounded-xl text-left text-xs text-[#F4EFE6] hover:text-[#C8A96E] transition-colors"
                 >
                   <MessageSquare className="h-3.5 w-3.5 text-blue-400 mb-1.5" />
                   <div className="font-semibold">Draft Member Text</div>
-                  <div className="text-[10px] text-[#68736D]">Executive update</div>
+                  <div className="text-[10px] text-[#C4BCB0]">Executive update</div>
                 </button>
                 <button
                   onClick={() => runCopilot('DRAFT_PROVIDER_EMAIL')}
-                  className="p-2.5 bg-[#F7F7F2] border border-[#DDE2DB] hover:border-[#B59A70]/35 rounded-xl text-left text-xs text-[#263238] hover:text-[#173C32] transition-colors"
+                  className="p-2.5 bg-[#0A0E14] border border-[#1E2736] hover:border-[#C8A96E]/35 rounded-xl text-left text-xs text-[#F4EFE6] hover:text-[#C8A96E] transition-colors"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#A66A20] mb-1.5" />
                   <div className="font-semibold">Draft Booking Email</div>
-                  <div className="text-[10px] text-[#68736D]">Formal provider email</div>
+                  <div className="text-[10px] text-[#C4BCB0]">Formal provider email</div>
                 </button>
               </div>
 
               {/* Copilot Result Box */}
               {copilotLoading ? (
-                <div className="p-8 text-center space-y-2 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB]">
+                <div className="p-8 text-center space-y-2 bg-[#0A0E14] rounded-xl border border-[#1E2736]">
                   <RefreshCw className="h-5 w-5 animate-spin text-[#A66A20] mx-auto" />
-                  <div className="text-xs text-[#68736D]">Generating operator intelligence...</div>
+                  <div className="text-xs text-[#C4BCB0]">Generating operator intelligence...</div>
                 </div>
               ) : copilotResult ? (
-                <div className="p-4 bg-[#F7F7F2] border border-[#DDE2DB] rounded-xl space-y-3">
+                <div className="p-4 bg-[#0A0E14] border border-[#1E2736] rounded-xl space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#A66A20]">Generated Copilot Response</span>
                     <button
@@ -750,13 +750,13 @@ export default function TaskWorkspacePage() {
                         navigator.clipboard.writeText(copilotResult);
                         alert('Copied to clipboard');
                       }}
-                      className="text-[11px] text-[#68736D] hover:text-[#173C32] flex items-center gap-1"
+                      className="text-[11px] text-[#C4BCB0] hover:text-[#C8A96E] flex items-center gap-1"
                     >
                       <Copy className="h-3 w-3" />
                       <span>Copy</span>
                     </button>
                   </div>
-                  <p className="text-xs text-[#263238] whitespace-pre-wrap leading-relaxed font-sans">{copilotResult}</p>
+                  <p className="text-xs text-[#F4EFE6] whitespace-pre-wrap leading-relaxed font-sans">{copilotResult}</p>
                 </div>
               ) : null}
             </div>
@@ -764,17 +764,17 @@ export default function TaskWorkspacePage() {
 
           {/* TAB 5: AUDIT TIMELINE */}
           {activeTab === 'timeline' && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-4">
-              <h3 className="text-sm font-semibold text-[#263238]">Full Event & Audit Trail</h3>
+            <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-4">
+              <h3 className="text-sm font-semibold text-[#F4EFE6]">Full Event & Audit Trail</h3>
               <div className="space-y-3">
                 {(events || []).map((event: any) => (
-                  <div key={event.id} className="p-3 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] text-xs space-y-1">
+                  <div key={event.id} className="p-3 bg-[#0A0E14] rounded-xl border border-[#1E2736] text-xs space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-mono text-[#A66A20] font-semibold">{event.eventType}</span>
-                      <span className="text-[#68736D] font-mono">{new Date(event.createdAt).toLocaleString()}</span>
+                      <span className="text-[#C4BCB0] font-mono">{new Date(event.createdAt).toLocaleString()}</span>
                     </div>
-                    <div className="text-[#263238]">{event.description}</div>
-                    {event.agentRole && <div className="text-[10px] text-[#68736D] font-mono">Role: {event.agentRole}</div>}
+                    <div className="text-[#F4EFE6]">{event.description}</div>
+                    {event.agentRole && <div className="text-[10px] text-[#C4BCB0] font-mono">Role: {event.agentRole}</div>}
                   </div>
                 ))}
               </div>
@@ -785,16 +785,16 @@ export default function TaskWorkspacePage() {
         {/* Right Column (1 Col wide) - Context Cards */}
         <div className="space-y-6">
           {/* Customer Profile Card */}
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-4">
+          <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-mono uppercase tracking-wider text-[#68736D]">Private Client Profile</h3>
+              <h3 className="text-xs font-mono uppercase tracking-wider text-[#C4BCB0]">Private Client Profile</h3>
               <span
                 className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${
                   customer.membershipTier === 'RESERVE'
-                    ? 'bg-[#B59A70]/15 text-[#A66A20] border border-[#B59A70]/35'
+                    ? 'bg-[#C8A96E]/15 text-[#A66A20] border border-[#C8A96E]/35'
                     : customer.membershipTier === 'PRIVATE'
                     ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
-                    : 'bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]'
+                    : 'bg-[#161E2B] text-[#F4EFE6] border border-[#1E2736]'
                 }`}
               >
                 {customer.membershipTier === 'RESERVE'
@@ -807,26 +807,26 @@ export default function TaskWorkspacePage() {
 
             <div className="space-y-3 text-xs">
               <div>
-                <div className="text-base font-bold text-[#263238]">{customer.name}</div>
-                <div className="text-[#68736D] text-[11px]">{customer.city || 'Ahmedabad, India'}</div>
+                <div className="text-base font-bold text-[#F4EFE6]">{customer.name}</div>
+                <div className="text-[#C4BCB0] text-[11px]">{customer.city || 'Ahmedabad, India'}</div>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#DDE2DB]">
-                <div className="flex items-center justify-between text-[#68736D]">
+              <div className="space-y-2 pt-2 border-t border-[#1E2736]">
+                <div className="flex items-center justify-between text-[#C4BCB0]">
                   <span>Full Name:</span>
-                  <span className="text-[#263238] font-medium">{customer.name}</span>
+                  <span className="text-[#F4EFE6] font-medium">{customer.name}</span>
                 </div>
-                <div className="flex items-center justify-between text-[#68736D]">
+                <div className="flex items-center justify-between text-[#C4BCB0]">
                   <span>Email Address:</span>
                   <a
                     href={`mailto:${customer.email}`}
-                    className="text-[#263238] hover:text-[#173C32] truncate max-w-[180px] font-mono"
+                    className="text-[#F4EFE6] hover:text-[#C8A96E] truncate max-w-[180px] font-mono"
                     title={customer.email}
                   >
                     {customer.email}
                   </a>
                 </div>
-                <div className="flex items-center justify-between text-[#68736D]">
+                <div className="flex items-center justify-between text-[#C4BCB0]">
                   <span>Contact No:</span>
                   {customer.phone ? (
                     <a
@@ -837,28 +837,28 @@ export default function TaskWorkspacePage() {
                       <span>{customer.phone}</span>
                     </a>
                   ) : (
-                    <span className="font-mono text-[#68736D]">Not on file</span>
+                    <span className="font-mono text-[#C4BCB0]">Not on file</span>
                   )}
                 </div>
-                <div className="flex items-center justify-between text-[#68736D]">
+                <div className="flex items-center justify-between text-[#C4BCB0]">
                   <span>Active Tasks:</span>
-                  <span className="font-mono text-[#263238]">{customer.activeTasksCount || 1}</span>
+                  <span className="font-mono text-[#F4EFE6]">{customer.activeTasksCount || 1}</span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#DDE2DB] space-y-2">
+              <div className="pt-3 border-t border-[#1E2736] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase text-[#68736D]">Member Preferences</span>
-                  <span className="text-[9px] font-mono text-[#A66A20]/80 bg-[#B59A70]/15 px-1.5 py-0.5 rounded border border-[#B59A70]/35">Tailored Profile</span>
+                  <span className="text-[10px] font-mono uppercase text-[#C4BCB0]">Member Preferences</span>
+                  <span className="text-[9px] font-mono text-[#A66A20]/80 bg-[#C8A96E]/15 px-1.5 py-0.5 rounded border border-[#C8A96E]/35">Tailored Profile</span>
                 </div>
                 {Array.isArray(customer.preferences) && customer.preferences.length > 0 ? (
                   <div className="space-y-1.5">
                     {customer.preferences.map((pref: any, idx: number) => (
                       <div
                         key={idx}
-                        className="p-2 rounded-lg bg-[#F7F7F2] border border-[#DDE2DB] flex items-start justify-between gap-2"
+                        className="p-2 rounded-lg bg-[#0A0E14] border border-[#1E2736] flex items-start justify-between gap-2"
                       >
-                        <span className="text-[10px] font-mono text-[#68736D] shrink-0">{pref.label || pref.key}:</span>
+                        <span className="text-[10px] font-mono text-[#C4BCB0] shrink-0">{pref.label || pref.key}:</span>
                         <span className="text-[11px] text-amber-200 font-medium text-right break-words">{pref.value}</span>
                       </div>
                     ))}
@@ -870,9 +870,9 @@ export default function TaskWorkspacePage() {
                       .map(([k, v], idx) => (
                         <div
                           key={idx}
-                          className="p-2 rounded-lg bg-[#F7F7F2] border border-[#DDE2DB] flex items-start justify-between gap-2"
+                          className="p-2 rounded-lg bg-[#0A0E14] border border-[#1E2736] flex items-start justify-between gap-2"
                         >
-                          <span className="text-[10px] font-mono text-[#68736D] shrink-0">
+                          <span className="text-[10px] font-mono text-[#C4BCB0] shrink-0">
                             {k.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}:
                           </span>
                           <span className="text-[11px] text-amber-200 font-medium text-right break-words">
@@ -882,7 +882,7 @@ export default function TaskWorkspacePage() {
                       ))}
                   </div>
                 ) : (
-                  <div className="p-2.5 rounded-lg bg-[#F7F7F2] border border-[#DDE2DB] text-[11px] text-[#68736D] leading-relaxed">
+                  <div className="p-2.5 rounded-lg bg-[#0A0E14] border border-[#1E2736] text-[11px] text-[#C4BCB0] leading-relaxed">
                     Standard private member preferences apply. No custom dietary or restrictive vectors recorded.
                   </div>
                 )}
@@ -892,9 +892,9 @@ export default function TaskWorkspacePage() {
 
           {/* Provider Contact Card */}
           {providerContact && (
-            <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-5 space-y-4">
+            <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-mono uppercase tracking-wider text-[#68736D]">Provider Contact Desk</h3>
+                <h3 className="text-xs font-mono uppercase tracking-wider text-[#C4BCB0]">Provider Contact Desk</h3>
                 <span className="text-[10px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 px-2 py-0.5 rounded">
                   {providerContact.bookingMethod}
                 </span>
@@ -902,15 +902,15 @@ export default function TaskWorkspacePage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <div className="text-sm font-bold text-[#263238]">{providerContact.name}</div>
-                  {providerContact.venueName && <div className="text-[#68736D]">{providerContact.venueName}</div>}
-                  {providerContact.address && <div className="text-[#68736D] text-[11px] mt-0.5">{providerContact.address}</div>}
+                  <div className="text-sm font-bold text-[#F4EFE6]">{providerContact.name}</div>
+                  {providerContact.venueName && <div className="text-[#C4BCB0]">{providerContact.venueName}</div>}
+                  {providerContact.address && <div className="text-[#C4BCB0] text-[11px] mt-0.5">{providerContact.address}</div>}
                 </div>
 
-                <div className="space-y-2 pt-2 border-t border-[#DDE2DB]">
+                <div className="space-y-2 pt-2 border-t border-[#1E2736]">
                   {providerContact.phone && (
                     <div className="flex items-center justify-between">
-                      <span className="text-[#68736D]">Direct Phone:</span>
+                      <span className="text-[#C4BCB0]">Direct Phone:</span>
                       <a
                         href={`tel:${providerContact.phone}`}
                         className="font-mono text-[#A66A20] hover:underline flex items-center gap-1"
@@ -922,7 +922,7 @@ export default function TaskWorkspacePage() {
                   )}
                   {providerContact.email && (
                     <div className="flex items-center justify-between">
-                      <span className="text-[#68736D]">Email:</span>
+                      <span className="text-[#C4BCB0]">Email:</span>
                       <a href={`mailto:${providerContact.email}`} className="text-cyan-300 hover:underline">
                         {providerContact.email}
                       </a>
@@ -930,12 +930,12 @@ export default function TaskWorkspacePage() {
                   )}
                   {providerContact.website && (
                     <div className="flex items-center justify-between">
-                      <span className="text-[#68736D]">Website:</span>
+                      <span className="text-[#C4BCB0]">Website:</span>
                       <a
                         href={providerContact.website}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#263238] hover:text-[#173C32] flex items-center gap-1"
+                        className="text-[#F4EFE6] hover:text-[#C8A96E] flex items-center gap-1"
                       >
                         <span>Visit</span>
                         <ExternalLink className="h-3 w-3" />
@@ -945,7 +945,7 @@ export default function TaskWorkspacePage() {
                 </div>
 
                 {providerContact.notes && (
-                  <div className="p-2.5 bg-[#F7F7F2] rounded-lg text-[11px] text-[#68736D]">
+                  <div className="p-2.5 bg-[#0A0E14] rounded-lg text-[11px] text-[#C4BCB0]">
                     {providerContact.notes}
                   </div>
                 )}
@@ -958,62 +958,62 @@ export default function TaskWorkspacePage() {
       {/* MODAL 1: CONFIRM GENUINE PROVIDER BOOKING */}
       {confirmModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="bg-[#111722] border border-[#1E2736] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5 text-[#263238] font-bold text-base">
+              <div className="flex items-center gap-2.5 text-[#F4EFE6] font-bold text-base">
                 <ShieldCheck className="h-5 w-5 text-[#28734D]" />
                 <span>Confirm Genuine Provider Booking</span>
               </div>
-              <button onClick={() => setConfirmModalOpen(false)} className="text-[#68736D] hover:text-[#173C32] text-xs">
+              <button onClick={() => setConfirmModalOpen(false)} className="text-[#C4BCB0] hover:text-[#C8A96E] text-xs">
                 ✕
               </button>
             </div>
 
-            <div className="p-3 bg-[#B59A70]/15 border border-[#B59A70]/35 rounded-xl text-xs text-amber-200">
+            <div className="p-3 bg-[#C8A96E]/15 border border-[#C8A96E]/35 rounded-xl text-xs text-amber-200">
               <strong>Zero-Fabrication Mandate:</strong> Enter the genuine reference code and host name provided directly by the venue/service provider. Synthetic or mock references are rejected.
             </div>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Provider Confirmation Reference / PNR *</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Provider Confirmation Reference / PNR *</label>
                 <input
                   type="text"
                   placeholder="e.g. AG-RES-88219 or 6E-P89X1"
                   value={confirmationRef}
                   onChange={(e) => setConfirmationRef(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] font-mono focus:outline-none focus:border-amber-500/50"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] font-mono focus:outline-none focus:border-amber-500/50"
                 />
               </div>
 
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Host / Reservations Manager Name</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Host / Reservations Manager Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Vikram (Front Desk Manager)"
                   value={hostName}
                   onChange={(e) => setHostName(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] focus:outline-none focus:border-amber-500/50"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] focus:outline-none focus:border-amber-500/50"
                 />
               </div>
 
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Final Amount (₹)</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Final Amount (₹)</label>
                 <input
                   type="number"
                   placeholder="e.g. 4500"
                   value={finalAmount}
                   onChange={(e) => setFinalAmount(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] font-mono focus:outline-none focus:border-amber-500/50"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] font-mono focus:outline-none focus:border-amber-500/50"
                 />
               </div>
 
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Special Notes & Confirmation Details</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Special Notes & Confirmation Details</label>
                 <textarea
                   placeholder="Table details, deposit confirmation, or special instructions..."
                   value={confirmationNotes}
                   onChange={(e) => setConfirmationNotes(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] focus:outline-none focus:border-amber-500/50 min-h-[60px]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] focus:outline-none focus:border-amber-500/50 min-h-[60px]"
                 />
               </div>
             </div>
@@ -1021,7 +1021,7 @@ export default function TaskWorkspacePage() {
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 onClick={() => setConfirmModalOpen(false)}
-                className="px-4 py-2 text-xs font-medium text-[#68736D] hover:text-[#173C32]"
+                className="px-4 py-2 text-xs font-medium text-[#C4BCB0] hover:text-[#C8A96E]"
               >
                 Cancel
               </button>
@@ -1052,24 +1052,24 @@ export default function TaskWorkspacePage() {
       {/* MODAL 2: LOG PROVIDER CALL */}
       {logContactModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="bg-[#111722] border border-[#1E2736] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5 text-[#263238] font-bold text-base">
+              <div className="flex items-center gap-2.5 text-[#F4EFE6] font-bold text-base">
                 <Phone className="h-5 w-5 text-[#A66A20]" />
                 <span>Log Provider Contact Record</span>
               </div>
-              <button onClick={() => setLogContactModalOpen(false)} className="text-[#68736D] hover:text-[#173C32] text-xs">
+              <button onClick={() => setLogContactModalOpen(false)} className="text-[#C4BCB0] hover:text-[#C8A96E] text-xs">
                 ✕
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Contact Method</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Contact Method</label>
                 <select
                   value={contactMethod}
                   onChange={(e) => setContactMethod(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6]"
                 >
                   <option value="PHONE">Phone Call</option>
                   <option value="EMAIL">Email Inquiry</option>
@@ -1079,29 +1079,29 @@ export default function TaskWorkspacePage() {
               </div>
 
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Person / Host Contacted</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Person / Host Contacted</label>
                 <input
                   type="text"
                   placeholder="e.g. Ramesh (F&B Desk)"
                   value={personContacted}
                   onChange={(e) => setPersonContacted(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Provider Desk Response / Status *</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Provider Desk Response / Status *</label>
                 <textarea
                   placeholder="Availability confirmed for requested date, awaiting credit card authorization form..."
                   value={providerResponse}
                   onChange={(e) => setProviderResponse(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] min-h-[70px]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] min-h-[70px]"
                 />
               </div>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
-              <button onClick={() => setLogContactModalOpen(false)} className="px-4 py-2 text-xs text-[#68736D]">
+              <button onClick={() => setLogContactModalOpen(false)} className="px-4 py-2 text-xs text-[#C4BCB0]">
                 Cancel
               </button>
               <button
@@ -1130,31 +1130,31 @@ export default function TaskWorkspacePage() {
       {/* MODAL 3: REQUEST CUSTOMER INFO */}
       {reqInfoModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="bg-[#111722] border border-[#1E2736] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5 text-[#263238] font-bold text-base">
+              <div className="flex items-center gap-2.5 text-[#F4EFE6] font-bold text-base">
                 <Info className="h-5 w-5 text-[#A66A20]" />
                 <span>Request Information from Member</span>
               </div>
-              <button onClick={() => setReqInfoModalOpen(false)} className="text-[#68736D] hover:text-[#173C32] text-xs">
+              <button onClick={() => setReqInfoModalOpen(false)} className="text-[#C4BCB0] hover:text-[#C8A96E] text-xs">
                 ✕
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Question / Clarification Required *</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Question / Clarification Required *</label>
                 <textarea
                   placeholder="e.g. Could you kindly confirm whether indoor AC seating or rooftop terrace is preferred for your table?"
                   value={infoQuestion}
                   onChange={(e) => setInfoQuestion(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] min-h-[90px]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] min-h-[90px]"
                 />
               </div>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
-              <button onClick={() => setReqInfoModalOpen(false)} className="px-4 py-2 text-xs text-[#68736D]">
+              <button onClick={() => setReqInfoModalOpen(false)} className="px-4 py-2 text-xs text-[#C4BCB0]">
                 Cancel
               </button>
               <button
@@ -1176,31 +1176,31 @@ export default function TaskWorkspacePage() {
       {/* MODAL 4: SEND DIRECT CUSTOMER MESSAGE */}
       {sendMsgModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="bg-[#111722] border border-[#1E2736] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5 text-[#263238] font-bold text-base">
+              <div className="flex items-center gap-2.5 text-[#F4EFE6] font-bold text-base">
                 <Send className="h-5 w-5 text-[#28734D]" />
                 <span>Send Executive Update to {customer.name}</span>
               </div>
-              <button onClick={() => setSendMsgModalOpen(false)} className="text-[#68736D] hover:text-[#173C32] text-xs">
+              <button onClick={() => setSendMsgModalOpen(false)} className="text-[#C4BCB0] hover:text-[#C8A96E] text-xs">
                 ✕
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Message Content *</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Message Content *</label>
                 <textarea
                   placeholder="Dear Member, our concierge desk is coordinating with..."
                   value={customerMessage}
                   onChange={(e) => setCustomerMessage(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] min-h-[100px]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] min-h-[100px]"
                 />
               </div>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
-              <button onClick={() => setSendMsgModalOpen(false)} className="px-4 py-2 text-xs text-[#68736D]">
+              <button onClick={() => setSendMsgModalOpen(false)} className="px-4 py-2 text-xs text-[#C4BCB0]">
                 Cancel
               </button>
               <button
@@ -1222,31 +1222,31 @@ export default function TaskWorkspacePage() {
       {/* MODAL 5: ESCALATE */}
       {escalateModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="bg-[#111722] border border-[#1E2736] max-w-lg w-full rounded-2xl p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5 text-[#263238] font-bold text-base">
+              <div className="flex items-center gap-2.5 text-[#F4EFE6] font-bold text-base">
                 <ShieldAlert className="h-5 w-5 text-[#B44343]" />
                 <span>Escalate Task to Senior Concierge</span>
               </div>
-              <button onClick={() => setEscalateModalOpen(false)} className="text-[#68736D] hover:text-[#173C32] text-xs">
+              <button onClick={() => setEscalateModalOpen(false)} className="text-[#C4BCB0] hover:text-[#C8A96E] text-xs">
                 ✕
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#68736D] font-medium mb-1">Escalation Reason *</label>
+                <label className="block text-[#C4BCB0] font-medium mb-1">Escalation Reason *</label>
                 <textarea
                   placeholder="Venue fully booked, requires partner manager intervention, or VIP tier special handling..."
                   value={escalationReason}
                   onChange={(e) => setEscalationReason(e.target.value)}
-                  className="w-full bg-[#F7F7F2] border border-[#DDE2DB] rounded-lg p-2.5 text-[#263238] min-h-[90px]"
+                  className="w-full bg-[#0A0E14] border border-[#1E2736] rounded-lg p-2.5 text-[#F4EFE6] min-h-[90px]"
                 />
               </div>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
-              <button onClick={() => setEscalateModalOpen(false)} className="px-4 py-2 text-xs text-[#68736D]">
+              <button onClick={() => setEscalateModalOpen(false)} className="px-4 py-2 text-xs text-[#C4BCB0]">
                 Cancel
               </button>
               <button

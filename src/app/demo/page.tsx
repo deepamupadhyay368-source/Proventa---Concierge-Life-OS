@@ -75,7 +75,7 @@ export default function DemoLabPage() {
           <span className="text-[11px] font-bold uppercase tracking-widest text-[#8a7053]">
             Proventa Systems · Demonstration Lab
           </span>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-200">
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F59E0B]/15 text-[#FCD34D] border border-[#FCD34D]/30">
             End-to-End Execution
           </span>
         </div>
@@ -97,7 +97,7 @@ export default function DemoLabPage() {
               className={`p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-4 ${
                 isSelected
                   ? 'border-[#8a7053] bg-[#faf8f5] shadow-md shadow-brand-900/5'
-                  : 'border-neutral-200 bg-white hover:border-neutral-300'
+                  : 'border-neutral-200 bg-[#111722] hover:border-neutral-300'
               }`}
             >
               <div>
@@ -108,8 +108,8 @@ export default function DemoLabPage() {
                   <span
                     className={`text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase ${
                       sc.tier === 'REAL'
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                        : 'bg-neutral-100 text-neutral-600'
+                        ? 'bg-[#10B981]/10 text-[#6EE7B7] border border-[#6EE7B7]/30'
+                        : 'bg-[#161E2B] text-neutral-600'
                     }`}
                   >
                     {sc.tier} EXECUTION
@@ -123,7 +123,7 @@ export default function DemoLabPage() {
                   {sc.description}
                 </p>
 
-                <div className="bg-white/80 border border-[#e8e2d8] rounded-xl p-3 text-xs italic text-[#3a3835]">
+                <div className="bg-[#111722]/90 border border-[#e8e2d8] rounded-xl p-3 text-xs italic text-[#3a3835]">
                   &ldquo;{sc.prompt}&rdquo;
                 </div>
               </div>
@@ -197,17 +197,17 @@ export default function DemoLabPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#5a4937]">
-        <div className="p-4 rounded-xl bg-white border border-neutral-200">
-          <ShieldCheck className="h-5 w-5 text-emerald-700 mb-2" />
+        <div className="p-4 rounded-xl bg-[#111722] border border-neutral-200">
+          <ShieldCheck className="h-5 w-5 text-[#6EE7B7] mb-2" />
           <h4 className="font-semibold text-neutral-900 mb-1">Zero-Fabrication Guarantee</h4>
           <p className="text-neutral-500 leading-relaxed">External references are only generated after real partner validation or explicit telephone verification.</p>
         </div>
-        <div className="p-4 rounded-xl bg-white border border-neutral-200">
-          <MessageSquare className="h-5 w-5 text-amber-700 mb-2" />
+        <div className="p-4 rounded-xl bg-[#111722] border border-neutral-200">
+          <MessageSquare className="h-5 w-5 text-[#FCD34D] mb-2" />
           <h4 className="font-semibold text-neutral-900 mb-1">WhatsApp & Mobile Bridge</h4>
           <p className="text-neutral-500 leading-relaxed">Interactive notifications sent directly to client chat apps with 1-reply approval support.</p>
         </div>
-        <div className="p-4 rounded-xl bg-white border border-neutral-200">
+        <div className="p-4 rounded-xl bg-[#111722] border border-neutral-200">
           <Building className="h-5 w-5 text-[#7A623E] mb-2" />
           <h4 className="font-semibold text-neutral-900 mb-1">Human Operator Desk</h4>
           <p className="text-neutral-500 leading-relaxed">Instant fallback queue for senior concierges to inject proposals and log offline reservations.</p>

@@ -107,21 +107,21 @@ export function RequestSummaryCard({
   const synthesized = buildSynthesizedPrompt(form);
 
   return (
-    <div className="bg-white border border-[#DDE2DB] rounded-2xl p-6 sm:p-7 shadow-xs space-y-5 animate-fade-up">
+    <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-6 sm:p-7 shadow-xs space-y-5 animate-fade-up">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#DDE2DB]">
+      <div className="flex items-center justify-between pb-4 border-b border-[#1E2736]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#EEF0EA] border border-[#DDE2DB] flex items-center justify-center text-[#263238]">
+          <div className="w-10 h-10 rounded-xl bg-[#161E2B] border border-[#1E2736] flex items-center justify-center text-[#F4EFE6]">
             <ServiceIcon className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold tracking-wider uppercase text-[#68736D]">Your Request</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]">
+              <span className="text-[10px] font-bold tracking-wider uppercase text-[#C4BCB0]">Your Request</span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold bg-[#161E2B] text-[#F4EFE6] border border-[#1E2736]">
                 {form.urgency}
               </span>
             </div>
-            <h3 className="text-base font-semibold text-[#263238] mt-0.5">{meta.label}</h3>
+            <h3 className="text-base font-semibold text-[#F4EFE6] mt-0.5">{meta.label}</h3>
           </div>
         </div>
 
@@ -129,69 +129,69 @@ export function RequestSummaryCard({
           type="button"
           onClick={onEdit}
           disabled={isSubmitting}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#DDE2DB] bg-[#F7F7F2] hover:bg-[#EEF0EA] text-xs font-semibold text-[#263238] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#1E2736] bg-[#0A0E14] hover:bg-[#161E2B] text-xs font-semibold text-[#F4EFE6] transition-colors cursor-pointer"
         >
-          <Edit2 className="h-3.5 w-3.5 text-[#68736D]" />
+          <Edit2 className="h-3.5 w-3.5 text-[#C4BCB0]" />
           <span>Edit</span>
         </button>
       </div>
 
       {/* Structured Constraints Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB]/60">
-          <MapPin className="h-4 w-4 text-[#68736D] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#0A0E14] border border-[#1E2736]">
+          <MapPin className="h-4 w-4 text-[#C4BCB0] shrink-0 mt-0.5" />
           <div>
-            <span className="text-[10px] uppercase font-semibold text-[#68736D] block">Location / Route</span>
-            <span className="font-semibold text-[#263238]">{getRouteOrLocation()}</span>
+            <span className="text-[10px] uppercase font-semibold text-[#C4BCB0] block">Location / Route</span>
+            <span className="font-semibold text-[#F4EFE6]">{getRouteOrLocation()}</span>
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB]/60">
-          <Calendar className="h-4 w-4 text-[#68736D] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#0A0E14] border border-[#1E2736]">
+          <Calendar className="h-4 w-4 text-[#C4BCB0] shrink-0 mt-0.5" />
           <div>
-            <span className="text-[10px] uppercase font-semibold text-[#68736D] block">Schedule & Timing</span>
-            <span className="font-semibold text-[#263238]">{getDateSummary()}</span>
+            <span className="text-[10px] uppercase font-semibold text-[#C4BCB0] block">Schedule & Timing</span>
+            <span className="font-semibold text-[#F4EFE6]">{getDateSummary()}</span>
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB]/60">
-          <Users className="h-4 w-4 text-[#68736D] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#0A0E14] border border-[#1E2736]">
+          <Users className="h-4 w-4 text-[#C4BCB0] shrink-0 mt-0.5" />
           <div>
-            <span className="text-[10px] uppercase font-semibold text-[#68736D] block">Party Size</span>
-            <span className="font-semibold text-[#263238]">
+            <span className="text-[10px] uppercase font-semibold text-[#C4BCB0] block">Party Size</span>
+            <span className="font-semibold text-[#F4EFE6]">
               {getPartyLabel()}
               {form.cabinClass && ` · ${form.cabinClass.replace(/_/g, ' ')}`}
             </span>
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB]/60">
-          <IndianRupee className="h-4 w-4 text-[#68736D] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#0A0E14] border border-[#1E2736]">
+          <IndianRupee className="h-4 w-4 text-[#C4BCB0] shrink-0 mt-0.5" />
           <div>
-            <span className="text-[10px] uppercase font-semibold text-[#68736D] block">Budget Expectation</span>
-            <span className="font-semibold text-[#263238]">{getBudgetSummary()}</span>
+            <span className="text-[10px] uppercase font-semibold text-[#C4BCB0] block">Budget Expectation</span>
+            <span className="font-semibold text-[#F4EFE6]">{getBudgetSummary()}</span>
           </div>
         </div>
       </div>
 
       {/* Preferences & Specifics */}
       {((form.preferences && form.preferences.length > 0) || form.targetName || form.notes) && (
-        <div className="p-3.5 rounded-xl bg-[#F7F7F2] border border-[#DDE2DB]/60 text-xs space-y-2">
+        <div className="p-3.5 rounded-xl bg-[#0A0E14] border border-[#1E2736] text-xs space-y-2">
           {form.targetName && (
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] uppercase font-semibold text-[#68736D]">Target:</span>
-              <span className="font-semibold text-[#263238]">{form.targetName}</span>
+              <span className="text-[10px] uppercase font-semibold text-[#C4BCB0]">Target:</span>
+              <span className="font-semibold text-[#F4EFE6]">{form.targetName}</span>
             </div>
           )}
 
           {form.preferences && form.preferences.length > 0 && (
             <div>
-              <span className="text-[10px] uppercase font-semibold text-[#68736D] block mb-1">Preferences:</span>
+              <span className="text-[10px] uppercase font-semibold text-[#C4BCB0] block mb-1">Preferences:</span>
               <div className="flex flex-wrap gap-1">
                 {form.preferences.map((p) => (
                   <span
                     key={p}
-                    className="px-2 py-0.5 rounded-md bg-white border border-[#DDE2DB] text-[11px] font-medium text-[#263238]"
+                    className="px-2 py-0.5 rounded-md bg-[#111722] border border-[#1E2736] text-[11px] font-medium text-[#F4EFE6]"
                   >
                     {p}
                   </span>
@@ -202,18 +202,18 @@ export function RequestSummaryCard({
 
           {form.notes && (
             <div>
-              <span className="text-[10px] uppercase font-semibold text-[#68736D] block">Notes:</span>
-              <p className="text-[11px] text-[#263238] italic mt-0.5">{form.notes}</p>
+              <span className="text-[10px] uppercase font-semibold text-[#C4BCB0] block">Notes:</span>
+              <p className="text-[11px] text-[#F4EFE6] italic mt-0.5">{form.notes}</p>
             </div>
           )}
         </div>
       )}
 
       {/* Discovery Reassurance Callout */}
-      <div className="p-3 rounded-xl bg-[#EEF0EA] border border-[#DDE2DB] text-xs text-[#263238] flex items-start gap-2.5">
-        <ShieldCheck className="h-4 w-4 text-[#263238] shrink-0 mt-0.5" />
-        <div className="text-[11px] text-[#68736D] leading-relaxed">
-          <span className="font-semibold text-[#263238]">Discovery-First Protocol:</span> Submitting this request initiates multi-source search across verified providers. You will receive up to 25 verified options to review, compare, and explicitly approve before any booking or payment takes place.
+      <div className="p-3 rounded-xl bg-[#161E2B] border border-[#1E2736] text-xs text-[#F4EFE6] flex items-start gap-2.5">
+        <ShieldCheck className="h-4 w-4 text-[#F4EFE6] shrink-0 mt-0.5" />
+        <div className="text-[11px] text-[#C4BCB0] leading-relaxed">
+          <span className="font-semibold text-[#F4EFE6]">Discovery-First Protocol:</span> Submitting this request initiates multi-source search across verified providers. You will receive up to 25 verified options to review, compare, and explicitly approve before any booking or payment takes place.
         </div>
       </div>
 
@@ -223,7 +223,7 @@ export function RequestSummaryCard({
           type="button"
           onClick={onEdit}
           disabled={isSubmitting}
-          className="w-full sm:w-auto px-4 py-2.5 border border-[#DDE2DB] bg-white hover:bg-[#F7F7F2] rounded-xl text-xs font-semibold text-[#68736D] hover:text-[#263238] transition-colors cursor-pointer text-center"
+          className="w-full sm:w-auto px-4 py-2.5 border border-[#1E2736] bg-[#111722] hover:bg-[#0A0E14] rounded-xl text-xs font-semibold text-[#C4BCB0] hover:text-[#F4EFE6] transition-colors cursor-pointer text-center"
         >
           Back &amp; Edit Details
         </button>
@@ -232,7 +232,7 @@ export function RequestSummaryCard({
           type="button"
           onClick={onSubmit}
           disabled={isSubmitting || !canCreateRequest}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#173C32] hover:bg-[#102B24] text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-all disabled:opacity-50 shadow-xs cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-xl text-xs font-semibold uppercase tracking-wider transition-all disabled:opacity-50 shadow-xs cursor-pointer"
         >
           {isSubmitting ? (
             <>
@@ -242,7 +242,7 @@ export function RequestSummaryCard({
           ) : (
             <>
               <span>Find My Options</span>
-              <ArrowRight className="h-4 w-4 text-[#68736D]" />
+              <ArrowRight className="h-4 w-4 text-[#C4BCB0]" />
             </>
           )}
         </button>

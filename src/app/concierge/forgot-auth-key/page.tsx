@@ -40,17 +40,17 @@ export default function ConciergeForgotAuthKeyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col justify-center items-center px-4 py-12 font-sans">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] flex flex-col justify-center items-center px-4 py-12 font-sans">
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] bg-[#EEF0EA] border border-[#DDE2DB] text-[#173C32] mb-1">
-            <Lock className="h-5 w-5 text-[#B59A70]" />
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] bg-[#161E2B] border border-[#1E2736] text-[#C8A96E] mb-1">
+            <Lock className="h-5 w-5 text-[#C8A96E]" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-[#263238]">
+          <h1 className="text-xl font-bold tracking-tight text-[#F4EFE6]">
             Operations Key Recovery
           </h1>
-          <p className="text-xs text-[#68736D] max-w-xs mx-auto">
+          <p className="text-xs text-[#C4BCB0] max-w-xs mx-auto">
             PROVENTA — Real Estate Intelligence Operations Desk
           </p>
         </div>
@@ -62,26 +62,26 @@ export default function ConciergeForgotAuthKeyPage() {
           </div>
         )}
 
-        <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-6 sm:p-8 shadow-[0_1px_2px_rgba(38,50,56,0.04)] space-y-5">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-[4px] p-6 sm:p-8 shadow-subtle space-y-5">
           {!submitted ? (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <p className="text-xs text-[#68736D] leading-relaxed">
+              <p className="text-xs text-[#C4BCB0] leading-relaxed">
                 Enter your verified staff email. If authenticated in the Operations roster, a recovery challenge will be generated.
               </p>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#263238] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#F4EFE6] mb-1.5">
                   Work Email / Staff ID
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C4BCB0]" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="operator@proventa.in"
-                    className="w-full h-10 pl-10 pr-3.5 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] focus:outline-none focus:border-[#173C32] font-mono"
+                    className="w-full h-10 pl-10 pr-3.5 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] focus:outline-none focus:border-[#C8A96E]/55 font-mono"
                   />
                 </div>
               </div>
@@ -89,9 +89,9 @@ export default function ConciergeForgotAuthKeyPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-10 px-4 bg-[#173C32] hover:bg-[#102B24] text-white rounded-[3px] text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-10 px-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-[3px] text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
               >
-                {loading && <Loader2 className="h-4 w-4 animate-spin text-[#B59A70]" />}
+                {loading && <Loader2 className="h-4 w-4 animate-spin text-[#C8A96E]" />}
                 <span>{loading ? 'Dispatching Request...' : 'Send Recovery Link'}</span>
               </button>
             </form>
@@ -100,14 +100,14 @@ export default function ConciergeForgotAuthKeyPage() {
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-[4px] bg-[#28734D]/10 text-[#28734D] mb-1">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h3 className="text-sm font-semibold text-[#263238]">Recovery Challenge Initiated</h3>
-              <p className="text-xs text-[#68736D] leading-relaxed">
-                If an active employee account matches <strong className="text-[#263238]">{email}</strong>, a recovery link has been dispatched.
+              <h3 className="text-sm font-semibold text-[#F4EFE6]">Recovery Challenge Initiated</h3>
+              <p className="text-xs text-[#C4BCB0] leading-relaxed">
+                If an active employee account matches <strong className="text-[#F4EFE6]">{email}</strong>, a recovery link has been dispatched.
               </p>
               <div className="pt-2">
                 <Link
                   href="/concierge/sign-in"
-                  className="text-xs text-[#173C32] font-semibold hover:underline"
+                  className="text-xs text-[#C8A96E] font-semibold hover:underline"
                 >
                   Return to Operations Sign In
                 </Link>
@@ -115,10 +115,10 @@ export default function ConciergeForgotAuthKeyPage() {
             </div>
           )}
 
-          <div className="pt-4 border-t border-[#DDE2DB] text-center">
+          <div className="pt-4 border-t border-[#1E2736] text-center">
             <Link
               href="/concierge/sign-in"
-              className="inline-flex items-center gap-1 text-xs text-[#68736D] hover:text-[#173C32]"
+              className="inline-flex items-center gap-1 text-xs text-[#C4BCB0] hover:text-[#C8A96E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Operations Sign In
             </Link>

@@ -24,20 +24,20 @@ export function DAGGraphView({
   if (!nodes || nodes.length === 0) return null;
 
   return (
-    <div className="bg-white border border-[#DDE2DB] rounded-2xl p-6 shadow-xs">
+    <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-6 shadow-xs">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-[#263238]" />
-          <h3 className="text-xs uppercase tracking-widest font-semibold text-[#263238]">
+          <Sparkles className="h-4 w-4 text-[#F4EFE6]" />
+          <h3 className="text-xs uppercase tracking-widest font-semibold text-[#F4EFE6]">
             Autonomous Execution Graph
           </h3>
         </div>
-        <span className="text-[11px] px-2.5 py-0.5 rounded-[3px] bg-[#F7F7F2] border border-[#DDE2DB] text-[#263238] font-mono">
+        <span className="text-[11px] px-2.5 py-0.5 rounded-[3px] bg-[#0A0E14] border border-[#1E2736] text-[#F4EFE6] font-mono">
           {nodes.filter((n) => n.status === 'COMPLETED').length}/{nodes.length} Handled
         </span>
       </div>
 
-      <p className="text-xs text-[#68736D] mb-5 font-sans">
+      <p className="text-xs text-[#C4BCB0] mb-5 font-sans">
         Request decomposed into coordinated subtasks executed across Proventa specialist agents:
       </p>
 
@@ -52,40 +52,40 @@ export function DAGGraphView({
               key={node.id}
               className={`p-4 rounded-xl border transition-all ${
                 isCompleted
-                  ? 'bg-emerald-50/40 border-emerald-200/80 text-emerald-950'
+                  ? 'bg-[#10B981]/10 border-[#6EE7B7]/30/80 text-emerald-950'
                   : isRunning
-                  ? 'bg-[#EEF0EA] border-[#173C32] text-[#263238] animate-pulse'
+                  ? 'bg-[#161E2B] border-[#C8A96E]/55 text-[#F4EFE6] animate-pulse'
                   : isFailed
-                  ? 'bg-red-50/40 border-red-200 text-red-950'
-                  : 'bg-[#F7F7F2] border-[#DDE2DB] text-[#303942]'
+                  ? 'bg-[#EF4444]/10 border-[#FCA5A5]/30 text-red-950'
+                  : 'bg-[#0A0E14] border-[#1E2736] text-[#303942]'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5">
                     {isCompleted ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 text-[#6EE7B7] shrink-0" />
                     ) : isFailed ? (
                       <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
                     ) : (
-                      <Clock className="h-4 w-4 text-[#68736D] shrink-0" />
+                      <Clock className="h-4 w-4 text-[#C4BCB0] shrink-0" />
                     )}
                   </div>
 
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-semibold text-[#263238] font-sans">
+                      <span className="text-xs font-semibold text-[#F4EFE6] font-sans">
                         {node.objective}
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#DDE2DB] text-[#263238] font-mono">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#111722] border border-[#1E2736] text-[#F4EFE6] font-mono">
                         {node.executionType}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#68736D] font-sans">
-                      Assigned to <span className="font-medium text-[#263238]">{node.assignedAgent}</span>
+                    <p className="text-[11px] text-[#C4BCB0] font-sans">
+                      Assigned to <span className="font-medium text-[#F4EFE6]">{node.assignedAgent}</span>
                     </p>
                     {node.verificationReference && (
-                      <p className="text-[10px] text-emerald-700 font-mono mt-1">
+                      <p className="text-[10px] text-[#6EE7B7] font-mono mt-1">
                         Authoritative Ref: {node.verificationReference}
                       </p>
                     )}
@@ -100,11 +100,11 @@ export function DAGGraphView({
                 <span
                   className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded ${
                     isCompleted
-                      ? 'bg-emerald-100 text-emerald-800'
+                      ? 'bg-[#10B981]/15 text-[#6EE7B7]'
                       : isRunning
-                      ? 'bg-[#173C32] text-white'
+                      ? 'bg-[#C8A96E] text-[#0A0E14]'
                       : isFailed
-                      ? 'bg-red-100 text-red-800'
+                      ? 'bg-[#EF4444]/15 text-[#FCA5A5]'
                       : 'bg-[#E5E9ED] text-[#303942]'
                   }`}
                 >

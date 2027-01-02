@@ -62,17 +62,17 @@ const CATEGORIES = [
 
 export function CategoriesSection() {
   return (
-    <section className="py-24 bg-[#FFFFFF] relative overflow-hidden border-t border-b border-[#DDE2DB]">
+    <section className="py-24 bg-[#111722] relative overflow-hidden border-t border-b border-[#1E2736]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F7F2] border border-[#DDE2DB] text-[11px] font-mono font-semibold tracking-wider text-[#173C32] uppercase shadow-xs">
-            <span className="w-1.5 h-1.5 bg-[#173C32]"></span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#0A0E14] border border-[#1E2736] text-[11px] font-mono font-semibold tracking-wider text-[#C8A96E] uppercase shadow-xs">
+            <span className="w-1.5 h-1.5 bg-[#C8A96E]"></span>
             <span>MATERIAL TAXONOMY</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold tracking-tight text-[#263238]">
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold tracking-tight text-[#F4EFE6]">
             Commercial Industrial Materials.
           </h2>
-          <p className="text-base sm:text-lg text-[#68736D] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#C4BCB0] leading-relaxed">
             Direct procurement across seven core commercial categories with standardized technical specifications.
           </p>
         </div>
@@ -81,27 +81,27 @@ export function CategoriesSection() {
           {CATEGORIES.map((cat) => (
             <div
               key={cat.slug}
-              className="p-6 bg-white border border-[#DDE2DB] hover:border-[#68736D] transition-all rounded-xs flex flex-col justify-between shadow-2xs group"
+              className="p-6 bg-[#111722] border border-[#1E2736] hover:border-[#68736D] transition-all rounded-xs flex flex-col justify-between shadow-2xs group"
             >
               <div className="space-y-3">
-                <span className="text-[10px] font-mono font-semibold text-[#173C32] block">
+                <span className="text-[10px] font-mono font-semibold text-[#C8A96E] block">
                   {cat.spec}
                 </span>
-                <h3 className="font-heading text-lg font-bold text-[#263238] group-hover:text-[#173C32] transition-colors">
+                <h3 className="font-heading text-lg font-bold text-[#F4EFE6] group-hover:text-[#C8A96E] transition-colors">
                   {cat.name}
                 </h3>
-                <p className="text-xs text-[#68736D] leading-relaxed">
+                <p className="text-xs text-[#C4BCB0] leading-relaxed">
                   {cat.description}
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-[#DDE2DB] mt-6 flex items-center justify-between">
-                <span className="font-mono text-[10px] text-[#68736D] uppercase">
+              <div className="pt-6 border-t border-[#1E2736] mt-6 flex items-center justify-between">
+                <span className="font-mono text-[10px] text-[#C4BCB0] uppercase">
                   {cat.unit}
                 </span>
                 <Link
                   href={cat.href}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173C32] hover:text-[#102B24]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8A96E] hover:text-[#102B24]"
                 >
                   <span>Request Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />

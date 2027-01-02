@@ -211,7 +211,7 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
               required
               name="email"
               autoComplete="email"
-              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px]"
             />
             <Mail className="w-4 h-4 text-[#C4BCB0] absolute right-3 top-3 pointer-events-none" />
           </div>
@@ -241,7 +241,7 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
               required
               name="passKey"
               autoComplete="one-time-code"
-              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none font-mono font-semibold text-sm tracking-widest text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none font-mono font-semibold text-sm tracking-widest text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px]"
             />
             <KeyRound className="w-4 h-4 text-[#C8A96E] absolute right-3 top-3 pointer-events-none" />
           </div>

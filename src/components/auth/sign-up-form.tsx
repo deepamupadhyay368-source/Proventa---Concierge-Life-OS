@@ -478,7 +478,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
             name="name"
             type="text"
             placeholder="Pravin Patel"
-            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px]"
           />
           {errors.name && (
             <p className="text-xs text-rose-300">{errors.name.message}</p>
@@ -495,7 +495,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
             name="businessName"
             type="text"
             placeholder="Patel Infrastructure & Civil Projects Ltd"
-            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px]"
           />
           {errors.businessName && (
             <p className="text-xs text-rose-300">{errors.businessName.message}</p>
@@ -512,7 +512,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
             name="email"
             type="email"
             placeholder="pravin@patelinfra.in"
-            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px]"
           />
           {errors.email && (
             <p className="text-xs text-rose-300">{errors.email.message}</p>
@@ -529,7 +529,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
             name="phone"
             type="tel"
             placeholder="+91 98765 43210"
-            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px] font-mono"
+            className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px] font-mono"
           />
           {errors.phone && (
             <p className="text-xs text-rose-300">{errors.phone.message}</p>
@@ -566,7 +566,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
                   onChange={handleCustomKeyChange}
                   placeholder="1234-5678-9012"
                   maxLength={14}
-                  className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm font-mono tracking-widest text-[#F4EFE6] placeholder-[#68736D]/70 rounded-[3px]"
+                  className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm font-mono tracking-widest text-[#F4EFE6] placeholder-[#8A8374] rounded-[3px]"
                 />
               </div>
               <div>
@@ -577,7 +577,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
                   onChange={handleConfirmKeyChange}
                   placeholder="Confirm 12-Digit Key"
                   maxLength={14}
-                  className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm font-mono tracking-widest text-[#F4EFE6] placeholder-[#68736D]/70 rounded-[3px]"
+                  className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm font-mono tracking-widest text-[#F4EFE6] placeholder-[#8A8374] rounded-[3px]"
                 />
               </div>
             </div>
@@ -595,7 +595,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
               name="password"
               type="password"
               placeholder="••••••••••••"
-              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px]"
             />
             {errors.password && (
               <p className="text-xs text-rose-300">{errors.password.message}</p>
@@ -611,7 +611,7 @@ export function SignUpForm({ callbackUrl, initialRole }: SignUpFormProps) {
               name="confirmPassword"
               type="password"
               placeholder="••••••••••••"
-              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#68736D]/70 transition-colors rounded-[3px]"
+              className="w-full h-10 px-3.5 bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E] focus:outline-none text-sm text-[#F4EFE6] placeholder-[#8A8374] transition-colors rounded-[3px]"
             />
             {errors.confirmPassword && (
               <p className="text-xs text-rose-300">{errors.confirmPassword.message}</p>

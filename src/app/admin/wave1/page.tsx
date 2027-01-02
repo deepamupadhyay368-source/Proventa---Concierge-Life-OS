@@ -219,7 +219,7 @@ export default function AdminWave1Page() {
           <div className="text-xl font-bold text-[#C8A96E] mt-1">{stats.invited || 0}</div>
         </div>
         <div className="p-4 bg-[#111722] border border-[#1E2736] rounded-xl shadow-sm">
-          <div className="text-[11px] font-medium text-emerald-600">Active Beta Members</div>
+          <div className="text-[11px] font-medium text-[#6EE7B7]">Active Beta Members</div>
           <div className="text-xl font-bold text-emerald-300 mt-1">{stats.registered || 0}</div>
         </div>
         <div className="p-4 bg-[#111722] border border-[#1E2736] rounded-xl shadow-sm">
@@ -232,7 +232,7 @@ export default function AdminWave1Page() {
       {actionMessage && (
         <div className="p-3.5 bg-emerald-950/40 border border-emerald-700/50 rounded-xl text-xs text-emerald-300 flex items-center justify-between">
           <span>{actionMessage}</span>
-          <button onClick={() => setActionMessage(null)} className="text-emerald-600 font-bold hover:underline">
+          <button onClick={() => setActionMessage(null)} className="text-[#6EE7B7] font-bold hover:underline">
             Dismiss
           </button>
         </div>

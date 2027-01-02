@@ -69,17 +69,17 @@ function ConciergeResetAuthKeyForm() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col justify-center items-center px-4 py-12 font-sans">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] flex flex-col justify-center items-center px-4 py-12 font-sans">
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] bg-[#EEF0EA] border border-[#DDE2DB] text-[#173C32] mb-1">
-            <Lock className="h-5 w-5 text-[#B59A70]" />
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] bg-[#161E2B] border border-[#1E2736] text-[#C8A96E] mb-1">
+            <Lock className="h-5 w-5 text-[#C8A96E]" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-[#263238]">
+          <h1 className="text-xl font-bold tracking-tight text-[#F4EFE6]">
             Set Operations Authentication Key
           </h1>
-          <p className="text-xs text-[#68736D] max-w-xs mx-auto">
+          <p className="text-xs text-[#C4BCB0] max-w-xs mx-auto">
             PROVENTA — Real Estate Intelligence Operations Desk
           </p>
         </div>
@@ -91,31 +91,31 @@ function ConciergeResetAuthKeyForm() {
           </div>
         )}
 
-        <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-[4px] p-6 sm:p-8 shadow-[0_1px_2px_rgba(38,50,56,0.04)] space-y-5">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-[4px] p-6 sm:p-8 shadow-subtle space-y-5">
           {!success ? (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#263238] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#F4EFE6] mb-1.5">
                   New Operations Authentication Key *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C4BCB0]" />
                   <input
                     type="password"
                     required
                     value={newKey}
                     onChange={(e) => setNewKey(e.target.value)}
                     placeholder="Enter new private key (min 8 chars)"
-                    className="w-full h-10 pl-10 pr-3.5 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] focus:outline-none focus:border-[#173C32]"
+                    className="w-full h-10 pl-10 pr-3.5 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] focus:outline-none focus:border-[#C8A96E]/55"
                   />
                 </div>
                 {newKey && (
                   <div className="mt-2 space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#68736D]">Strength: <strong className="text-[#263238]">{strength.label}</strong></span>
-                      <span className="text-[#68736D]">{strength.feedback}</span>
+                      <span className="text-[#C4BCB0]">Strength: <strong className="text-[#F4EFE6]">{strength.label}</strong></span>
+                      <span className="text-[#C4BCB0]">{strength.feedback}</span>
                     </div>
-                    <div className="h-1 w-full bg-[#EEF0EA] rounded-[2px] overflow-hidden">
+                    <div className="h-1 w-full bg-[#161E2B] rounded-[2px] overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${
                           strength.strength === 'STRONG' ? 'bg-[#28734D] w-full' :
@@ -128,18 +128,18 @@ function ConciergeResetAuthKeyForm() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#263238] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#F4EFE6] mb-1.5">
                   Confirm New Authentication Key *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#68736D]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C4BCB0]" />
                   <input
                     type="password"
                     required
                     value={confirmKey}
                     onChange={(e) => setConfirmKey(e.target.value)}
                     placeholder="Re-enter new private key"
-                    className="w-full h-10 pl-10 pr-3.5 bg-[#FFFFFF] border border-[#DDE2DB] rounded-[3px] text-xs text-[#263238] focus:outline-none focus:border-[#173C32]"
+                    className="w-full h-10 pl-10 pr-3.5 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] focus:outline-none focus:border-[#C8A96E]/55"
                   />
                 </div>
               </div>
@@ -147,9 +147,9 @@ function ConciergeResetAuthKeyForm() {
               <button
                 type="submit"
                 disabled={loading || !token}
-                className="w-full h-10 px-4 bg-[#173C32] hover:bg-[#102B24] text-white rounded-[3px] text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-10 px-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-[3px] text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
               >
-                {loading && <Loader2 className="h-4 w-4 animate-spin text-[#B59A70]" />}
+                {loading && <Loader2 className="h-4 w-4 animate-spin text-[#C8A96E]" />}
                 <span>{loading ? 'Resetting Key...' : 'Reset Authentication Key'}</span>
               </button>
             </form>
@@ -158,14 +158,14 @@ function ConciergeResetAuthKeyForm() {
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-[4px] bg-[#28734D]/10 text-[#28734D] mb-1">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h3 className="text-sm font-semibold text-[#263238]">Operations Key Reset Complete</h3>
-              <p className="text-xs text-[#68736D] leading-relaxed">
+              <h3 className="text-sm font-semibold text-[#F4EFE6]">Operations Key Reset Complete</h3>
+              <p className="text-xs text-[#C4BCB0] leading-relaxed">
                 Your Operations Authentication Key has been updated. You can now access the Operations Workspace.
               </p>
               <div className="pt-2">
                 <Link
                   href="/concierge/sign-in"
-                  className="inline-flex items-center justify-center w-full h-10 px-4 bg-[#173C32] hover:bg-[#102B24] text-white rounded-[3px] text-xs font-semibold"
+                  className="inline-flex items-center justify-center w-full h-10 px-4 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-[3px] text-xs font-semibold"
                 >
                   Sign In to Operations Desk
                 </Link>
@@ -173,10 +173,10 @@ function ConciergeResetAuthKeyForm() {
             </div>
           )}
 
-          <div className="pt-4 border-t border-[#DDE2DB] text-center">
+          <div className="pt-4 border-t border-[#1E2736] text-center">
             <Link
               href="/concierge/sign-in"
-              className="inline-flex items-center gap-1 text-xs text-[#68736D] hover:text-[#173C32]"
+              className="inline-flex items-center gap-1 text-xs text-[#C4BCB0] hover:text-[#C8A96E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Operations Sign In
             </Link>
@@ -191,7 +191,7 @@ export default function ConciergeResetAuthKeyPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F7F7F2] flex items-center justify-center text-xs text-[#173C32]">
+        <div className="min-h-screen bg-[#0A0E14] flex items-center justify-center text-xs text-[#C8A96E]">
           <Loader2 className="h-5 w-5 animate-spin" />
         </div>
       }

@@ -8,13 +8,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-[var(--brand-blue-hover)] shadow-subtle active:bg-[#1E40AF]',
-        brand: 'bg-[var(--brand-navy)] text-white hover:bg-[var(--brand-navy-hover)] shadow-subtle',
-        outline: 'border border-input bg-background text-foreground hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]',
-        ghost: 'text-foreground hover:bg-[var(--bg-surface)] hover:text-[var(--brand-navy)]',
-        link: 'text-primary underline-offset-4 hover:underline p-0 h-auto font-medium',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-[#991B1B]',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-[#E2E8F0] border border-border',
+        default: 'bg-[#C8A96E] text-[#0A0E14] font-semibold hover:bg-[#D9BC84] active:bg-[#A68952] shadow-subtle',
+        brand: 'bg-[#C8A96E] text-[#0A0E14] font-semibold hover:bg-[#D9BC84] active:bg-[#A68952] shadow-subtle',
+        outline: 'border border-[#2B3648] bg-[#111722] text-[#F4EFE6] hover:bg-[#161E2B] hover:border-[#C8A96E]/55',
+        ghost: 'text-[#C4BCB0] hover:bg-[#161E2B] hover:text-[#F4EFE6]',
+        link: 'text-[#C8A96E] hover:text-[#D9BC84] underline-offset-4 hover:underline p-0 h-auto font-medium',
+        destructive: 'bg-[#7F1D1D] text-[#F4EFE6] border border-[#FCA5A5]/30 hover:bg-[#991B1B]',
+        secondary: 'bg-[#161E2B] text-[#F4EFE6] hover:bg-[#1E2736] border border-[#2B3648]',
       },
       size: {
         default: 'h-10 px-4 py-2 rounded-[var(--radius)]',

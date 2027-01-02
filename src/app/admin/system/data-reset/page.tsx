@@ -114,7 +114,7 @@ export default function AdminDataResetPage() {
       {result && (
         <div className="p-4 bg-emerald-950/40 border border-emerald-700/50 rounded-xl space-y-2 text-xs text-emerald-300">
           <div className="flex items-center gap-2 font-bold text-emerald-300">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-[#6EE7B7]" />
             <span>{result.message}</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-emerald-700/50/60 font-mono text-[11px]">
@@ -225,7 +225,7 @@ export default function AdminDataResetPage() {
       </div>
 
       {/* Confirmation & Execution Section */}
-      <div className="bg-[#111722] border border-[#B44343]/40 text-[#F4EFE6] rounded-[4px] p-6 md:p-8 space-y-6 shadow-[0_1px_2px_rgba(38,50,56,0.04)]">
+      <div className="bg-[#111722] border border-[#B44343]/40 text-[#F4EFE6] rounded-[4px] p-6 md:p-8 space-y-6 shadow-subtle">
         <div className="space-y-2 border-b border-[#1E2736] pb-4">
           <div className="flex items-center gap-2 text-rose-300 text-sm font-bold">
             <Lock className="h-4 w-4" />

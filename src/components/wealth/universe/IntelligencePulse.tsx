@@ -74,7 +74,7 @@ export function IntelligencePulse({
       {/* Trigger Button with Living Subtle Pulse */}
       <button
         onClick={() => setIsOpen(true)}
-        className={`relative inline-flex items-center gap-2.5 px-3 py-1.5 bg-white border border-[#CBD5E1] hover:border-[#2563EB] rounded-full shadow-sm hover:shadow transition-all group ${className}`}
+        className={`relative inline-flex items-center gap-2.5 px-3 py-1.5 bg-[#111722] border border-[#CBD5E1] hover:border-[#2563EB] rounded-full shadow-sm hover:shadow transition-all group ${className}`}
       >
         {/* Dual Ring Living Pulse */}
         <span className="relative flex h-2.5 w-2.5">
@@ -82,11 +82,11 @@ export function IntelligencePulse({
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0D9488]" />
         </span>
 
-        <span className="font-mono text-xs font-medium text-[#1E293B] group-hover:text-[#2563EB] transition-colors">
+        <span className="font-mono text-xs font-medium text-[#1E293B] group-hover:text-[#C8A96E] transition-colors">
           INTELLIGENCE PULSE
         </span>
 
-        <span className="px-1.5 py-0.2 bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] font-mono text-[10px] font-bold rounded-full">
+        <span className="px-1.5 py-0.2 bg-[#EFF6FF] text-[#C8A96E] border border-[#BFDBFE] font-mono text-[10px] font-bold rounded-full">
           {observations.length}
         </span>
       </button>
@@ -110,34 +110,34 @@ export function IntelligencePulse({
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
                 transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-                className="w-screen max-w-md bg-white border-l border-[#E2E8F0] shadow-2xl flex flex-col justify-between"
+                className="w-screen max-w-md bg-[#111722] border-l border-[#1E2736] shadow-2xl flex flex-col justify-between"
               >
                 {/* Header */}
-                <div className="p-6 border-b border-[#E2E8F0] flex items-center justify-between">
+                <div className="p-6 border-b border-[#1E2736] flex items-center justify-between">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#0D9488] animate-pulse" />
-                      <span className="font-mono text-xs uppercase tracking-wider text-[#64748B] font-semibold">
+                      <span className="font-mono text-xs uppercase tracking-wider text-[#8A8374] font-semibold">
                         SYSTEM 03 // INTELLIGENCE PULSE
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-xl text-[#0F172A] mt-1">
+                    <h3 className="font-display font-bold text-xl text-[#F4EFE6] mt-1">
                       Active AI Observations
                     </h3>
-                    <p className="text-xs text-[#64748B] mt-0.5">
+                    <p className="text-xs text-[#8A8374] mt-0.5">
                       Deterministic audit telemetry across 6 specialized desks.
                     </p>
                   </div>
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="p-2 text-[#64748B] hover:text-[#0F172A] rounded-lg hover:bg-[#F1F5F9] transition-colors"
+                    className="p-2 text-[#8A8374] hover:text-[#F4EFE6] rounded-lg hover:bg-[#111722] transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Desk Telemetry Strip */}
-                <div className="px-6 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between text-[11px] font-mono text-[#64748B]">
+                <div className="px-6 py-2.5 bg-[#0D131D] border-b border-[#1E2736] flex items-center justify-between text-[11px] font-mono text-[#8A8374]">
                   <div className="flex items-center gap-1.5 text-[#0D9488]">
                     <Activity className="w-3.5 h-3.5" />
                     <span>6 DESKS ACTIVE</span>
@@ -154,13 +154,13 @@ export function IntelligencePulse({
                     return (
                       <div
                         key={obs.id}
-                        className="p-4 bg-white border border-[#E2E8F0] hover:border-[#BFDBFE] hover:shadow-md rounded-xl transition-all space-y-2.5"
+                        className="p-4 bg-[#111722] border border-[#1E2736] hover:border-[#BFDBFE] hover:shadow-md rounded-xl transition-all space-y-2.5"
                       >
                         <div className="flex items-center justify-between">
                           <span
                             className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider border ${
                               isAlert
-                                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                ? 'bg-[#F59E0B]/10 text-[#FCD34D] border-[#FCD34D]/30'
                                 : isOpportunity
                                 ? 'bg-[#F0FDFA] text-[#0D9488] border-[#99F6E4]'
                                 : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]'
@@ -171,19 +171,19 @@ export function IntelligencePulse({
                           <span className="font-mono text-[11px] text-[#94A3B8]">{obs.timestamp}</span>
                         </div>
 
-                        <h4 className="font-display font-bold text-sm text-[#0F172A] leading-snug">
+                        <h4 className="font-display font-bold text-sm text-[#F4EFE6] leading-snug">
                           {obs.title}
                         </h4>
 
-                        <p className="text-xs text-[#475569] leading-relaxed">
+                        <p className="text-xs text-[#C4BCB0] leading-relaxed">
                           {obs.summary}
                         </p>
 
                         <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
-                          <span className="font-mono text-[10px] text-[#64748B] truncate max-w-[200px]">
+                          <span className="font-mono text-[10px] text-[#8A8374] truncate max-w-[200px]">
                             {obs.citation}
                           </span>
-                          <button className="text-[#2563EB] hover:text-[#1D4ED8] font-medium font-mono text-xs flex items-center gap-1 hover:underline">
+                          <button className="text-[#C8A96E] hover:text-[#1D4ED8] font-medium font-mono text-xs flex items-center gap-1 hover:underline">
                             {obs.actionText} <ChevronRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -193,13 +193,13 @@ export function IntelligencePulse({
                 </div>
 
                 {/* Footer Trigger */}
-                <div className="p-6 border-t border-[#E2E8F0] bg-[#FAFBFC] flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-[#64748B]">
+                <div className="p-6 border-t border-[#1E2736] bg-[#FAFBFC] flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-[#8A8374]">
                     Zero automated executions without trustee sign-off.
                   </span>
                   <a
                     href="/intelligence"
-                    className="px-4 py-2 bg-[#2563EB] text-white text-xs font-medium rounded-lg hover:bg-[#1D4ED8] transition-colors shadow-sm"
+                    className="px-4 py-2 bg-[#C8A96E] text-[#0A0E14] text-xs font-medium rounded-lg hover:bg-[#1D4ED8] transition-colors shadow-sm"
                   >
                     Open Intelligence Console
                   </a>

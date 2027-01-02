@@ -146,25 +146,23 @@ export function CinematicHomepage() {
       >
         <div ref={heroBgRef} className="absolute inset-0 -top-10 -bottom-10 will-change-transform">
           <Image
-            src="/images/living/chapter-a-skyline.jpg"
-            alt="Commercial and institutional architectural skyline across Gujarat at dusk"
+            src="/images/hero-arch-cityscape.jpg"
+            alt="Dramatic dark architectural archway framing city skyline at dusk"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center scale-105"
+            className="object-cover object-center scale-105 opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#06090E]/96 via-[#0A0E14]/84 to-[#0A0E14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14] via-transparent to-[#0A0E14]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0E14] via-[#0A0E14]/90 to-[#0A0E14]/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14] via-[#0A0E14]/25 to-[#0A0E14]/55" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2.5 border border-[#C8A96E]/40 bg-[#0D131D]/80 px-3.5 py-1.5 rounded-[2px]">
-              <span className="w-1.5 h-1.5 bg-[#C8A96E]" />
-              <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#C8A96E] font-semibold">
-                PROVENTA · Real Estate Value &amp; Risk Intelligence
-              </span>
-            </div>
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[#C8A96E]">
+              <span className="w-5 h-px bg-[#C8A96E]" />
+              PROVENTA &middot; Real Estate Value &amp; Risk Intelligence
+            </span>
 
             <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.08] text-[#F4EFE6]">
               Every Property Has a Value. Every Decision Needs Evidence.
@@ -264,7 +262,7 @@ export function CinematicHomepage() {
             <Link
               key={seg.slug}
               href={`/solutions/${seg.slug}`}
-              className="group bg-[#0D131D] border border-[#1E2736] hover:border-[#C8A96E]/55 p-6 flex flex-col justify-between transition-colors rounded-[3px]"
+              className="group bg-[#111722] border border-[#1E2736] hover:border-[#C8A96E]/55 p-6 flex flex-col justify-between transition-colors rounded-[4px]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -293,7 +291,7 @@ export function CinematicHomepage() {
           {/* Unified Portfolio Card */}
           <Link
             href="/portfolio"
-            className="group bg-[#111722] border border-[#C8A96E]/40 hover:border-[#C8A96E] p-6 flex flex-col justify-between transition-colors rounded-[3px]"
+            className="group bg-[#111722] border border-[#1E2736] border-t-2 border-t-[#C8A96E] hover:border-[#C8A96E] p-6 flex flex-col justify-between transition-colors rounded-[4px]"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -361,16 +359,16 @@ export function CinematicHomepage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative aspect-[4/3] border border-[#1E2736] overflow-hidden rounded-[3px]">
+          <div className="lg:col-span-6 relative aspect-[4/3] bg-[#111722] border border-[#1E2736] border-t-2 border-t-[#C8A96E] overflow-hidden rounded-[4px]">
             <Image
               src="/images/living/chapter-b-facade.jpg"
               alt="Contemporary commercial architecture representing institutional property analysis"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover opacity-25 grayscale-[35%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14]/90 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-2 bg-[#0A0E14]/85 border border-[#1E2736] px-4 py-3 backdrop-blur-sm">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14] via-[#0A0E14]/70 to-[#0A0E14]/55" />
+            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-2 bg-[#111722]/92 border border-[#1E2736] px-4 py-3 backdrop-blur-sm rounded-[3px]">
               <div>
                 <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#C8A96E]">
                   Property Analysis Module
@@ -403,7 +401,7 @@ export function CinematicHomepage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {SIX_RISK_DIMENSIONS.map((d) => (
-            <div key={d.code} className="bg-[#0D131D] border border-[#1E2736] p-5 space-y-2 rounded-[3px]">
+            <div key={d.code} className="bg-[#111722] border border-[#1E2736] p-5 space-y-2 rounded-[4px] hover:border-[#C8A96E]/45 transition-colors">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs text-[#C8A96E]">{d.code}</span>
                 <Scale className="w-4 h-4 text-[#8A8374]" />
@@ -492,8 +490,8 @@ export function CinematicHomepage() {
           {pilotFeatured.map((pkg) => (
             <div
               key={pkg.id}
-              className={`bg-[#0D131D] border p-6 flex flex-col justify-between rounded-[3px] ${
-                pkg.featured ? 'border-[#C8A96E]' : 'border-[#1E2736]'
+              className={`bg-[#111722] border p-6 flex flex-col justify-between rounded-[4px] ${
+                pkg.featured ? 'border-[#1E2736] border-t-2 border-t-[#C8A96E]' : 'border-[#1E2736] hover:border-[#C8A96E]/45'
               }`}
             >
               <div className="space-y-3">

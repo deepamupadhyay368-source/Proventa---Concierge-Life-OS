@@ -18,19 +18,19 @@ export function ProcurementNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#DDE2DB]">
+    <header className="sticky top-0 z-40 bg-[#111722] border-b border-[#1E2736]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between gap-6">
           {/* Brand */}
           <Link href="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-8 h-8 bg-[#173C32] text-white flex items-center justify-center rounded-[3px]">
-              <Building2 className="w-4 h-4 text-[#B59A70]" />
+            <div className="w-8 h-8 bg-[#C8A96E] text-[#0A0E14] flex items-center justify-center rounded-[3px]">
+              <Building2 className="w-4 h-4 text-[#C8A96E]" />
             </div>
             <div className="leading-none">
-              <span className="block text-sm font-bold tracking-[0.14em] text-[#173C32]">
+              <span className="block text-sm font-bold tracking-[0.14em] text-[#C8A96E]">
                 PROVENTA
               </span>
-              <span className="block text-[9px] font-mono uppercase tracking-[0.18em] text-[#68736D] mt-0.5">
+              <span className="block text-[9px] font-mono uppercase tracking-[0.18em] text-[#C4BCB0] mt-0.5">
                 Construction Procurement
               </span>
             </div>
@@ -46,8 +46,8 @@ export function ProcurementNav() {
                   href={item.href}
                   className={`text-xs font-semibold tracking-wide transition-colors ${
                     active
-                      ? 'text-[#173C32] border-b-2 border-[#173C32] py-1'
-                      : 'text-[#68736D] hover:text-[#173C32]'
+                      ? 'text-[#C8A96E] border-b-2 border-[#C8A96E]/55 py-1'
+                      : 'text-[#C4BCB0] hover:text-[#C8A96E]'
                   }`}
                 >
                   {item.label}
@@ -60,22 +60,22 @@ export function ProcurementNav() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/login"
-              className="px-3.5 py-2 text-xs font-semibold text-[#263238] hover:text-[#173C32] transition-colors"
+              className="px-3.5 py-2 text-xs font-semibold text-[#F4EFE6] hover:text-[#C8A96E] transition-colors"
             >
               Sign In
             </Link>
             <Link
               href="/buyer/dashboard"
-              className="px-4 py-2 bg-[#EEF0EA] hover:bg-[#DDE2DB] border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px] transition-colors"
+              className="px-4 py-2 bg-[#161E2B] hover:bg-[#DDE2DB] border border-[#1E2736] text-[#F4EFE6] text-xs font-semibold rounded-[3px] transition-colors"
             >
               Buyer Workspace
             </Link>
             <Link
               href="/rfq/new"
-              className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold rounded-[3px] transition-colors inline-flex items-center gap-1.5"
+              className="px-4 py-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold rounded-[3px] transition-colors inline-flex items-center gap-1.5"
             >
               <span>Create RFQ</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#B59A70]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#C8A96E]" />
             </Link>
           </div>
 
@@ -83,7 +83,7 @@ export function ProcurementNav() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-[#263238] border border-[#DDE2DB] rounded-[3px]"
+            className="lg:hidden p-2 text-[#F4EFE6] border border-[#1E2736] rounded-[3px]"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -93,13 +93,13 @@ export function ProcurementNav() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#FFFFFF] border-t border-[#DDE2DB] px-4 py-4 space-y-3">
+        <div className="lg:hidden bg-[#111722] border-t border-[#1E2736] px-4 py-4 space-y-3">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-2 text-sm font-semibold text-[#263238] hover:text-[#173C32] border-b border-[#EEF0EA]"
+              className="block py-2 text-sm font-semibold text-[#F4EFE6] hover:text-[#C8A96E] border-b border-[#EEF0EA]"
             >
               {item.label}
             </Link>
@@ -108,21 +108,21 @@ export function ProcurementNav() {
             <Link
               href="/buyer/dashboard"
               onClick={() => setMobileOpen(false)}
-              className="w-full py-2.5 text-center bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px]"
+              className="w-full py-2.5 text-center bg-[#161E2B] border border-[#1E2736] text-[#F4EFE6] text-xs font-semibold rounded-[3px]"
             >
               Buyer Workspace
             </Link>
             <Link
               href="/supplier/dashboard"
               onClick={() => setMobileOpen(false)}
-              className="w-full py-2.5 text-center border border-[#DDE2DB] text-[#263238] text-xs font-semibold rounded-[3px]"
+              className="w-full py-2.5 text-center border border-[#1E2736] text-[#F4EFE6] text-xs font-semibold rounded-[3px]"
             >
               Supplier Workspace
             </Link>
             <Link
               href="/rfq/new"
               onClick={() => setMobileOpen(false)}
-              className="w-full py-2.5 text-center bg-[#173C32] text-white text-xs font-semibold rounded-[3px]"
+              className="w-full py-2.5 text-center bg-[#C8A96E] text-[#0A0E14] text-xs font-semibold rounded-[3px]"
             >
               Create RFQ
             </Link>

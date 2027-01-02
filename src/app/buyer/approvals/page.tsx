@@ -51,8 +51,8 @@ export default function BuyerApprovalsPage() {
       title="Purchase Approvals & Governance"
       subtitle="Multi-level approval workflows enforcing separation of duties. The user creating an RFQ cannot unilaterally self-approve awards exceeding the dual-control threshold."
     >
-      <div className="bg-white border border-[#DDE2DB] p-4 rounded-xs text-xs flex items-center gap-2.5 text-[#292F3D]">
-        <ShieldCheck className="w-4 h-4 text-[#173C32] shrink-0" />
+      <div className="bg-[#111722] border border-[#1E2736] p-4 rounded-xs text-xs flex items-center gap-2.5 text-[#292F3D]">
+        <ShieldCheck className="w-4 h-4 text-[#C8A96E] shrink-0" />
         <span>
           <strong>Separation of Duties Active:</strong> Dual-control threshold enforced server-side. Rejections and revision returns require documented audit reasons.
         </span>
@@ -62,8 +62,8 @@ export default function BuyerApprovalsPage() {
         <div
           className={`p-3.5 border text-xs flex items-center gap-2 rounded-xs ${
             feedback.type === 'success'
-              ? 'bg-[#173C32]/10 border-[#173C32] text-[#173C32]'
-              : 'bg-red-50 border-red-300 text-red-800'
+              ? 'bg-[#C8A96E]/10 border-[#C8A96E]/55 text-[#C8A96E]'
+              : 'bg-[#EF4444]/10 border-red-300 text-[#FCA5A5]'
           }`}
         >
           {feedback.type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -72,22 +72,22 @@ export default function BuyerApprovalsPage() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
+        <div className="bg-[#111722] border border-[#1E2736] p-10 text-center text-xs text-[#C4BCB0]">
           Loading pending purchase approvals...
         </div>
       ) : approvals.length === 0 ? (
-        <div className="bg-white border border-[#DDE2DB] p-12 text-center space-y-2 rounded-xs">
+        <div className="bg-[#111722] border border-[#1E2736] p-12 text-center space-y-2 rounded-xs">
           <CheckSquare className="w-8 h-8 text-[#9AA7B4] mx-auto" />
-          <div className="text-sm font-bold text-[#173C32]">No pending approval requests</div>
-          <p className="text-xs text-[#68736D]">
+          <div className="text-sm font-bold text-[#C8A96E]">No pending approval requests</div>
+          <p className="text-xs text-[#C4BCB0]">
             Submitted purchase recommendations requiring multi-level sign-off will appear here.
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-[#DDE2DB] rounded-xs overflow-x-auto">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-xs overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono text-[10px] uppercase text-[#292F3D]">
+              <tr className="bg-[#161E2B] border-b border-[#1E2736] font-mono text-[10px] uppercase text-[#292F3D]">
                 <th className="p-3">RFQ / Quote</th>
                 <th className="p-3">Approver Role</th>
                 <th className="p-3 text-right">Recommended Value</th>
@@ -99,13 +99,13 @@ export default function BuyerApprovalsPage() {
               {approvals.map((a) => (
                 <tr key={a.id}>
                   <td className="p-3 font-mono">
-                    <div className="font-bold text-[#173C32]">{a.rfqId}</div>
-                    <div className="text-[11px] text-[#68736D]">{a.quotationId}</div>
+                    <div className="font-bold text-[#C8A96E]">{a.rfqId}</div>
+                    <div className="text-[11px] text-[#C4BCB0]">{a.quotationId}</div>
                   </td>
                   <td className="p-3 font-mono text-[11px]">{a.approverRole} (L{a.levelOrder})</td>
                   <td className="p-3 text-right font-mono font-bold tabular-nums">{a.recommendedAmountFormatted}</td>
                   <td className="p-3">
-                    <span className="px-2 py-0.5 bg-[#EEF0EA] font-mono text-[10px] font-bold rounded-xs">
+                    <span className="px-2 py-0.5 bg-[#161E2B] font-mono text-[10px] font-bold rounded-xs">
                       {a.status}
                     </span>
                   </td>
@@ -115,14 +115,14 @@ export default function BuyerApprovalsPage() {
                         <button
                           type="button"
                           onClick={() => decide(a.id, 'APPROVED')}
-                          className="px-2.5 py-1 bg-[#173C32] text-white text-[11px] font-semibold rounded-xs"
+                          className="px-2.5 py-1 bg-[#C8A96E] text-[#0A0E14] text-[11px] font-semibold rounded-xs"
                         >
                           Approve
                         </button>
                         <button
                           type="button"
                           onClick={() => decide(a.id, 'RETURNED_FOR_REVISION')}
-                          className="px-2.5 py-1 bg-[#EEF0EA] text-[#173C32] text-[11px] font-semibold rounded-xs"
+                          className="px-2.5 py-1 bg-[#161E2B] text-[#C8A96E] text-[11px] font-semibold rounded-xs"
                         >
                           Return
                         </button>
@@ -135,7 +135,7 @@ export default function BuyerApprovalsPage() {
                         </button>
                       </div>
                     ) : (
-                      <span className="text-[11px] text-[#68736D]">{a.decisionReason || 'Completed'}</span>
+                      <span className="text-[11px] text-[#C4BCB0]">{a.decisionReason || 'Completed'}</span>
                     )}
                   </td>
                 </tr>

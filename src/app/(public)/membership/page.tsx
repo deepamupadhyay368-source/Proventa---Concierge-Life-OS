@@ -164,27 +164,27 @@ export default function MembershipPage() {
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-medium">Minor Plumbing, Electrical & Carpentry</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Included</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Included</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Included</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Included</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Included</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Included</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-medium">Household Maintenance Passport</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Included</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Included</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Included</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Included</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Included</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Included</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-medium">Preventive Maintenance Review</td>
                 <td className="py-3.5 px-4 text-[#8A8374]">—</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Annual Review</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Quarterly Inspection</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Annual Review</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Quarterly Inspection</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-medium">Household Asset Register</td>
                 <td className="py-3.5 px-4 text-[#8A8374]">—</td>
                 <td className="py-3.5 px-4 text-[#8A8374]">—</td>
-                <td className="py-3.5 px-4 text-emerald-600">✓ Included</td>
+                <td className="py-3.5 px-4 text-[#6EE7B7]">✓ Included</td>
               </tr>
             </tbody>
           </table>

@@ -198,7 +198,7 @@ function MembershipCheckoutContent() {
     return (
       <div className="min-h-screen bg-[#0A0E14] pt-32 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
         <div className="max-w-xl w-full bg-[#111722] border border-[#1E2736] rounded-3xl p-8 sm:p-12 shadow-xl text-center space-y-8 animate-fade-in">
-          <div className="w-16 h-16 bg-emerald-950/40 text-emerald-600 border border-emerald-700/50 rounded-full flex items-center justify-center mx-auto shadow-xs">
+          <div className="w-16 h-16 bg-emerald-950/40 text-[#6EE7B7] border border-emerald-700/50 rounded-full flex items-center justify-center mx-auto shadow-xs">
             <Check className="w-8 h-8 stroke-[2.5]" />
           </div>
 

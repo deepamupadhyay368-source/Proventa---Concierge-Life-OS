@@ -112,7 +112,7 @@ export function CorporateMarketSnapshot() {
                 <Link
                   key={project.id}
                   href={`/project-intelligence/${project.slug}`}
-                  className="bg-[#FCFBF7] border border-[#1E2736] hover:border-[#C8A96E] rounded-[4px] p-6 space-y-3 transition-colors flex flex-col justify-between shadow-[0_1px_2px_rgba(38,50,56,0.04)]"
+                  className="bg-[#FCFBF7] border border-[#1E2736] hover:border-[#C8A96E] rounded-[4px] p-6 space-y-3 transition-colors flex flex-col justify-between shadow-subtle"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-[11px] text-emerald-300 font-medium">

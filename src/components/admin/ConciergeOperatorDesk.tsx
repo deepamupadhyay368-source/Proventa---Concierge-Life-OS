@@ -286,7 +286,7 @@ export function ConciergeOperatorDesk({
                 >
                   <div className="flex items-center justify-between gap-2 border-b border-[#1E2736] pb-3">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded">
+                      <span className="font-mono text-xs font-bold text-neutral-900 bg-[#161E2B] px-2 py-0.5 rounded">
                         #{t.publicId}
                       </span>
                       <span className="text-[10px] px-2 py-0.5 bg-[#0D131D] text-[#C8A96E] font-semibold rounded-full uppercase">
@@ -317,7 +317,7 @@ export function ConciergeOperatorDesk({
                   </div>
 
                   {/* Key Constraints Row */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-neutral-50 p-3 rounded-lg border border-neutral-100">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-[#0D131D] p-3 rounded-lg border border-neutral-100">
                     <div>
                       <span className="text-[10px] text-[#C4BCB0] block uppercase">Origin / Destination</span>
                       <span className="font-semibold text-neutral-900">
@@ -381,7 +381,7 @@ export function ConciergeOperatorDesk({
                                 )}
                               </div>
                               <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${
-                                batch.status === 'APPROVED' ? 'bg-emerald-950/50 text-emerald-300' : 'bg-neutral-100 text-neutral-600'
+                                batch.status === 'APPROVED' ? 'bg-emerald-950/50 text-emerald-300' : 'bg-[#161E2B] text-neutral-600'
                               }`}>
                                 {batch.status}
                               </span>
@@ -416,7 +416,7 @@ export function ConciergeOperatorDesk({
                       <button
                         onClick={() => handleOperatorAction(t.id, 'CONTACT_PROVIDER', 'Concierge reached out to partner desk')}
                         disabled={submitting}
-                        className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-lg text-xs font-medium transition-colors disabled:opacity-50"
+                        className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-[#161E2B] hover:bg-neutral-200 text-neutral-800 rounded-lg text-xs font-medium transition-colors disabled:opacity-50"
                         title="Log Vendor Contact"
                       >
                         <Phone className="h-3.5 w-3.5 text-neutral-600" />
@@ -425,7 +425,7 @@ export function ConciergeOperatorDesk({
 
                       <button
                         onClick={() => openInjectModal(t)}
-                        className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-lg text-xs font-medium transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-[#161E2B] hover:bg-neutral-200 text-neutral-800 rounded-lg text-xs font-medium transition-colors"
                       >
                         <PlusCircle className="h-3.5 w-3.5 text-amber-500" />
                         <span>Inject Alternative Proposal</span>
@@ -435,7 +435,7 @@ export function ConciergeOperatorDesk({
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/tasks/${t.id}`}
-                        className="inline-flex items-center gap-1 py-1.5 px-2.5 border border-neutral-200 hover:bg-neutral-50 rounded-lg text-xs font-medium text-neutral-700 transition-colors"
+                        className="inline-flex items-center gap-1 py-1.5 px-2.5 border border-neutral-200 hover:bg-[#0D131D] rounded-lg text-xs font-medium text-neutral-700 transition-colors"
                       >
                         <span>Inspect Task</span>
                         <ExternalLink className="h-3 w-3" />
@@ -457,7 +457,7 @@ export function ConciergeOperatorDesk({
                 <h3 className="text-sm font-bold text-neutral-900">Inject Concierge Proposal</h3>
                 <p className="text-xs text-[#C4BCB0]">Task #{selectedTask.publicId} · Direct client insertion</p>
               </div>
-              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-neutral-100 rounded-lg text-[#C4BCB0]">
+              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-[#161E2B] rounded-lg text-[#C4BCB0]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -520,7 +520,7 @@ export function ConciergeOperatorDesk({
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  className="px-4 py-2 text-neutral-600 hover:bg-neutral-100 rounded-lg font-medium"
+                  className="px-4 py-2 text-neutral-600 hover:bg-[#161E2B] rounded-lg font-medium"
                 >
                   Cancel
                 </button>
@@ -545,7 +545,7 @@ export function ConciergeOperatorDesk({
                 <h3 className="text-sm font-bold text-neutral-900">Log Offline Telephone Booking</h3>
                 <p className="text-xs text-[#C4BCB0]">Task #{selectedTask.publicId} · Record verified reference</p>
               </div>
-              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-neutral-100 rounded-lg text-[#C4BCB0]">
+              <button onClick={() => setModalMode(null)} className="p-1 hover:bg-[#161E2B] rounded-lg text-[#C4BCB0]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -721,7 +721,7 @@ export function ConciergeOperatorDesk({
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  className="px-4 py-2 text-neutral-600 hover:bg-neutral-100 rounded-lg font-medium"
+                  className="px-4 py-2 text-neutral-600 hover:bg-[#161E2B] rounded-lg font-medium"
                 >
                   Cancel
                 </button>

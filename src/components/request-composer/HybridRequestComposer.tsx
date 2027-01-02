@@ -246,38 +246,38 @@ export function HybridRequestComposer({
   };
 
   return (
-    <section id="new-request" className={`bg-white rounded-2xl border border-[#DDE2DB] p-6 sm:p-8 shadow-xs ${className}`}>
+    <section id="new-request" className={`bg-[#111722] rounded-2xl border border-[#1E2736] p-6 sm:p-8 shadow-xs ${className}`}>
       {/* 1. Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-5 border-b border-[#DDE2DB]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-5 border-b border-[#1E2736]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]">
-              <Sparkles className="h-3 w-3 text-[#263238]" />
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#161E2B] text-[#F4EFE6] border border-[#1E2736]">
+              <Sparkles className="h-3 w-3 text-[#F4EFE6]" />
               <span>Concierge Request Flow</span>
             </span>
             {entitlement.freeRequestAvailable && !entitlement.hasActiveMembership && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-medium bg-[#10B981]/10 text-[#6EE7B7] border border-[#6EE7B7]/30">
                 {entitlement.complimentaryRequestsRemaining ?? 3} Free Left
               </span>
             )}
           </div>
-          <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#263238]">
+          <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#F4EFE6]">
             What can we handle for you?
           </h2>
-          <p className="text-xs text-[#68736D] mt-1 font-sans">
+          <p className="text-xs text-[#C4BCB0] mt-1 font-sans">
             Choose what you need, tell us the essentials, and we&apos;ll take it from there.
           </p>
         </div>
 
         {/* Mode Toggle: Structured vs Natural Voice */}
-        <div className="flex items-center p-1 bg-[#EEF0EA] rounded-xl border border-[#DDE2DB] text-xs shrink-0 self-start sm:self-auto">
+        <div className="flex items-center p-1 bg-[#161E2B] rounded-xl border border-[#1E2736] text-xs shrink-0 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setMode('STRUCTURED')}
             className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
               mode === 'STRUCTURED'
-                ? 'bg-white text-[#263238] shadow-2xs'
-                : 'text-[#68736D] hover:text-[#263238]'
+                ? 'bg-[#111722] text-[#F4EFE6] shadow-2xs'
+                : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
             }`}
           >
             Guided Request
@@ -287,11 +287,11 @@ export function HybridRequestComposer({
             onClick={() => setMode('NATURAL')}
             className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               mode === 'NATURAL'
-                ? 'bg-white text-[#263238] shadow-2xs'
-                : 'text-[#68736D] hover:text-[#263238]'
+                ? 'bg-[#111722] text-[#F4EFE6] shadow-2xs'
+                : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
             }`}
           >
-            <MessageSquare className="h-3.5 w-3.5 text-[#68736D]" />
+            <MessageSquare className="h-3.5 w-3.5 text-[#C4BCB0]" />
             <span>Tell Proventa / Voice</span>
           </button>
         </div>
@@ -299,7 +299,7 @@ export function HybridRequestComposer({
 
       {/* Error & Feedback Alerts */}
       {errorMessage && (
-        <div className="mb-5 p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-start gap-2.5 animate-fade-in shadow-2xs">
+        <div className="mb-5 p-3.5 bg-[#EF4444]/10 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-start gap-2.5 animate-fade-in shadow-2xs">
           <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
           <div className="flex-1">
             <span className="font-semibold block text-rose-900">Request Not Dispatched</span>
@@ -309,8 +309,8 @@ export function HybridRequestComposer({
       )}
 
       {parseMessage && (
-        <div className="mb-5 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center gap-2 animate-fade-in shadow-2xs">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="mb-5 p-3 bg-[#10B981]/10 border border-[#6EE7B7]/30 rounded-xl text-xs text-[#6EE7B7] flex items-center gap-2 animate-fade-in shadow-2xs">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#6EE7B7]" />
           <span>{parseMessage}</span>
         </div>
       )}
@@ -324,7 +324,7 @@ export function HybridRequestComposer({
             <>
               {/* Service Cards Selector Grid */}
               <div className="space-y-2">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D]">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#C4BCB0]">
                   1. Select Service
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
@@ -338,19 +338,19 @@ export function HybridRequestComposer({
                         onClick={() => handleServiceSelect(srv.id)}
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                           isSelected
-                            ? 'bg-[#173C32] text-white border-[#173C32] shadow-xs'
-                            : 'bg-[#F7F7F2] hover:bg-white text-[#263238] border-[#DDE2DB] hover:border-[#68736D]'
+                            ? 'bg-[#C8A96E] text-[#0A0E14] border-[#C8A96E]/55 shadow-xs'
+                            : 'bg-[#0A0E14] hover:bg-[#111722] text-[#F4EFE6] border-[#1E2736] hover:border-[#68736D]'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <Icon className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-[#68736D]'}`} />
+                          <Icon className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-[#C4BCB0]'}`} />
                           {isSelected && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />}
                         </div>
                         <div>
-                          <p className={`text-xs font-semibold ${isSelected ? 'text-white' : 'text-[#263238]'}`}>
+                          <p className={`text-xs font-semibold ${isSelected ? 'text-white' : 'text-[#F4EFE6]'}`}>
                             {srv.label}
                           </p>
-                          <span className={`text-[10px] block mt-0.5 ${isSelected ? 'text-[#68736D]' : 'text-[#68736D]'}`}>
+                          <span className={`text-[10px] block mt-0.5 ${isSelected ? 'text-[#C4BCB0]' : 'text-[#C4BCB0]'}`}>
                             {srv.shortDesc}
                           </span>
                         </div>
@@ -361,13 +361,13 @@ export function HybridRequestComposer({
               </div>
 
               {/* Dynamic Service-Specific Form Fields */}
-              <div className="pt-3 border-t border-[#DDE2DB]">
+              <div className="pt-3 border-t border-[#1E2736]">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#68736D]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C4BCB0]">
                     2. Provide Details for {SERVICES.find((s) => s.id === form.service)?.label}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-[#68736D] font-medium shrink-0">Urgency:</span>
+                    <span className="text-[11px] text-[#C4BCB0] font-medium shrink-0">Urgency:</span>
                     {(['NORMAL', 'URGENT', 'ASAP'] as const).map((lvl) => (
                       <button
                         key={lvl}
@@ -375,8 +375,8 @@ export function HybridRequestComposer({
                         onClick={() => handleUpdateForm({ urgency: lvl })}
                         className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
                           form.urgency === lvl
-                            ? 'bg-[#173C32] text-white font-semibold'
-                            : 'bg-[#EEF0EA] text-[#68736D] hover:bg-[#E5E9ED]'
+                            ? 'bg-[#C8A96E] text-[#0A0E14] font-semibold'
+                            : 'bg-[#161E2B] text-[#C4BCB0] hover:bg-[#E5E9ED]'
                         }`}
                       >
                         {lvl}
@@ -393,11 +393,11 @@ export function HybridRequestComposer({
               </div>
 
               {/* Navigation to Summary */}
-              <div className="pt-4 border-t border-[#DDE2DB] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-4 border-t border-[#1E2736] flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setMode('NATURAL')}
-                  className="text-xs text-[#68736D] hover:text-[#263238] font-medium flex items-center gap-1.5 cursor-pointer"
+                  className="text-xs text-[#C4BCB0] hover:text-[#F4EFE6] font-medium flex items-center gap-1.5 cursor-pointer"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   <span>Or just tell Proventa what you need</span>
@@ -406,10 +406,10 @@ export function HybridRequestComposer({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-xl text-xs font-semibold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
                 >
                   <span>Review Request</span>
-                  <ArrowRight className="h-4 w-4 text-[#68736D]" />
+                  <ArrowRight className="h-4 w-4 text-[#C4BCB0]" />
                 </button>
               </div>
             </>
@@ -437,7 +437,7 @@ export function HybridRequestComposer({
               value={naturalText}
               onChange={(e) => setNaturalText(e.target.value)}
               placeholder="e.g. I need flights from Ahmedabad to Mumbai on 15 October for 3 people under ₹20,000, or a table for 4 at Agashiye this Saturday."
-              className="w-full p-4 border border-[#DDE2DB] bg-[#F7F7F2] focus:bg-white focus:border-[#173C32] rounded-xl text-sm text-[#263238] focus:outline-none placeholder:text-[#68736D] resize-none transition-colors shadow-2xs"
+              className="w-full p-4 border border-[#1E2736] bg-[#0A0E14] focus:bg-[#111722] focus:border-[#C8A96E]/55 rounded-xl text-sm text-[#F4EFE6] focus:outline-none placeholder:text-[#C4BCB0] resize-none transition-colors shadow-2xs"
               required
             />
           </div>
@@ -449,7 +449,7 @@ export function HybridRequestComposer({
                 disabled={submitting || isParsing}
               />
               <span className="text-[#DDE2DB] hidden sm:inline">&bull;</span>
-              <span className="text-xs text-[#68736D] font-medium shrink-0">Urgency:</span>
+              <span className="text-xs text-[#C4BCB0] font-medium shrink-0">Urgency:</span>
               {(['NORMAL', 'URGENT', 'ASAP'] as const).map((lvl) => (
                 <button
                   key={lvl}
@@ -457,8 +457,8 @@ export function HybridRequestComposer({
                   onClick={() => setNaturalUrgency(lvl)}
                   className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                     naturalUrgency === lvl
-                      ? 'bg-[#173C32] text-white font-semibold'
-                      : 'bg-[#EEF0EA] text-[#68736D] hover:bg-[#E5E9ED]'
+                      ? 'bg-[#C8A96E] text-[#0A0E14] font-semibold'
+                      : 'bg-[#161E2B] text-[#C4BCB0] hover:bg-[#E5E9ED]'
                   }`}
                 >
                   {lvl}
@@ -473,13 +473,13 @@ export function HybridRequestComposer({
                   type="button"
                   onClick={() => handleAutoFillFromText(naturalText)}
                   disabled={isParsing || submitting}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 border border-[#DDE2DB] bg-white hover:bg-[#F7F7F2] rounded-xl text-xs font-semibold text-[#263238] transition-colors cursor-pointer shadow-2xs"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 border border-[#1E2736] bg-[#111722] hover:bg-[#0A0E14] rounded-xl text-xs font-semibold text-[#F4EFE6] transition-colors cursor-pointer shadow-2xs"
                   title="Extract details and open structured form"
                 >
                   {isParsing ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#263238]" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#F4EFE6]" />
                   ) : (
-                    <Wand2 className="h-3.5 w-3.5 text-[#263238]" />
+                    <Wand2 className="h-3.5 w-3.5 text-[#F4EFE6]" />
                   )}
                   <span>Fill Guided Form</span>
                 </button>
@@ -488,7 +488,7 @@ export function HybridRequestComposer({
               <button
                 type="submit"
                 disabled={submitting || !naturalText.trim() || !entitlement.canCreateRequest}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#173C32] hover:bg-[#102B24] text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-all disabled:opacity-50 shadow-xs cursor-pointer"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] rounded-xl text-xs font-semibold uppercase tracking-wider transition-all disabled:opacity-50 shadow-xs cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -498,7 +498,7 @@ export function HybridRequestComposer({
                 ) : (
                   <>
                     <span>Tell Proventa</span>
-                    <ArrowRight className="h-4 w-4 text-[#68736D]" />
+                    <ArrowRight className="h-4 w-4 text-[#C4BCB0]" />
                   </>
                 )}
               </button>
@@ -506,8 +506,8 @@ export function HybridRequestComposer({
           </div>
 
           {/* Quick Ahmedabad Delegation Prompts */}
-          <div className="pt-2.5 border-t border-[#DDE2DB] flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-x flex-nowrap -mx-1 px-1 sm:mx-0 sm:px-0 text-xs py-1">
-            <span className="text-[#68736D] shrink-0 font-medium text-[11px]">Quick suggestions:</span>
+          <div className="pt-2.5 border-t border-[#1E2736] flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-x flex-nowrap -mx-1 px-1 sm:mx-0 sm:px-0 text-xs py-1">
+            <span className="text-[#C4BCB0] shrink-0 font-medium text-[11px]">Quick suggestions:</span>
             {[
               { label: 'Dinner at Agashiye', text: 'Reserve a quiet terrace table for 4 at Agashiye for Saturday 8:00 PM.' },
               { label: 'Flights to Mumbai', text: 'Find 2 business class flights from Ahmedabad to Mumbai on October 15 under ₹25,000.' },
@@ -521,7 +521,7 @@ export function HybridRequestComposer({
                   setNaturalText(s.text);
                   void handleAutoFillFromText(s.text);
                 }}
-                className="shrink-0 px-2.5 py-1 bg-[#F7F7F2] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] rounded-lg text-[11px] transition-colors cursor-pointer whitespace-nowrap"
+                className="shrink-0 px-2.5 py-1 bg-[#0A0E14] hover:bg-[#161E2B] border border-[#1E2736] text-[#F4EFE6] rounded-lg text-[11px] transition-colors cursor-pointer whitespace-nowrap"
               >
                 {s.label}
               </button>

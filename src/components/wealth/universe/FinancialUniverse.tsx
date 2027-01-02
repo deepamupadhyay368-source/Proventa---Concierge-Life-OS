@@ -279,35 +279,35 @@ export function FinancialUniverse({
           fill: '#E11D48',
           stroke: '#FECDD3',
           glow: 'rgba(225, 29, 72, 0.3)',
-          badge: 'bg-rose-50 text-rose-600 border-rose-200',
+          badge: 'bg-[#EF4444]/10 text-rose-600 border-rose-200',
         };
     }
   };
 
   return (
-    <div className={`bg-white border border-[#E2E8F0] rounded-xl shadow-[0_4px_24px_-4px_rgba(30,27,75,0.04),0_1px_3px_0_rgba(30,27,75,0.02)] overflow-hidden ${className}`}>
+    <div className={`bg-[#111722] border border-[#1E2736] rounded-xl shadow-[0_4px_24px_-4px_rgba(30,27,75,0.04),0_1px_3px_0_rgba(30,27,75,0.02)] overflow-hidden ${className}`}>
       {/* Visual System Header */}
-      <div className="p-6 border-b border-[#E2E8F0] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-6 border-b border-[#1E2736] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#0D9488] animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-wider text-[#64748B] font-medium">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#8A8374] font-medium">
               SYSTEM 02 // LIVING FINANCIAL UNIVERSE
             </span>
             <span className="px-2.5 py-0.5 bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4] rounded-full text-[10px] font-mono">
               INTERACTIVE ORBITAL TOPOLOGY
             </span>
           </div>
-          <h2 className="font-display font-bold text-2xl text-[#0F172A] mt-1 tracking-tight">
+          <h2 className="font-display font-bold text-2xl text-[#F4EFE6] mt-1 tracking-tight">
             Family Ownership & Capital Constellation
           </h2>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[#8A8374] mt-0.5">
             Real-time multi-generational synthesis linking beneficiaries, legal entities, holdings, and facilities.
           </p>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#111722] border border-[#1E2736] rounded-lg">
           {(
             [
               { key: 'all', label: 'All Constellation' },
@@ -322,8 +322,8 @@ export function FinancialUniverse({
               onClick={() => setSelectedFilter(tab.key)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${
                 selectedFilter === tab.key
-                  ? 'bg-white text-[#2563EB] shadow-sm font-semibold'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-[#111722] text-[#C8A96E] shadow-sm font-semibold'
+                  : 'text-[#8A8374] hover:text-[#F4EFE6]'
               }`}
             >
               {tab.label}
@@ -335,12 +335,12 @@ export function FinancialUniverse({
       {/* Main Interactive Stage */}
       <div className="relative grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
         {/* SVG Living Universe Canvas (Cols 1-8) */}
-        <div className="lg:col-span-8 relative bg-gradient-to-br from-[#FAFBFC] via-[#F8FAFC] to-[#F1F5F9] p-4 flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r border-[#E2E8F0]">
+        <div className="lg:col-span-8 relative bg-gradient-to-br from-[#FAFBFC] via-[#F8FAFC] to-[#F1F5F9] p-4 flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r border-[#1E2736]">
           {/* Ambient Orbital Rings */}
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-            <div className="w-[180px] h-[180px] rounded-full border border-[#E2E8F0]/70" />
-            <div className="w-[320px] h-[320px] rounded-full border border-dashed border-[#E2E8F0]/60 animate-spin" style={{ animationDuration: '140s' }} />
-            <div className="w-[460px] h-[460px] rounded-full border border-[#E2E8F0]/50" />
+            <div className="w-[180px] h-[180px] rounded-full border border-[#1E2736]/80" />
+            <div className="w-[320px] h-[320px] rounded-full border border-dashed border-[#C8A96E]/25 animate-spin" style={{ animationDuration: '140s' }} />
+            <div className="w-[460px] h-[460px] rounded-full border border-[#1E2736]/60" />
           </div>
 
           <svg viewBox="0 0 100 100" className="w-full h-full max-h-[500px] select-none cursor-pointer">
@@ -458,13 +458,13 @@ export function FinancialUniverse({
           </svg>
 
           {/* Quick Helper Floating Badge */}
-          <div className="absolute bottom-3 left-4 bg-white/90 backdrop-blur-sm border border-[#E2E8F0] px-3 py-1.5 rounded-full text-[11px] font-mono text-[#64748B] flex items-center gap-2 shadow-sm pointer-events-none">
-            <Info className="w-3.5 h-3.5 text-[#2563EB]" /> Hover or click any node to explore beneficial ownership links
+          <div className="absolute bottom-3 left-4 bg-[#0D131D]/95 backdrop-blur-sm border border-[#1E2736] px-3 py-1.5 rounded-full text-[11px] font-mono text-[#8A8374] flex items-center gap-2 shadow-sm pointer-events-none">
+            <Info className="w-3.5 h-3.5 text-[#C8A96E]" /> Hover or click any node to explore beneficial ownership links
           </div>
         </div>
 
         {/* Node Inspection Flyout (Cols 9-12) */}
-        <div className="lg:col-span-4 p-6 bg-white flex flex-col justify-between">
+        <div className="lg:col-span-4 p-6 bg-[#111722] flex flex-col justify-between">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeNode.id}
@@ -483,21 +483,21 @@ export function FinancialUniverse({
                   >
                     {activeNode.category} // {activeNode.status}
                   </span>
-                  <span className="font-mono text-xs text-[#64748B]">{activeNode.id}</span>
+                  <span className="font-mono text-xs text-[#8A8374]">{activeNode.id}</span>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-[#0F172A] mt-2">
+                <h3 className="font-display font-bold text-xl text-[#F4EFE6] mt-2">
                   {activeNode.name}
                 </h3>
-                <p className="font-mono text-xs text-[#2563EB] mt-0.5">{activeNode.subType}</p>
+                <p className="font-mono text-xs text-[#C8A96E] mt-0.5">{activeNode.subType}</p>
               </div>
 
               {/* Metric Card */}
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl space-y-1">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+              <div className="p-4 bg-[#0D131D] border border-[#1E2736] rounded-xl space-y-1">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8A8374]">
                   CONSOLIDATED VALUE / EQUITY ATTRIBUTION
                 </div>
-                <div className="font-display font-bold text-2xl text-[#0F172A]">
+                <div className="font-display font-bold text-2xl text-[#F4EFE6]">
                   {activeNode.valueFormatted}
                 </div>
                 {activeNode.equityShare && (
@@ -509,7 +509,7 @@ export function FinancialUniverse({
 
               {/* Description */}
               <div className="space-y-1.5">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8A8374]">
                   FIDUCIARY GOVERNANCE & NOTES
                 </div>
                 <p className="text-xs text-[#334155] leading-relaxed">
@@ -518,8 +518,8 @@ export function FinancialUniverse({
               </div>
 
               {/* Active Connections List */}
-              <div className="space-y-2 pt-2 border-t border-[#E2E8F0]">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+              <div className="space-y-2 pt-2 border-t border-[#1E2736]">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8A8374]">
                   CONNECTED TOPOLOGY ({activeNode.connections.length} STRANDS)
                 </div>
                 <div className="max-h-40 overflow-y-auto space-y-1 pr-1">
@@ -530,11 +530,11 @@ export function FinancialUniverse({
                       <button
                         key={connId}
                         onClick={() => setSelectedNodeId(connId)}
-                        className="w-full text-left p-2 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] transition-colors flex items-center justify-between text-xs"
+                        className="w-full text-left p-2 rounded-lg bg-[#0D131D] hover:bg-[#EFF6FF] border border-[#1E2736] hover:border-[#BFDBFE] transition-colors flex items-center justify-between text-xs"
                       >
                         <div>
-                          <div className="font-medium text-[#0F172A]">{connNode.name}</div>
-                          <div className="font-mono text-[10px] text-[#64748B]">{connNode.subType}</div>
+                          <div className="font-medium text-[#F4EFE6]">{connNode.name}</div>
+                          <div className="font-mono text-[10px] text-[#8A8374]">{connNode.subType}</div>
                         </div>
                         <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
                       </button>
@@ -546,13 +546,13 @@ export function FinancialUniverse({
           </AnimatePresence>
 
           {/* Action Trigger */}
-          <div className="pt-4 border-t border-[#E2E8F0] mt-6 flex items-center gap-2">
-            <button className="flex-1 py-2 bg-[#2563EB] text-white text-xs font-medium rounded-lg hover:bg-[#1D4ED8] transition-colors shadow-sm">
+          <div className="pt-4 border-t border-[#1E2736] mt-6 flex items-center gap-2">
+            <button className="flex-1 py-2 bg-[#C8A96E] text-[#0A0E14] text-xs font-medium rounded-lg hover:bg-[#1D4ED8] transition-colors shadow-sm">
               Inspect Deed & Verification
             </button>
             <button
               onClick={() => setSelectedNodeId('core-trust')}
-              className="p-2 border border-[#E2E8F0] rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
+              className="p-2 border border-[#1E2736] rounded-lg text-[#8A8374] hover:text-[#F4EFE6] hover:bg-[#0D131D] transition-colors"
               title="Reset to Core Trust"
             >
               <RefreshCw className="w-4 h-4" />

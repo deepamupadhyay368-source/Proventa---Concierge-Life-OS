@@ -86,7 +86,7 @@ export default function LeakageDetectorPage() {
         <>
           <a
             href="/api/procurement/intelligence/leakage?format=csv"
-            className="px-3.5 py-2 bg-[#EEF0EA] hover:bg-[#DCE2E8] text-[#173C32] text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 bg-[#161E2B] hover:bg-[#DCE2E8] text-[#C8A96E] text-xs font-semibold rounded-xs inline-flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV Audit</span>
@@ -95,9 +95,9 @@ export default function LeakageDetectorPage() {
             type="button"
             onClick={runScan}
             disabled={scanning}
-            className="px-4 py-2 bg-[#173C32] hover:bg-[#F7F7F2] text-white text-xs font-semibold rounded-xs inline-flex items-center gap-1.5 disabled:opacity-50"
+            className="px-4 py-2 bg-[#C8A96E] hover:bg-[#0A0E14] text-[#0A0E14] text-xs font-semibold rounded-xs inline-flex items-center gap-1.5 disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#B59A70] ${scanning ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#C8A96E] ${scanning ? 'animate-spin' : ''}`} />
             <span>{scanning ? 'Scanning Records...' : 'Run Leakage Scan'}</span>
           </button>
         </>
@@ -107,8 +107,8 @@ export default function LeakageDetectorPage() {
         <div
           className={`p-3.5 border text-xs flex items-center gap-2 rounded-xs ${
             feedback.type === 'success'
-              ? 'bg-[#173C32]/10 border-[#173C32] text-[#173C32]'
-              : 'bg-red-50 border-red-300 text-red-800'
+              ? 'bg-[#C8A96E]/10 border-[#C8A96E]/55 text-[#C8A96E]'
+              : 'bg-[#EF4444]/10 border-red-300 text-[#FCA5A5]'
           }`}
         >
           {feedback.type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -118,53 +118,53 @@ export default function LeakageDetectorPage() {
 
       {/* Three Strictly Separated Financial Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-          <div className="text-[10px] font-mono uppercase text-[#68736D]">Potential Leakage Exposure</div>
-          <div className="text-2xl font-bold font-mono text-[#173C32] mt-1 tabular-nums">
+        <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+          <div className="text-[10px] font-mono uppercase text-[#C4BCB0]">Potential Leakage Exposure</div>
+          <div className="text-2xl font-bold font-mono text-[#C8A96E] mt-1 tabular-nums">
             {summary?.potentialExposureFormatted ?? '₹0.00'}
           </div>
-          <div className="text-[11px] text-[#68736D] mt-1">Estimated exposure requiring review</div>
+          <div className="text-[11px] text-[#C4BCB0] mt-1">Estimated exposure requiring review</div>
         </div>
-        <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-          <div className="text-[10px] font-mono uppercase text-red-700">Confirmed Leakage</div>
-          <div className="text-2xl font-bold font-mono text-red-700 mt-1 tabular-nums">
+        <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+          <div className="text-[10px] font-mono uppercase text-[#FCA5A5]">Confirmed Leakage</div>
+          <div className="text-2xl font-bold font-mono text-[#FCA5A5] mt-1 tabular-nums">
             {summary?.confirmedLeakageFormatted ?? '₹0.00'}
           </div>
-          <div className="text-[11px] text-[#68736D] mt-1">Backed by verified investigation evidence</div>
+          <div className="text-[11px] text-[#C4BCB0] mt-1">Backed by verified investigation evidence</div>
         </div>
-        <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-          <div className="text-[10px] font-mono uppercase text-[#173C32]">Verified Recovered Savings</div>
-          <div className="text-2xl font-bold font-mono text-[#173C32] mt-1 tabular-nums">
+        <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+          <div className="text-[10px] font-mono uppercase text-[#C8A96E]">Verified Recovered Savings</div>
+          <div className="text-2xl font-bold font-mono text-[#C8A96E] mt-1 tabular-nums">
             {summary?.recoveredSavingsFormatted ?? '₹0.00'}
           </div>
-          <div className="text-[11px] text-[#68736D] mt-1">Documented credit notes / recoveries</div>
+          <div className="text-[11px] text-[#C4BCB0] mt-1">Documented credit notes / recoveries</div>
         </div>
-        <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-          <div className="text-[10px] font-mono uppercase text-[#68736D]">Investigations (Open / Closed)</div>
-          <div className="text-2xl font-bold font-mono text-[#173C32] mt-1 tabular-nums">
+        <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+          <div className="text-[10px] font-mono uppercase text-[#C4BCB0]">Investigations (Open / Closed)</div>
+          <div className="text-2xl font-bold font-mono text-[#C8A96E] mt-1 tabular-nums">
             {summary ? `${summary.openInvestigations} / ${summary.resolvedCases}` : '0 / 0'}
           </div>
-          <div className="text-[11px] text-[#68736D] mt-1">Total alerts: {summary?.totalAlerts ?? 0}</div>
+          <div className="text-[11px] text-[#C4BCB0] mt-1">Total alerts: {summary?.totalAlerts ?? 0}</div>
         </div>
       </div>
 
       {loading ? (
-        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
+        <div className="bg-[#111722] border border-[#1E2736] p-10 text-center text-xs text-[#C4BCB0]">
           Loading procurement leakage audit alerts...
         </div>
       ) : alerts.length === 0 ? (
-        <div className="bg-white border border-[#DDE2DB] p-12 text-center space-y-2 rounded-xs">
+        <div className="bg-[#111722] border border-[#1E2736] p-12 text-center space-y-2 rounded-xs">
           <ShieldAlert className="w-8 h-8 text-[#9AA7B4] mx-auto" />
-          <div className="text-sm font-bold text-[#173C32]">No leakage alerts recorded</div>
-          <p className="text-xs text-[#68736D]">
+          <div className="text-sm font-bold text-[#C8A96E]">No leakage alerts recorded</div>
+          <p className="text-xs text-[#C4BCB0]">
             Click <strong>Run Leakage Scan</strong> to audit authorised Purchase Orders, Goods Receipts, and Supplier Invoices.
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-[#DDE2DB] rounded-xs overflow-x-auto">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-xs overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#EEF0EA] border-b border-[#DDE2DB] font-mono text-[10px] uppercase text-[#292F3D]">
+              <tr className="bg-[#161E2B] border-b border-[#1E2736] font-mono text-[10px] uppercase text-[#292F3D]">
                 <th className="p-3">Alert / Ref</th>
                 <th className="p-3">Classification</th>
                 <th className="p-3">Explanation</th>
@@ -177,14 +177,14 @@ export default function LeakageDetectorPage() {
               {alerts.map((a: any) => (
                 <tr key={a.id}>
                   <td className="p-3 font-mono align-top">
-                    <div className="font-bold text-[#173C32]">{a.alertCode}</div>
-                    <div className="text-[11px] text-[#68736D]">{a.transactionType}: {a.transactionRef}</div>
+                    <div className="font-bold text-[#C8A96E]">{a.alertCode}</div>
+                    <div className="text-[11px] text-[#C4BCB0]">{a.transactionType}: {a.transactionRef}</div>
                   </td>
                   <td className="p-3 align-top">
-                    <span className="px-2 py-0.5 bg-[#173C32] text-[#B59A70] font-mono text-[10px] rounded-xs block w-fit">
+                    <span className="px-2 py-0.5 bg-[#C8A96E] text-[#C8A96E] font-mono text-[10px] rounded-xs block w-fit">
                       {a.category.replace(/_/g, ' ')}
                     </span>
-                    <span className="text-[10px] font-mono text-[#68736D] mt-1 block">Severity: {a.severity}</span>
+                    <span className="text-[10px] font-mono text-[#C4BCB0] mt-1 block">Severity: {a.severity}</span>
                   </td>
                   <td className="p-3 max-w-md align-top text-[#292F3D]">{a.explanation}</td>
                   <td className="p-3 text-right font-mono font-bold tabular-nums align-top">
@@ -197,14 +197,14 @@ export default function LeakageDetectorPage() {
                         <button
                           type="button"
                           onClick={() => updateAlert(a.id, 'UNDER_INVESTIGATION')}
-                          className="px-2 py-1 bg-[#EEF0EA] text-[#173C32] text-[10px] font-semibold rounded-xs"
+                          className="px-2 py-1 bg-[#161E2B] text-[#C8A96E] text-[10px] font-semibold rounded-xs"
                         >
                           Investigate
                         </button>
                         <button
                           type="button"
                           onClick={() => updateAlert(a.id, 'RESOLVED')}
-                          className="px-2 py-1 bg-[#173C32] text-white text-[10px] font-semibold rounded-xs"
+                          className="px-2 py-1 bg-[#C8A96E] text-[#0A0E14] text-[10px] font-semibold rounded-xs"
                         >
                           Resolve
                         </button>

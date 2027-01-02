@@ -202,7 +202,7 @@ export default function AdminCoverageDashboardPage() {
         <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
           <span className="text-[10px] font-bold text-emerald-300 uppercase block">Verified Deeds</span>
           <span className="text-2xl font-bold text-emerald-300 mt-1 block">{aggregateStats.verifiedTransactions}</span>
-          <span className="text-[10px] text-emerald-600">Audit approved</span>
+          <span className="text-[10px] text-[#6EE7B7]">Audit approved</span>
         </div>
 
         <div className="p-4 bg-[#111722] border border-[#1E2736] shadow-xs">
@@ -377,7 +377,7 @@ export default function AdminCoverageDashboardPage() {
                   {/* Status Badge */}
                   {loc.valuationEligibility === 'VERIFIED_VALUATION_ELIGIBLE' ? (
                     <span className="px-3 py-1 bg-emerald-950/40 text-emerald-300 border border-emerald-700/50 text-xs font-mono font-bold flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#6EE7B7]" />
                       <span>VALUATION ELIGIBLE</span>
                     </span>
                   ) : loc.valuationEligibility === 'PRELIMINARY_CALIBRATION' ? (
@@ -453,7 +453,7 @@ export default function AdminCoverageDashboardPage() {
                 </span>
                 {loc.evidenceGaps.length === 0 ? (
                   <div className="p-2.5 bg-emerald-950/40 border border-emerald-700/50 text-xs text-emerald-300 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0" />
                     <span>All validation criteria fulfilled. This micro-market is certified for automated valuation calculation.</span>
                   </div>
                 ) : (

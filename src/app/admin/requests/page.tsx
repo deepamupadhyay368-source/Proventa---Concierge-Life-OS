@@ -157,7 +157,7 @@ export default async function AdminRequestsPage({
               name="q"
               defaultValue={searchParams?.q || ''}
               placeholder="Search by request ID (e.g. TSK-0001), intent, or customer..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#0A0E14] border border-[#1E2736] text-xs text-[#111820] placeholder-[#68736D] focus:bg-[#111722] focus:outline-hidden focus:border-[#C8A96E] transition-colors"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#0A0E14] border border-[#1E2736] text-xs text-[#111820] placeholder-[#8A8374] focus:bg-[#111722] focus:outline-hidden focus:border-[#C8A96E] transition-colors"
             />
           </div>
 

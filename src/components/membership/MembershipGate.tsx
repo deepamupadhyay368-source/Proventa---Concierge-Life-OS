@@ -108,7 +108,7 @@ export function MembershipGate({
               <div className="pt-4 mt-4 border-t border-[#1E2736] text-[11px] text-[#525F6C] space-y-1">
                 {p.benefits.slice(0, 3).map((b, idx) => (
                   <div key={idx} className="flex items-center gap-1.5">
-                    <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                    <Check className="w-3 h-3 text-[#6EE7B7] shrink-0" />
                     <span className="truncate">{b}</span>
                   </div>
                 ))}
@@ -121,7 +121,7 @@ export function MembershipGate({
       {/* CTA Footer */}
       <div className="pt-4 border-t border-[#1E2736] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs text-[#C4BCB0]">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <ShieldCheck className="w-4 h-4 text-[#6EE7B7] shrink-0" />
           <span>No commitment · Cancel or switch plans anytime</span>
         </div>
 

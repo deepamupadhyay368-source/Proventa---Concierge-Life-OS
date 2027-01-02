@@ -210,7 +210,7 @@ export default function AdminProvidersPage() {
                       'bg-[#161E2B] text-[#C4BCB0]'
                     }`}>
                       {gw.status === 'SANDBOX' && <Cpu className="h-3 w-3 text-amber-600" />}
-                      {gw.status === 'PRODUCTION_ACTIVE' && <CheckCircle2 className="h-3 w-3 text-emerald-600" />}
+                      {gw.status === 'PRODUCTION_ACTIVE' && <CheckCircle2 className="h-3 w-3 text-[#6EE7B7]" />}
                       {gw.status === 'NOT_CONNECTED' && <AlertCircle className="h-3 w-3 text-neutral-400" />}
                       <span>{gw.status}</span>
                     </span>

@@ -17,7 +17,7 @@ const CATEGORIES = [
 
 export default function WhatWeHandlePage() {
   return (
-    <div className="min-h-screen bg-white pt-16">
+    <div className="min-h-screen bg-[#111722] pt-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-20">
         <div className="mb-14">
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 mb-4">What Proventa handles</h1>
@@ -30,14 +30,14 @@ export default function WhatWeHandlePage() {
               <p className="text-neutral-500 mb-4 leading-relaxed">{cat.description}</p>
               <div className="flex flex-wrap gap-2">
                 {cat.examples.map((ex) => (
-                  <span key={ex} className="inline-flex px-3 py-1 bg-neutral-50 border border-neutral-100 rounded-full text-xs text-neutral-600 italic">&ldquo;{ex}&rdquo;</span>
+                  <span key={ex} className="inline-flex px-3 py-1 bg-[#0D131D] border border-neutral-100 rounded-full text-xs text-neutral-600 italic">&ldquo;{ex}&rdquo;</span>
                 ))}
               </div>
             </div>
           ))}
         </div>
         <div className="mt-14 text-center">
-          <Link href="/wave1" className="inline-flex items-center px-6 py-3 bg-[#173C32] text-white text-sm font-medium rounded-lg hover:bg-[#102B24] transition-colors">Join Wave 1</Link>
+          <Link href="/wave1" className="inline-flex items-center px-6 py-3 bg-[#C8A96E] text-[#0A0E14] text-sm font-medium rounded-lg hover:bg-[#D9BC84] transition-colors">Join Wave 1</Link>
         </div>
       </div>
     </div>

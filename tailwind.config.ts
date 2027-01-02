@@ -58,7 +58,7 @@ const config: Config = {
           info: 'var(--status-info)',
           'info-bg': 'var(--status-info-bg)',
         },
-        // @deprecated backward-compatible aliases mapped to Light Enterprise tokens
+        // @deprecated backward-compatible aliases mapped to Cinematic Luxury tokens
         institutional: {
           bg: 'var(--bg-subtle)',
           primary: 'var(--brand-navy)',
@@ -72,7 +72,7 @@ const config: Config = {
           danger: 'var(--status-danger)',
           muted: 'var(--bg-surface)',
         },
-        // @deprecated backward-compatible aliases mapped to Light Enterprise tokens
+        // @deprecated backward-compatible aliases mapped to Cinematic Luxury tokens
         proventa: {
           navy: 'var(--brand-navy)',
           ivory: 'var(--bg-subtle)',
@@ -83,7 +83,7 @@ const config: Config = {
           text: 'var(--text-primary)',
           muted: 'var(--text-secondary)',
         },
-        // @deprecated backward-compatible aliases mapped to Light Enterprise tokens
+        // @deprecated backward-compatible aliases mapped to Cinematic Luxury tokens
         arch: {
           bg: 'var(--bg-canvas)',
           secondary: 'var(--bg-subtle)',
@@ -95,7 +95,7 @@ const config: Config = {
           border: 'var(--border-default)',
           white: 'var(--bg-canvas)',
         },
-        // @deprecated backward-compatible aliases mapped to Light Enterprise tokens
+        // @deprecated backward-compatible aliases mapped to Cinematic Luxury tokens
         infra: {
           bg: 'var(--bg-canvas)',
           nav: 'var(--bg-canvas)',
@@ -151,9 +151,10 @@ const config: Config = {
         xs: '2px',
       },
       boxShadow: {
-        subtle: '0 1px 2px 0 rgba(15, 23, 42, 0.05)',
-        card: '0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
-        elevated: '0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04)',
+        subtle: '0 2px 8px 0 rgba(0, 0, 0, 0.35)',
+        card: '0 6px 20px -4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(30, 39, 54, 0.6)',
+        elevated: '0 14px 36px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(200, 169, 110, 0.18)',
+        'gold-glow': '0 8px 28px rgba(200, 169, 110, 0.24)',
       },
       animation: {
         'fade-in': 'fadeIn 0.35s ease-out',

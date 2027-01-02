@@ -172,7 +172,7 @@ export default function PrivacyRequestsPage() {
                     }`}
                   >
                     {statusMessage.type === 'success' ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#6EE7B7] shrink-0 mt-0.5" />
                     ) : (
                       <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                     )}

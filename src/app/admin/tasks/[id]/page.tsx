@@ -131,7 +131,7 @@ export default async function AdminTaskDetailPage({
           <div className="flex items-center gap-3">
             {task.externalTransactions && task.externalTransactions.length > 0 && (
               <div className="px-3 py-1.5 rounded-xl bg-[#111722] border border-[#1E2736] text-xs font-mono text-emerald-300 font-medium flex items-center gap-1.5 shadow-xs">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#6EE7B7]" />
                 <span>PNR: {task.externalTransactions[0]?.providerReference || 'Confirmed'}</span>
               </div>
             )}
@@ -367,7 +367,7 @@ export default async function AdminTaskDetailPage({
       <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between border-b border-[#1E2736] pb-4">
           <div className="flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-emerald-600" />
+            <Terminal className="w-4 h-4 text-[#6EE7B7]" />
             <h2 className="text-sm font-semibold text-[#111820]">
               Agent Trace Inspector (Masked Secrets)
             </h2>
