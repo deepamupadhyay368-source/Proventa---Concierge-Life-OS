@@ -109,27 +109,27 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col font-sans selection:bg-[#173C32] selection:text-white">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] flex flex-col font-sans selection:bg-[#C8A96E] selection:text-[#0A0E14]">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#DDE2DB] px-4 lg:px-8 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#111722] border-b border-[#1E2736] px-4 lg:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4 lg:gap-8">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#68736D] hover:text-[#263238] rounded-[3px] hover:bg-[#EEF0EA]"
+            className="lg:hidden p-2 text-[#C4BCB0] hover:text-[#F4EFE6] rounded-[3px] hover:bg-[#161E2B]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
           <Link href="/concierge" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-[3px] bg-[#173C32] flex items-center justify-center text-white font-bold text-sm">
+            <div className="w-8 h-8 rounded-[3px] bg-[#C8A96E] flex items-center justify-center text-[#0A0E14] font-bold text-sm">
               P
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-semibold tracking-[0.12em] text-sm text-[#173C32]">
+                <span className="font-semibold tracking-[0.12em] text-sm text-[#C8A96E]">
                   PROVENTA
                 </span>
-                <span className="text-[10px] uppercase tracking-widest font-mono bg-[#EEF0EA] text-[#68736D] border border-[#DDE2DB] px-1.5 py-0.5 rounded-[3px]">
+                <span className="text-[10px] uppercase tracking-widest font-mono bg-[#161E2B] text-[#C4BCB0] border border-[#1E2736] px-1.5 py-0.5 rounded-[3px]">
                   Operations OS
                 </span>
               </div>
@@ -137,10 +137,10 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
           </Link>
 
           {/* Shift status badge */}
-          <div className="hidden md:flex items-center gap-2 bg-[#F7F7F2] border border-[#DDE2DB] px-3 py-1 rounded-[3px] text-xs text-[#263238]">
+          <div className="hidden md:flex items-center gap-2 bg-[#0A0E14] border border-[#1E2736] px-3 py-1 rounded-[3px] text-xs text-[#F4EFE6]">
             <span className="inline-flex rounded-[1px] h-2 w-2 bg-[#28734D]"></span>
-            <span className="font-medium text-[#263238]">Live Shift (IST)</span>
-            <span className="text-[#68736D] font-mono text-[11px]">• 09:00 - 21:00</span>
+            <span className="font-medium text-[#F4EFE6]">Live Shift (IST)</span>
+            <span className="text-[#C4BCB0] font-mono text-[11px]">• 09:00 - 21:00</span>
           </div>
         </div>
 
@@ -158,17 +158,17 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
           )}
 
           {/* User badge */}
-          <div className="flex items-center gap-2 pl-2 border-l border-[#DDE2DB]">
+          <div className="flex items-center gap-2 pl-2 border-l border-[#1E2736]">
             <Link
               href="/concierge/profile"
-              className="flex items-center gap-2.5 p-1 rounded-[3px] hover:bg-[#EEF0EA] transition-colors"
+              className="flex items-center gap-2.5 p-1 rounded-[3px] hover:bg-[#161E2B] transition-colors"
             >
-              <div className="w-8 h-8 rounded-[3px] bg-[#173C32] text-white flex items-center justify-center text-xs font-semibold">
+              <div className="w-8 h-8 rounded-[3px] bg-[#C8A96E] text-[#0A0E14] flex items-center justify-center text-xs font-semibold">
                 {displayName.charAt(0).toUpperCase()}
               </div>
               <div className="hidden md:block text-left text-xs">
-                <div className="font-medium text-[#263238] leading-tight">{displayName}</div>
-                <div className="text-[10px] font-mono text-[#68736D]">{primaryRole.replace(/_/g, ' ')}</div>
+                <div className="font-medium text-[#F4EFE6] leading-tight">{displayName}</div>
+                <div className="text-[10px] font-mono text-[#C4BCB0]">{primaryRole.replace(/_/g, ' ')}</div>
               </div>
             </Link>
 
@@ -179,7 +179,7 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                 } catch {}
                 window.location.href = '/concierge/sign-in';
               }}
-              className="p-1.5 text-[#68736D] hover:text-[#B44343] hover:bg-[#EEF0EA] rounded-[3px] transition-colors cursor-pointer"
+              className="p-1.5 text-[#C4BCB0] hover:text-[#B44343] hover:bg-[#161E2B] rounded-[3px] transition-colors cursor-pointer"
               title="Sign Out of Concierge Desk"
             >
               <LogOut className="h-4 w-4" />
@@ -191,9 +191,9 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
       {/* Main Shell: Sidebar + Content */}
       <div className="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex flex-col w-64 bg-[#FFFFFF] border-r border-[#DDE2DB] p-4 space-y-6">
+        <aside className="hidden lg:flex flex-col w-64 bg-[#111722] border-r border-[#1E2736] p-4 space-y-6">
           <div className="space-y-1">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-[#68736D] px-3 pb-2">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#C4BCB0] px-3 pb-2">
               Operations Workspace
             </div>
             <nav className="space-y-1">
@@ -206,18 +206,18 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                     href={item.href}
                     className={`flex items-center justify-between px-3 py-2.5 rounded-[3px] text-xs font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#173C32] text-white font-semibold'
-                        : 'text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA]'
+                        ? 'bg-[#C8A96E] text-[#0A0E14] font-semibold'
+                        : 'text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#161E2B]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`h-4 w-4 ${isActive ? 'text-[#B59A70]' : 'text-[#68736D]'}`} />
+                      <Icon className={`h-4 w-4 ${isActive ? 'text-[#C8A96E]' : 'text-[#C4BCB0]'}`} />
                       <span>{item.name}</span>
                     </div>
                     {item.badge !== undefined && item.badge > 0 && (
                       <span
                         className={`text-[10px] font-mono px-2 py-0.5 rounded-[3px] border ${
-                          isActive ? 'bg-white/15 text-[#263238] border-white/25' : (item.badgeColor || 'bg-[#EEF0EA] text-[#263238] border-[#DDE2DB]')
+                          isActive ? 'bg-white/15 text-[#F4EFE6] border-white/25' : (item.badgeColor || 'bg-[#161E2B] text-[#F4EFE6] border-[#1E2736]')
                         }`}
                       >
                         {item.badge}
@@ -231,27 +231,27 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
 
           {/* Quick Filters / Shortcuts */}
           <div className="space-y-1">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-[#68736D] px-3 pb-2">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#C4BCB0] px-3 pb-2">
               Execution Shortcuts
             </div>
             <div className="space-y-1 text-xs">
               <Link
                 href="/concierge/tasks?filter=ready_to_execute"
-                className="flex items-center justify-between px-3 py-2 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] rounded-[3px] transition-colors"
+                className="flex items-center justify-between px-3 py-2 text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#161E2B] rounded-[3px] transition-colors"
               >
                 <span>Ready to Execute</span>
                 <span className="text-[10px] font-mono text-[#28734D]">Approved</span>
               </Link>
               <Link
                 href="/concierge/tasks?filter=waiting_provider"
-                className="flex items-center justify-between px-3 py-2 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] rounded-[3px] transition-colors"
+                className="flex items-center justify-between px-3 py-2 text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#161E2B] rounded-[3px] transition-colors"
               >
                 <span>Awaiting Provider</span>
-                <span className="text-[10px] font-mono text-[#173C32]">Pending</span>
+                <span className="text-[10px] font-mono text-[#C8A96E]">Pending</span>
               </Link>
               <Link
                 href="/concierge/tasks?filter=waiting_customer"
-                className="flex items-center justify-between px-3 py-2 text-[#68736D] hover:text-[#263238] hover:bg-[#EEF0EA] rounded-[3px] transition-colors"
+                className="flex items-center justify-between px-3 py-2 text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#161E2B] rounded-[3px] transition-colors"
               >
                 <span>Needs Member Info</span>
                 <span className="text-[10px] font-mono text-[#A66A20]">Action</span>
@@ -260,12 +260,12 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
           </div>
 
           {/* Zero-Fabrication Directive Card */}
-          <div className="mt-auto p-3.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-[4px] space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#173C32]">
-              <ShieldCheck className="h-4 w-4 text-[#B59A70]" />
+          <div className="mt-auto p-3.5 bg-[#0A0E14] border border-[#1E2736] rounded-[4px] space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#C8A96E]">
+              <ShieldCheck className="h-4 w-4 text-[#C8A96E]" />
               <span>Zero-Fabrication Policy</span>
             </div>
-            <p className="text-[11px] text-[#68736D] leading-relaxed">
+            <p className="text-[11px] text-[#C4BCB0] leading-relaxed">
               Every booking reference must be obtained directly from verified venue or service desks. Synthetic IDs are strictly prohibited.
             </p>
           </div>
@@ -273,7 +273,7 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
 
         {/* Mobile menu dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#FFFFFF] border-b border-[#DDE2DB] p-4 space-y-2">
+          <div className="lg:hidden bg-[#111722] border-b border-[#1E2736] p-4 space-y-2">
             {navigation.map((item) => {
               const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
               const Icon = item.icon;
@@ -283,7 +283,7 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between px-3 py-2 rounded-[3px] text-sm ${
-                    isActive ? 'bg-[#173C32] text-white font-semibold' : 'text-[#263238] hover:bg-[#EEF0EA]'
+                    isActive ? 'bg-[#C8A96E] text-[#0A0E14] font-semibold' : 'text-[#F4EFE6] hover:bg-[#161E2B]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -291,7 +291,7 @@ export default function ConciergePortalLayout({ children }: { children: React.Re
                     <span>{item.name}</span>
                   </div>
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className="text-xs font-mono px-2 py-0.5 rounded-[3px] bg-[#EEF0EA] text-[#263238]">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-[3px] bg-[#161E2B] text-[#F4EFE6]">
                       {item.badge}
                     </span>
                   )}

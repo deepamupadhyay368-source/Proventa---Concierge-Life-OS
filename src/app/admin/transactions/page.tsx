@@ -450,7 +450,7 @@ export default function AdminTransactionsEvidencePage() {
                         PENDING
                       </span>
                     ) : tx.verificationStatus === 'FLAGGED' ? (
-                      <span className="px-2 py-0.5 bg-orange-50 text-orange-800 border border-orange-300 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 bg-[#F59E0B]/10 text-orange-800 border border-orange-300 text-[10px] font-mono font-bold">
                         FLAGGED
                       </span>
                     ) : tx.verificationStatus === 'DUPLICATE' ? (

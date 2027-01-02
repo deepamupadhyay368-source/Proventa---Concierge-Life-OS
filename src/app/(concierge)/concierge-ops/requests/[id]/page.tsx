@@ -127,7 +127,7 @@ export default function ConciergeWorkspacePage() {
   };
 
   if (loading || !request) {
-    return <div className="p-12 text-center text-xs text-[#68736D]">Loading workspace...</div>;
+    return <div className="p-12 text-center text-xs text-[#C4BCB0]">Loading workspace...</div>;
   }
 
   const customer = request.customer;
@@ -136,20 +136,20 @@ export default function ConciergeWorkspacePage() {
   return (
     <div className="space-y-6 pb-12">
       {/* Top Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-neutral-200 p-4 rounded-xl shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#111722] border border-neutral-200 p-4 rounded-xl shadow-sm">
         <div className="flex items-center gap-3">
-          <Link href="/concierge-ops/queue" className="p-1.5 hover:bg-neutral-100 rounded-lg text-[#68736D]">
+          <Link href="/concierge-ops/queue" className="p-1.5 hover:bg-[#161E2B] rounded-lg text-[#C4BCB0]">
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base font-bold text-neutral-900">{customer?.user?.name || 'Customer'}</h1>
-              <span className="text-[11px] font-semibold px-2 py-0.5 bg-neutral-100 rounded-full">
+              <span className="text-[11px] font-semibold px-2 py-0.5 bg-[#161E2B] rounded-full">
                 {request.status.replace(/_/g, ' ')}
               </span>
-              <span className="text-xs text-[#68736D] number-mono">ID: {request.publicId}</span>
+              <span className="text-xs text-[#C4BCB0] number-mono">ID: {request.publicId}</span>
             </div>
-            <p className="text-xs text-[#68736D] line-clamp-1 mt-0.5">{request.rawInput}</p>
+            <p className="text-xs text-[#C4BCB0] line-clamp-1 mt-0.5">{request.rawInput}</p>
           </div>
         </div>
 
@@ -166,7 +166,7 @@ export default function ConciergeWorkspacePage() {
           {request.status !== 'CANCELLED' && (
             <button
               onClick={() => updateStatus('CANCELLED')}
-              className="px-3 py-1.5 border border-neutral-200 text-neutral-600 rounded-lg text-xs hover:bg-neutral-50"
+              className="px-3 py-1.5 border border-neutral-200 text-neutral-600 rounded-lg text-xs hover:bg-[#0D131D]"
             >
               Cancel
             </button>
@@ -178,8 +178,8 @@ export default function ConciergeWorkspacePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column (3 cols): Customer Profile, Preferences & AI Brief */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#68736D]">Customer Profile & Taste</h2>
+          <div className="bg-[#111722] border border-neutral-200 rounded-xl p-4 shadow-sm space-y-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#C4BCB0]">Customer Profile & Taste</h2>
             <div className="text-xs space-y-1">
               <p><strong className="text-neutral-700">Email:</strong> {customer?.user?.email}</p>
               <p><strong className="text-neutral-700">Location:</strong> {customer?.city || 'Cohort 1 Member'}</p>
@@ -187,13 +187,13 @@ export default function ConciergeWorkspacePage() {
             </div>
 
             <div className="pt-3 border-t border-neutral-100">
-              <span className="text-[11px] font-semibold text-[#68736D] block mb-2">Explicit Preferences ({preferences.length})</span>
+              <span className="text-[11px] font-semibold text-[#C4BCB0] block mb-2">Explicit Preferences ({preferences.length})</span>
               {preferences.length === 0 ? (
-                <p className="text-[11px] text-[#68736D]">No explicit preferences recorded yet.</p>
+                <p className="text-[11px] text-[#C4BCB0]">No explicit preferences recorded yet.</p>
               ) : (
                 <div className="space-y-1.5">
                   {preferences.map((p: any) => (
-                    <div key={p.id} className="p-2 bg-neutral-50 rounded text-[11px] border border-neutral-100">
+                    <div key={p.id} className="p-2 bg-[#0D131D] rounded text-[11px] border border-neutral-100">
                       <span className="font-semibold text-neutral-800 capitalize">{p.key}:</span>{' '}
                       <span className="text-neutral-600">{typeof p.value === 'object' ? JSON.stringify(p.value) : p.value}</span>
                     </div>
@@ -204,7 +204,7 @@ export default function ConciergeWorkspacePage() {
           </div>
 
           {/* AI Request Extraction */}
-          <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm space-y-2">
+          <div className="bg-[#111722] border border-neutral-200 rounded-xl p-4 shadow-sm space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-800">
               <Sparkles className="h-3.5 w-3.5" />
               <span>AI Intelligence Brief</span>
@@ -218,9 +218,9 @@ export default function ConciergeWorkspacePage() {
         </div>
 
         {/* Middle Column (5 cols): Live Conversation & Message Composer */}
-        <div className="lg:col-span-5 bg-white border border-neutral-200 rounded-xl p-4 shadow-sm flex flex-col justify-between min-h-[550px]">
+        <div className="lg:col-span-5 bg-[#111722] border border-neutral-200 rounded-xl p-4 shadow-sm flex flex-col justify-between min-h-[550px]">
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#68736D] mb-3">Customer Conversation Thread</h2>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#C4BCB0] mb-3">Customer Conversation Thread</h2>
             <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
               {messages.map((m) => {
                 const isConcierge = m.senderRole === 'CONCIERGE';
@@ -229,7 +229,7 @@ export default function ConciergeWorkspacePage() {
                 if (isSystem) {
                   return (
                     <div key={m.id} className="text-center my-2">
-                      <span className="text-[10px] bg-neutral-100 text-[#68736D] px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] bg-[#161E2B] text-[#C4BCB0] px-2 py-0.5 rounded-full">
                         {m.content}
                       </span>
                     </div>
@@ -238,10 +238,10 @@ export default function ConciergeWorkspacePage() {
 
                 return (
                   <div key={m.id} className={`flex flex-col ${isConcierge ? 'items-end' : 'items-start'}`}>
-                    <span className="text-[10px] text-[#68736D] mb-0.5 px-1">
+                    <span className="text-[10px] text-[#C4BCB0] mb-0.5 px-1">
                       {isConcierge ? 'You (Concierge)' : customer?.user?.name || 'Customer'} · {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
-                    <div className={`p-3 rounded-xl text-xs max-w-sm ${isConcierge ? 'bg-[#173C32] text-white' : 'bg-neutral-100 text-neutral-800'}`}>
+                    <div className={`p-3 rounded-xl text-xs max-w-sm ${isConcierge ? 'bg-[#C8A96E] text-[#0A0E14]' : 'bg-[#161E2B] text-neutral-800'}`}>
                       {m.content}
                     </div>
                   </div>
@@ -259,7 +259,7 @@ export default function ConciergeWorkspacePage() {
               placeholder="Type message to customer..."
               className="flex-1 px-3 py-2 border border-neutral-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-neutral-900"
             />
-            <button type="submit" className="p-2 bg-[#173C32] text-white rounded-lg hover:bg-[#EEF0EA]">
+            <button type="submit" className="p-2 bg-[#C8A96E] text-[#0A0E14] rounded-lg hover:bg-[#161E2B]">
               <Send className="h-3.5 w-3.5" />
             </button>
           </form>
@@ -268,7 +268,7 @@ export default function ConciergeWorkspacePage() {
         {/* Right Column (3 cols): Approval Builder, Booking Recorder & Private Notes */}
         <div className="lg:col-span-3 space-y-4">
           {/* Send Proposal (Approval Card) */}
-          <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm space-y-3">
+          <div className="bg-[#111722] border border-neutral-200 rounded-xl p-4 shadow-sm space-y-3">
             <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 uppercase">
               <ShieldCheck className="h-3.5 w-3.5 text-amber-600" />
               <span>Send Approval Card</span>
@@ -291,7 +291,7 @@ export default function ConciergeWorkspacePage() {
               />
               <button
                 type="submit"
-                className="w-full py-1.5 bg-[#173C32] text-white rounded text-xs font-medium hover:bg-[#EEF0EA]"
+                className="w-full py-1.5 bg-[#C8A96E] text-[#0A0E14] rounded text-xs font-medium hover:bg-[#161E2B]"
               >
                 Send to Customer for Approval
               </button>
@@ -299,7 +299,7 @@ export default function ConciergeWorkspacePage() {
           </div>
 
           {/* Record Booking Confirmation */}
-          <div className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm space-y-3">
+          <div className="bg-[#111722] border border-neutral-200 rounded-xl p-4 shadow-sm space-y-3">
             <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 uppercase">
               <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
               <span>Record Booking</span>
@@ -330,16 +330,16 @@ export default function ConciergeWorkspacePage() {
           </div>
 
           {/* Internal Private Notes (NEVER customer-visible) */}
-          <div className="bg-amber-50/50 border border-amber-200 rounded-xl p-4 shadow-sm space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 uppercase">
-              <Lock className="h-3.5 w-3.5 text-amber-700" />
+          <div className="bg-[#F59E0B]/10 border border-[#FCD34D]/30 rounded-xl p-4 shadow-sm space-y-3">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#FCD34D] uppercase">
+              <Lock className="h-3.5 w-3.5 text-[#FCD34D]" />
               <span>Internal Concierge Notes</span>
             </div>
             <div className="space-y-1.5 max-h-32 overflow-y-auto pr-1">
               {notes.map((n) => (
-                <div key={n.id} className="p-2 bg-white rounded border border-amber-200/60 text-[11px] text-neutral-700">
+                <div key={n.id} className="p-2 bg-[#111722] rounded border border-[#FCD34D]/30/60 text-[11px] text-neutral-700">
                   <p>{n.content}</p>
-                  <span className="text-[9px] text-[#68736D] block mt-1">
+                  <span className="text-[9px] text-[#C4BCB0] block mt-1">
                     {n.author?.name} · {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export default function ConciergeWorkspacePage() {
                 placeholder="Add private note..."
                 value={newNote}
                 onChange={(e) => setNewNote(e.target.value)}
-                className="flex-1 px-2.5 py-1.5 border border-amber-300 rounded text-xs bg-white focus:outline-none"
+                className="flex-1 px-2.5 py-1.5 border border-amber-300 rounded text-xs bg-[#111722] focus:outline-none"
               />
               <button type="submit" className="px-3 py-1.5 bg-amber-800 text-white rounded text-xs font-medium">
                 Save

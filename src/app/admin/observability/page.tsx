@@ -43,7 +43,7 @@ export default async function AdminObservabilityPage() {
         <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-4 shadow-sm">
           <div className="flex items-center justify-between text-neutral-400 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Task Completion Rate</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-[#6EE7B7]" />
           </div>
           <p className="text-3xl font-bold text-[#F4EFE6]">{completionRate}%</p>
           <p className="text-xs text-neutral-400 mt-1">{confirmedTasks} of {totalTasks} tasks confirmed</p>

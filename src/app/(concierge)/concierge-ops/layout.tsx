@@ -9,13 +9,13 @@ export default function ConciergeOpsLayout({ children }: { children: React.React
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] flex flex-col font-sans">
       {/* Concierge Ops Top Bar */}
-      <header className="bg-[#FFFFFF] text-[#263238] px-4 sm:px-6 h-14 flex items-center justify-between border-b border-[#DDE2DB]">
+      <header className="bg-[#111722] text-[#F4EFE6] px-4 sm:px-6 h-14 flex items-center justify-between border-b border-[#1E2736]">
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="flex items-center gap-2">
-            <span className="font-semibold tracking-tight text-[#173C32] text-base">PROVENTA Operations</span>
-            <span className="text-[10px] bg-[#EEF0EA] text-[#68736D] border border-[#DDE2DB] px-2 py-0.5 rounded-[3px] font-mono">
+            <span className="font-semibold tracking-tight text-[#C8A96E] text-base">PROVENTA Operations</span>
+            <span className="text-[10px] bg-[#161E2B] text-[#C4BCB0] border border-[#1E2736] px-2 py-0.5 rounded-[3px] font-mono">
               Operations Hub
             </span>
           </div>
@@ -23,7 +23,7 @@ export default function ConciergeOpsLayout({ children }: { children: React.React
           <nav className="hidden md:flex items-center gap-2 text-xs">
             <Link
               href="/concierge"
-              className="px-3 py-1.5 rounded-[3px] font-semibold bg-[#173C32] text-white hover:bg-[#102B24] transition-colors"
+              className="px-3 py-1.5 rounded-[3px] font-semibold bg-[#C8A96E] text-[#0A0E14] hover:bg-[#D9BC84] transition-colors"
             >
               Advisory Portal
             </Link>
@@ -31,8 +31,8 @@ export default function ConciergeOpsLayout({ children }: { children: React.React
               href="/concierge-ops/queue"
               className={`px-3 py-1.5 rounded-[3px] font-medium transition-colors ${
                 pathname.startsWith('/concierge-ops/queue')
-                  ? 'bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]'
-                  : 'text-[#68736D] hover:text-[#263238]'
+                  ? 'bg-[#161E2B] text-[#C8A96E] border border-[#1E2736]'
+                  : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
               }`}
             >
               Legacy Queue
@@ -41,15 +41,15 @@ export default function ConciergeOpsLayout({ children }: { children: React.React
               href="/concierge-ops/agents"
               className={`px-3 py-1.5 rounded-[3px] font-medium transition-colors ${
                 pathname.startsWith('/concierge-ops/agents')
-                  ? 'bg-[#EEF0EA] text-[#173C32] border border-[#DDE2DB]'
-                  : 'text-[#68736D] hover:text-[#263238]'
+                  ? 'bg-[#161E2B] text-[#C8A96E] border border-[#1E2736]'
+                  : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
               }`}
             >
               Intelligence Agents
             </Link>
             <Link
               href="/admin/overview"
-              className="px-3 py-1.5 rounded-[3px] font-medium text-[#68736D] hover:text-[#263238] transition-colors"
+              className="px-3 py-1.5 rounded-[3px] font-medium text-[#C4BCB0] hover:text-[#F4EFE6] transition-colors"
             >
               Admin Panel
             </Link>
@@ -64,7 +64,7 @@ export default function ConciergeOpsLayout({ children }: { children: React.React
 
           <Link
             href="/dashboard"
-            className="flex items-center gap-1 text-[#68736D] hover:text-[#173C32] transition-colors"
+            className="flex items-center gap-1 text-[#C4BCB0] hover:text-[#C8A96E] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Member View</span>
@@ -72,7 +72,7 @@ export default function ConciergeOpsLayout({ children }: { children: React.React
 
           <button
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="text-[#68736D] hover:text-[#B44343]"
+            className="text-[#C4BCB0] hover:text-[#B44343]"
             title="Sign out"
           >
             <LogOut className="h-4 w-4" />

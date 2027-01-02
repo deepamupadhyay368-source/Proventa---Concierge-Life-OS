@@ -35,14 +35,14 @@ export default function MarketplaceGuidelinesPage() {
             </h2>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
                 <span>
                   Businesses must provide accurate legal or trade names, operating
                   locations, categories, and service areas.
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
                 <span>
                   Registration alone sets a profile to{' '}
                   <strong className="text-foreground">Self-Reported</strong>. Higher
@@ -53,7 +53,7 @@ export default function MarketplaceGuidelinesPage() {
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
                 <span>
                   Impersonating another company, trademark, or government authority
                   results in immediate profile suspension.
@@ -68,7 +68,7 @@ export default function MarketplaceGuidelinesPage() {
             </h2>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
                 <span>
                   Clearly state whether a price is a{' '}
                   <strong className="text-foreground">Fixed Price</strong>,{' '}
@@ -78,7 +78,7 @@ export default function MarketplaceGuidelinesPage() {
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
                 <span>
                   Do not list illegal, counterfeit, hazardous, or prohibited goods or
                   services under Indian law.
@@ -93,14 +93,14 @@ export default function MarketplaceGuidelinesPage() {
             </h2>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
                 <span>
                   Customers should post genuine product or service requirements with
                   clear specifications and locations.
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
                 <span>
                   Businesses must submit relevant, good-faith quotations with honest
                   delivery timelines, validity periods, and exclusions.

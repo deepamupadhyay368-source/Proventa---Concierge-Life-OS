@@ -109,21 +109,21 @@ export default function CustomerSecurityPage() {
 
         {/* Notifications */}
         {success && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-3 text-xs text-emerald-800">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="p-4 bg-[#10B981]/10 border border-[#6EE7B7]/30 rounded-xl flex items-start gap-3 text-xs text-[#6EE7B7]">
+            <CheckCircle2 className="h-4 w-4 text-[#6EE7B7] shrink-0 mt-0.5" />
             <div className="leading-relaxed">{success}</div>
           </div>
         )}
 
         {error && (
-          <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-xs text-red-800">
+          <div className="p-4 bg-[#EF4444]/10 border border-[#FCA5A5]/30 rounded-xl flex items-start gap-3 text-xs text-[#FCA5A5]">
             <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
             <div className="leading-relaxed">{error}</div>
           </div>
         )}
 
         {/* Proventa Authentication Key Card */}
-        <div className="bg-white border border-[#ded7cc] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="bg-[#111722] border border-[#ded7cc] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ded7cc]/60 pb-6">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -136,7 +136,7 @@ export default function CustomerSecurityPage() {
                 Your Authentication Key protects your Proventa identity and is required whenever you sign in.
               </p>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold rounded-full self-start sm:self-auto">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#10B981]/10 border border-[#6EE7B7]/30 text-[#6EE7B7] text-xs font-semibold rounded-full self-start sm:self-auto">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               Active
             </div>
@@ -183,7 +183,7 @@ export default function CustomerSecurityPage() {
 
         {/* Change Key Modal / Expandable Form */}
         {showChangeModal && (
-          <div className="bg-white border border-[#ded7cc] rounded-2xl p-6 shadow-md space-y-5 animate-in fade-in duration-200">
+          <div className="bg-[#111722] border border-[#ded7cc] rounded-2xl p-6 shadow-md space-y-5 animate-in fade-in duration-200">
             <div className="flex items-center justify-between border-b border-[#ded7cc]/60 pb-3">
               <h3 className="text-sm font-bold uppercase tracking-wider text-[#141312]">
                 Update Authentication Key

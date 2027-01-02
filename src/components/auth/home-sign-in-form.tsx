@@ -195,7 +195,7 @@ export function HomeSignInForm({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@domain.com"
               required
-              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
+              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E]"
             />
           </div>
         </div>
@@ -221,7 +221,7 @@ export function HomeSignInForm({
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
+                className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E]"
               />
             </div>
           </div>
@@ -247,7 +247,7 @@ export function HomeSignInForm({
                 onChange={(e) => setPassKey(e.target.value)}
                 placeholder="XXXX-XXXX-XXXX"
                 required
-                className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs font-mono text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
+                className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs font-mono text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E]"
               />
             </div>
           </div>

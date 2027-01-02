@@ -52,7 +52,7 @@ export function ClientStatusAction({
       >
         {isSuspended ? (
           <>
-            <UserCheck className="w-3 h-3 text-emerald-600" />
+            <UserCheck className="w-3 h-3 text-[#6EE7B7]" />
             <span>Reactivate</span>
           </>
         ) : (

@@ -32,7 +32,7 @@ export default function ProfileSettingsPage() {
 
       {saved && (
         <div className="p-3 bg-emerald-950/40 border border-emerald-700/50 text-xs text-emerald-300 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 text-[#6EE7B7]" />
           <span>Profile changes saved successfully.</span>
         </div>
       )}

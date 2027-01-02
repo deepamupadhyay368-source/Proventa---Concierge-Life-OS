@@ -363,7 +363,7 @@ export default async function AdminCustomerDetailPage({
       {/* DPDP Consent Audit Trail */}
       <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-6 shadow-xs space-y-3">
         <h2 className="text-sm font-semibold text-[#111820] flex items-center gap-2 pb-3 border-b border-[#1E2736]">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <ShieldCheck className="w-4 h-4 text-[#6EE7B7]" />
           <span>DPDP Act 2023 Consent Audit Record</span>
         </h2>
 

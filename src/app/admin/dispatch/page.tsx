@@ -194,7 +194,7 @@ export default function AdminDispatchPage() {
                         <div className="space-y-1 pt-1 text-[11px] text-[#C4BCB0]">
                           {rec.reasons.map((r, i) => (
                             <div key={i} className="flex items-start gap-1">
-                              <span className="text-emerald-600">✓</span>
+                              <span className="text-[#6EE7B7]">✓</span>
                               <span>{r}</span>
                             </div>
                           ))}

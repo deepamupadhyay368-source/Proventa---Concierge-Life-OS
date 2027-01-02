@@ -90,7 +90,7 @@ function AdminLoginForm() {
                 placeholder="admin@proventa.dev"
                 required
                 autoComplete="username"
-                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E] font-mono"
+                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E] font-mono"
               />
               <Mail className="w-4 h-4 text-[#C4BCB0] absolute left-3.5 top-3" />
             </div>
@@ -110,7 +110,7 @@ function AdminLoginForm() {
                 placeholder="••••••••••••"
                 required
                 autoComplete="current-password"
-                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E] font-mono"
+                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E] font-mono"
               />
               <Lock className="w-4 h-4 text-[#C4BCB0] absolute left-3.5 top-3" />
             </div>
@@ -129,7 +129,7 @@ function AdminLoginForm() {
                 onChange={(e) => setAuthenticationKey(e.target.value)}
                 placeholder="Optional authentication key"
                 autoComplete="off"
-                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E] font-mono"
+                className="w-full h-10 bg-[#111722] border border-[#1E2736] rounded-[3px] px-4 py-2.5 pl-10 text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E] font-mono"
               />
               <KeyRound className="w-4 h-4 text-[#C8A96E] absolute left-3.5 top-3" />
             </div>

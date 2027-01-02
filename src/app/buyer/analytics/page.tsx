@@ -27,55 +27,55 @@ export default function BuyerAnalyticsPage() {
       subtitle="Live metrics computed strictly from authorised database records. Potential quotation savings and verified realised savings are separated by audit policy."
     >
       {loading ? (
-        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
+        <div className="bg-[#111722] border border-[#1E2736] p-10 text-center text-xs text-[#C4BCB0]">
           Computing procurement intelligence metrics...
         </div>
       ) : !stats ? (
-        <div className="bg-white border border-[#DDE2DB] p-10 text-center text-xs text-[#68736D]">
+        <div className="bg-[#111722] border border-[#1E2736] p-10 text-center text-xs text-[#C4BCB0]">
           Sign in with an authorised buyer account to view organisation procurement analytics.
         </div>
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-              <div className="text-[10px] font-mono uppercase text-[#68736D]">Actual Procurement Expenditure</div>
-              <div className="text-2xl font-bold text-[#173C32] font-mono tabular-nums mt-1">
+            <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+              <div className="text-[10px] font-mono uppercase text-[#C4BCB0]">Actual Procurement Expenditure</div>
+              <div className="text-2xl font-bold text-[#C8A96E] font-mono tabular-nums mt-1">
                 {stats.totalExpenditureFormatted}
               </div>
-              <div className="text-[11px] text-[#68736D] mt-1">{stats.activePurchaseOrdersCount} Purchase Orders</div>
+              <div className="text-[11px] text-[#C4BCB0] mt-1">{stats.activePurchaseOrdersCount} Purchase Orders</div>
             </div>
 
-            <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-              <div className="text-[10px] font-mono uppercase text-[#173C32]">Verified Realised Savings</div>
-              <div className="text-2xl font-bold text-[#173C32] font-mono tabular-nums mt-1">
+            <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+              <div className="text-[10px] font-mono uppercase text-[#C8A96E]">Verified Realised Savings</div>
+              <div className="text-2xl font-bold text-[#C8A96E] font-mono tabular-nums mt-1">
                 {stats.realisedSavingsFormatted}
               </div>
-              <div className="text-[11px] text-[#68736D] mt-1">Linked to approved PO + GRN/Invoice</div>
+              <div className="text-[11px] text-[#C4BCB0] mt-1">Linked to approved PO + GRN/Invoice</div>
             </div>
 
-            <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-              <div className="text-[10px] font-mono uppercase text-[#B59A70]">Potential Savings (Unverified)</div>
-              <div className="text-2xl font-bold text-[#173C32] font-mono tabular-nums mt-1">
+            <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+              <div className="text-[10px] font-mono uppercase text-[#C8A96E]">Potential Savings (Unverified)</div>
+              <div className="text-2xl font-bold text-[#C8A96E] font-mono tabular-nums mt-1">
                 {stats.potentialSavingsFormatted}
               </div>
-              <div className="text-[11px] text-[#68736D] mt-1">Quotation vs. baseline (not yet executed)</div>
+              <div className="text-[11px] text-[#C4BCB0] mt-1">Quotation vs. baseline (not yet executed)</div>
             </div>
 
-            <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs">
-              <div className="text-[10px] font-mono uppercase text-[#68736D]">Active Operational Pipeline</div>
-              <div className="text-2xl font-bold text-[#173C32] font-mono tabular-nums mt-1">
+            <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs">
+              <div className="text-[10px] font-mono uppercase text-[#C4BCB0]">Active Operational Pipeline</div>
+              <div className="text-2xl font-bold text-[#C8A96E] font-mono tabular-nums mt-1">
                 {stats.activeRfqsCount} RFQs
               </div>
-              <div className="text-[11px] text-[#68736D] mt-1">
+              <div className="text-[11px] text-[#C4BCB0] mt-1">
                 {stats.pendingApprovalsCount} pending approvals &bull; {stats.delayedDeliveriesCount} delayed
               </div>
             </div>
           </div>
 
-          <div className="bg-white border border-[#DDE2DB] p-5 rounded-xs flex items-start gap-3 text-xs text-[#292F3D]">
-            <ShieldCheck className="w-4 h-4 text-[#173C32] shrink-0 mt-0.5" />
+          <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-xs flex items-start gap-3 text-xs text-[#292F3D]">
+            <ShieldCheck className="w-4 h-4 text-[#C8A96E] shrink-0 mt-0.5" />
             <div>
-              <strong className="text-[#173C32]">Savings Integrity Disclosure:</strong> {stats.dataIntegrityNote}
+              <strong className="text-[#C8A96E]">Savings Integrity Disclosure:</strong> {stats.dataIntegrityNote}
             </div>
           </div>
         </>

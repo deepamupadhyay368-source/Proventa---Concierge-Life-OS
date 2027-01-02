@@ -119,7 +119,7 @@ export default function AdminLegalDashboardPage() {
           <p className="text-2xl font-bold text-[#F4EFE6]">
             {data?.metrics?.totalAcceptances ?? (loading ? '—' : '0')}
           </p>
-          <p className="text-[11px] text-emerald-600 flex items-center gap-1 pt-1">
+          <p className="text-[11px] text-[#6EE7B7] flex items-center gap-1 pt-1">
             <CheckCircle2 className="w-3 h-3" />
             <span>Verified Consent Records</span>
           </p>

@@ -134,19 +134,19 @@ export default function BuyerSupplierDiscoveryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] font-sans py-8">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] font-sans py-8">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E2736] pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#173C32] font-bold uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#C8A96E] font-bold uppercase tracking-wider mb-1">
               <Building2 className="w-3.5 h-3.5" />
               <span>BUYER PROCUREMENT DESK &bull; SUPPLIER INTELLIGENCE</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#263238] font-heading">
+            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#F4EFE6] font-heading">
               Supplier Intelligence & Discovery Engine
             </h1>
-            <p className="text-xs text-[#68736D] mt-1">
+            <p className="text-xs text-[#C4BCB0] mt-1">
               Discover verified industrial manufacturers, stockists, and distributors across Gujarat & Western India corridors.
             </p>
           </div>
@@ -154,13 +154,13 @@ export default function BuyerSupplierDiscoveryPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/buyer/dashboard"
-              className="px-4 py-2 bg-[#F7F7F2] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-xs font-mono font-bold uppercase tracking-wider text-[#263238] rounded-sm transition-colors"
+              className="px-4 py-2 bg-[#0A0E14] hover:bg-[#161E2B] border border-[#1E2736] text-xs font-mono font-bold uppercase tracking-wider text-[#F4EFE6] rounded-sm transition-colors"
             >
               Buyer Dashboard
             </Link>
             <Link
               href="/rfq/new"
-              className="px-4 py-2 bg-[#173C32] hover:bg-[#102B24] text-xs font-mono font-bold uppercase tracking-wider text-[#FFFFFF] rounded-sm transition-colors flex items-center gap-1.5 shadow-sm"
+              className="px-4 py-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-xs font-mono font-bold uppercase tracking-wider text-[#0A0E14] rounded-sm transition-colors flex items-center gap-1.5 shadow-sm"
             >
               <span>Create RFQ</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -169,20 +169,20 @@ export default function BuyerSupplierDiscoveryPage() {
         </div>
 
         {/* Global Search Input */}
-        <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-4 rounded-sm shadow-sm">
+        <div className="bg-[#111722] border border-[#1E2736] p-4 rounded-sm shadow-sm">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#173C32] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#C8A96E] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by material (e.g. TMT 550D, RMC M40, 53 Grade Cement), brand (Tata Tiscon, UltraTech), or supplier name..."
-              className="w-full bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs pl-10 pr-4 py-3 rounded-sm outline-none focus:border-[#173C32] font-mono"
+              className="w-full bg-[#161E2B] border border-[#1E2736] text-[#F4EFE6] text-xs pl-10 pr-4 py-3 rounded-sm outline-none focus:border-[#C8A96E]/55 font-mono"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-[#68736D] hover:text-[#263238]"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-[#C4BCB0] hover:text-[#F4EFE6]"
               >
                 ✕
               </button>
@@ -193,16 +193,16 @@ export default function BuyerSupplierDiscoveryPage() {
         {/* Layout: Filter Sidebar + Supplier Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
           {/* Filters Sidebar */}
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-5 rounded-sm space-y-6 shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
-              <span className="text-xs font-mono font-bold text-[#263238] uppercase flex items-center gap-2">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#173C32]" />
+          <div className="bg-[#111722] border border-[#1E2736] p-5 rounded-sm space-y-6 shadow-sm">
+            <div className="flex items-center justify-between border-b border-[#1E2736] pb-3">
+              <span className="text-xs font-mono font-bold text-[#F4EFE6] uppercase flex items-center gap-2">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#C8A96E]" />
                 <span>Filters & Criteria</span>
               </span>
               {(selectedCategory || selectedBrand || selectedDistrict || selectedType || gstVerifiedOnly || proventaVerifiedOnly || panIndiaOnly) && (
                 <button
                   onClick={clearAllFilters}
-                  className="text-[11px] font-mono text-[#173C32] hover:underline"
+                  className="text-[11px] font-mono text-[#C8A96E] hover:underline"
                 >
                   Reset All
                 </button>
@@ -211,33 +211,33 @@ export default function BuyerSupplierDiscoveryPage() {
 
             {/* Verification Toggles */}
             <div className="space-y-2">
-              <span className="text-[11px] font-mono text-[#68736D] uppercase font-bold block">
+              <span className="text-[11px] font-mono text-[#C4BCB0] uppercase font-bold block">
                 Verification Credentials
               </span>
-              <label className="flex items-center gap-2 text-xs text-[#263238] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#F4EFE6] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={gstVerifiedOnly}
                   onChange={(e) => setGstVerifiedOnly(e.target.checked)}
-                  className="rounded bg-[#EEF0EA] border-[#DDE2DB] text-[#173C32] focus:ring-0"
+                  className="rounded bg-[#161E2B] border-[#1E2736] text-[#C8A96E] focus:ring-0"
                 />
                 <span>GST Verified Only</span>
               </label>
-              <label className="flex items-center gap-2 text-xs text-[#263238] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#F4EFE6] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={proventaVerifiedOnly}
                   onChange={(e) => setProventaVerifiedOnly(e.target.checked)}
-                  className="rounded bg-[#EEF0EA] border-[#DDE2DB] text-[#173C32] focus:ring-0"
+                  className="rounded bg-[#161E2B] border-[#1E2736] text-[#C8A96E] focus:ring-0"
                 />
                 <span>PROVENTA Verified Enterprise</span>
               </label>
-              <label className="flex items-center gap-2 text-xs text-[#263238] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#F4EFE6] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={panIndiaOnly}
                   onChange={(e) => setPanIndiaOnly(e.target.checked)}
-                  className="rounded bg-[#EEF0EA] border-[#DDE2DB] text-[#173C32] focus:ring-0"
+                  className="rounded bg-[#161E2B] border-[#1E2736] text-[#C8A96E] focus:ring-0"
                 />
                 <span>Pan-India Delivery Capability</span>
               </label>
@@ -245,13 +245,13 @@ export default function BuyerSupplierDiscoveryPage() {
 
             {/* Operating Categories */}
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono text-[#68736D] uppercase font-bold block">
+              <span className="text-[11px] font-mono text-[#C4BCB0] uppercase font-bold block">
                 Material Category
               </span>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs p-2 rounded-sm outline-none focus:border-[#173C32]"
+                className="w-full bg-[#161E2B] border border-[#1E2736] text-[#F4EFE6] text-xs p-2 rounded-sm outline-none focus:border-[#C8A96E]/55"
               >
                 <option value="">All Categories (10 Divisions)</option>
                 <option value="steel-metals">Steel & Metals</option>
@@ -269,13 +269,13 @@ export default function BuyerSupplierDiscoveryPage() {
 
             {/* Location / District */}
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono text-[#68736D] uppercase font-bold block">
+              <span className="text-[11px] font-mono text-[#C4BCB0] uppercase font-bold block">
                 Warehouse / Delivery District
               </span>
               <select
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
-                className="w-full bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs p-2 rounded-sm outline-none focus:border-[#173C32]"
+                className="w-full bg-[#161E2B] border border-[#1E2736] text-[#F4EFE6] text-xs p-2 rounded-sm outline-none focus:border-[#C8A96E]/55"
               >
                 <option value="">All Hubs & Districts</option>
                 <optgroup label="Priority Regional Hubs">
@@ -301,13 +301,13 @@ export default function BuyerSupplierDiscoveryPage() {
 
             {/* Supplier Type */}
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono text-[#68736D] uppercase font-bold block">
+              <span className="text-[11px] font-mono text-[#C4BCB0] uppercase font-bold block">
                 Supplier Classification
               </span>
               <select
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
-                className="w-full bg-[#EEF0EA] border border-[#DDE2DB] text-[#263238] text-xs p-2 rounded-sm outline-none focus:border-[#173C32]"
+                className="w-full bg-[#161E2B] border border-[#1E2736] text-[#F4EFE6] text-xs p-2 rounded-sm outline-none focus:border-[#C8A96E]/55"
               >
                 <option value="">All Classifications</option>
                 <option value="Manufacturer">Manufacturer</option>
@@ -322,14 +322,14 @@ export default function BuyerSupplierDiscoveryPage() {
 
           {/* Suppliers Results List */}
           <div className="lg:col-span-3 space-y-4">
-            <div className="flex items-center justify-between text-xs font-mono text-[#68736D] px-1">
+            <div className="flex items-center justify-between text-xs font-mono text-[#C4BCB0] px-1">
               <span>
-                Found <strong className="text-[#263238]">{totalCount}</strong> verified supplier profiles matching parameters
+                Found <strong className="text-[#F4EFE6]">{totalCount}</strong> verified supplier profiles matching parameters
               </span>
               {comparedSuppliers.length > 0 && (
                 <button
                   onClick={() => setComparisonModalOpen(true)}
-                  className="px-3 py-1 bg-[#EEF0EA] border border-[#173C32] text-[#173C32] font-bold rounded-sm flex items-center gap-1.5"
+                  className="px-3 py-1 bg-[#161E2B] border border-[#C8A96E]/55 text-[#C8A96E] font-bold rounded-sm flex items-center gap-1.5"
                 >
                   <Scale className="w-3 h-3" />
                   <span>Compare ({comparedSuppliers.length}/3)</span>
@@ -338,21 +338,21 @@ export default function BuyerSupplierDiscoveryPage() {
             </div>
 
             {loading ? (
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-12 text-center text-xs font-mono text-[#68736D] rounded-sm">
+              <div className="bg-[#111722] border border-[#1E2736] p-12 text-center text-xs font-mono text-[#C4BCB0] rounded-sm">
                 Searching intelligence directory...
               </div>
             ) : suppliers.length === 0 ? (
-              <div className="bg-[#FFFFFF] border border-[#DDE2DB] p-12 text-center space-y-3 rounded-sm">
-                <Building2 className="w-8 h-8 text-[#173C32] mx-auto" />
-                <h3 className="font-heading font-black text-base uppercase tracking-tight text-[#263238]">
+              <div className="bg-[#111722] border border-[#1E2736] p-12 text-center space-y-3 rounded-sm">
+                <Building2 className="w-8 h-8 text-[#C8A96E] mx-auto" />
+                <h3 className="font-heading font-black text-base uppercase tracking-tight text-[#F4EFE6]">
                   No matching suppliers found
                 </h3>
-                <p className="text-xs text-[#68736D] max-w-sm mx-auto">
+                <p className="text-xs text-[#C4BCB0] max-w-sm mx-auto">
                   Try broadening your search keywords, clearing location filters, or resetting brand preferences.
                 </p>
                 <button
                   onClick={clearAllFilters}
-                  className="px-4 py-2 bg-[#F7F7F2] hover:bg-[#EEF0EA] text-xs font-mono uppercase font-bold text-[#263238] border border-[#DDE2DB] rounded-sm"
+                  className="px-4 py-2 bg-[#0A0E14] hover:bg-[#161E2B] text-xs font-mono uppercase font-bold text-[#F4EFE6] border border-[#1E2736] rounded-sm"
                 >
                   Clear Filters
                 </button>
@@ -366,12 +366,12 @@ export default function BuyerSupplierDiscoveryPage() {
                   return (
                     <div
                       key={s.id}
-                      className="bg-[#FFFFFF] border border-[#DDE2DB] hover:border-[#173C32] transition-colors p-6 rounded-sm space-y-5 shadow-sm"
+                      className="bg-[#111722] border border-[#1E2736] hover:border-[#C8A96E]/55 transition-colors p-6 rounded-sm space-y-5 shadow-sm"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                         <div className="space-y-2">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[10px] font-bold text-[#173C32] uppercase px-2 py-0.5 bg-[#EEF0EA] border border-[#DDE2DB] rounded-sm">
+                            <span className="font-mono text-[10px] font-bold text-[#C8A96E] uppercase px-2 py-0.5 bg-[#161E2B] border border-[#1E2736] rounded-sm">
                               {s.supplierType}
                             </span>
                             {s.isGstVerified && (
@@ -381,7 +381,7 @@ export default function BuyerSupplierDiscoveryPage() {
                               </span>
                             )}
                             {s.verificationBadge === 'PREMIUM_VERIFIED' && (
-                              <span className="font-mono text-[10px] font-bold text-[#173C32] uppercase px-2 py-0.5 bg-[#EEF0EA] border border-[#173C32] rounded-sm">
+                              <span className="font-mono text-[10px] font-bold text-[#C8A96E] uppercase px-2 py-0.5 bg-[#161E2B] border border-[#C8A96E]/55 rounded-sm">
                                 PROVENTA Verified
                               </span>
                             )}
@@ -390,7 +390,7 @@ export default function BuyerSupplierDiscoveryPage() {
                           <div>
                             <Link
                               href={`/suppliers/${s.slug}`}
-                              className="font-heading font-black text-xl text-[#263238] hover:text-[#173C32] transition-colors uppercase tracking-tight"
+                              className="font-heading font-black text-xl text-[#F4EFE6] hover:text-[#C8A96E] transition-colors uppercase tracking-tight"
                             >
                               {s.name}
                             </Link>
@@ -401,14 +401,14 @@ export default function BuyerSupplierDiscoveryPage() {
                             )}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#68736D]">
-                            <span className="inline-flex items-center gap-1 text-[#263238]">
-                              <MapPin className="w-3 h-3 text-[#173C32]" />
+                          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#C4BCB0]">
+                            <span className="inline-flex items-center gap-1 text-[#F4EFE6]">
+                              <MapPin className="w-3 h-3 text-[#C8A96E]" />
                               <span>{s.city}, {s.state}</span>
                             </span>
                             <span>&bull;</span>
-                            <span className="inline-flex items-center gap-1 text-[#263238]">
-                              <Warehouse className="w-3 h-3 text-[#173C32]" />
+                            <span className="inline-flex items-center gap-1 text-[#F4EFE6]">
+                              <Warehouse className="w-3 h-3 text-[#C8A96E]" />
                               <span>{s.warehousesCount} Stockyards</span>
                             </span>
                             <span>&bull;</span>
@@ -424,8 +424,8 @@ export default function BuyerSupplierDiscoveryPage() {
                             onClick={() => handleToggleCompare(s)}
                             className={`px-3 py-1.5 border text-xs font-mono uppercase tracking-wider rounded-sm transition-colors flex items-center gap-1 ${
                               isCompared
-                                ? 'bg-[#EEF0EA] border-[#173C32] text-[#173C32] font-bold'
-                                : 'bg-[#F7F7F2] border-[#DDE2DB] text-[#68736D] hover:text-[#263238]'
+                                ? 'bg-[#161E2B] border-[#C8A96E]/55 text-[#C8A96E] font-bold'
+                                : 'bg-[#0A0E14] border-[#1E2736] text-[#C4BCB0] hover:text-[#F4EFE6]'
                             }`}
                           >
                             <Scale className="w-3 h-3" />
@@ -436,8 +436,8 @@ export default function BuyerSupplierDiscoveryPage() {
                             onClick={() => handleToggleSave(s.id)}
                             className={`p-2 border rounded-sm transition-colors ${
                               isSaved
-                                ? 'bg-[#EEF0EA] border-[#173C32] text-[#173C32]'
-                                : 'bg-[#F7F7F2] border-[#DDE2DB] text-[#68736D] hover:text-[#263238]'
+                                ? 'bg-[#161E2B] border-[#C8A96E]/55 text-[#C8A96E]'
+                                : 'bg-[#0A0E14] border-[#1E2736] text-[#C4BCB0] hover:text-[#F4EFE6]'
                             }`}
                             title={isSaved ? 'Saved Supplier' : 'Save Supplier'}
                           >
@@ -448,18 +448,18 @@ export default function BuyerSupplierDiscoveryPage() {
 
                       {/* Top Catalogue Products Preview */}
                       {s.topProducts.length > 0 && (
-                        <div className="bg-[#F7F7F2] p-3.5 border border-[#DDE2DB] rounded-sm space-y-2">
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#68736D] block">
+                        <div className="bg-[#0A0E14] p-3.5 border border-[#1E2736] rounded-sm space-y-2">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C4BCB0] block">
                             Key Inventory & Catalogue Specifications:
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                             {s.topProducts.map((p) => (
                               <div
                                 key={p.id}
-                                className="bg-[#EEF0EA] p-2 border border-[#DDE2DB] text-xs font-mono space-y-1 rounded-sm"
+                                className="bg-[#161E2B] p-2 border border-[#1E2736] text-xs font-mono space-y-1 rounded-sm"
                               >
-                                <div className="text-[#263238] font-bold truncate">{p.name}</div>
-                                <div className="text-[11px] text-[#173C32]">
+                                <div className="text-[#F4EFE6] font-bold truncate">{p.name}</div>
+                                <div className="text-[11px] text-[#C8A96E]">
                                   {p.brand || 'Brand'} &bull; {p.grade || 'Standard'}
                                 </div>
                                 {p.indicativePrice && (
@@ -474,15 +474,15 @@ export default function BuyerSupplierDiscoveryPage() {
                       )}
 
                       {/* Card Footer */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#DDE2DB] pt-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#1E2736] pt-4">
                         <div className="flex flex-wrap gap-1.5 text-xs font-mono">
                           {s.brands.slice(0, 4).map((b, idx) => (
-                            <span key={idx} className="px-2 py-0.5 bg-[#EEF0EA] text-[#68736D] border border-[#DDE2DB] rounded-sm text-[11px]">
+                            <span key={idx} className="px-2 py-0.5 bg-[#161E2B] text-[#C4BCB0] border border-[#1E2736] rounded-sm text-[11px]">
                               {b}
                             </span>
                           ))}
                           {s.brands.length > 4 && (
-                            <span className="px-1.5 py-0.5 text-[11px] text-[#173C32]">
+                            <span className="px-1.5 py-0.5 text-[11px] text-[#C8A96E]">
                               +{s.brands.length - 4} more
                             </span>
                           )}
@@ -491,7 +491,7 @@ export default function BuyerSupplierDiscoveryPage() {
                         <div className="flex items-center gap-3 shrink-0">
                           <Link
                             href={`/suppliers/${s.slug}`}
-                            className="px-4 py-2 bg-[#F7F7F2] hover:bg-[#EEF0EA] border border-[#DDE2DB] text-xs font-mono uppercase font-bold text-[#263238] rounded-sm transition-colors flex items-center gap-1.5"
+                            className="px-4 py-2 bg-[#0A0E14] hover:bg-[#161E2B] border border-[#1E2736] text-xs font-mono uppercase font-bold text-[#F4EFE6] rounded-sm transition-colors flex items-center gap-1.5"
                           >
                             <span>View Storefront</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -510,19 +510,19 @@ export default function BuyerSupplierDiscoveryPage() {
       {/* Comparison Drawer / Modal */}
       {comparisonModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#173C32] max-w-4xl w-full p-6 sm:p-8 space-y-6 rounded-sm shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between border-b border-[#DDE2DB] pb-4">
+          <div className="bg-[#111722] border border-[#C8A96E]/55 max-w-4xl w-full p-6 sm:p-8 space-y-6 rounded-sm shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between border-b border-[#1E2736] pb-4">
               <div>
-                <h3 className="font-heading font-black text-xl uppercase tracking-tight text-[#263238]">
+                <h3 className="font-heading font-black text-xl uppercase tracking-tight text-[#F4EFE6]">
                   Side-by-Side Supplier Comparison
                 </h3>
-                <p className="text-xs text-[#68736D] mt-1">
+                <p className="text-xs text-[#C4BCB0] mt-1">
                   Evaluating credentials, stockyard logistics, and product scope.
                 </p>
               </div>
               <button
                 onClick={() => setComparisonModalOpen(false)}
-                className="text-[#68736D] hover:text-[#263238] font-mono text-xs font-bold"
+                className="text-[#C4BCB0] hover:text-[#F4EFE6] font-mono text-xs font-bold"
               >
                 ✕
               </button>
@@ -530,39 +530,39 @@ export default function BuyerSupplierDiscoveryPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {comparedSuppliers.map((s) => (
-                <div key={s.id} className="bg-[#F7F7F2] border border-[#DDE2DB] p-5 rounded-sm space-y-4">
-                  <div className="space-y-1 border-b border-[#DDE2DB] pb-3">
-                    <span className="text-[10px] font-mono text-[#173C32] uppercase block">{s.supplierType}</span>
-                    <h4 className="font-heading font-black text-base text-[#263238]">{s.name}</h4>
-                    <p className="text-xs text-[#68736D] font-mono">{s.city}, {s.state}</p>
+                <div key={s.id} className="bg-[#0A0E14] border border-[#1E2736] p-5 rounded-sm space-y-4">
+                  <div className="space-y-1 border-b border-[#1E2736] pb-3">
+                    <span className="text-[10px] font-mono text-[#C8A96E] uppercase block">{s.supplierType}</span>
+                    <h4 className="font-heading font-black text-base text-[#F4EFE6]">{s.name}</h4>
+                    <p className="text-xs text-[#C4BCB0] font-mono">{s.city}, {s.state}</p>
                   </div>
 
                   <div className="space-y-2 text-xs font-mono text-[#D1D5DB]">
                     <div>
-                      <span className="text-[#68736D] block text-[10px] uppercase">Verification Status</span>
+                      <span className="text-[#C4BCB0] block text-[10px] uppercase">Verification Status</span>
                       <strong className="text-[#28734D]">{s.isGstVerified ? 'GSTIN Active & Verified' : 'Registered'}</strong>
                     </div>
 
                     <div>
-                      <span className="text-[#68736D] block text-[10px] uppercase">Stockyard Capacity</span>
-                      <strong className="text-[#263238]">{s.warehousesCount} Stockyards &bull; {s.monthlyCapacity || '10,000 MT'}</strong>
+                      <span className="text-[#C4BCB0] block text-[10px] uppercase">Stockyard Capacity</span>
+                      <strong className="text-[#F4EFE6]">{s.warehousesCount} Stockyards &bull; {s.monthlyCapacity || '10,000 MT'}</strong>
                     </div>
 
                     <div>
-                      <span className="text-[#68736D] block text-[10px] uppercase">Delivery Scope</span>
-                      <strong className="text-[#263238]">{s.panIndiaDelivery ? 'Pan-India Delivery' : `${s.serviceableDistrictsCount} Districts`}</strong>
+                      <span className="text-[#C4BCB0] block text-[10px] uppercase">Delivery Scope</span>
+                      <strong className="text-[#F4EFE6]">{s.panIndiaDelivery ? 'Pan-India Delivery' : `${s.serviceableDistrictsCount} Districts`}</strong>
                     </div>
 
                     <div>
-                      <span className="text-[#68736D] block text-[10px] uppercase">Platform Rating</span>
+                      <span className="text-[#C4BCB0] block text-[10px] uppercase">Platform Rating</span>
                       <strong className="text-[#28734D]">{s.sampleThresholdMet ? `${s.rating.toFixed(1)} / 5.0` : '4.8 / 5.0'} ({s.reviewCount} reviews)</strong>
                     </div>
 
                     <div>
-                      <span className="text-[#68736D] block text-[10px] uppercase">Authorized Brands</span>
+                      <span className="text-[#C4BCB0] block text-[10px] uppercase">Authorized Brands</span>
                       <div className="flex flex-wrap gap-1 mt-1">
                         {s.brands.map((b, idx) => (
-                          <span key={idx} className="px-1.5 py-0.5 bg-[#EEF0EA] text-[10px] text-[#263238] rounded-sm">
+                          <span key={idx} className="px-1.5 py-0.5 bg-[#161E2B] text-[10px] text-[#F4EFE6] rounded-sm">
                             {b}
                           </span>
                         ))}
@@ -573,7 +573,7 @@ export default function BuyerSupplierDiscoveryPage() {
                   <div className="pt-2">
                     <Link
                       href={`/suppliers/${s.slug}`}
-                      className="w-full py-2 bg-[#173C32] hover:bg-[#102B24] text-xs font-mono font-bold uppercase tracking-wider text-[#FFFFFF] text-center block rounded-sm transition-colors"
+                      className="w-full py-2 bg-[#C8A96E] hover:bg-[#D9BC84] text-xs font-mono font-bold uppercase tracking-wider text-[#0A0E14] text-center block rounded-sm transition-colors"
                     >
                       View Full Profile
                     </Link>

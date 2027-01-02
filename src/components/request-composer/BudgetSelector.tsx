@@ -50,10 +50,10 @@ export function BudgetSelector({
   return (
     <div className={`space-y-3 ${className}`}>
       <div className="flex items-center justify-between">
-        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736D]">
+        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#C4BCB0]">
           {label}
         </label>
-        <span className="text-[11px] text-[#68736D]">
+        <span className="text-[11px] text-[#C4BCB0]">
           {mode === 'FLEXIBLE'
             ? 'Best options will be curated'
             : mode === 'MAX'
@@ -63,7 +63,7 @@ export function BudgetSelector({
       </div>
 
       {/* Mode Selection Tabs */}
-      <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#EEF0EA] rounded-xl border border-[#DDE2DB] text-xs">
+      <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#161E2B] rounded-xl border border-[#1E2736] text-xs">
         <button
           type="button"
           onClick={() => {
@@ -73,12 +73,12 @@ export function BudgetSelector({
           }}
           className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center cursor-pointer ${
             mode === 'FLEXIBLE'
-              ? 'bg-white text-[#263238] shadow-2xs font-semibold'
-              : 'text-[#68736D] hover:text-[#263238]'
+              ? 'bg-[#111722] text-[#F4EFE6] shadow-2xs font-semibold'
+              : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
           }`}
         >
           <span className="flex items-center justify-center gap-1">
-            <Sparkles className="h-3 w-3 text-[#263238]" />
+            <Sparkles className="h-3 w-3 text-[#F4EFE6]" />
             <span>Flexible</span>
           </span>
         </button>
@@ -91,8 +91,8 @@ export function BudgetSelector({
           }}
           className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center cursor-pointer ${
             mode === 'MAX'
-              ? 'bg-white text-[#263238] shadow-2xs font-semibold'
-              : 'text-[#68736D] hover:text-[#263238]'
+              ? 'bg-[#111722] text-[#F4EFE6] shadow-2xs font-semibold'
+              : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
           }`}
         >
           <span>Under / Max</span>
@@ -106,8 +106,8 @@ export function BudgetSelector({
           }}
           className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center cursor-pointer ${
             mode === 'EXACT'
-              ? 'bg-white text-[#263238] shadow-2xs font-semibold'
-              : 'text-[#68736D] hover:text-[#263238]'
+              ? 'bg-[#111722] text-[#F4EFE6] shadow-2xs font-semibold'
+              : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
           }`}
         >
           <span>Around / Target</span>
@@ -126,8 +126,8 @@ export function BudgetSelector({
                 onClick={() => handlePresetClick(preset.value)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors border cursor-pointer ${
                   amount === preset.value
-                    ? 'bg-[#173C32] text-white border-[#173C32]'
-                    : 'bg-[#F7F7F2] hover:bg-white text-[#263238] border-[#DDE2DB]'
+                    ? 'bg-[#C8A96E] text-[#0A0E14] border-[#C8A96E]/55'
+                    : 'bg-[#0A0E14] hover:bg-[#111722] text-[#F4EFE6] border-[#1E2736]'
                 }`}
               >
                 {preset.label}
@@ -137,7 +137,7 @@ export function BudgetSelector({
 
           {/* Custom Amount Input */}
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#68736D]">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#C4BCB0]">
               <IndianRupee className="h-3.5 w-3.5" />
             </div>
             <input
@@ -145,7 +145,7 @@ export function BudgetSelector({
               value={customInput ? Number(customInput).toLocaleString('en-IN') : ''}
               onChange={(e) => handleCustomChange(e.target.value)}
               placeholder="Or enter custom budget (e.g. 15,000)"
-              className="w-full pl-8 pr-3 py-2.5 bg-[#F7F7F2] focus:bg-white border border-[#DDE2DB] focus:border-[#173C32] rounded-xl text-xs font-mono text-[#263238] focus:outline-none transition-all placeholder:text-[#68736D]"
+              className="w-full pl-8 pr-3 py-2.5 bg-[#0A0E14] focus:bg-[#111722] border border-[#1E2736] focus:border-[#C8A96E]/55 rounded-xl text-xs font-mono text-[#F4EFE6] focus:outline-none transition-all placeholder:text-[#C4BCB0]"
             />
           </div>
         </div>

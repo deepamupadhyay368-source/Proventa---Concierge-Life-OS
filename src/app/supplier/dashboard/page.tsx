@@ -93,7 +93,7 @@ export default function SupplierDashboardPage() {
     <div className="min-h-screen bg-[#F4F7FA] text-[#243447] font-sans py-10">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
         {/* Header with Multi-Business Switcher */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#E2E8EF] pb-6 bg-[#FFFFFF] p-6 sm:p-8 shadow-xs rounded-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#E2E8EF] pb-6 bg-[#111722] p-6 sm:p-8 shadow-xs rounded-xs">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-[#315F91] font-bold uppercase tracking-wider">
               <Store className="w-3.5 h-3.5" />
@@ -105,14 +105,14 @@ export default function SupplierDashboardPage() {
               </h1>
 
               {verificationStatus === 'VERIFIED' ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono font-bold uppercase rounded-xs">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#10B981]/10 border border-[#6EE7B7]/30 text-[#6EE7B7] text-xs font-mono font-bold uppercase rounded-xs">
+                  <CheckCircle2 className="w-3 h-3 text-[#6EE7B7]" />
                   <span>Verified Supplier</span>
                 </span>
               ) : (
                 <Link
                   href="/settings/business-profile"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-50 border border-amber-200 text-amber-700 text-xs font-mono font-bold uppercase rounded-xs hover:underline"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#F59E0B]/10 border border-[#FCD34D]/30 text-[#FCD34D] text-xs font-mono font-bold uppercase rounded-xs hover:underline"
                 >
                   <Clock className="w-3 h-3 text-amber-600" />
                   <span>Verification: {verificationStatus}</span>
@@ -130,7 +130,7 @@ export default function SupplierDashboardPage() {
                     className="bg-transparent text-[#243447] font-bold outline-none cursor-pointer"
                   >
                     {authorizedBusinesses.map((b) => (
-                      <option key={b.id} value={b.id} className="bg-white text-[#243447]">
+                      <option key={b.id} value={b.id} className="bg-[#111722] text-[#243447]">
                         {b.name} ({b.platformRole})
                       </option>
                     ))}
@@ -146,14 +146,14 @@ export default function SupplierDashboardPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/supplier/catalogue"
-              className="px-3.5 py-2 bg-[#315F91] hover:bg-[#264B74] text-xs font-mono uppercase tracking-wider text-[#263238] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
+              className="px-3.5 py-2 bg-[#315F91] hover:bg-[#264B74] text-xs font-mono uppercase tracking-wider text-[#F4EFE6] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
             >
               <Store className="w-3.5 h-3.5" />
               <span>Product Catalogue</span>
             </Link>
             <Link
               href="/supplier/performance"
-              className="px-3.5 py-2 bg-white hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] text-xs font-mono uppercase tracking-wider text-[#243447] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
+              className="px-3.5 py-2 bg-[#111722] hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] text-xs font-mono uppercase tracking-wider text-[#243447] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#315F91]" />
               <span>Performance</span>
@@ -161,7 +161,7 @@ export default function SupplierDashboardPage() {
             {role === 'BOTH' && (
               <Link
                 href="/buyer/dashboard"
-                className="px-3.5 py-2 bg-white hover:bg-[#F4F7FA] border border-[#315F91] text-xs font-mono uppercase tracking-wider text-[#315F91] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
+                className="px-3.5 py-2 bg-[#111722] hover:bg-[#F4F7FA] border border-[#315F91] text-xs font-mono uppercase tracking-wider text-[#315F91] font-bold rounded-xs transition-colors flex items-center gap-1.5 shadow-xs"
               >
                 <ShoppingCart className="w-3.5 h-3.5 text-[#315F91]" />
                 <span>Switch to Buyer Desk</span>
@@ -169,7 +169,7 @@ export default function SupplierDashboardPage() {
             )}
             <Link
               href="/settings/business-profile"
-              className="px-4 py-2 bg-white hover:bg-[#F4F7FA] border border-[#E2E8EF] text-xs font-mono uppercase tracking-wider text-[#6B7785] hover:text-[#243447] font-bold rounded-xs transition-colors"
+              className="px-4 py-2 bg-[#111722] hover:bg-[#F4F7FA] border border-[#E2E8EF] text-xs font-mono uppercase tracking-wider text-[#6B7785] hover:text-[#243447] font-bold rounded-xs transition-colors"
             >
               Settings
             </Link>
@@ -178,7 +178,7 @@ export default function SupplierDashboardPage() {
 
         {/* 4 Clean Metric Panels */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#FFFFFF] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
+          <div className="bg-[#111722] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
             <div className="flex items-center justify-between text-xs font-mono text-[#6B7785] uppercase">
               <span>MATCHING OPEN RFQS</span>
               <FileSpreadsheet className="w-4 h-4 text-[#315F91]" />
@@ -187,7 +187,7 @@ export default function SupplierDashboardPage() {
             <div className="text-[11px] text-[#6B7785]">Ready for quotation submission</div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
+          <div className="bg-[#111722] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
             <div className="flex items-center justify-between text-xs font-mono text-[#6B7785] uppercase">
               <span>ACTIVE ORDERS</span>
               <Truck className="w-4 h-4 text-[#315F91]" />
@@ -196,7 +196,7 @@ export default function SupplierDashboardPage() {
             <div className="text-[11px] text-[#6B7785]">In processing &amp; transit</div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
+          <div className="bg-[#111722] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
             <div className="flex items-center justify-between text-xs font-mono text-[#6B7785] uppercase">
               <span>FULFILLED DELIVERIES</span>
               <CheckCircle2 className="w-4 h-4 text-[#2E7D32]" />
@@ -207,7 +207,7 @@ export default function SupplierDashboardPage() {
             <div className="text-[11px] text-[#6B7785]">Site weighbridge confirmed</div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
+          <div className="bg-[#111722] border border-[#E2E8EF] p-5 space-y-2 shadow-xs rounded-xs">
             <div className="flex items-center justify-between text-xs font-mono text-[#6B7785] uppercase">
               <span>PAYMENT INTEGRITY</span>
               <Building2 className="w-4 h-4 text-[#315F91]" />
@@ -223,7 +223,7 @@ export default function SupplierDashboardPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Link
             href="/supplier/rfqs"
-            className="p-4 bg-white hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
+            className="p-4 bg-[#111722] hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
           >
             <div className="space-y-0.5">
               <div className="text-[10px] font-mono uppercase text-[#6B7785]">Bidding</div>
@@ -234,7 +234,7 @@ export default function SupplierDashboardPage() {
 
           <Link
             href="/supplier/catalogue"
-            className="p-4 bg-white hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
+            className="p-4 bg-[#111722] hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
           >
             <div className="space-y-0.5">
               <div className="text-[10px] font-mono uppercase text-[#6B7785]">Inventory</div>
@@ -245,7 +245,7 @@ export default function SupplierDashboardPage() {
 
           <Link
             href="/supplier/performance"
-            className="p-4 bg-white hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
+            className="p-4 bg-[#111722] hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#AEBBC6] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
           >
             <div className="space-y-0.5">
               <div className="text-[10px] font-mono uppercase text-[#6B7785]">Reputation</div>
@@ -256,7 +256,7 @@ export default function SupplierDashboardPage() {
 
           <Link
             href="/supplier/payments"
-            className="p-4 bg-white hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#315F91] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
+            className="p-4 bg-[#111722] hover:bg-[#F4F7FA] border border-[#E2E8EF] hover:border-[#315F91] rounded-xs transition-colors flex items-center justify-between group shadow-2xs"
           >
             <div className="space-y-0.5">
               <div className="text-[10px] font-mono uppercase text-[#315F91]">Invoices</div>
@@ -267,7 +267,7 @@ export default function SupplierDashboardPage() {
         </div>
 
         {/* Section: Incoming Matching RFQs to Quote On */}
-        <div className="bg-[#FFFFFF] border border-[#E2E8EF] p-6 sm:p-8 space-y-5 shadow-xs rounded-xs">
+        <div className="bg-[#111722] border border-[#E2E8EF] p-6 sm:p-8 space-y-5 shadow-xs rounded-xs">
           <div className="flex items-center justify-between border-b border-[#E2E8EF] pb-4">
             <div>
               <h2 className="font-heading font-black text-lg uppercase tracking-tight text-[#243447]">
@@ -288,7 +288,7 @@ export default function SupplierDashboardPage() {
               {rfqs.map((rfq) => (
                 <div
                   key={rfq.id}
-                  className="bg-[#FFFFFF] border border-[#E2E8EF] p-5 hover:border-[#315F91] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xs shadow-2xs"
+                  className="bg-[#111722] border border-[#E2E8EF] p-5 hover:border-[#315F91] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xs shadow-2xs"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center gap-3">
@@ -319,7 +319,7 @@ export default function SupplierDashboardPage() {
                   <div className="shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-[#E2E8EF]">
                     <Link
                       href={`/supplier/rfqs/${rfq.id}/quote`}
-                      className="px-5 py-2.5 bg-[#315F91] hover:bg-[#264B74] text-[#263238] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs rounded-xs"
+                      className="px-5 py-2.5 bg-[#315F91] hover:bg-[#264B74] text-[#F4EFE6] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs rounded-xs"
                     >
                       <span>Submit Quotation</span>
                       <ArrowRight className="w-3.5 h-3.5" />

@@ -148,7 +148,7 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Rajiv Mehta"
               required
-              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
+              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E]"
             />
           </div>
         </div>
@@ -165,7 +165,7 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@domain.com"
               required
-              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
+              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E]"
             />
           </div>
         </div>
@@ -182,7 +182,7 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98765 43210"
               required
-              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
+              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E]"
             />
           </div>
         </div>
@@ -200,7 +200,7 @@ export function HomeSignUpForm({ callbackUrl }: { callbackUrl?: string }) {
               placeholder="••••••••"
               required
               minLength={8}
-              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#68736D]/70 focus:outline-none focus:border-[#C8A96E]"
+              className="w-full h-10 pl-9 pr-3 bg-[#111722] border border-[#1E2736] rounded-[3px] text-xs text-[#F4EFE6] placeholder-[#8A8374] focus:outline-none focus:border-[#C8A96E]"
             />
           </div>
         </div>

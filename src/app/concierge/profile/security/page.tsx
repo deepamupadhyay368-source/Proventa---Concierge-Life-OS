@@ -86,7 +86,7 @@ export default function ConciergeSecurityPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F2] text-[#263238] px-4 py-12">
+    <div className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] px-4 py-12">
       <div className="max-w-2xl mx-auto space-y-8 font-sans">
         {/* Navigation & Header */}
         <div className="space-y-2">
@@ -97,12 +97,12 @@ export default function ConciergeSecurityPage() {
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Concierge Workspace
           </Link>
           <div className="flex items-center gap-3 pt-2">
-            <div className="w-10 h-10 rounded-xl bg-[#B59A70]/15 border border-[#B59A70]/35 flex items-center justify-center text-[#A66A20] shadow-lg shadow-amber-500/10">
+            <div className="w-10 h-10 rounded-xl bg-[#C8A96E]/15 border border-[#C8A96E]/35 flex items-center justify-center text-[#A66A20] shadow-lg shadow-amber-500/10">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-[#263238]">Concierge Desk Security</h1>
-              <p className="text-xs text-[#68736D]">Employee authentication credentials &amp; workspace protections.</p>
+              <h1 className="text-xl font-bold tracking-tight text-[#F4EFE6]">Concierge Desk Security</h1>
+              <p className="text-xs text-[#C4BCB0]">Employee authentication credentials &amp; workspace protections.</p>
             </div>
           </div>
         </div>
@@ -123,16 +123,16 @@ export default function ConciergeSecurityPage() {
         )}
 
         {/* Concierge Authentication Key Card */}
-        <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
+        <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E2736] pb-6">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Lock className="h-4 w-4 text-[#A66A20]" />
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[#F4EFE6]">
                   Proventa Authentication Key
                 </h2>
               </div>
-              <p className="text-xs text-[#68736D] leading-relaxed">
+              <p className="text-xs text-[#C4BCB0] leading-relaxed">
                 Required for every Concierge login and operations session.
               </p>
             </div>
@@ -143,12 +143,12 @@ export default function ConciergeSecurityPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-              <span className="text-[#68736D] uppercase tracking-wider text-[10px] font-semibold">Security State</span>
-              <p className="font-semibold text-[#263238]">Enforced for Concierge Access</p>
+            <div className="p-4 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+              <span className="text-[#C4BCB0] uppercase tracking-wider text-[10px] font-semibold">Security State</span>
+              <p className="font-semibold text-[#F4EFE6]">Enforced for Concierge Access</p>
             </div>
-            <div className="p-4 bg-[#F7F7F2] rounded-xl border border-[#DDE2DB] space-y-1">
-              <span className="text-[#68736D] uppercase tracking-wider text-[10px] font-semibold">Role Tier</span>
+            <div className="p-4 bg-[#0A0E14] rounded-xl border border-[#1E2736] space-y-1">
+              <span className="text-[#C4BCB0] uppercase tracking-wider text-[10px] font-semibold">Role Tier</span>
               <p className="font-semibold text-[#A66A20]">{profile?.role || 'Senior Concierge'}</p>
             </div>
           </div>
@@ -165,28 +165,28 @@ export default function ConciergeSecurityPage() {
             </button>
             <Link
               href="/concierge/forgot-auth-key"
-              className="px-4 py-2.5 bg-[#EEF0EA] hover:bg-neutral-700 text-[#263238] text-xs font-semibold rounded-xl border border-[#DDE2DB] transition-all flex items-center gap-2"
+              className="px-4 py-2.5 bg-[#161E2B] hover:bg-neutral-700 text-[#F4EFE6] text-xs font-semibold rounded-xl border border-[#1E2736] transition-all flex items-center gap-2"
             >
               <span>Recover Authentication Key</span>
             </Link>
           </div>
 
-          <div className="p-3.5 bg-amber-500/5 rounded-xl border border-amber-500/10 text-[11px] text-[#68736D] leading-relaxed">
+          <div className="p-3.5 bg-amber-500/5 rounded-xl border border-amber-500/10 text-[11px] text-[#C4BCB0] leading-relaxed">
             <strong>Security Reminder:</strong> Never share your Concierge Authentication Key. Proventa personnel and managers will never ask you to disclose it.
           </div>
         </div>
 
         {/* Change Key Modal */}
         {showChangeModal && (
-          <div className="bg-[#FFFFFF] border border-[#DDE2DB] rounded-2xl p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#263238]">
+          <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b border-[#1E2736] pb-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#F4EFE6]">
                 Update Concierge Authentication Key
               </h3>
               <button
                 type="button"
                 onClick={() => setShowChangeModal(false)}
-                className="text-xs text-[#68736D] hover:text-[#263238]"
+                className="text-xs text-[#C4BCB0] hover:text-[#F4EFE6]"
               >
                 Cancel
               </button>
@@ -194,7 +194,7 @@ export default function ConciergeSecurityPage() {
 
             <form onSubmit={handleChangeKey} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#263238] mb-1.5">
+                <label className="block text-xs font-semibold text-[#F4EFE6] mb-1.5">
                   Current Authentication Key *
                 </label>
                 <input
@@ -203,12 +203,12 @@ export default function ConciergeSecurityPage() {
                   value={currentKey}
                   onChange={(e) => setCurrentKey(e.target.value)}
                   placeholder="Enter current private key"
-                  className="w-full px-3.5 py-2.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-xl text-xs text-[#263238] focus:outline-none focus:border-amber-500/60"
+                  className="w-full px-3.5 py-2.5 bg-[#0A0E14] border border-[#1E2736] rounded-xl text-xs text-[#F4EFE6] focus:outline-none focus:border-amber-500/60"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#263238] mb-1.5">
+                <label className="block text-xs font-semibold text-[#F4EFE6] mb-1.5">
                   New Authentication Key (min 8 characters) *
                 </label>
                 <input
@@ -217,15 +217,15 @@ export default function ConciergeSecurityPage() {
                   value={newKey}
                   onChange={(e) => setNewKey(e.target.value)}
                   placeholder="Enter new private key"
-                  className="w-full px-3.5 py-2.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-xl text-xs text-[#263238] focus:outline-none focus:border-amber-500/60"
+                  className="w-full px-3.5 py-2.5 bg-[#0A0E14] border border-[#1E2736] rounded-xl text-xs text-[#F4EFE6] focus:outline-none focus:border-amber-500/60"
                 />
                 {newKey && (
                   <div className="mt-2 space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#68736D]">Strength: <strong className="text-[#263238]">{strength.label}</strong></span>
-                      <span className="text-[#68736D]">{strength.feedback}</span>
+                      <span className="text-[#C4BCB0]">Strength: <strong className="text-[#F4EFE6]">{strength.label}</strong></span>
+                      <span className="text-[#C4BCB0]">{strength.feedback}</span>
                     </div>
-                    <div className="h-1 w-full bg-[#EEF0EA] rounded-full overflow-hidden">
+                    <div className="h-1 w-full bg-[#161E2B] rounded-full overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${
                           strength.strength === 'STRONG' ? 'bg-emerald-400 w-full' :
@@ -238,7 +238,7 @@ export default function ConciergeSecurityPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#263238] mb-1.5">
+                <label className="block text-xs font-semibold text-[#F4EFE6] mb-1.5">
                   Confirm New Authentication Key *
                 </label>
                 <input
@@ -247,7 +247,7 @@ export default function ConciergeSecurityPage() {
                   value={confirmKey}
                   onChange={(e) => setConfirmKey(e.target.value)}
                   placeholder="Confirm new private key"
-                  className="w-full px-3.5 py-2.5 bg-[#F7F7F2] border border-[#DDE2DB] rounded-xl text-xs text-[#263238] focus:outline-none focus:border-amber-500/60"
+                  className="w-full px-3.5 py-2.5 bg-[#0A0E14] border border-[#1E2736] rounded-xl text-xs text-[#F4EFE6] focus:outline-none focus:border-amber-500/60"
                 />
               </div>
 
@@ -263,7 +263,7 @@ export default function ConciergeSecurityPage() {
                 <button
                   type="button"
                   onClick={() => setShowChangeModal(false)}
-                  className="py-3 px-4 bg-[#EEF0EA] hover:bg-neutral-700 text-[#263238] text-xs font-semibold rounded-xl border border-[#DDE2DB] transition-all"
+                  className="py-3 px-4 bg-[#161E2B] hover:bg-neutral-700 text-[#F4EFE6] text-xs font-semibold rounded-xl border border-[#1E2736] transition-all"
                 >
                   Cancel
                 </button>

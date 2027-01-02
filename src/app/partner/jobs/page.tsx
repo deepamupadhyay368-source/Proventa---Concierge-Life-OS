@@ -33,17 +33,17 @@ export default function PartnerJobsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE2DB] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1E2736] pb-6">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#173C32]">Dispatched Jobs</span>
-          <h1 className="text-3xl font-bold text-[#263238] mt-1">Job Queue & Service Logs</h1>
-          <p className="text-xs text-stone-500 mt-1">Assigned service calls across Bopal, South Bopal & Satellite localities</p>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#C8A96E]">Dispatched Jobs</span>
+          <h1 className="text-3xl font-bold text-[#F4EFE6] mt-1">Job Queue & Service Logs</h1>
+          <p className="text-xs text-[#8A8374] mt-1">Assigned service calls across Bopal, South Bopal & Satellite localities</p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <Link
             href="/partner/dashboard"
-            className="inline-flex items-center gap-1.5 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition"
+            className="inline-flex items-center gap-1.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition"
           >
             <Briefcase className="w-4 h-4" />
             <span>Open Active Workbench</span>
@@ -67,8 +67,8 @@ export default function PartnerJobsPage() {
               onClick={() => setFilter(tab)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
                 filter === tab
-                  ? 'bg-[#173C32] text-white shadow-xs'
-                  : 'bg-white text-stone-600 border border-[#DDE2DB] hover:bg-stone-50'
+                  ? 'bg-[#C8A96E] text-[#0A0E14] shadow-xs'
+                  : 'bg-[#111722] text-[#C4BCB0] border border-[#1E2736] hover:bg-[#0D131D]'
               }`}
             >
               {tab.replace('_', ' ')} ({count})
@@ -80,69 +80,69 @@ export default function PartnerJobsPage() {
       {/* Job Cards */}
       <div className="space-y-4">
         {filteredRequests.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-[#DDE2DB] text-stone-500 text-sm">
+          <div className="bg-[#111722] rounded-2xl p-12 text-center border border-[#1E2736] text-[#8A8374] text-sm">
             No jobs found under the selected filter.
           </div>
         ) : (
           filteredRequests.map(req => (
             <div
               key={req.id}
-              className="bg-white rounded-2xl border border-[#DDE2DB] p-6 shadow-xs space-y-4 hover:border-[#173C32]/50 transition"
+              className="bg-[#111722] rounded-2xl border border-[#1E2736] p-6 shadow-xs space-y-4 hover:border-[#C8A96E]/55 transition"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1E2736] pb-3">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-bold text-stone-500">{req.requestCode}</span>
+                  <span className="font-mono text-xs font-bold text-[#8A8374]">{req.requestCode}</span>
                   <span className={`px-2.5 py-0.5 rounded-[3px] text-[11px] font-bold ${
-                    req.status === 'AWAITING_CUSTOMER_APPROVAL' ? 'bg-amber-100 text-amber-800 animate-pulse' :
-                    req.status === 'WORK_STARTED' ? 'bg-[#EEF0EA] text-[#173C32]' :
-                    req.status === 'WORK_COMPLETED' ? 'bg-emerald-100 text-emerald-800' :
-                    'bg-stone-100 text-stone-700'
+                    req.status === 'AWAITING_CUSTOMER_APPROVAL' ? 'bg-[#F59E0B]/15 text-[#FCD34D] animate-pulse' :
+                    req.status === 'WORK_STARTED' ? 'bg-[#161E2B] text-[#C8A96E]' :
+                    req.status === 'WORK_COMPLETED' ? 'bg-[#10B981]/15 text-[#6EE7B7]' :
+                    'bg-[#161E2B] text-[#C4BCB0]'
                   }`}>
                     {req.status.replace(/_/g, ' ')}
                   </span>
                 </div>
-                <div className="text-xs text-stone-400">
+                <div className="text-xs text-[#8A8374]">
                   Scheduled: {req.preferredDate} ({req.preferredTimeSlot})
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2 space-y-1">
-                  <h3 className="text-lg font-bold text-[#263238]">{req.serviceName}</h3>
-                  <p className="text-xs text-stone-600">{req.issueDescription}</p>
+                  <h3 className="text-lg font-bold text-[#F4EFE6]">{req.serviceName}</h3>
+                  <p className="text-xs text-[#C4BCB0]">{req.issueDescription}</p>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-stone-500 pt-2">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#8A8374] pt-2">
                     <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#173C32]" /> South Bopal, Ahmedabad
+                      <MapPin className="w-3.5 h-3.5 text-[#C8A96E]" /> South Bopal, Ahmedabad
                     </span>
                     <span className="flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-stone-400" /> +91 98250 12345 (Customer)
+                      <Phone className="w-3.5 h-3.5 text-[#8A8374]" /> +91 98250 12345 (Customer)
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-stone-50 p-4 rounded-xl border border-stone-200/80 space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-stone-600">
+                <div className="bg-[#0D131D] p-4 rounded-xl border border-[#1E2736]/80 space-y-2 text-xs">
+                  <div className="flex items-center justify-between text-[#C4BCB0]">
                     <span>Base Payout:</span>
-                    <strong className="text-emerald-700">₹280 (Bundled Visit)</strong>
+                    <strong className="text-[#6EE7B7]">₹280 (Bundled Visit)</strong>
                   </div>
                   {req.totalCustomerPayable > 0 && (
-                    <div className="flex items-center justify-between text-stone-600">
+                    <div className="flex items-center justify-between text-[#C4BCB0]">
                       <span>Approved Material:</span>
-                      <strong className="text-stone-800">₹{req.totalCustomerPayable}</strong>
+                      <strong className="text-[#F4EFE6]">₹{req.totalCustomerPayable}</strong>
                     </div>
                   )}
-                  <div className="pt-2 border-t border-stone-200 flex items-center justify-between font-bold text-stone-900">
+                  <div className="pt-2 border-t border-[#1E2736] flex items-center justify-between font-bold text-[#F4EFE6]">
                     <span>Total Technician Settlement:</span>
                     <span>₹{280 + (req.totalCustomerPayable || 0)}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-stone-100 flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-[#1E2736] flex items-center justify-end gap-3">
                 <Link
                   href="/partner/dashboard"
-                  className="inline-flex items-center gap-1.5 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-4 py-2 rounded-xl transition"
+                  className="inline-flex items-center gap-1.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold px-4 py-2 rounded-xl transition"
                 >
                   <span>Open in Workbench</span>
                   <ArrowRight className="w-3.5 h-3.5" />

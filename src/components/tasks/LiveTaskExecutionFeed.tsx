@@ -29,13 +29,13 @@ export const LiveTaskExecutionFeed: React.FC<LiveTaskExecutionFeedProps> = ({
   onApproveStep,
 }) => {
   return (
-    <div className="bg-white border border-[#DDE2DB] rounded-2xl p-6 text-[#263238] shadow-xs">
-      <div className="flex items-center justify-between border-b border-[#DDE2DB] pb-4 mb-6">
+    <div className="bg-[#111722] border border-[#1E2736] rounded-2xl p-6 text-[#F4EFE6] shadow-xs">
+      <div className="flex items-center justify-between border-b border-[#1E2736] pb-4 mb-6">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-[#68736D]">Autonomous Execution Engine</span>
-          <h3 className="text-lg font-serif font-medium text-[#263238] mt-1">Multi-Agent Task Plan</h3>
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C4BCB0]">Autonomous Execution Engine</span>
+          <h3 className="text-lg font-serif font-medium text-[#F4EFE6] mt-1">Multi-Agent Task Plan</h3>
         </div>
-        <span className="px-3 py-1 rounded-[3px] text-xs font-mono bg-[#EEF0EA] text-[#263238] border border-[#DDE2DB]">
+        <span className="px-3 py-1 rounded-[3px] text-xs font-mono bg-[#161E2B] text-[#F4EFE6] border border-[#1E2736]">
           {currentStatus}
         </span>
       </div>
@@ -51,40 +51,40 @@ export const LiveTaskExecutionFeed: React.FC<LiveTaskExecutionFeedProps> = ({
               key={step.id || step.stepNumber}
               className={`p-4 rounded-xl border transition-all ${
                 isExecuting
-                  ? 'border-[#173C32] bg-[#F7F7F2]'
+                  ? 'border-[#C8A96E]/55 bg-[#0A0E14]'
                   : isWaiting
-                  ? 'border-amber-400 bg-amber-50/40'
+                  ? 'border-amber-400 bg-[#F59E0B]/10'
                   : isCompleted
-                  ? 'border-[#DDE2DB] bg-white opacity-90'
-                  : 'border-[#DDE2DB]/60 bg-[#F7F7F2]/60 opacity-60'
+                  ? 'border-[#1E2736] bg-[#111722] opacity-90'
+                  : 'border-[#1E2736] bg-[#0A0E14] opacity-60'
               }`}
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5">
                     {isCompleted ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                      <CheckCircle2 className="w-5 h-5 text-[#6EE7B7]" />
                     ) : isExecuting ? (
-                      <Loader2 className="w-5 h-5 text-[#263238] animate-spin" />
+                      <Loader2 className="w-5 h-5 text-[#F4EFE6] animate-spin" />
                     ) : isWaiting ? (
                       <ShieldAlert className="w-5 h-5 text-amber-600 animate-pulse" />
                     ) : (
-                      <Clock className="w-5 h-5 text-[#68736D]" />
+                      <Clock className="w-5 h-5 text-[#C4BCB0]" />
                     )}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-[#68736D]">Step {step.stepNumber}</span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-[#EEF0EA] text-[#263238] font-mono border border-[#DDE2DB]">
+                      <span className="text-xs font-mono text-[#C4BCB0]">Step {step.stepNumber}</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-[#161E2B] text-[#F4EFE6] font-mono border border-[#1E2736]">
                         {step.assignedAgent}
                       </span>
                     </div>
-                    <h4 className="text-sm font-medium text-[#263238] mt-1">{step.title}</h4>
+                    <h4 className="text-sm font-medium text-[#F4EFE6] mt-1">{step.title}</h4>
                     {step.description && (
-                      <p className="text-xs text-[#68736D] mt-0.5">{step.description}</p>
+                      <p className="text-xs text-[#C4BCB0] mt-0.5">{step.description}</p>
                     )}
                     {step.providerReference && (
-                      <div className="mt-2 text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200 inline-block">
+                      <div className="mt-2 text-xs font-mono text-[#6EE7B7] bg-[#10B981]/10 px-2.5 py-1 rounded border border-[#6EE7B7]/30 inline-block">
                         Ref: {step.providerReference}
                       </div>
                     )}
@@ -94,7 +94,7 @@ export const LiveTaskExecutionFeed: React.FC<LiveTaskExecutionFeedProps> = ({
                 {isWaiting && onApproveStep && (
                   <button
                     onClick={() => onApproveStep(step.id)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold transition-colors shadow-xs"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold transition-colors shadow-xs"
                   >
                     <PlayCircle className="w-3.5 h-3.5" />
                     Authorize

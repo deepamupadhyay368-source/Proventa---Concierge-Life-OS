@@ -35,41 +35,41 @@ export default function CustomerLayout({
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F2] text-[#263238] font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-[#0A0E14] text-[#F4EFE6] font-sans antialiased">
       {/* Top Banner */}
-      <div className="bg-[#FFFFFF] text-[#263238] border-b border-[#DDE2DB] text-xs py-2 px-4 sm:px-8 border-b border-[#323631]">
+      <div className="bg-[#111722] text-[#F4EFE6] border-b border-[#1E2736] text-xs py-2 px-4 sm:px-8 border-b border-[#323631]">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span className="font-semibold text-[#173C32]">Member:</span>
+            <span className="font-semibold text-[#C8A96E]">Member:</span>
             <span>Rajesh & Meera Patel</span>
-            <span className="text-stone-400">• Flat 402, Shivalik Parkview, South Bopal, Ahmedabad</span>
+            <span className="text-[#8A8374]">• Flat 402, Shivalik Parkview, South Bopal, Ahmedabad</span>
           </div>
           <div className="flex items-center gap-4 text-xs">
-            <span className="bg-[#173C32] text-white px-2.5 py-0.5 rounded-[3px] font-medium">Family Plan Active</span>
+            <span className="bg-[#C8A96E] text-[#0A0E14] px-2.5 py-0.5 rounded-[3px] font-medium">Family Plan Active</span>
             <span className="font-mono text-[#28734D]">3 of 4 visits left this month</span>
-            <span className="hidden md:inline text-[#68736D]">24/7 Helpline: <strong className="text-[#263238] font-mono tabular-nums">+91 79 4900 8800</strong></span>
+            <span className="hidden md:inline text-[#C4BCB0]">24/7 Helpline: <strong className="text-[#F4EFE6] font-mono tabular-nums">+91 79 4900 8800</strong></span>
           </div>
         </div>
       </div>
 
       {/* Main Header */}
-      <header className="bg-white border-b border-[#DDE2DB] sticky top-0 z-40 shadow-xs">
+      <header className="bg-[#111722] border-b border-[#1E2736] sticky top-0 z-40 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[#173C32] text-white flex items-center justify-center font-bold text-base">
+              <div className="w-8 h-8 rounded-lg bg-[#C8A96E] text-[#0A0E14] flex items-center justify-center font-bold text-base">
                 P
               </div>
               <div className="flex flex-col">
-                <span className="font-bold tracking-tight text-lg text-[#263238] leading-tight">PROVENTA</span>
-                <span className="text-[10px] text-stone-500 uppercase tracking-wider font-medium">Member Portal</span>
+                <span className="font-bold tracking-tight text-lg text-[#F4EFE6] leading-tight">PROVENTA</span>
+                <span className="text-[10px] text-[#8A8374] uppercase tracking-wider font-medium">Member Portal</span>
               </div>
             </Link>
 
             <Link 
               href="/"
-              className="hidden sm:inline-flex items-center gap-1 text-xs text-stone-500 hover:text-[#173C32] font-medium"
+              className="hidden sm:inline-flex items-center gap-1 text-xs text-[#8A8374] hover:text-[#C8A96E] font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Website
             </Link>
@@ -78,7 +78,7 @@ export default function CustomerLayout({
           <div className="flex items-center gap-3">
             <Link
               href="/customer/book"
-              className="inline-flex items-center gap-1.5 bg-[#173C32] hover:bg-[#102B24] text-white text-xs font-semibold px-4 py-2 rounded-[3px] transition-colors"
+              className="inline-flex items-center gap-1.5 bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold px-4 py-2 rounded-[3px] transition-colors"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>Book Service Visit</span>
@@ -87,7 +87,7 @@ export default function CustomerLayout({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 border-t border-[#DDE2DB] overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 border-t border-[#1E2736] overflow-x-auto scrollbar-none">
           <nav className="flex space-x-1 min-w-max py-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -98,8 +98,8 @@ export default function CustomerLayout({
                   href={item.href}
                   className={`inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-[3px] transition-colors ${
                     isActive
-                      ? 'bg-[#EEF0EA] text-[#173C32] font-semibold border border-[#DDE2DB]'
-                      : 'text-[#68736D] hover:text-[#263238] hover:bg-[#F7F7F2]'
+                      ? 'bg-[#161E2B] text-[#C8A96E] font-semibold border border-[#1E2736]'
+                      : 'text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#0A0E14]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -117,14 +117,14 @@ export default function CustomerLayout({
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#DDE2DB] bg-[#FFFFFF] py-6 text-center text-xs text-[#68736D]">
+      <footer className="border-t border-[#1E2736] bg-[#111722] py-6 text-center text-xs text-[#C4BCB0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>© {new Date().getFullYear()} PROVENTA Real Estate Intelligence • Member Care Ahmedabad</p>
           <div className="flex items-center gap-4">
-            <Link href="/terms" className="hover:text-[#173C32] hover:underline">Terms of Service</Link>
-            <Link href="/privacy" className="hover:text-[#173C32] hover:underline">Privacy Policy</Link>
-            <Link href="/refund-policy" className="hover:text-[#173C32] hover:underline">Refund Policy</Link>
-            <a href="tel:+917949008800" className="text-[#173C32] font-semibold flex items-center gap-1">
+            <Link href="/terms" className="hover:text-[#C8A96E] hover:underline">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-[#C8A96E] hover:underline">Privacy Policy</Link>
+            <Link href="/refund-policy" className="hover:text-[#C8A96E] hover:underline">Refund Policy</Link>
+            <a href="tel:+917949008800" className="text-[#C8A96E] font-semibold flex items-center gap-1">
               <PhoneCall className="w-3.5 h-3.5" /> Member Support
             </a>
           </div>

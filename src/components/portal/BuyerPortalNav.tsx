@@ -29,11 +29,11 @@ export function BuyerPortalNav() {
   const pathname = usePathname();
 
   return (
-    <div className="w-full bg-[#FFFFFF] border-b border-[#DDE2DB] overflow-x-auto scrollbar-none">
+    <div className="w-full bg-[#111722] border-b border-[#1E2736] overflow-x-auto scrollbar-none">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center gap-1 py-1.5">
-          <div className="hidden md:flex items-center gap-2 pr-4 border-r border-[#DDE2DB] font-mono text-[10px] uppercase tracking-wider text-[#173C32] font-bold shrink-0">
-            <span className="w-1.5 h-1.5 bg-[#B59A70] rounded-[1px]" />
+          <div className="hidden md:flex items-center gap-2 pr-4 border-r border-[#1E2736] font-mono text-[10px] uppercase tracking-wider text-[#C8A96E] font-bold shrink-0">
+            <span className="w-1.5 h-1.5 bg-[#C8A96E] rounded-[1px]" />
             <span>Buyer Command Desk</span>
           </div>
 
@@ -52,11 +52,11 @@ export function BuyerPortalNav() {
                   className={cn(
                     'flex items-center gap-1.5 px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors rounded-[3px] shrink-0',
                     isActive
-                      ? 'bg-[#EEF0EA] text-[#173C32] font-bold border-b-2 border-[#173C32]'
-                      : 'text-[#68736D] hover:text-[#263238] hover:bg-[#F7F7F2]'
+                      ? 'bg-[#161E2B] text-[#C8A96E] font-bold border-b-2 border-[#C8A96E]/55'
+                      : 'text-[#C4BCB0] hover:text-[#F4EFE6] hover:bg-[#0A0E14]'
                   )}
                 >
-                  <Icon className={cn('w-3.5 h-3.5', isActive ? 'text-[#173C32]' : 'text-[#68736D]')} />
+                  <Icon className={cn('w-3.5 h-3.5', isActive ? 'text-[#C8A96E]' : 'text-[#C4BCB0]')} />
                   <span>{item.label}</span>
                 </Link>
               );

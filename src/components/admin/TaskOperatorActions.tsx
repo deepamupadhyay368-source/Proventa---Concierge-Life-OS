@@ -42,7 +42,7 @@ export function TaskOperatorActions({
           disabled={loading}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/40 border border-emerald-700/50 hover:bg-emerald-950/50 text-xs font-mono text-emerald-300 font-medium transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
         >
-          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5 text-[#6EE7B7]" />}
           <span>Mark Completed</span>
         </button>
       )}

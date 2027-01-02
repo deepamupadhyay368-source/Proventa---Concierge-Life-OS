@@ -109,35 +109,35 @@ export function LivingWealthGraph({
   const activePoint = hoveredIndex !== null ? points[hoveredIndex] : points[points.length - 1];
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 shadow-[0_4px_24px_-4px_rgba(30,27,75,0.04),0_1px_3px_0_rgba(30,27,75,0.02)] transition-all">
+    <div className="bg-[#111722] border border-[#1E2736] rounded-xl p-6 shadow-[0_4px_24px_-4px_rgba(30,27,75,0.04),0_1px_3px_0_rgba(30,27,75,0.02)] transition-all">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1E2736]">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-wider text-[#64748B] font-medium">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#C8A96E] animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-wider text-[#8A8374] font-medium">
               SYSTEM 01 // LIVING WEALTH GRAPH
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-mono text-[10px] rounded-full">
-              <ShieldCheck className="w-3 h-3 text-[#2563EB]" /> VERIFIED TELEMETRY
+              <ShieldCheck className="w-3 h-3 text-[#C8A96E]" /> VERIFIED TELEMETRY
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-3">
-            <div className="font-display font-bold text-3xl sm:text-4xl text-[#0F172A] tracking-tight">
+            <div className="font-display font-bold text-3xl sm:text-4xl text-[#F4EFE6] tracking-tight">
               {hoveredIndex !== null ? `₹${activePoint.netWorthCr.toFixed(2)} Cr` : formattedNetWorth}
             </div>
             <div className="flex items-center gap-1 text-xs font-semibold text-[#0D9488] bg-[#F0FDFA] px-2 py-0.5 rounded-full border border-[#99F6E4]">
               <TrendingUp className="w-3.5 h-3.5" /> +14.2% p.a.
             </div>
           </div>
-          <div className="font-mono text-xs text-[#64748B] mt-0.5">
+          <div className="font-mono text-xs text-[#8A8374] mt-0.5">
             {hoveredIndex !== null ? `Snapshot point: ${activePoint.label}` : 'Evolving from 34 authenticated asset & liability records'}
           </div>
         </div>
 
         {/* Range Selector & Mode Switch */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center p-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg">
+          <div className="flex items-center p-1 bg-[#111722] border border-[#1E2736] rounded-lg">
             {(['1Y', '3Y', '5Y'] as const).map((range) => (
               <button
                 key={range}
@@ -147,8 +147,8 @@ export function LivingWealthGraph({
                 }}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${
                   timeRange === range
-                    ? 'bg-white text-[#2563EB] shadow-sm font-semibold'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    ? 'bg-[#111722] text-[#C8A96E] shadow-sm font-semibold'
+                    : 'text-[#8A8374] hover:text-[#F4EFE6]'
                 }`}
               >
                 {range}
@@ -156,13 +156,13 @@ export function LivingWealthGraph({
             ))}
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg text-xs">
+          <div className="flex items-center gap-1 p-1 bg-[#111722] border border-[#1E2736] rounded-lg text-xs">
             <button
               onClick={() => setActiveMetric('all')}
               className={`px-2.5 py-1 rounded-md transition-all ${
                 activeMetric === 'all'
-                  ? 'bg-white text-[#0F172A] shadow-sm font-semibold'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-[#111722] text-[#F4EFE6] shadow-sm font-semibold'
+                  : 'text-[#8A8374] hover:text-[#F4EFE6]'
               }`}
             >
               All Layers
@@ -171,8 +171,8 @@ export function LivingWealthGraph({
               onClick={() => setActiveMetric('netWorth')}
               className={`px-2.5 py-1 rounded-md transition-all ${
                 activeMetric === 'netWorth'
-                  ? 'bg-[#2563EB] text-white shadow-sm font-semibold'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-[#C8A96E] text-[#0A0E14] shadow-sm font-semibold'
+                  : 'text-[#8A8374] hover:text-[#F4EFE6]'
               }`}
             >
               Net Worth
@@ -182,7 +182,7 @@ export function LivingWealthGraph({
               className={`px-2.5 py-1 rounded-md transition-all ${
                 activeMetric === 'inflation'
                   ? 'bg-[#0D9488] text-white shadow-sm font-semibold'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  : 'text-[#8A8374] hover:text-[#F4EFE6]'
               }`}
             >
               CPI Adjusted
@@ -386,19 +386,19 @@ export function LivingWealthGraph({
       </div>
 
       {/* Legend & Real-Time Synthesis Footer */}
-      <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+      <div className="mt-5 pt-4 border-t border-[#1E2736] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
         <div className="flex flex-wrap items-center gap-5">
           <div className="flex items-center gap-2">
-            <span className="w-3.5 h-1 bg-[#2563EB] rounded-full" />
+            <span className="w-3.5 h-1 bg-[#C8A96E] rounded-full" />
             <span className="text-[#334155] font-medium">Consolidated Net Worth</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3.5 h-1 border-b-2 border-dashed border-[#0D9488]" />
-            <span className="text-[#64748B]">Inflation-Adjusted Purchasing Power</span>
+            <span className="text-[#8A8374]">Inflation-Adjusted Purchasing Power</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-[#64748B]">
+        <div className="flex items-center gap-3 text-[#8A8374]">
           <span className="text-[#0D9488] flex items-center gap-1 font-medium">
             <Activity className="w-3.5 h-3.5" /> 100% Integer Paise Math
           </span>

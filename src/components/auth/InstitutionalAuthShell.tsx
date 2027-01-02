@@ -111,15 +111,15 @@ export function InstitutionalAuthShell({
 
           {mode === 'member' ? (
             <div className="border border-[#C8A96E]/35 bg-[#111722] rounded-[4px] overflow-hidden">
-              <div className="relative aspect-[16/7] xl:aspect-[16/8] w-full">
+              <div className="relative aspect-[16/7] xl:aspect-[16/8] w-full bg-[#0A0E14]">
                 <Image
-                  src="/images/living/chapter-a-skyline.jpg"
-                  alt="Ahmedabad and GIFT City architectural corridor"
+                  src="/images/hero-arch-cityscape.jpg"
+                  alt="Dramatic dark architectural archway framing city skyline at dusk"
                   fill
                   sizes="40vw"
-                  className="object-cover object-center opacity-85"
+                  className="object-cover object-center opacity-55"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E14] via-[#0A0E14]/35 to-[#0A0E14]/25" />
               </div>
               <div className="px-4 py-2.5 flex items-center justify-between text-[10px] font-mono text-[#C4BCB0] border-t border-[#C8A96E]/25">
                 <span>AHMEDABAD &middot; GANDHINAGAR</span>

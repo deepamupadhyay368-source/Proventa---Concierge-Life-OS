@@ -57,7 +57,7 @@ export function UniverseCard({
             }
           : undefined
       }
-      className={`bg-white border border-[#E2E8F0] rounded-xl shadow-[0_4px_20px_-2px_rgba(30,27,75,0.04),0_1px_3px_0_rgba(30,27,75,0.03)] transition-colors ${className}`}
+      className={`bg-[#111722] border border-[#1E2736] rounded-xl shadow-[0_4px_20px_-2px_rgba(30,27,75,0.04),0_1px_3px_0_rgba(30,27,75,0.03)] transition-colors ${className}`}
       {...props}
     >
       {children}
