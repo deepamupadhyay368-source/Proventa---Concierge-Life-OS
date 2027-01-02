@@ -53,15 +53,37 @@ export interface DbListingForComparable {
 }
 
 function mapAssetCategory(rawType: string): AssetCategory {
-  const up = rawType.toUpperCase();
+  const up = rawType.trim().toUpperCase();
   if (up === 'VILLA' || up === 'INDEPENDENT_HOUSE' || up === 'BUNGALOW') {
     return 'VILLA_INDEPENDENT_HOUSE';
   }
-  if (up === 'OFFICE' || up === 'COMMERCIAL_OFFICE') return 'COMMERCIAL_OFFICE';
-  if (up === 'RETAIL') return 'RETAIL';
-  if (up === 'WAREHOUSE' || up === 'WAREHOUSE_LOGISTICS') return 'WAREHOUSE_LOGISTICS';
-  if (up === 'PLOT' || up === 'INDUSTRIAL_PLOT') return 'INDUSTRIAL_PLOT';
-  if (up === 'LAND' || up === 'VACANT_URBAN_LAND') return 'VACANT_URBAN_LAND';
+  if (up === 'OFFICE' || up === 'COMMERCIAL_OFFICE' || up === 'COMMERCIAL_BUILDING') {
+    return 'COMMERCIAL_OFFICE';
+  }
+  if (up === 'RETAIL' || up === 'SHOP' || up === 'COMMERCIAL_SHOP' || up === 'SHOWROOM') {
+    return 'RETAIL';
+  }
+  if (up === 'WAREHOUSE' || up === 'WAREHOUSE_LOGISTICS' || up === 'LOGISTICS') {
+    return 'WAREHOUSE_LOGISTICS';
+  }
+  if (up === 'INDUSTRIAL' || up === 'INDUSTRIAL_BUILDING' || up === 'FACTORY') {
+    return 'INDUSTRIAL_BUILDING';
+  }
+  if (up === 'INDUSTRIAL_PLOT') {
+    return 'INDUSTRIAL_PLOT';
+  }
+  if (up === 'AGRICULTURAL' || up === 'AGRICULTURAL_LAND') {
+    return 'AGRICULTURAL_LAND';
+  }
+  if (up === 'DEVELOPMENT_LAND') {
+    return 'DEVELOPMENT_LAND';
+  }
+  if (up === 'PLOT' || up === 'LAND' || up === 'VACANT_URBAN_LAND') {
+    return 'VACANT_URBAN_LAND';
+  }
+  if (up === 'SPECIALISED_ASSET') {
+    return 'SPECIALISED_ASSET';
+  }
   return 'RESIDENTIAL_APARTMENT';
 }
 
@@ -85,7 +107,10 @@ function mapIdentityStatus(raw?: string | null): ComparablePropertyRecord['ident
   return 'UNRESOLVED';
 }
 
-export function mapDbTransactionToComparable(tx: DbTransactionForComparable): ComparablePropertyRecord {
+export function mapDbTransactionToComparable(
+  tx: DbTransactionForComparable,
+  options?: { asOfDate?: Date }
+): ComparablePropertyRecord {
   const valueRupees =
     tx.totalPriceRupees && tx.totalPriceRupees > 0
       ? tx.totalPriceRupees
@@ -97,10 +122,16 @@ export function mapDbTransactionToComparable(tx: DbTransactionForComparable): Co
     tx.recordKind === 'REGISTERED_DEED' &&
     tx.verificationStatus === 'VERIFIED';
 
-  const currentYear = new Date().getFullYear();
+  const regDateObj = tx.registrationDate instanceof Date ? tx.registrationDate : new Date(tx.registrationDate);
+  const referenceYear =
+    options?.asOfDate && !Number.isNaN(options.asOfDate.getTime())
+      ? options.asOfDate.getFullYear()
+      : !Number.isNaN(regDateObj.getTime())
+        ? regDateObj.getFullYear()
+        : new Date().getFullYear();
   const buildingAgeYears =
     tx.project?.completionYear && tx.project.completionYear > 1900
-      ? Math.max(0, currentYear - tx.project.completionYear)
+      ? Math.max(0, referenceYear - tx.project.completionYear)
       : null;
 
   return {

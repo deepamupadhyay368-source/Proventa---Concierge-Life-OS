@@ -26,19 +26,35 @@ const backtestSchema = z.object({
     'SPECIALISED_ASSET',
   ]),
   city: z.string().trim().min(2),
-  asOfCutoffDate: z.string(),
+  asOfCutoffDate: z
+    .string()
+    .trim()
+    .min(1)
+    .refine((v) => Number.isFinite(new Date(v).getTime()), {
+      message: 'asOfCutoffDate must be a valid ISO date string.',
+    }),
   historicalRecords: z
     .array(
       z.object({
         id: z.string().min(1),
+        deedId: z.string().trim().optional().nullable(),
         label: z.string().min(1),
         assetCategory: z.string(),
         city: z.string(),
         locality: z.string(),
+        localityEntityKind: z.enum(['LOCALITY', 'INDUSTRIAL_BELT', 'CITY_MACRO', 'CORRIDOR']).optional().nullable(),
         transactionDate: z.string(),
         transactionValueRupees: z.number().positive(),
         areaSqFt: z.number().positive(),
         areaDefinition: z.enum(['CARPET', 'BUILT_UP', 'SUPER_BUILT_UP', 'PLOT', 'LAND_RECORD']),
+        configuration: z.string().optional().nullable(),
+        floor: z.number().int().optional().nullable(),
+        buildingAgeYears: z.number().nonnegative().optional().nullable(),
+        constructionQuality: z.enum(['ECONOMY', 'STANDARD', 'PREMIUM']).optional().nullable(),
+        condition: z.enum(['EXCELLENT', 'GOOD', 'AVERAGE', 'NEEDS_RENOVATION']).optional().nullable(),
+        frontageFt: z.number().positive().optional().nullable(),
+        roadWidthMeters: z.number().positive().optional().nullable(),
+        clearHeightFt: z.number().positive().optional().nullable(),
         evidenceSource: z.string(),
         evidenceClassification: z.enum([
           'OFFICIAL_VERIFIED_RECORD',
@@ -55,6 +71,11 @@ const backtestSchema = z.object({
           'USER_DOCUMENT',
           'ASKING_LISTING',
         ]),
+        identityResolutionStatus: z.enum(['RESOLVED', 'NEEDS_HUMAN_REVIEW', 'UNRESOLVED']).optional().nullable(),
+        duplicateOfId: z.string().trim().optional().nullable(),
+        amendedFromId: z.string().trim().optional().nullable(),
+        supersededById: z.string().trim().optional().nullable(),
+        isLatestVersion: z.boolean().optional().nullable(),
       })
     )
     .min(2),
@@ -85,7 +106,18 @@ export async function POST(req: NextRequest) {
     city: d.city,
     asOfCutoffDate: new Date(d.asOfCutoffDate),
     historicalRecords: d.historicalRecords as BacktestSampleRecord[],
+    dataOrigin: 'CALLER_SUPPLIED',
   });
+
+  if (result.status === 'INSUFFICIENT_DATA' || result.sampleCount === 0) {
+    return NextResponse.json(
+      {
+        error: 'INSUFFICIENT_DATA: No out-of-sample verified predictions could be evaluated; run was not persisted.',
+        details: toJsonSafe(result),
+      },
+      { status: 422 }
+    );
+  }
 
   const saved = await db.valuationBacktestRun.create({
     data: {

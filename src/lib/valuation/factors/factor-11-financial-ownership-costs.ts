@@ -90,7 +90,7 @@ export function evaluateFinancialOwnershipCosts(
   };
 
   return {
-    factorId: 'FACTOR_11_FINANCIAL_OWNERSHIP_COSTS',
+    factorId: 'FACTOR_10_OWNERSHIP_COSTS',
     factorName: 'Financial & Ownership Costs',
     implementationStatus: 'IMPLEMENTED',
     assessmentStatus: 'VERIFIED',

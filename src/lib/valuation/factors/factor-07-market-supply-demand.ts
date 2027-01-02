@@ -27,7 +27,7 @@ export function evaluateMarketSupplyDemand(context: ValuationContextInput): Fact
   limitations.push('Asking prices represent seller aspirations and developer card rates; they are NOT completed deed transaction values.');
 
   return {
-    factorId: 'FACTOR_07_MARKET_SUPPLY_DEMAND',
+    factorId: 'FACTOR_06_MARKET_SUPPLY_DEMAND',
     factorName: 'Market Supply & Demand',
     implementationStatus: 'IMPLEMENTED',
     assessmentStatus: 'VERIFIED',

@@ -181,7 +181,7 @@ export const INSTITUTIONAL_SEGMENTS: readonly InstitutionalSegment[] = [
     capabilities: [
       { title: 'Comparable Transaction Evidence', detail: 'Deduplicated deed-identity lineage (`GJ:SRO:year:deed`) preserving source provenance and review status.', status: 'PENDING_VERIFICATION' },
       { title: 'Five-Method Valuation Framework', detail: 'Sales Comparison, Income Capitalisation, Cost Approach, Land Residual and DCF with transparent traces.', status: 'MODEL-ESTIMATED' },
-      { title: 'Twelve-Factor Assessment', detail: 'Value drivers scored only when supported; Factor 10 (Legal/Regulatory) strictly separated.', status: 'MODEL-ESTIMATED' },
+      { title: 'Twelve-Factor Assessment', detail: 'Value drivers scored only when supported; Factor 7 (Legal & Statutory Factors) strictly separated.', status: 'MODEL-ESTIMATED' },
       { title: 'Gujarat Area Normalisation', detail: 'Exact SI conversions across sq.ft, sq.m, sq.yd, Acre, Hectare and explicit Bigha regional variants.', status: 'VERIFIED' },
       { title: 'Confidence & Evidence-Gap Analysis', detail: 'Explicit INSUFFICIENT_DATA abstinence and human-review triggers when inputs are incomplete.', status: 'MODEL-ESTIMATED' },
       { title: 'Exportable Supporting Schedules', detail: 'Spec-compliant PDF 1.4 white-paper reports with SHA-256 checksums and audit timestamps.', status: 'MODEL-ESTIMATED' },

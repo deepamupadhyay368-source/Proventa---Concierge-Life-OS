@@ -31,10 +31,14 @@ describe('Stage A P4 — 12-Factor Placeholder Score Removal & Contextual Wordin
     });
     expect(res.assessedDriversCount).toBe(2);
     expect(res.valueDriverCompositeScore).toBe(70);
-    expect(res.factors.find((f) => f.factorNumber === 1)?.status).toBe('ASSESSED');
-    expect(res.factors.find((f) => f.factorNumber === 2)?.status).toBe('ASSESSED');
-    expect(res.factors.find((f) => f.factorNumber === 4)?.score).toBeNull();
-    expect(res.factors.find((f) => f.factorNumber === 4)?.status).toBe('INSUFFICIENT_DATA');
+    expect(res.factors.find((f) => f.factorNumber === 3)?.status).toBe('ASSESSED');
+    expect(res.factors.find((f) => f.factorNumber === 5)?.status).toBe('ASSESSED');
+    expect(res.factors.find((f) => f.factorNumber === 7)?.domain).toBe('LEGAL_RISK_INDICATOR');
+    expect(res.factors.find((f) => f.factorNumber === 7)?.status).toBe('SEPARATED_RISK_GATE');
+    expect(res.factors.find((f) => f.factorNumber === 9)?.score).toBeNull();
+    expect(res.factors.find((f) => f.factorNumber === 9)?.status).toBe('INSUFFICIENT_DATA');
+    expect(res.factors.find((f) => f.factorNumber === 10)?.domain).toBe('VALUE_DRIVER');
+    expect(res.factors.find((f) => f.factorNumber === 10)?.status).toBe('INSUFFICIENT_DATA');
   });
 
   it('3. factor-04-existing-infrastructure avoids "empirically validated" wording', () => {

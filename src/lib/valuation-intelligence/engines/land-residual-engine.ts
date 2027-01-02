@@ -19,6 +19,7 @@ export interface LandResidualInput {
   landAreaSqFt: number;
   zoningClassification?: string | null;
   zoningAndFsiVerified: boolean;
+  zoningVerificationSource?: string | null;
   permissibleFsi: number; // e.g. 1.8, 2.7, 4.0 (Gujarat GDCR)
   saleableEfficiencyRatio?: number | null; // default 0.80 of built-up area if not provided
   expectedSaleRatePerSqFtRupees: number;
@@ -108,8 +109,19 @@ export function runLandResidualEngine(params: {
     selectionStatus === 'INAPPLICABLE' ||
     selectionStatus === 'INSUFFICIENT_EVIDENCE' ||
     !input.zoningAndFsiVerified ||
+    !Number.isFinite(input.landAreaSqFt) ||
     input.landAreaSqFt <= 0 ||
-    input.permissibleFsi <= 0
+    !Number.isFinite(input.permissibleFsi) ||
+    input.permissibleFsi <= 0 ||
+    !Number.isFinite(input.expectedSaleRatePerSqFtRupees) ||
+    input.expectedSaleRatePerSqFtRupees <= 0 ||
+    !Number.isFinite(input.constructionCostPerSqFtRupees) ||
+    input.constructionCostPerSqFtRupees <= 0 ||
+    !Number.isFinite(input.financeInterestRatePct) ||
+    input.financeInterestRatePct < 0 ||
+    !Number.isFinite(input.developerRequiredProfitPctOfGdv) ||
+    input.developerRequiredProfitPctOfGdv < 0 ||
+    input.developerRequiredProfitPctOfGdv >= 100
   ) {
     const missingReason =
       input && !input.zoningAndFsiVerified
@@ -179,7 +191,7 @@ export function runLandResidualEngine(params: {
     unitRateBasis: 'INR per sq.ft (Land)',
     evidenceScore: 76,
     assumptions: [
-      `Verified Zoning: ${input.zoningClassification || 'Confirmed by user/planning record'} | Permissible FSI: ${input.permissibleFsi}.`,
+      `Verified Zoning: ${input.zoningClassification || 'Confirmed by user/planning record'}${input.zoningVerificationSource ? ` (${input.zoningVerificationSource})` : ''} | Permissible FSI: ${input.permissibleFsi}.`,
       `Permissible Built-up: ${Math.round(base.permissibleBuiltUpSqFt).toLocaleString('en-IN')} sq.ft | Saleable: ${Math.round(base.saleableAreaSqFt).toLocaleString('en-IN')} sq.ft.`,
       `Developer Required Profit: ${input.developerRequiredProfitPctOfGdv}% of GDV | Finance Rate: ${input.financeInterestRatePct}% | Timeline: ${input.developmentTimelineMonths} months.`,
     ],

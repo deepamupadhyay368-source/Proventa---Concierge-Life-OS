@@ -38,7 +38,7 @@ export function evaluateEnvironmentalRisks(context: ValuationContextInput): Fact
   limitations.push('Environmental evaluation utilizes municipal flood hazard maps and regional monitoring stations; individual plot elevation requires on-site surveyor confirmation.');
 
   return {
-    factorId: 'FACTOR_10_ENVIRONMENTAL_RISKS',
+    factorId: 'FACTOR_09_ENVIRONMENTAL_RISKS',
     factorName: 'Environmental & Neighbourhood Risks',
     implementationStatus: 'IMPLEMENTED',
     assessmentStatus: 'VERIFIED',
