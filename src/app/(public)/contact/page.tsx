@@ -1,179 +1,72 @@
-'use client';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { FileDown, Mail, MapPin, ShieldAlert } from 'lucide-react';
+import { InstitutionalDemoForm } from '@/components/institutional/InstitutionalDemoForm';
+import { INSTITUTIONAL_LEGAL_DISCLAIMER } from '@/lib/institutional/config';
 
-import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
+export const metadata: Metadata = {
+  title: 'Request Institutional Demo & Pilot Briefing',
+  description:
+    'Schedule a PROVENTA institutional demo, five-property pilot or enterprise API briefing for banks, NBFCs, AIFs, IBBI-registered valuers, property lawyers and investors in Gujarat.',
+  alternates: { canonical: 'https://www.proventa.in/contact' },
+};
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    locality: 'Bopal',
-    subject: 'Membership Enquiry',
-    message: ''
-  });
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSent(true);
-  };
-
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-16 space-y-12">
-      
-      {/* Header */}
-      <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#C8A96E] bg-[#C8A96E]/10 px-3 py-1 rounded-[3px] border border-[#C8A96E]/20">
-          Support & Concierge
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+      <div className="max-w-3xl space-y-3">
+        <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#C8A96E]">
+          Institutional Advisory &amp; Pilot Desk
         </span>
-        <h1 className="text-4xl font-bold text-[#F4EFE6]">Contact PROVENTA Home</h1>
-        <p className="text-[#C4BCB0] text-sm">
-          We are on standby across Ahmedabad to support your home maintenance needs.
+        <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-[#F4EFE6]">
+          Speak with PROVENTA
+        </h1>
+        <p className="text-sm sm:text-base text-[#C4BCB0] leading-relaxed">
+          Request a structured institutional walkthrough, five-property pilot onboarding, or enterprise data-licensing quotation covering Ahmedabad, Gandhinagar and GIFT City.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Contact info cards */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-[#111722] p-6 rounded-2xl border border-[#1E2736] shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-rose-950/40 text-red-600 flex items-center justify-center">
-              <Phone className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-base text-[#F4EFE6]">24/7 Breakdown Dispatch</h3>
-            <p className="text-xs text-[#8A8374]">For urgent pipe bursts, major short circuits & leaks</p>
-            <div className="text-xl font-mono font-bold text-[#F4EFE6] pt-1">+91 79 4900 8800</div>
+          <div className="bg-[#0D131D] p-6 rounded-[3px] border border-[#1E2736] space-y-2.5">
+            <Mail className="w-5 h-5 text-[#C8A96E]" />
+            <h2 className="font-semibold text-sm text-[#F4EFE6]">Institutional &amp; Enterprise Desk</h2>
+            <p className="text-xs text-[#8A8374]">For demo requests, pilots, credit packs and MSA enquiries</p>
+            <p className="text-sm font-mono text-[#F4EFE6]">institutional@proventa.in</p>
           </div>
 
-          <div className="bg-[#111722] p-6 rounded-2xl border border-[#1E2736] shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#C8A96E]/10 text-[#C8A96E] flex items-center justify-center">
-              <Mail className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-base text-[#F4EFE6]">Member Concierge</h3>
-            <p className="text-xs text-[#8A8374]">For plan upgrades, billing, and society queries</p>
-            <div className="text-sm font-semibold text-[#F4EFE6] pt-1">home@proventa.in</div>
-          </div>
-
-          <div className="bg-[#111722] p-6 rounded-2xl border border-[#1E2736] shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#C8A96E]/10 text-[#C8A96E] flex items-center justify-center">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-base text-[#F4EFE6]">Ahmedabad Operations Hub</h3>
+          <div className="bg-[#0D131D] p-6 rounded-[3px] border border-[#1E2736] space-y-2.5">
+            <MapPin className="w-5 h-5 text-[#C8A96E]" />
+            <h2 className="font-semibold text-sm text-[#F4EFE6]">Gujarat Focus Market</h2>
             <p className="text-xs text-[#C4BCB0] leading-relaxed">
-              PROVENTA Technologies Pvt Ltd<br />
-              4th Floor, Titanium Heights, Sindhu Bhavan Road, Bodakdev, Ahmedabad 380054
+              Ahmedabad &bull; Gandhinagar &bull; GIFT City &bull; Sanand &bull; Changodar
             </p>
           </div>
+
+          <div className="bg-[#0D131D] p-6 rounded-[3px] border border-[#C8A96E]/35 space-y-3">
+            <FileDown className="w-5 h-5 text-[#C8A96E]" />
+            <h2 className="font-semibold text-sm text-[#F4EFE6]">Preview Before Booking</h2>
+            <p className="text-xs text-[#C4BCB0] leading-relaxed">
+              Inspect our format-only Sample Property &amp; Portfolio Dossier PDFs marked <span className="font-mono text-[#C8A96E]">DEMONSTRATION</span>.
+            </p>
+            <Link
+              href="/sample-dossier"
+              className="inline-block text-xs font-bold uppercase tracking-[0.12em] text-[#C8A96E] hover:underline"
+            >
+              Explore Sample Dossier →
+            </Link>
+          </div>
         </div>
 
-        {/* Message Form */}
-        <div className="lg:col-span-7 bg-[#111722] p-6 sm:p-8 rounded-3xl border border-[#1E2736] shadow-xs">
-          {sent ? (
-            <div className="py-12 text-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-[#F4EFE6]">Message Received</h3>
-              <p className="text-xs text-[#C4BCB0] max-w-sm mx-auto">
-                Thank you for reaching out. A PROVENTA customer support executive will call or email you within 2 hours.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-              <h3 className="font-bold text-lg text-[#F4EFE6] pb-2 border-b border-[#1E2736]">
-                Send Us a Message
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block font-semibold text-[#C4BCB0] mb-1">Your Full Name *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Priyansh Shah"
-                    value={formData.name}
-                    onChange={e => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#1E2736] px-3.5 py-2.5 bg-[#0D131D] focus:outline-none focus:ring-2 focus:ring-[#C8A96E]"
-                  />
-                </div>
-                <div>
-                  <label className="block font-semibold text-[#C4BCB0] mb-1">Phone Number *</label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+91 98250 XXXXX"
-                    value={formData.phone}
-                    onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#1E2736] px-3.5 py-2.5 bg-[#0D131D] focus:outline-none focus:ring-2 focus:ring-[#C8A96E]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block font-semibold text-[#C4BCB0] mb-1">Email Address *</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="you@example.com"
-                    value={formData.email}
-                    onChange={e => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#1E2736] px-3.5 py-2.5 bg-[#0D131D] focus:outline-none focus:ring-2 focus:ring-[#C8A96E]"
-                  />
-                </div>
-                <div>
-                  <label className="block font-semibold text-[#C4BCB0] mb-1">Locality (Ahmedabad) *</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.locality}
-                    onChange={e => setFormData({ ...formData, locality: e.target.value })}
-                    className="w-full text-sm rounded-xl border border-[#1E2736] px-3.5 py-2.5 bg-[#0D131D] focus:outline-none focus:ring-2 focus:ring-[#C8A96E]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-[#C4BCB0] mb-1">Subject</label>
-                <select
-                  value={formData.subject}
-                  onChange={e => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#1E2736] px-3.5 py-2.5 bg-[#0D131D] focus:outline-none focus:ring-2 focus:ring-[#C8A96E]"
-                >
-                  <option value="Membership Enquiry">Membership Enquiry</option>
-                  <option value="Service Booking Support">Service Booking Support</option>
-                  <option value="Society Partnership">Society Partnership</option>
-                  <option value="Technician Onboarding">Technician Onboarding</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-[#C4BCB0] mb-1">How can we assist you? *</label>
-                <textarea
-                  required
-                  rows={4}
-                  placeholder="Describe your requirement, issue, or query..."
-                  value={formData.message}
-                  onChange={e => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full text-sm rounded-xl border border-[#1E2736] p-3.5 bg-[#0D131D] focus:outline-none focus:ring-2 focus:ring-[#C8A96E]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-[#C8A96E] hover:bg-[#D9BC84] text-[#0A0E14] text-xs font-semibold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2"
-              >
-                <span>Send Enquiry to Concierge</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-          )}
+        <div className="lg:col-span-7 bg-[#0D131D] p-6 sm:p-8 rounded-[3px] border border-[#1E2736]">
+          <InstitutionalDemoForm />
         </div>
-
       </div>
 
+      <div className="bg-[#0D131D]/80 border border-[#1E2736] p-5 flex items-start gap-3 text-[11px] text-[#8A8374] leading-relaxed rounded-[3px]">
+        <ShieldAlert className="w-4 h-4 text-[#C8A96E] shrink-0 mt-0.5" />
+        <p>{INSTITUTIONAL_LEGAL_DISCLAIMER}</p>
+      </div>
     </div>
   );
 }

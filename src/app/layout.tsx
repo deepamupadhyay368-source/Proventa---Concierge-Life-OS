@@ -15,53 +15,51 @@ const displayFont = { variable: '--font-display' };
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://www.proventa.in'),
   title: {
-    default: 'PROVENTA — Real Estate Intelligence | Understand Property. See Beyond Location.',
-    template: '%s | PROVENTA Real Estate Intelligence',
+    default: 'PROVENTA — Institutional Real Estate Value & Risk Intelligence | Gujarat',
+    template: '%s | PROVENTA Real Estate Value & Risk Intelligence',
   },
   description:
-    'Independent Indian real estate intelligence platform. Understand property prices, evaluate investments, compare locations and monitor property values using transparent, evidence-based data.',
+    'Evidence-backed property valuation intelligence, statutory due-diligence support, collateral screening and investment underwriting for banks, NBFCs, AIFs, IBBI-registered valuers, lawyers and institutional investors across Ahmedabad, Gandhinagar and GIFT City.',
   keywords: [
+    'Real estate valuation intelligence Gujarat',
+    'Property collateral intelligence Ahmedabad',
+    'NBFC property valuation support',
+    'Real estate due diligence Gujarat',
+    'Commercial property underwriting Ahmedabad',
+    'GIFT City property intelligence',
+    'Gujarat property transaction intelligence',
+    'Institutional real estate portfolio screening',
     'PROVENTA',
-    'Real Estate Intelligence',
-    'Ahmedabad property prices',
-    'property valuation Ahmedabad',
-    'RERA carpet area',
-    'Shela property rates',
-    'South Bopal real estate',
-    'GIFT City property investment',
-    'Bodakdev luxury apartments',
-    'Gujarat Jantri vs market value',
-    'Property Vault',
-    'independent real estate data',
+    'Gujarat Jantri benchmark',
   ],
   alternates: {
     canonical: 'https://www.proventa.in',
   },
-  authors: [{ name: 'PROVENTA Real Estate Intelligence' }],
-  creator: 'PROVENTA Real Estate Intelligence',
-  publisher: 'PROVENTA Real Estate Intelligence',
+  authors: [{ name: 'PROVENTA Real Estate Value & Risk Intelligence' }],
+  creator: 'PROVENTA Real Estate Value & Risk Intelligence',
+  publisher: 'PROVENTA Real Estate Value & Risk Intelligence',
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://proventa.in',
-    siteName: 'PROVENTA Real Estate Intelligence',
-    title: 'PROVENTA — Real Estate Intelligence | Know your property. Know its value.',
+    url: 'https://www.proventa.in',
+    siteName: 'PROVENTA Real Estate Value & Risk Intelligence',
+    title: 'PROVENTA — Every Property Has a Value. Every Decision Needs Evidence.',
     description:
-      'Independent Indian real estate intelligence platform. Understand property prices, evaluate investments, compare locations and monitor property values using transparent, evidence-based data.',
+      'Evidence-backed property valuation, statutory intelligence and investment underwriting across Ahmedabad, Gandhinagar and GIFT City.',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'PROVENTA — Real Estate Intelligence',
+        alt: 'PROVENTA — Institutional Real Estate Value & Risk Intelligence',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PROVENTA — Real Estate Intelligence',
+    title: 'PROVENTA — Real Estate Value & Risk Intelligence',
     description:
-      'Know your property. Know its value. Transparent, evidence-governed property valuation and market intelligence.',
+      'Every Property Has a Value. Every Decision Needs Evidence. Gujarat institutional real estate intelligence.',
     images: ['/og-image.jpg'],
   },
   robots: {
@@ -105,6 +103,21 @@ export default async function RootLayout({
       className={`dark ${sansFont.variable} ${displayFont.variable}`}
     >
       <body className="min-h-screen bg-[#0A0E14] text-[#F4EFE6] antialiased selection:bg-[#C8A96E] selection:text-[#0A0E14]">
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'PROVENTA Real Estate Value & Risk Intelligence',
+              url: 'https://www.proventa.in',
+              areaServed: ['Ahmedabad', 'Gandhinagar', 'GIFT City', 'Gujarat'],
+              description:
+                'Evidence-backed property valuation, statutory intelligence and institutional real estate underwriting platform.',
+            }),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

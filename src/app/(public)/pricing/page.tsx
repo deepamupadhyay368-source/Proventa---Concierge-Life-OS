@@ -3,260 +3,241 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { REAL_ESTATE_MEMBERSHIP_PLANS } from '@/lib/real-estate/constants';
-import { Check, HelpCircle, Shield, ArrowRight, Building2, FileText, ChevronRight } from 'lucide-react';
+import {
+  INSTITUTIONAL_LEGAL_DISCLAIMER,
+  INSTITUTIONAL_PRICING_PACKAGES,
+} from '@/lib/institutional/config';
+import { ArrowRight, Building2, Check, Shield, ShieldAlert } from 'lucide-react';
 
 export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
 
-  const faqs = [
-    {
-      q: 'How does PROVENTA derive property valuations?',
-      a: 'We use a hedonic valuation framework that benchmarks property-level attributes (usable RERA carpet area, floor height, age, amenities, and furnishing) against observed sub-registrar transaction records, developer filings, and verified asking benchmarks across Ahmedabad micro-markets.',
-    },
-    {
-      q: 'Are PROVENTA valuations statutory or legal certificates?',
-      a: 'No. PROVENTA produces independent analytical intelligence and research estimates for buyers, owners, and investors. Our figures do not constitute government-registered valuer certificates, bank solvency guarantees, or statutory Jantri certificates.',
-    },
-    {
-      q: 'What is the Personal Property Vault?',
-      a: 'The Vault is a private, encrypted digital locker where property owners securely record acquisition history, upload deeds, tax receipts, and municipal records, while monitoring property valuation trends over time.',
-    },
-    {
-      q: 'Can I upgrade, downgrade, or cancel at any time?',
-      a: 'Yes. All subscriptions can be managed from your member dashboard. If you cancel, your paid benefits remain active until the end of the current billing cycle.',
-    },
-    {
-      q: 'Do you offer custom datasets for institutions and enterprise clients?',
-      a: 'Yes. For banks, private equity funds, real estate developers, and wealth management offices requiring programmatic API access or custom Gujarat market dossiers, we offer bespoke Enterprise contracts.',
-    },
-  ];
-
-  const comparisonFeatures = [
-    { name: 'Ahmedabad Locality Price Benchmarks', free: 'Basic', personal: 'Full', investor: 'Full', professional: 'Full' },
-    { name: 'Interactive Valuation Engine', free: 'Basic Range', personal: 'Detailed Comps', investor: 'Detailed Comps', professional: 'Uncapped Comps' },
-    { name: 'Personal Property Vault Limit', free: '3 Properties', personal: '10 Properties', investor: '35 Properties', professional: '150 Properties' },
-    { name: 'Downloadable PDF Intelligence Reports', free: '0 / month', personal: '2 / month', investor: '10 / month', professional: '50 / month' },
-    { name: 'Investment Cashflow & Yield Engine', free: '—', personal: 'Standard', investor: 'Multi-Scenario', professional: 'Multi-Scenario & Sensitivity' },
-    { name: 'Gujarat Stamp Duty & Loan Amortization', free: 'Standard', personal: 'Advanced', investor: 'Advanced', professional: 'Advanced' },
-    { name: 'RERA Registry & Developer Track Record', free: 'Basic', personal: 'Verified', investor: 'Verified + Filings', professional: 'Full Regulatory History' },
-    { name: 'Client Portfolio Segregation', free: '—', personal: '—', investor: '—', professional: 'Included' },
-    { name: 'Excel / CSV Evidence Exports', free: '—', personal: '—', investor: '—', professional: 'Included' },
-    { name: 'Quarterly Micro-Market Price Alerts', free: '—', personal: 'Included', investor: 'Included', professional: 'Priority Dispatch' },
-  ];
+  const pilotsAndPacks = INSTITUTIONAL_PRICING_PACKAGES.filter(
+    (p) => p.category === 'PILOT' || p.category === 'CREDIT_PACK'
+  );
+  const subscriptionsAndEnterprise = INSTITUTIONAL_PRICING_PACKAGES.filter(
+    (p) => p.category === 'SUBSCRIPTION' || p.category === 'ENTERPRISE'
+  );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 font-sans">
-      {/* Hero Header */}
-      <section className="border-b border-[#1E2736] pb-10">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-1.5 h-1.5 bg-[#C8A96E]" />
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A96E] font-bold">
-              Transparent Membership Tiers
-            </span>
-          </div>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#F4EFE6] leading-tight">
-            Institutional property intelligence, accessible to everyone.
-          </h1>
-          <p className="mt-4 text-base md:text-lg text-[#C4BCB0] leading-relaxed">
-            Choose the membership tier aligned with your portfolio. From prospective homeowners evaluating an asking price to professional real estate advisory firms managing multi-client holdings.
-          </p>
-
-          {/* Billing Cycle Toggle */}
-          <div className="mt-8 inline-flex items-center p-1 bg-[#111722] border border-[#1E2736] shadow-xs">
-            <button
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-4 py-2 text-xs font-semibold transition-colors ${
-                billingCycle === 'monthly'
-                  ? 'bg-[#C8A96E] text-[#0A0E14] shadow-xs'
-                  : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
-              }`}
-            >
-              Monthly Billing
-            </button>
-            <button
-              onClick={() => setBillingCycle('annual')}
-              className={`px-4 py-2 text-xs font-semibold flex items-center gap-1.5 transition-colors ${
-                billingCycle === 'annual'
-                  ? 'bg-[#C8A96E] text-[#0A0E14] shadow-xs'
-                  : 'text-[#C4BCB0] hover:text-[#F4EFE6]'
-              }`}
-            >
-              <span>Annual Billing</span>
-              <span className="bg-[#C8A96E] text-[#0A0E14] text-[10px] px-1.5 py-0.5 font-bold uppercase tracking-wider">
-                Save ~17%
-              </span>
-            </button>
-          </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16 font-sans">
+      {/* Header */}
+      <section className="border-b border-[#1E2736] pb-10 max-w-3xl space-y-4">
+        <div className="inline-flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-[#C8A96E]" />
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A96E] font-bold">
+            Proposed Launch Pricing · Excl. Applicable GST
+          </span>
         </div>
-      </section>
-
-      {/* Pricing Cards Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {REAL_ESTATE_MEMBERSHIP_PLANS.map((plan) => {
-          const isAnnual = billingCycle === 'annual';
-          const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
-          const billingLabel = plan.monthlyPrice === 0 ? 'Free permanently' : isAnnual ? 'per year (excl. GST)' : 'per month (excl. GST)';
-
-          return (
-            <div
-              key={plan.id}
-              className={`relative bg-[#111722] border flex flex-col justify-between p-6 transition-shadow ${
-                plan.popular
-                  ? 'border-[#C8A96E] shadow-[0_10px_32px_rgba(200,169,110,0.14)] ring-1 ring-[#C8A96E]/50'
-                  : 'border-[#1E2736] hover:border-[#C8A96E]/45'
-              }`}
-            >
-              {plan.badge && (
-                <div className="absolute -top-3 left-6 bg-[#C8A96E] text-[#0A0E14] text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
-                  {plan.badge}
-                </div>
-              )}
-
-              <div>
-                <div className="space-y-1">
-                  <h3 className="font-editorial text-2xl font-bold text-[#F4EFE6]">{plan.name}</h3>
-                  <p className="text-xs text-[#C4BCB0] min-h-[32px]">{plan.tagline}</p>
-                </div>
-
-                <div className="mt-6 border-t border-[#1E2736]/50 pt-4">
-                  <div className="flex items-baseline gap-1">
-                    <span className="font-mono text-3xl font-bold text-[#F4EFE6] tabular-nums">
-                      ₹{price.toLocaleString('en-IN')}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[#C4BCB0] mt-0.5 font-mono">{billingLabel}</p>
-                </div>
-
-                <div className="mt-4 p-2.5 bg-[#0A0E14] border border-[#1E2736]/40 text-[11px] text-[#F4EFE6]">
-                  <span className="font-semibold block text-[#C8A96E] uppercase text-[10px] font-mono">Target Profile</span>
-                  {plan.targetAudience}
-                </div>
-
-                <div className="mt-6 space-y-3">
-                  <p className="text-xs font-mono font-bold text-[#F4EFE6] uppercase tracking-wider">Plan Inclusions</p>
-                  <ul className="space-y-2.5">
-                    {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-[#F4EFE6] leading-snug">
-                        <Check className="h-4 w-4 text-[#C8A96E] shrink-0 mt-0.5" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-[#1E2736]/60">
-                <Link
-                  href={plan.monthlyPrice === 0 ? '/signup' : `/signup?plan=${plan.id}&billing=${billingCycle}`}
-                  className={`w-full h-10 px-4 text-xs font-bold uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition-colors ${
-                    plan.popular
-                      ? 'bg-[#C8A96E] text-[#0A0E14] hover:bg-[#D9BC84]'
-                      : 'bg-[#111722] border border-[#2B3648] text-[#F4EFE6] hover:border-[#C8A96E]/55 hover:bg-[#161E2B]'
-                  }`}
-                >
-                  <span>{plan.monthlyPrice === 0 ? 'Start Free Research' : `Subscribe to ${plan.name}`}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          );
-        })}
-      </section>
-
-      {/* Enterprise Custom Box */}
-      <section className="bg-[#0D131D] text-[#F4EFE6] p-8 md:p-10 border border-[#C8A96E]/40 border-t-2 border-t-[#C8A96E] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-xs text-[#C8A96E] font-mono font-semibold uppercase tracking-wider">
-            <Building2 className="h-4 w-4" />
-            <span>Institutional Data & Research</span>
-          </div>
-          <h2 className="font-display text-2xl md:text-3xl font-normal tracking-tight text-[#F4EFE6]">
-            PROVENTA Enterprise & Advisory Contracts
-          </h2>
-          <p className="text-sm text-[#C4BCB0] leading-relaxed">
-            Direct database feeds, sub-registrar transaction archives, bespoke Gujarat micro-market dossiers, and high-frequency real estate valuation APIs for lending institutions, NBFCs, private equity, and developer syndicates.
-          </p>
-        </div>
-        <Link
-          href="/about#contact"
-          className="whitespace-nowrap px-6 py-3 bg-[#C8A96E] text-[#0A0E14] font-bold text-xs uppercase tracking-wider hover:bg-[#D9BC84] transition-colors"
-        >
-          Contact Advisory Desk
-        </Link>
-      </section>
-
-      {/* Feature Comparison Table */}
-      <section className="space-y-6">
-        <div className="border-b border-[#1E2736] pb-3">
-          <h2 className="font-display text-2xl font-bold text-[#F4EFE6]">
-            Detailed Feature Comparison
-          </h2>
-          <p className="text-xs text-[#C4BCB0] mt-1">
-            Compare analytical capabilities across individual, investor, and institutional tiers.
-          </p>
-        </div>
-
-        <div className="overflow-x-auto bg-[#111722] border border-[#1E2736]">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="bg-[#0A0E14] border-b border-[#1E2736] text-[#F4EFE6]">
-                <th className="p-3.5 font-bold uppercase tracking-wider">Capability / Parameter</th>
-                <th className="p-3.5 font-bold uppercase tracking-wider">Free</th>
-                <th className="p-3.5 font-bold uppercase tracking-wider bg-[#C8A96E]/5">Personal</th>
-                <th className="p-3.5 font-bold uppercase tracking-wider">Investor</th>
-                <th className="p-3.5 font-bold uppercase tracking-wider">Professional</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#1E2736]/50">
-              {comparisonFeatures.map((row, i) => (
-                <tr key={i} className="hover:bg-[#161E2B]/40 transition-colors">
-                  <td className="p-3.5 font-medium text-[#F4EFE6]">{row.name}</td>
-                  <td className="p-3.5 font-mono text-[#C4BCB0]">{row.free}</td>
-                  <td className="p-3.5 font-mono font-medium text-[#F4EFE6] bg-[#C8A96E]/5">{row.personal}</td>
-                  <td className="p-3.5 font-mono text-[#F4EFE6]">{row.investor}</td>
-                  <td className="p-3.5 font-mono font-semibold text-[#C8A96E]">{row.professional}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Regulatory & Methodology Guarantee */}
-      <section className="bg-[#111722] border border-[#1E2736] p-6 md:p-8 space-y-4">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#C8A96E] uppercase tracking-wider">
-          <Shield className="h-4 w-4" />
-          <span>Independent Commercial Independence Pledge</span>
-        </div>
-        <p className="text-xs md:text-sm text-[#C4BCB0] leading-relaxed">
-          PROVENTA accepts zero advertising fees, lead-generation bounties, or transaction commissions from property developers, real estate agents, or property portals. Our revenue is derived purely from reader subscriptions and institutional data licenses. This guarantees that our price models, valuation ranges, and locality comparisons remain completely unbiased and evidence-governed.
+        <h1 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-[#F4EFE6]">
+          Institutional pilots, credit packs &amp; ongoing platform access.
+        </h1>
+        <p className="text-base text-[#C4BCB0] leading-relaxed">
+          All institutional packages are contract-initiated enquiries with transparent usage limits and renewal disclosures. No customer is billed or marked subscribed until an executed agreement or verified payment is recorded.
         </p>
       </section>
 
-      {/* Frequently Asked Questions */}
+      {/* Institutional Pilots & Prepaid Credit Packs */}
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#1E2736] pb-3">
+          <div>
+            <h2 className="font-editorial text-3xl text-[#F4EFE6]">Institutional Pilots &amp; Credit Packs</h2>
+            <p className="text-xs text-[#C4BCB0] mt-1">One-time / prepaid packages (excl. GST) · Zero auto-renewal</p>
+          </div>
+          <Link href="/sample-dossier" className="text-xs font-semibold text-[#C8A96E] hover:underline">
+            Preview Sample Dossier PDF →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {pilotsAndPacks.map((pkg) => (
+            <div
+              key={pkg.id}
+              className={`bg-[#0D131D] border p-6 flex flex-col justify-between rounded-[3px] ${
+                pkg.featured
+                  ? 'border-[#C8A96E] ring-1 ring-[#C8A96E]/40'
+                  : 'border-[#1E2736] hover:border-[#C8A96E]/45'
+              }`}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#C8A96E]">
+                    {pkg.category.replace('_', ' ')}
+                  </span>
+                  {pkg.featured && (
+                    <span className="bg-[#C8A96E] text-[#0A0E14] text-[9px] font-bold uppercase px-2 py-0.5 rounded-[2px]">
+                      Recommended
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <h3 className="font-editorial text-2xl text-[#F4EFE6]">{pkg.name}</h3>
+                  <div className="font-mono text-2xl font-bold text-[#F4EFE6] mt-2">{pkg.priceDisplay}</div>
+                  <p className="text-[11px] font-mono text-[#8A8374] mt-0.5">{pkg.billingNote}</p>
+                </div>
+                <p className="text-[11px] font-mono text-[#C8A96E] bg-[#0A0E14] border border-[#1E2736] px-2.5 py-1.5 rounded-[2px]">
+                  Allowance: {pkg.propertyAllowance}
+                </p>
+                <p className="text-xs text-[#C4BCB0] leading-relaxed">{pkg.summary}</p>
+                <ul className="space-y-2 text-xs text-[#F4EFE6]">
+                  {pkg.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#C8A96E] shrink-0 mt-0.5" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[10px] text-[#8A8374] border-t border-[#1E2736] pt-3">{pkg.renewalPolicy}</p>
+              </div>
+              <Link
+                href={pkg.ctaHref}
+                className={`mt-6 w-full py-2.5 text-center text-xs font-bold uppercase tracking-[0.12em] rounded-[3px] inline-flex items-center justify-center gap-1.5 ${
+                  pkg.featured
+                    ? 'bg-[#C8A96E] text-[#0A0E14] hover:bg-[#D9BC84]'
+                    : 'border border-[#2B3648] text-[#F4EFE6] hover:border-[#C8A96E]'
+                }`}
+              >
+                <span>{pkg.ctaLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Institutional Subscriptions & Enterprise / API */}
       <section className="space-y-6">
         <div className="border-b border-[#1E2736] pb-3">
-          <h2 className="font-display text-2xl font-bold text-[#F4EFE6]">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-xs text-[#C4BCB0] mt-1">
-            Essential operational and regulatory disclosures regarding PROVENTA memberships.
+          <h2 className="font-editorial text-3xl text-[#F4EFE6]">Institutional Subscriptions &amp; Enterprise / API</h2>
+          <p className="text-xs text-[#C4BCB0] mt-1">Ongoing platform agreements (excl. GST) · Contract-billed</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {subscriptionsAndEnterprise.map((pkg) => (
+            <div
+              key={pkg.id}
+              className={`bg-[#0D131D] border p-6 flex flex-col justify-between rounded-[3px] ${
+                pkg.featured ? 'border-[#C8A96E]' : 'border-[#1E2736]'
+              }`}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <Building2 className="w-4 h-4 text-[#C8A96E]" />
+                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8A8374]">
+                    {pkg.category}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="font-editorial text-2xl text-[#F4EFE6]">{pkg.name}</h3>
+                  <div className="font-mono text-2xl font-bold text-[#F4EFE6] mt-2">{pkg.priceDisplay}</div>
+                  <p className="text-[11px] font-mono text-[#8A8374] mt-0.5">{pkg.billingNote}</p>
+                </div>
+                <p className="text-[11px] font-mono text-[#C8A96E] bg-[#0A0E14] border border-[#1E2736] px-2.5 py-1.5 rounded-[2px]">
+                  {pkg.propertyAllowance}
+                </p>
+                <p className="text-xs text-[#C4BCB0] leading-relaxed">{pkg.summary}</p>
+                <ul className="space-y-2 text-xs text-[#F4EFE6]">
+                  {pkg.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#C8A96E] shrink-0 mt-0.5" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[10px] text-[#8A8374] border-t border-[#1E2736] pt-3">{pkg.renewalPolicy}</p>
+              </div>
+              <Link
+                href={pkg.ctaHref}
+                className={`mt-6 w-full py-2.5 text-center text-xs font-bold uppercase tracking-[0.12em] rounded-[3px] inline-flex items-center justify-center gap-1.5 ${
+                  pkg.featured
+                    ? 'bg-[#C8A96E] text-[#0A0E14] hover:bg-[#D9BC84]'
+                    : 'border border-[#2B3648] text-[#F4EFE6] hover:border-[#C8A96E]'
+                }`}
+              >
+                <span>{pkg.ctaLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Existing Individual / Consumer Membership Tiers (Preserved Operational) */}
+      <section className="space-y-6 border-t border-[#1E2736] pt-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#8A8374]">
+              Individual &amp; Existing Member Tiers (Preserved)
+            </span>
+            <h2 className="font-editorial text-2xl text-[#F4EFE6] mt-1">
+              Personal Research Memberships
+            </h2>
+          </div>
+          <div className="inline-flex items-center p-1 bg-[#111722] border border-[#1E2736] w-fit">
+            <button
+              type="button"
+              onClick={() => setBillingCycle('monthly')}
+              className={`px-3 py-1.5 text-[11px] font-semibold ${
+                billingCycle === 'monthly' ? 'bg-[#C8A96E] text-[#0A0E14]' : 'text-[#C4BCB0]'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              onClick={() => setBillingCycle('annual')}
+              className={`px-3 py-1.5 text-[11px] font-semibold ${
+                billingCycle === 'annual' ? 'bg-[#C8A96E] text-[#0A0E14]' : 'text-[#C4BCB0]'
+              }`}
+            >
+              Annual (~17% savings)
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {REAL_ESTATE_MEMBERSHIP_PLANS.map((plan) => {
+            const isAnnual = billingCycle === 'annual';
+            const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
+            return (
+              <div key={plan.id} className="bg-[#111722] border border-[#1E2736] p-5 flex flex-col justify-between rounded-[3px]">
+                <div className="space-y-2">
+                  <h3 className="font-editorial text-xl text-[#F4EFE6]">{plan.name}</h3>
+                  <div className="font-mono text-xl font-bold text-[#F4EFE6]">
+                    ₹{price.toLocaleString('en-IN')}
+                  </div>
+                  <p className="text-[10px] font-mono text-[#8A8374]">
+                    {plan.monthlyPrice === 0 ? 'Free permanently' : isAnnual ? 'per year (excl. GST)' : 'per month (excl. GST)'}
+                  </p>
+                  <p className="text-[11px] text-[#C4BCB0]">{plan.tagline}</p>
+                </div>
+                <Link
+                  href={plan.monthlyPrice === 0 ? '/signup' : `/signup?plan=${plan.id}&billing=${billingCycle}`}
+                  className="mt-5 w-full py-2 text-center border border-[#2B3648] hover:border-[#C8A96E] text-[#F4EFE6] text-[11px] font-semibold uppercase tracking-wider rounded-[3px]"
+                >
+                  {plan.monthlyPrice === 0 ? 'Start Free' : `Select ${plan.name}`}
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Independence Pledge + Legal Disclaimer */}
+      <section className="space-y-4">
+        <div className="bg-[#111722] border border-[#1E2736] p-6 space-y-2 rounded-[3px]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#C8A96E] uppercase tracking-wider">
+            <Shield className="h-4 w-4" />
+            <span>Commercial Independence &amp; Billing Notice</span>
+          </div>
+          <p className="text-xs text-[#C4BCB0] leading-relaxed">
+            PROVENTA accepts zero brokerage commissions or developer advertising fees. Live payment activation for new institutional packages requires executed contract approval; submitting an enquiry does not charge your account or activate a subscription.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {faqs.map((faq, idx) => (
-            <div key={idx} className="bg-[#111722] border border-[#1E2736] p-5 space-y-2">
-              <h3 className="text-xs font-bold text-[#F4EFE6] flex items-start gap-2">
-                <HelpCircle className="h-4 w-4 text-[#C8A96E] shrink-0 mt-0.5" />
-                <span>{faq.q}</span>
-              </h3>
-              <p className="text-xs text-[#C4BCB0] leading-relaxed pl-6">
-                {faq.a}
-              </p>
-            </div>
-          ))}
+        <div className="bg-[#0D131D]/80 border border-[#1E2736] p-5 flex items-start gap-3 text-[11px] text-[#8A8374] leading-relaxed rounded-[3px]">
+          <ShieldAlert className="w-4 h-4 text-[#C8A96E] shrink-0 mt-0.5" />
+          <p>{INSTITUTIONAL_LEGAL_DISCLAIMER}</p>
         </div>
       </section>
     </div>
