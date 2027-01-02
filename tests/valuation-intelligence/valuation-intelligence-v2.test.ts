@@ -332,8 +332,9 @@ describe('PROVENTA Valuation Intelligence Engine — Complete Multi-Method & Saf
       infrastructureStage: 'PROPOSED',
       infrastructureAccessScore: 95,
     });
-    expect(twelve.factors.find((f) => f.factorNumber === 3)?.score).toBeLessThanOrEqual(50); // Proposed infra guard!
-    expect(twelve.factors.find((f) => f.factorNumber === 10)?.domain).toBe('LEGAL_RISK_INDICATOR');
+    expect(twelve.factors.find((f) => f.factorNumber === 4)?.score).toBeLessThanOrEqual(50); // Proposed infra guard!
+    expect(twelve.factors.find((f) => f.factorNumber === 7)?.domain).toBe('LEGAL_RISK_INDICATOR');
+    expect(twelve.factors.find((f) => f.factorNumber === 10)?.domain).toBe('VALUE_DRIVER');
 
     const m1 = {
       method: 'SALES_COMPARISON' as const,

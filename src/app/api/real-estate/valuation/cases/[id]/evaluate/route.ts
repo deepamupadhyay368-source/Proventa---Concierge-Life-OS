@@ -201,17 +201,20 @@ const evaluateSchema = z.object({
   infrastructureStage: z.enum(['OPERATIONAL', 'APPROVED', 'UNDER_CONSTRUCTION', 'PROPOSED']).optional(),
   twelveFactorInputs: z
     .object({
-      locationQualityScore: z.number().min(0).max(100).optional(),
-      comparableEvidenceScore: z.number().min(0).max(100).optional(),
-      infrastructureAccessScore: z.number().min(0).max(100).optional(),
-      neighbourhoodDevScore: z.number().min(0).max(100).optional(),
       propertyCharacteristicsScore: z.number().min(0).max(100).optional(),
+      projectDeveloperQualityScore: z.number().min(0).max(100).optional(),
+      locationQualityScore: z.number().min(0).max(100).optional(),
+      infrastructureAccessScore: z.number().min(0).max(100).optional(),
+      comparableEvidenceScore: z.number().min(0).max(100).optional(),
+      supplyDemandScore: z.number().min(0).max(100).optional(),
       constructionQualityScore: z.number().min(0).max(100).optional(),
       ageDepreciationScore: z.number().min(0).max(100).optional(),
+      environmentalNeighbourhoodScore: z.number().min(0).max(100).optional(),
+      neighbourhoodDevScore: z.number().min(0).max(100).optional(),
+      financialOwnershipCostsScore: z.number().min(0).max(100).optional(),
       rentalPotentialScore: z.number().min(0).max(100).optional(),
-      supplyDemandScore: z.number().min(0).max(100).optional(),
-      liquidityMarketabilityScore: z.number().min(0).max(100).optional(),
       marketConditionsScore: z.number().min(0).max(100).optional(),
+      liquidityMarketabilityScore: z.number().min(0).max(100).optional(),
     })
     .optional(),
   riskIndicators: z
@@ -430,18 +433,20 @@ export async function POST(
   const tfIn = d.twelveFactorInputs ?? {};
   const twelveFactor = runExtendedTwelveFactorAnalysis({
     assetCategory,
+    propertyCharacteristicsScore: tfIn.propertyCharacteristicsScore,
+    projectDeveloperQualityScore: tfIn.projectDeveloperQualityScore,
     locationQualityScore: tfIn.locationQualityScore,
-    comparableEvidenceScore: tfIn.comparableEvidenceScore ?? salesOut.evidenceScore,
     infrastructureStage: d.infrastructureStage ?? 'OPERATIONAL',
     infrastructureAccessScore: tfIn.infrastructureAccessScore,
-    neighbourhoodDevScore: tfIn.neighbourhoodDevScore,
-    propertyCharacteristicsScore: tfIn.propertyCharacteristicsScore,
+    comparableEvidenceScore: tfIn.comparableEvidenceScore ?? salesOut.evidenceScore,
+    supplyDemandScore: tfIn.supplyDemandScore,
     constructionQualityScore: tfIn.constructionQualityScore,
     ageDepreciationScore: tfIn.ageDepreciationScore,
+    environmentalNeighbourhoodScore: tfIn.environmentalNeighbourhoodScore ?? tfIn.neighbourhoodDevScore,
+    financialOwnershipCostsScore: tfIn.financialOwnershipCostsScore,
     rentalPotentialScore: tfIn.rentalPotentialScore,
-    supplyDemandScore: tfIn.supplyDemandScore,
-    liquidityMarketabilityScore: tfIn.liquidityMarketabilityScore,
     marketConditionsScore: tfIn.marketConditionsScore,
+    liquidityMarketabilityScore: tfIn.liquidityMarketabilityScore,
     legalRegulatoryStatus: mergedRiskIndicators.some((r) => r.severity === 'CRITICAL' || r.severity === 'HIGH')
       ? 'ISSUES_FLAGGED'
       : 'PENDING_VERIFICATION',

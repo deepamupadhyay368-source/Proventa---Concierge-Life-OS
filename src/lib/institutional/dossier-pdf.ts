@@ -57,7 +57,7 @@ export function buildInstitutionalSamplePropertyDossierPdf(): {
       'Property Identity (Sample)': 'Sample Grade-A Commercial Office · 2,500 sq.ft CARPET',
       'Indicative Valuation Range': 'DEMONSTRATION PLACEHOLDER (Real dossiers require >= 3 verified deeds)',
       'Five-Method Coverage': 'Sales Comp | Income Cap | Cost | Land Residual | DCF',
-      '12-Factor Analytical Status': '11 Value Drivers (unscored if absent) | Factor 10 Legal Gate Separated',
+      '12-Factor Analytical Status': '11 Value Drivers (unscored if absent) | Factor 7 Legal Gate Separated',
       'Statutory Risk Matrix': '6 Dimensions: Title | GujRERA | Escrow | BU/Construction | Promoter | Litigation',
       'Gujarat Jantri Benchmark': 'Format Slot — Statutory floor ONLY (never market value)',
       'Rental & Investment Slot': 'Contractual lease & DCF IRR separated from Market Value',

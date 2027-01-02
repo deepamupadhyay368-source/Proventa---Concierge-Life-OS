@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import {
+  CANONICAL_TWELVE_FACTOR_NAMES,
   SECTOR_TRACK_PROFILES,
   classifyValuationSector,
   identifyMissingSectorInputs,
@@ -37,7 +38,7 @@ function makeDeed(overrides: Partial<ComparablePropertyRecord> & { id: string; d
 }
 
 describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibration', () => {
-  it('1. classifies all sectors cleanly and enforces 100% value-driver weight sums with Factor 10 separated at 0%', () => {
+  it('1. classifies all sectors cleanly and enforces 100% value-driver weight sums with Factor 7 separated at 0%', () => {
     expect(classifyValuationSector('RESIDENTIAL_APARTMENT')).toBe('RESIDENTIAL');
     expect(classifyValuationSector('VILLA_INDEPENDENT_HOUSE')).toBe('RESIDENTIAL');
     expect(classifyValuationSector('COMMERCIAL_OFFICE')).toBe('COMMERCIAL');
@@ -48,9 +49,12 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
     expect(classifyValuationSector('AGRICULTURAL_LAND')).toBe('LAND_OR_SPECIALISED');
 
     for (const profile of Object.values(SECTOR_TRACK_PROFILES)) {
+      const f7 = profile.factorWeights[7];
+      expect(f7.relevance).toBe('SEPARATED_GATE');
+      expect(f7.weightPct).toBe(0);
       const f10 = profile.factorWeights[10];
-      expect(f10.relevance).toBe('SEPARATED_GATE');
-      expect(f10.weightPct).toBe(0);
+      expect(f10.relevance).not.toBe('SEPARATED_GATE');
+      expect(f10.weightPct).toBeGreaterThan(0);
       const sum = Object.values(profile.factorWeights).reduce((s, f) => s + f.weightPct, 0);
       expect(sum).toBe(100);
     }
@@ -265,7 +269,7 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
     );
   });
 
-  it('6. 12-factor produces distinct sector-weighted informational scores while keeping Factor 10 separated', () => {
+  it('6. 12-factor produces distinct sector-weighted informational scores while keeping Factor 7 separated', () => {
     const res = runExtendedTwelveFactorAnalysis({
       assetCategory: 'RESIDENTIAL_APARTMENT',
       locationQualityScore: 90,
@@ -289,9 +293,12 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
     expect(com.sector).toBe('COMMERCIAL');
     expect(ind.sector).toBe('INDUSTRIAL');
     expect(res.sectorWeightedCompositeScore).not.toBe(ind.sectorWeightedCompositeScore);
-    expect(res.factors.find((f) => f.factorNumber === 10)?.score).toBeNull();
-    expect(res.factors.find((f) => f.factorNumber === 10)?.sectorWeightPct).toBe(0);
-    expect(res.factors.find((f) => f.factorNumber === 10)?.status).toBe('SEPARATED_RISK_GATE');
+    expect(res.factors.find((f) => f.factorNumber === 7)?.score).toBeNull();
+    expect(res.factors.find((f) => f.factorNumber === 7)?.sectorWeightPct).toBe(0);
+    expect(res.factors.find((f) => f.factorNumber === 7)?.status).toBe('SEPARATED_RISK_GATE');
+    expect(res.factors.find((f) => f.factorNumber === 7)?.domain).toBe('LEGAL_RISK_INDICATOR');
+    expect(res.factors.find((f) => f.factorNumber === 10)?.domain).toBe('VALUE_DRIVER');
+    expect(res.factors.find((f) => f.factorNumber === 10)?.sectorWeightPct).toBeGreaterThan(0);
     // Unweighted composite remains identical & strictly informational
     expect(res.valueDriverCompositeScore).toBe(60);
   });
@@ -884,5 +891,113 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
       selectionRationale: 'Heuristic disclosure check',
     });
     expect(res.assumptions.some((a) => a.includes('heuristic rule-based assumptions') && a.includes('NOT yet empirically calibrated'))).toBe(true);
+  });
+
+  it('20. Master 5.15C: enforces exact canonical 12-factor numbering, names, Factor 7 legal gate, Factor 10 financial costs, and INSUFFICIENT_DATA honesty across all 4 tracks', () => {
+    const expectedNames: Array<[number, string]> = [
+      [1, 'Individual Property Characteristics'],
+      [2, 'Project & Developer Quality'],
+      [3, 'Location & Micro-Market'],
+      [4, 'Infrastructure & Future Development'],
+      [5, 'Registered Transaction Intelligence'],
+      [6, 'Market Supply & Demand'],
+      [7, 'Legal & Statutory Factors'],
+      [8, 'Building Condition & Construction Quality'],
+      [9, 'Environmental & Neighbourhood Risks'],
+      [10, 'Financial & Ownership Costs'],
+      [11, 'Rental & Income Potential'],
+      [12, 'Economic & Historical Market Trends'],
+    ];
+
+    const categories = [
+      'RESIDENTIAL_APARTMENT',
+      'COMMERCIAL_OFFICE',
+      'INDUSTRIAL_BUILDING',
+      'VACANT_URBAN_LAND',
+    ] as const;
+
+    for (const assetCategory of categories) {
+      const empty = runExtendedTwelveFactorAnalysis({
+        assetCategory,
+        legalRegulatoryStatus: 'ISSUES_FLAGGED',
+      });
+      expect(empty.factors).toHaveLength(12);
+      expect(empty.totalValueDriversCount).toBe(11);
+      expect(empty.assessedDriversCount).toBe(0);
+      expect(empty.valueDriverCompositeScore).toBeNull();
+      expect(empty.sectorWeightedCompositeScore).toBeNull();
+
+      for (const [num, name] of expectedNames) {
+        expect(CANONICAL_TWELVE_FACTOR_NAMES[num]).toBe(name);
+        const item = empty.factors.find((f) => f.factorNumber === num)!;
+        expect(item).toBeDefined();
+        expect(item.factorName).toBe(name);
+
+        if (num === 7) {
+          expect(item.domain).toBe('LEGAL_RISK_INDICATOR');
+          expect(item.status).toBe('SEPARATED_RISK_GATE');
+          expect(item.score).toBeNull();
+          expect(item.sectorWeightPct).toBe(0);
+          expect(item.sectorRelevance).toBe('SEPARATED_GATE');
+          expect(item.rationale).toContain('ISSUES_FLAGGED');
+        } else {
+          expect(item.domain).toBe('VALUE_DRIVER');
+          expect(item.status).toBe('INSUFFICIENT_DATA');
+          expect(item.score).toBeNull();
+          expect(item.sectorWeightPct).toBeGreaterThan(0);
+          expect(item.rationale).toContain('INSUFFICIENT_DATA');
+        }
+      }
+      expect(empty.factors.reduce((sum, f) => sum + f.sectorWeightPct, 0)).toBe(100);
+    }
+
+    // Factor 10 (Financial & Ownership Costs) behaves strictly as a value driver; Factor 7 never blends into composite
+    const populated = runExtendedTwelveFactorAnalysis({
+      assetCategory: 'COMMERCIAL_OFFICE',
+      propertyCharacteristicsScore: 80,
+      projectDeveloperQualityScore: 70,
+      locationQualityScore: 90,
+      infrastructureAccessScore: 85,
+      comparableEvidenceScore: 75,
+      supplyDemandScore: 65,
+      constructionQualityScore: 80,
+      ageDepreciationScore: 60, // dampened blend -> 0.6*80 + 0.4*60 = 72
+      environmentalNeighbourhoodScore: 70,
+      financialOwnershipCostsScore: 55,
+      rentalPotentialScore: 88,
+      marketConditionsScore: 62,
+      legalRegulatoryStatus: 'ISSUES_FLAGGED',
+    });
+    expect(populated.assessedDriversCount).toBe(11);
+    expect(populated.factors.find((f) => f.factorNumber === 7)?.score).toBeNull();
+    expect(populated.factors.find((f) => f.factorNumber === 7)?.status).toBe('SEPARATED_RISK_GATE');
+    expect(populated.factors.find((f) => f.factorNumber === 8)?.score).toBe(72);
+    expect(populated.factors.find((f) => f.factorNumber === 10)?.score).toBe(55);
+    expect(populated.factors.find((f) => f.factorNumber === 10)?.status).toBe('ASSESSED');
+    expect(populated.factors.find((f) => f.factorNumber === 10)?.domain).toBe('VALUE_DRIVER');
+    expect(populated.factors.find((f) => f.factorNumber === 11)?.score).toBe(88);
+    expect(populated.factors.find((f) => f.factorNumber === 12)?.score).toBe(62);
+    expect(populated.valueDriverCompositeScore).not.toBeNull();
+    expect(populated.sectorWeightedCompositeScore).not.toBeNull();
+
+    // Changing legalRegulatoryStatus MUST NEVER alter numeric value-driver composite scores
+    const clearLegal = runExtendedTwelveFactorAnalysis({
+      assetCategory: 'COMMERCIAL_OFFICE',
+      propertyCharacteristicsScore: 80,
+      projectDeveloperQualityScore: 70,
+      locationQualityScore: 90,
+      infrastructureAccessScore: 85,
+      comparableEvidenceScore: 75,
+      supplyDemandScore: 65,
+      constructionQualityScore: 80,
+      ageDepreciationScore: 60,
+      environmentalNeighbourhoodScore: 70,
+      financialOwnershipCostsScore: 55,
+      rentalPotentialScore: 88,
+      marketConditionsScore: 62,
+      legalRegulatoryStatus: 'VERIFIED_CLEAR_DOCS',
+    });
+    expect(clearLegal.valueDriverCompositeScore).toBe(populated.valueDriverCompositeScore);
+    expect(clearLegal.sectorWeightedCompositeScore).toBe(populated.sectorWeightedCompositeScore);
   });
 });
