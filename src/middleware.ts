@@ -71,6 +71,9 @@ const PUBLIC_ROUTES = [
   '/pilot/pacifica',
   '/market-intelligence',
   '/property-os',
+  '/solutions',
+  '/portfolio',
+  '/sample-dossier',
   '/partner/login',
   '/partner/signup',
   '/partner/dashboard',
@@ -145,15 +148,20 @@ export default auth(async (req) => {
       pathname === '/api/real-estate/market' ||
       pathname === '/api/real-estate/projects/compare' ||
       pathname === '/api/projects' ||
-      pathname.startsWith('/api/projects/'));
+      pathname.startsWith('/api/projects/') ||
+      pathname === '/api/institutional/sample-dossier');
 
   const isPublicRealEstateComputeApi =
     req.method === 'POST' &&
     (pathname === '/api/real-estate/investment/analyze' ||
-      pathname === '/api/real-estate/projects/compare');
+      pathname === '/api/real-estate/projects/compare' ||
+      pathname === '/api/institutional/sample-dossier' ||
+      pathname === '/api/institutional/demo-request');
 
   const isPublic =
     PUBLIC_ROUTES.some((r) => pathname === r) ||
+    pathname === '/solutions' ||
+    pathname.startsWith('/solutions/') ||
     pathname === '/project-intelligence' ||
     pathname.startsWith('/project-intelligence/') ||
     pathname.startsWith('/price') ||
