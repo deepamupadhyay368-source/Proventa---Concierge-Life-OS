@@ -6364,5 +6364,154 @@ model AlertDelivery {
   @@map("alert_deliveries")
 }
 
+// ============================================================================
+// PROVENTA MASTER 7.0 — PERSISTENT PORTFOLIO & BULK INGESTION FOUNDATION
+// Strictly Additive — Zero Modifications to Existing Models
+// ============================================================================
+
+enum PortfolioStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum PortfolioBatchSourceFormat {
+  CSV
+  XLSX
+}
+
+enum PortfolioBatchStatus {
+  PREVIEW
+  VALIDATED
+  QUEUED
+  PROCESSING
+  COMPLETED
+  COMPLETED_WITH_ERRORS
+  CANCELLED
+  FAILED
+}
+
+enum PortfolioRowValidationStatus {
+  VALID
+  WARNING
+  DUPLICATE
+  ERROR
+}
+
+enum PortfolioRowEvaluationStatus {
+  PENDING
+  EVALUATED
+  INSUFFICIENT_EVIDENCE
+  HUMAN_REVIEW_REQUIRED
+  FAILED
+  SKIPPED
+}
+
+model InstitutionalPortfolio {
+  id               String          @id @default(cuid())
+  ownerUserId      String          @map("owner_user_id")
+  organizationName String?         @map("organization_name")
+  name             String
+  description      String?
+  purpose          String          @default("PORTFOLIO_REVIEW")
+  currency         String          @default("INR")
+  status           PortfolioStatus @default(ACTIVE)
+  assetCount       Int             @default(0) @map("asset_count")
+  evaluatedCount   Int             @default(0) @map("evaluated_count")
+  abstainedCount   Int             @default(0) @map("abstained_count")
+  humanReviewCount Int             @default(0) @map("human_review_count")
+  summaryJson      Json?           @map("summary_json")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @default(now()) @updatedAt @map("updated_at")
+
+  batches PortfolioImportBatch[]
+  rows    PortfolioImportRow[]
+
+  @@index([ownerUserId, createdAt])
+  @@index([ownerUserId, status])
+  @@map("institutional_portfolios")
+}
+
+model PortfolioImportBatch {
+  id                     String                     @id @default(cuid())
+  portfolioId            String                     @map("portfolio_id")
+  ownerUserId            String                     @map("owner_user_id")
+  sourceFormat           PortfolioBatchSourceFormat @map("source_format")
+  fileName               String                     @map("file_name")
+  sheetName              String?                    @map("sheet_name")
+  sha256                 String
+  byteSize               Int                        @map("byte_size")
+  columnMappingJson      Json?                      @map("column_mapping_json")
+  idempotencyKey         String                     @unique @map("idempotency_key")
+  status                 PortfolioBatchStatus       @default(PREVIEW)
+  malwareScanStatus      String                     @default("NOT_REQUIRED_TEXT_CSV") @map("malware_scan_status")
+  evidenceClassification String                     @default("USER_PROVIDED_DOCUMENT") @map("evidence_classification")
+  totalRows              Int                        @default(0) @map("total_rows")
+  validRows              Int                        @default(0) @map("valid_rows")
+  warningRows            Int                        @default(0) @map("warning_rows")
+  duplicateRows          Int                        @default(0) @map("duplicate_rows")
+  errorRows              Int                        @default(0) @map("error_rows")
+  processedRows          Int                        @default(0) @map("processed_rows")
+  succeededRows          Int                        @default(0) @map("succeeded_rows")
+  abstainedRows          Int                        @default(0) @map("abstained_rows")
+  humanReviewRows        Int                        @default(0) @map("human_review_rows")
+  failedRows             Int                        @default(0) @map("failed_rows")
+  chunkSize              Int                        @default(50) @map("chunk_size")
+  lastError              String?                    @map("last_error")
+  committedAt            DateTime?                  @map("committed_at")
+  startedAt              DateTime?                  @map("started_at")
+  completedAt            DateTime?                  @map("completed_at")
+  createdAt              DateTime                   @default(now()) @map("created_at")
+  updatedAt              DateTime                   @default(now()) @updatedAt @map("updated_at")
+
+  portfolio InstitutionalPortfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  rows      PortfolioImportRow[]
+
+  @@index([portfolioId, createdAt])
+  @@index([ownerUserId, status])
+  @@index([ownerUserId, sha256])
+  @@map("portfolio_import_batches")
+}
+
+model PortfolioImportRow {
+  id                     String                       @id @default(cuid())
+  batchId                String                       @map("batch_id")
+  portfolioId            String                       @map("portfolio_id")
+  ownerUserId            String                       @map("owner_user_id")
+  rowNumber              Int                          @map("row_number")
+  externalAssetId        String?                      @map("external_asset_id")
+  dedupeKey              String                       @map("dedupe_key")
+  propertyTitle          String                       @map("property_title")
+  assetCategory          String                       @map("asset_category")
+  city                   String
+  locality               String
+  rawAreaValue           Float?                       @map("raw_area_value")
+  rawAreaUnit            String?                      @map("raw_area_unit")
+  areaDefinition         String                       @default("CARPET") @map("area_definition")
+  regionalBighaVariant   String?                      @map("regional_bigha_variant")
+  standardisedSqFt       Float?                       @map("standardised_sq_ft")
+  rawInputJson           Json                         @map("raw_input_json")
+  normalizedInputJson    Json?                        @map("normalized_input_json")
+  validationStatus       PortfolioRowValidationStatus @map("validation_status")
+  validationErrorsJson   Json?                        @map("validation_errors_json")
+  evidenceClassification String                       @default("USER_PROVIDED_DOCUMENT") @map("evidence_classification")
+  linkedValuationCaseId  String?                      @map("linked_valuation_case_id")
+  evaluationStatus       PortfolioRowEvaluationStatus @default(PENDING) @map("evaluation_status")
+  attempts               Int                          @default(0)
+  lastError              String?                      @map("last_error")
+  summaryResultJson      Json?                        @map("summary_result_json")
+  evaluatedAt            DateTime?                    @map("evaluated_at")
+  createdAt              DateTime                     @default(now()) @map("created_at")
+  updatedAt              DateTime                     @default(now()) @updatedAt @map("updated_at")
+
+  batch     PortfolioImportBatch   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  portfolio InstitutionalPortfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, rowNumber])
+  @@index([batchId, dedupeKey])
+  @@index([batchId, evaluationStatus, rowNumber])
+  @@index([ownerUserId, portfolioId])
+  @@map("portfolio_import_rows")
+}
+
 
 
