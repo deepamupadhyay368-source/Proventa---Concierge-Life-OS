@@ -438,7 +438,9 @@ export async function POST(
     locationQualityScore: tfIn.locationQualityScore,
     infrastructureStage: d.infrastructureStage ?? 'OPERATIONAL',
     infrastructureAccessScore: tfIn.infrastructureAccessScore,
-    comparableEvidenceScore: tfIn.comparableEvidenceScore ?? salesOut.evidenceScore,
+    comparableEvidenceScore:
+      tfIn.comparableEvidenceScore ??
+      (salesOut.evidenceScore > 0 ? salesOut.evidenceScore : undefined),
     supplyDemandScore: tfIn.supplyDemandScore,
     constructionQualityScore: tfIn.constructionQualityScore,
     ageDepreciationScore: tfIn.ageDepreciationScore,

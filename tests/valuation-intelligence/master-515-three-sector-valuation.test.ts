@@ -1000,4 +1000,121 @@ describe('Master 5.15 — Unified Three-Sector Valuation Intelligence & Calibrat
     expect(clearLegal.valueDriverCompositeScore).toBe(populated.valueDriverCompositeScore);
     expect(clearLegal.sectorWeightedCompositeScore).toBe(populated.sectorWeightedCompositeScore);
   });
+
+  it('21. Master 5.15C F-01: evaluate route keeps Factor 5 INSUFFICIENT_DATA when Sales Comparison abstains (evidenceScore 0), preserves positive score, and honours explicit override', async () => {
+    vi.resetModules();
+    const mockCase = {
+      id: 'case-f01',
+      referenceCode: 'VAL-F01',
+      ownerUserId: 'user-f01',
+      assetCategory: 'RESIDENTIAL_APARTMENT',
+      valuationPurpose: 'MARKET_SALE',
+      propertyTitle: 'F-01 Regression Flat',
+      locality: 'South Bopal',
+      city: 'Ahmedabad',
+      state: 'Gujarat',
+      surveyOrPlotNumber: null,
+      reraNumber: null,
+      linkedRiskInvestigationId: null,
+      areaSpecs: [{ areaDefinition: 'CARPET', standardisedSqFt: 1200 }],
+      reconciliations: [],
+    };
+    const dbMock = {
+      valuationCase: {
+        findUnique: vi.fn().mockResolvedValue(mockCase),
+        update: vi.fn().mockResolvedValue(mockCase),
+      },
+      valuationMethodOutput: {
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+        createMany: vi.fn().mockResolvedValue({ count: 5 }),
+      },
+      valuationDcfScenario: {
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+        createMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
+      valuationReconciliation: {
+        create: vi.fn().mockResolvedValue({ id: 'rec-f01' }),
+      },
+      valuationAuditEvent: {
+        create: vi.fn().mockResolvedValue({ id: 'aud-f01' }),
+      },
+      riskInvestigation: {
+        findUnique: vi.fn(),
+      },
+    };
+    vi.doMock('@/lib/auth/session', () => ({
+      getSession: vi.fn().mockResolvedValue({ user: { id: 'user-f01' } }),
+    }));
+    vi.doMock('@/lib/real-estate-intelligence/rate-limit', () => ({
+      checkRateLimitAsync: vi.fn().mockResolvedValue({ allowed: true, remaining: 29, resetAt: Date.now() + 60_000 }),
+      buildRateLimitHeaders: vi.fn().mockReturnValue({}),
+      getClientIpFromHeaders: vi.fn().mockReturnValue('127.0.0.1'),
+    }));
+    vi.doMock('@/lib/db', () => ({ db: dbMock }));
+
+    const { POST } = await import('@/app/api/real-estate/valuation/cases/[id]/evaluate/route');
+    const makeReq = (payload: Record<string, unknown>) =>
+      new NextRequest('http://localhost/api/real-estate/valuation/cases/case-f01/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+    // Case A: Sales Comparison abstains (0 comparables -> evidenceScore 0), no explicit override -> Factor 5 MUST stay INSUFFICIENT_DATA (null)
+    const abstainedRes = await POST(makeReq({ comparables: [] }), { params: Promise.resolve({ id: 'case-f01' }) });
+    expect(abstainedRes.status).toBe(200);
+    const abstainedJson = await abstainedRes.json();
+    const f5Abstained = abstainedJson.outputs.twelveFactorSummary.factors.find(
+      (f: { factorNumber: number }) => f.factorNumber === 5
+    );
+    expect(f5Abstained.score).toBeNull();
+    expect(f5Abstained.status).toBe('INSUFFICIENT_DATA');
+    expect(abstainedJson.outputs.twelveFactorSummary.assessedDriversCount).toBe(0);
+    expect(abstainedJson.outputs.twelveFactorSummary.valueDriverCompositeScore).toBeNull();
+
+    // Case B: Valid positive Sales Comparison evidenceScore (3 verified deeds) -> Factor 5 ASSESSED with positive score
+    const threeDeeds = [
+      makeDeed({ id: 'f01-1', deedId: 'F01-D1' }),
+      makeDeed({ id: 'f01-2', deedId: 'F01-D2' }),
+      makeDeed({ id: 'f01-3', deedId: 'F01-D3' }),
+    ];
+    const validRes = await POST(makeReq({ comparables: threeDeeds }), { params: Promise.resolve({ id: 'case-f01' }) });
+    expect(validRes.status).toBe(200);
+    const validJson = await validRes.json();
+    const f5Valid = validJson.outputs.twelveFactorSummary.factors.find(
+      (f: { factorNumber: number }) => f.factorNumber === 5
+    );
+    expect(f5Valid.status).toBe('ASSESSED');
+    expect(f5Valid.score).toBeGreaterThan(0);
+
+    // Case C: Explicit twelveFactorInputs.comparableEvidenceScore takes precedence (even when Sales Comparison abstains)
+    const overrideRes = await POST(
+      makeReq({ comparables: [], twelveFactorInputs: { comparableEvidenceScore: 42 } }),
+      { params: Promise.resolve({ id: 'case-f01' }) }
+    );
+    expect(overrideRes.status).toBe(200);
+    const overrideJson = await overrideRes.json();
+    const f5Override = overrideJson.outputs.twelveFactorSummary.factors.find(
+      (f: { factorNumber: number }) => f.factorNumber === 5
+    );
+    expect(f5Override.status).toBe('ASSESSED');
+    expect(f5Override.score).toBe(42);
+
+    // Case D: Explicit override also takes precedence over a positive Sales Comparison evidenceScore
+    const overridePosRes = await POST(
+      makeReq({ comparables: threeDeeds, twelveFactorInputs: { comparableEvidenceScore: 55 } }),
+      { params: Promise.resolve({ id: 'case-f01' }) }
+    );
+    expect(overridePosRes.status).toBe(200);
+    const overridePosJson = await overridePosRes.json();
+    const f5OverridePos = overridePosJson.outputs.twelveFactorSummary.factors.find(
+      (f: { factorNumber: number }) => f.factorNumber === 5
+    );
+    expect(f5OverridePos.status).toBe('ASSESSED');
+    expect(f5OverridePos.score).toBe(55);
+
+    vi.doUnmock('@/lib/auth/session');
+    vi.doUnmock('@/lib/real-estate-intelligence/rate-limit');
+    vi.doUnmock('@/lib/db');
+  });
 });
